@@ -15,6 +15,9 @@
 - [個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター](https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/): 事業所得・青色控除・世帯構成・年齢区分・役員報酬月額の5問から、個人事業主単独とマイクロ法人併用の税金・社会保険料・維持費込み損益分岐を一般公開基準モデルで概算比較します。
   - クリーン技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/?mode=demo
   - 単体HTMLポータブル版: https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/standalone-demo.html
+- [副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断](https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/): 働き方・承認申請書・記帳方法・口座分離・提出方法の5問から、青色申告特別控除（10万・55万・65万円）に向けた準備度スコア・5軸レーダー・次にやるべき3ステップを概算可視化します。
+  - クリーン技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/?mode=demo
+  - 単体HTMLポータブル版: https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/standalone-demo.html
 
 ## 技術仕様と表示モード
 
