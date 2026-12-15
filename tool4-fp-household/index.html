@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家計・固定費＆老後資金30秒診断シミュレーター｜無料・登録不要</title>
+  <meta name="description" content="全5問・30秒で家計の固定費見直し余地（4大項目内訳）・65歳時点の概算資産推移（現状 vs 改善後）・5軸レーダーチャート・優先3ステップと1200×630 PNG結果画像をブラウザ内で無料診断できます。">
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/">
+  <meta property="og:title" content="家計・固定費＆老後資金30秒診断シミュレーター">
+  <meta property="og:description" content="5問・30秒・登録不要。毎月の固定費見直し余地と65歳時点の資産推移・5軸バランスをブラウザ内で即時可視化します。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='15' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3E%E5%AE%B6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "家計・固定費＆老後資金30秒診断シミュレーター",
+    "description": "一般公開されている統計モデルおよび標準前提に基づき、全5問・30秒で固定費見直し余地・65歳資産推移・5軸バランスをブラウザ内で概算診断する無料Webツール。",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ja",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "url": "https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "改善後コースの想定利回り（年3.5%）や65歳時点の金額は保証されますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。年3.5%は固定費見直し後の長期分散積立をイメージするための標準的な試算前提であり、将来の運用成果や受取額を保証するものではありません。実際の運用には価格変動や元本割れのリスクがあります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "固定費見直し余地の4大内訳（保険40%・通信25%・光熱費25%・その他10%）の根拠は何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "一般的な家計見直し事例で見直し余地が生まれやすい配分比をもとにした概算モデルです。住居費や車関連費の比率が高い世帯など、実際の見直し可能額は各ご家庭の契約内容によって異なります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "入力した年収・手取り・世帯構成などの回答データは外部に送信されますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。すべての計算・グラフ描画・1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "この診断結果をもとにそのまま保険解約や金融商品の購入を判断してもよいですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。本ツールは家計の傾向と検討の優先順位を把握するための概算セルフ診断です。実際の契約・解約・資産運用・税務手続きは、必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">家</span>
+        <span id="headerTitle">家計・固定費＆老後資金30秒診断</span>
+      </div>
+      <div id="headerBadgeSlot">
+        <span class="badge-free">無料・登録不要</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ヒーロー -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-box">
+        <div class="hero-meta">
+          <span class="hero-chip">全5問・約30秒</span>
+          <span class="hero-chip">登録不要・ブラウザ完結</span>
+          <span class="hero-chip">5軸レーダー＆65歳推移SVG</span>
+        </div>
+        <h1 id="heroHeading">家計・固定費＆老後資金30秒診断シミュレーター</h1>
+        <p id="heroSubtitle">全5問・30秒・登録不要。年代・世帯構成・手取り・固定費比率・積立状況から、年間の固定費見直し余地・65歳時点の概算資産推移・5軸バランスと次の一歩をブラウザ内で即時可視化します。</p>
+        <button id="startBtn" type="button" class="hero-cta">30秒で自分の家計と65歳資金を診断する →</button>
+      </div>
+
+      <!-- ① 必須コンプライアンス免責：ヒーロー直下 -->
+      <aside class="mandatory-disclaimer" role="note" aria-label="ご利用前の重要な免責事項">
+        <strong>【重要・ご利用前の確認】</strong>
+        本シミュレーターの診断・試算結果は、一般公開されている統計モデルおよび標準前提（想定利回り・平均固定費比率等）に基づく概算シミュレーションであり、個別の保険募集・金融商品取引の勧誘・投資助言・税務判断を行うものではありません。将来の運用成果や受取額を保証するものではなく、実際の契約・運用・税務手続きは必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。
+      </aside>
+    </section>
+
+    <!-- 設問ウィザード（全5問・1問1画面） -->
+    <section id="wizardSection" class="card" aria-labelledby="questionHeading">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressStepText" class="progress-step">質問 1 / 5</span>
+          <span id="progressPercentText" class="num">20%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="progressBarTrack">
+          <div id="progressBarFill" class="progress-bar" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <h2 id="questionHeading" class="q-title">読み込み中...</h2>
+      <p id="questionHelp" class="q-help"></p>
+
+      <div id="questionBody" role="group" aria-labelledby="questionHeading"></div>
+
+      <div class="wizard-actions">
+        <button id="backBtn" type="button" class="btn btn-back hidden">← 戻る</button>
+        <button id="nextBtn" type="button" class="btn btn-next">次の質問へ →</button>
+      </div>
+    </section>
+
+    <!-- 診断結果画面 -->
+    <section id="resultSection" class="card hidden" aria-live="polite" aria-labelledby="resultHeading">
+      <div id="scoreHeroBox" class="score-hero">
+        <div class="score-hero-top">
+          <div class="score-hero-copy">
+            <span id="rankBadge" class="rank-badge">ランク B</span>
+            <h2 id="resultHeading" class="score-headline">診断結果を試算しました</h2>
+          </div>
+          <div class="score-dial" aria-label="家計総合スコア">
+            <span id="dialRank" class="score-dial-rank">B</span>
+            <span id="dialScore" class="score-dial-num num">60</span>
+            <span class="score-dial-unit">/ 100点</span>
+          </div>
+        </div>
+        <p id="rankSummary" class="score-summary"></p>
+      </div>
+
+      <!-- KPI 3カード -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">固定費見直し余地（年間目安）</div>
+          <div id="kpiAnnualCut" class="kpi-val accent num">年間 0万円</div>
+          <div id="kpiAnnualCutSub" class="kpi-sub num">月額 0万円 目安</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">65歳時点の概算資産（改善後）</div>
+          <div id="kpiImprovedFinal" class="kpi-val good num">0万円</div>
+          <div id="kpiImprovedFinalSub" class="kpi-sub num">現状比 +0万円（目標 0万円）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">最優先で伸ばせる家計軸</div>
+          <div id="kpiWeakest" class="kpi-val warn">固定費スリム度</div>
+          <div id="kpiWeakestSub" class="kpi-sub num">現在スコア 0 / 100点</div>
+        </div>
+      </div>
+
+      <!-- 2大SVGグラフ -->
+      <div class="charts-two-col">
+        <div class="chart-panel">
+          <h3>家計5軸バランス・レーダーチャート</h3>
+          <div id="radarSvgHolder" class="svg-holder" aria-label="家計5軸バランスレーダーチャート"></div>
+          <p class="chart-note">固定費スリム度・貯蓄積立力・資産形成運用度・老後目標到達度・家計余力防衛度の5軸を100点満点で可視化しています。</p>
+        </div>
+        <div class="chart-panel">
+          <h3>65歳までの概算資産推移（現状 vs 改善後）</h3>
+          <div id="projectionSvgHolder" class="svg-holder" aria-label="65歳資産推移比較グラフ"></div>
+          <p id="projectionNote" class="chart-note"></p>
+        </div>
+      </div>
+
+      <!-- 固定費4大内訳目安カード -->
+      <div class="breakdown-panel">
+        <div class="breakdown-head">
+          <div>
+            <h3>固定費4大項目の見直し目安（配分モデル）</h3>
+            <p id="breakdownLead" class="breakdown-sub"></p>
+          </div>
+          <span id="breakdownTotalPill" class="breakdown-pill num">合計 月0万円 / 年0万円</span>
+        </div>
+        <div id="fixedCostBreakdownGrid" class="breakdown-grid"></div>
+      </div>
+
+      <!-- 優先度付き3ステップチェックリスト -->
+      <div class="steps-panel">
+        <h3>次にやるべき3ステップチェックリスト</h3>
+        <p class="steps-sub">ご回答内容と弱点軸から優先度の高い順に抽出しました。着手した項目をタップしてチェックできます。</p>
+        <div id="nextStepsList" class="checklist"></div>
+      </div>
+
+      <!-- Canvas 1200x630 PNG 保存 -->
+      <div class="share-box">
+        <h3>診断結果サマリー画像を保存（1200×630 PNG）</h3>
+        <p>家計スコア・固定費見直し余地・65歳時点の現状vs改善後試算・5軸バランスを1枚の画像にまとめて端末へ保存できます（ブラウザ内完結）。</p>
+        <div class="share-actions">
+          <a id="downloadPngBtn" class="btn btn-emerald" download="fp-household-diagnosis-result.png" href="#">結果画像をPNG保存</a>
+          <button id="retryBtn" type="button" class="btn btn-secondary">条件を変えて再診断する</button>
+        </div>
+        <div id="canvasPreview" class="canvas-preview"></div>
+      </div>
+
+      <!-- 1ソース・2モード動的スロット（通常: Matched-Funnel解説記事 ／ ?mode=demo: demoFallbackNotice＋設定JSONプレビュー） -->
+      <div id="modeDynamicSlot"></div>
+
+      <!-- ② 必須コンプライアンス免責：結果画面内 -->
+      <aside class="mandatory-disclaimer" role="note" aria-label="診断結果に関する免責事項">
+        <strong>【免責事項】</strong>
+        本シミュレーターの診断・試算結果は、一般公開されている統計モデルおよび標準前提（想定利回り・平均固定費比率等）に基づく概算シミュレーションであり、個別の保険募集・金融商品取引の勧誘・投資助言・税務判断を行うものではありません。将来の運用成果や受取額を保証するものではなく、実際の契約・運用・税務手続きは必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。
+      </aside>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-card" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">よくある質問（FAQ）</h2>
+      <div id="faqList"></div>
+    </section>
+  </main>
+
+  <!-- ③ 必須コンプライアンス免責：フッター -->
+  <footer class="wrap site-footer">
+    <aside class="mandatory-disclaimer" role="note" aria-label="フッター免責事項">
+      <strong>【ご利用上の注意】</strong>
+      本シミュレーターの診断・試算結果は、一般公開されている統計モデルおよび標準前提（想定利回り・平均固定費比率等）に基づく概算シミュレーションであり、個別の保険募集・金融商品取引の勧誘・投資助言・税務判断を行うものではありません。将来の運用成果や受取額を保証するものではなく、実際の契約・運用・税務手続きは必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。
+    </aside>
+  </footer>
+
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

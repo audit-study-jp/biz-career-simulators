@@ -18,6 +18,9 @@
 - [副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断](https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/): 働き方・承認申請書・記帳方法・口座分離・提出方法の5問から、青色申告特別控除（10万・55万・65万円）に向けた準備度スコア・5軸レーダー・次にやるべき3ステップを概算可視化します。
   - クリーン技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/?mode=demo
   - 単体HTMLポータブル版: https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/standalone-demo.html
+- [家計・固定費＆老後資金30秒診断シミュレーター](https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/): 年代・世帯構成・月間手取り収入・固定費比率・積立状況の5問から、年間の固定費見直し余地（4大項目内訳）・65歳時点の概算資産推移（現状 vs 改善後）・家計5軸バランスレーダー・次にやるべき3ステップを概算可視化します。
+  - クリーン技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/?mode=demo
+  - 単体HTMLポータブル版: https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/standalone-demo.html
 
 ## 技術仕様と表示モード
 
@@ -26,4 +29,4 @@
 
 ## 免責事項
 
-各ツールは2026年時点の一般公開されている基準に基づく一般的な概算シミュレーションであり、個別の年収保証・税務判断・申告支援・法律相談・投資助言を行うものではありません。
+各ツールは2026年時点の一般公開されている基準および統計モデルに基づく一般的な概算シミュレーションであり、個別の年収保証・税務判断・申告支援・保険募集・金融商品取引の勧誘・投資助言・法律相談を行うものではありません。

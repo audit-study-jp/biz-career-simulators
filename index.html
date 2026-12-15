@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>無料Web診断・計算シミュレーター ポータル｜30秒完結・登録不要</title>
-  <meta name="description" content="登録不要・30秒で試算できる無料Web診断・計算シミュレーター集。ITエンジニア・コンサルの市場価値＆手取り年収比較、個人事業主とマイクロ法人の社会保険・手取り概算比較をブラウザ完結で体験できます。">
+  <meta name="description" content="登録不要・30秒で試算できる無料Web診断・計算シミュレーター集。ITエンジニア・コンサルの市場価値＆手取り年収比較、個人事業主とマイクロ法人の社会保険・手取り概算比較、青色申告＆会計準備チェック、家計・固定費＆老後資金診断の4ツールをブラウザ完結で体験できます。">
   <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/">
@@ -17,7 +17,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "無料Web診断・計算シミュレーター ポータル",
-    "description": "ITエンジニア・コンサル市場価値＆手取り年収シミュレーター、個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター、副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断の総合ランチャー。",
+    "description": "ITエンジニア・コンサル市場価値＆手取り年収シミュレーター、個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター、副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断、家計・固定費＆老後資金30秒診断シミュレーターの4ツール総合ランチャー。",
     "inLanguage": "ja",
     "hasPart": [
       {
@@ -55,6 +55,19 @@
           "priceCurrency": "JPY"
         },
         "url": "https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "家計・固定費＆老後資金30秒診断シミュレーター",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/"
       }
     ],
     "url": "https://audit-study-jp.github.io/biz-career-simulators/"
@@ -216,7 +229,7 @@
     .demo-banner.visible { display: block; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       margin: 12px 0 36px;
     }
@@ -246,6 +259,7 @@
     .tag-blue { background: var(--accent-soft); color: var(--primary); }
     .tag-teal { background: var(--teal-soft); color: var(--teal); }
     .tag-indigo { background: #eef2ff; color: #4338ca; }
+    .tag-emerald { background: #ecfdf5; color: #047857; }
     .meta-time {
       font-size: 0.8rem;
       color: var(--muted);
@@ -319,6 +333,11 @@
       color: #fff;
     }
     .btn-indigo:hover { background: #3730a3; }
+    .btn-emerald {
+      background: #059669;
+      color: #fff;
+    }
+    .btn-emerald:hover { background: #047857; }
     .btn-demo {
       background: var(--demo-bg);
       color: var(--demo-ink);
@@ -491,11 +510,30 @@
           <a class="btn btn-ghost" href="./tool3-blue-return-check/standalone-demo.html">単体HTMLポータブル版を開く（オフライン完結）</a>
         </div>
       </article>
+
+      <article class="tool-card">
+        <div class="tool-header">
+          <span class="tag tag-emerald">ツール 04 ｜ 家計・固定費＆老後資金診断</span>
+          <span class="meta-time">全5問・約30秒</span>
+        </div>
+        <h2>家計・固定費＆老後資金30秒診断シミュレーター</h2>
+        <p class="tool-desc">年代・世帯構成・月間手取り収入・固定費比率・積立状況の5問から、年間の固定費見直し余地（4大項目目安）・65歳時点の資産推移比較・5軸バランスを可視化します。</p>
+        <ul class="spec-list">
+          <li>家計5軸バランスSVGレーダー＋65歳資産推移比較SVG（現状 vs 改善後）</li>
+          <li>4大固定費（保険・通信・光熱費・その他）見直し目安＋優先3ステップ</li>
+          <li>結果サマリー画像（1200×630 PNG）＋金融・税務の必須免責3箇所配置</li>
+        </ul>
+        <div class="btn-group">
+          <a class="btn btn-emerald live-only" href="./tool4-fp-household/">通常モードで開く →</a>
+          <a class="btn btn-demo" href="./tool4-fp-household/?mode=demo">クリーン技術デモ（?mode=demo）で開く →</a>
+          <a class="btn btn-ghost" href="./tool4-fp-household/standalone-demo.html">単体HTMLポータブル版を開く（オフライン完結）</a>
+        </div>
+      </article>
     </section>
 
     <section class="hooks-section" aria-labelledby="hooks-heading">
       <h2 id="hooks-heading">共通アーキテクチャ：5つの標準機能</h2>
-      <p>両シミュレーターはデータベース不要の静的HTML/CSS/JavaScript構成で実装されており、既存サイトへの組み込みや設問カスタマイズが容易です。</p>
+      <p>各シミュレーターはデータベース不要の静的HTML/CSS/JavaScript構成で実装されており、既存サイトへの組み込みや設問カスタマイズが容易です。</p>
       <div class="hooks-grid">
         <div class="hook-item">
           <span class="hook-num">01</span>
@@ -528,7 +566,7 @@
 
   <footer class="container disclaimer">
     <p><strong>ご利用上の注意（共通免責）：</strong>本ポータルに掲載している各シミュレーターは、2026年時点の一般公開されている統計水準・公的税率・社会保険料率モデルをもとにした<strong>一般的な概算試算ツール</strong>です。</p>
-    <p>個別の年収保証・採用可否の判定、または個別具体的な税務判断・節税助言・確定申告や法人設立の可否判定・法律相談を行うものではありません。具体的なキャリア・税務の判断は各専門家へご相談ください。</p>
+    <p>個別の年収保証・採用可否の判定、個別具体的な税務判断・節税助言・確定申告や法人設立の可否判定、個別の保険募集・金融商品取引の勧誘・投資助言・法律相談を行うものではありません。具体的なキャリア・税務・家計運用の判断は各専門家へご相談ください。</p>
   </footer>
 
   <script>
