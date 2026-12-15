@@ -9,7 +9,7 @@
 
 ## 収録ツール
 
-- [ITエンジニア・コンサル市場価値＆手取り年収シミュレーター](https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/): 職種・実務経験年数・現在年収・希望勤務エリア・強みの5問から、市場価値レンジ・現在と想定の手取り年収比較・5軸スキル適性を概算可視化します。
+- [ITエンジニア・コンサル市場価値＆手取り年収シミュレーター](https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/): 職種経験タイプ・実務年数・年齢帯・現在年収・希望勤務エリア・キャリア志向の6問から、市場価値レンジ・現在と想定の手取り年収比較・5軸スキル適性を概算可視化します。
   - クリーン技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/?mode=demo
   - 単体HTMLポータブル版: https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/standalone-demo.html
 - [個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター](https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/): 事業所得・青色控除・世帯構成・年齢区分・役員報酬月額の5問から、個人事業主単独とマイクロ法人併用の税金・社会保険料・維持費込み損益分岐を一般公開基準モデルで概算比較します。
@@ -23,4 +23,4 @@
 
 ## 免責事項
 
-各ツールは2026年時点の一般公開されている基準に基づく一般的な概算シミュレーションであり、個別の年収保証・税務判断・申告支援・法律相談を行うものではありません。
+各ツールは2026年時点の一般公開されている基準に基づく一般的な概算シミュレーションであり、個別の年収保証・税務判断・申告支援・法律相談・投資助言を行うものではありません。

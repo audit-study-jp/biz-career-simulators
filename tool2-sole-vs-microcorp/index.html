@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230f766e%27/%3E%3Ctext x=%2732%27 y=%2742%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-size=%2726%27 font-weight=%27800%27 fill=%27%23ffffff%27%3EMC%3C/text%3E%3C/svg%3E">
   <title>個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター｜無料・30秒完結</title>
   <meta name="description" content="登録不要・30秒で概算比較。年間事業所得・青色控除・世帯構成・年齢・役員報酬から、個人事業主単独とマイクロ法人併用モデルの税金・社会保険料・法人維持費込み損益分岐をSVGグラフで可視化します。">
   <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/">
@@ -12,6 +11,7 @@
   <meta property="og:title" content="個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター">
   <meta property="og:description" content="5問・30秒・登録不要。公的公開基準モデルで個人事業主とマイクロ法人併用の手取り差額・損益分岐を概算比較できます。">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">
   {
@@ -87,9 +87,9 @@
         <p id="heroSubtitle">5問・30秒・登録不要。事業所得と役員報酬の条件から、税金・社会保険料・法人維持費を含めた損益分岐を誠実に概算比較します。</p>
         <button type="button" id="heroStartBtn" class="hero-cta">自分の手取り差額を試算する →</button>
       </div>
-      <div class="mandatory-disclaimer" role="note" aria-label="重要な免責事項">
+      <div class="mandatory-disclaimer" role="note" aria-label="重要な免責事項" data-testid="hero-mandatory-disclaimer">
         <strong>【重要・免責事項】</strong>
-        <span id="heroMandatoryDisclaimer">本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。</span>
+        <span id="heroMandatoryDisclaimer">本シミュレーターの試算結果は、一般公開されている税率・社会保険料率にもとづく概算比較の目安であり、税理士法第2条に定める個別の税務相談・税務代理・税務書類作成、社会保険労務士業務、または金融商品取引法上の投資助言を行うものではありません。実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・年金事務所・税務署等の専門家・公的機関へご確認ください。</span>
       </div>
     </section>
 
@@ -172,9 +172,9 @@
 
       <div id="modeDynamicSlot"></div>
 
-      <div class="mandatory-disclaimer" role="note" aria-label="結果画面の免責事項">
+      <div class="mandatory-disclaimer" role="note" aria-label="結果画面の免責事項" data-testid="result-mandatory-disclaimer">
         <strong>【必ずご確認ください】</strong>
-        <span id="resultMandatoryDisclaimer"></span>
+        <span id="resultMandatoryDisclaimer">本シミュレーターの試算結果は、一般公開されている税率・社会保険料率にもとづく概算比較の目安であり、税理士法第2条に定める個別の税務相談・税務代理・税務書類作成、社会保険労務士業務、または金融商品取引法上の投資助言を行うものではありません。実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・年金事務所・税務署等の専門家・公的機関へご確認ください。</span>
         <div id="resultSupplementDisclaimer" style="margin-top:6px;"></div>
       </div>
     </section>
@@ -186,9 +186,9 @@
   </main>
 
   <footer class="wrap site-footer">
-    <div class="mandatory-disclaimer">
+    <div class="mandatory-disclaimer" data-testid="footer-mandatory-disclaimer">
       <strong>免責事項：</strong>
-      <span id="footerMandatoryDisclaimer">本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。</span>
+      <span id="footerMandatoryDisclaimer">本シミュレーターの試算結果は、一般公開されている税率・社会保険料率にもとづく概算比較の目安であり、税理士法第2条に定める個別の税務相談・税務代理・税務書類作成、社会保険労務士業務、または金融商品取引法上の投資助言を行うものではありません。実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・年金事務所・税務署等の専門家・公的機関へご確認ください。</span>
     </div>
   </footer>
 

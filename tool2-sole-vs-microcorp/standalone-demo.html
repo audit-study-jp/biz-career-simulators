@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230f766e%27/%3E%3Ctext x=%2732%27 y=%2742%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-size=%2726%27 font-weight=%27800%27 fill=%27%23ffffff%27%3EMC%3C/text%3E%3C/svg%3E">
   <title>個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター｜無料・30秒完結</title>
   <meta name="description" content="登録不要・30秒で概算比較。年間事業所得・青色控除・世帯構成・年齢・役員報酬から、個人事業主単独とマイクロ法人併用モデルの税金・社会保険料・法人維持費込み損益分岐をSVGグラフで可視化します。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター">
   <meta property="og:description" content="5問・30秒・登録不要。公的公開基準モデルで個人事業主とマイクロ法人併用の手取り差額・損益分岐を概算比較できます。">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
   <style>
 :root {
   --bg: #f3f7f6;
@@ -713,6 +713,194 @@ html, body {
   color: var(--muted);
 }
 
+.route-tagline-box {
+  background: var(--primary-soft);
+  border: 1px solid #99f6e4;
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.route-tagline-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.route-tagline-text {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.rec-primary-card {
+  background: #ffffff;
+  border: 2px solid #5eead4;
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.08);
+}
+
+.rec-primary-card .btn-next {
+  width: 100%;
+  min-height: 54px;
+  font-size: 0.96rem;
+  text-align: center;
+}
+
+.cta-microcopy {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.precheck-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.precheck-title {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.precheck-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.precheck-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.precheck-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary);
+  font-weight: 900;
+}
+
+.rec-secondary-card {
+  margin-top: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rec-secondary-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.rec-secondary-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.rec-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+}
+
+.rec-secondary-link:hover {
+  color: var(--primary-hover);
+}
+
+.browser-tip {
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Demo Fallback Notice */
+.demo-fallback-box {
+  background: #ffffff;
+  border: 2px dashed var(--demo-border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+
+.demo-fallback-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--demo-bg);
+  color: var(--demo-ink);
+  border: 1px solid var(--demo-border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.demo-fallback-box h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.demo-fallback-box p {
+  margin: 0 0 14px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.btn-demo-disabled {
+  width: 100%;
+  background: #e2e8f0;
+  color: #475569;
+  border-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.btn-demo-disabled:active {
+  transform: none;
+}
+
 /* Demo Config Panel */
 .demo-panel {
   background: var(--demo-bg);
@@ -887,9 +1075,9 @@ html, body {
         <p id="heroSubtitle">5問・30秒・登録不要。事業所得と役員報酬の条件から、税金・社会保険料・法人維持費を含めた損益分岐を誠実に概算比較します。</p>
         <button type="button" id="heroStartBtn" class="hero-cta">自分の手取り差額を試算する →</button>
       </div>
-      <div class="mandatory-disclaimer" role="note" aria-label="重要な免責事項">
+      <div class="mandatory-disclaimer" role="note" aria-label="重要な免責事項" data-testid="hero-mandatory-disclaimer">
         <strong>【重要・免責事項】</strong>
-        <span id="heroMandatoryDisclaimer">本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。</span>
+        <span id="heroMandatoryDisclaimer">本シミュレーターの試算結果は、一般公開されている税率・社会保険料率にもとづく概算比較の目安であり、税理士法第2条に定める個別の税務相談・税務代理・税務書類作成、社会保険労務士業務、または金融商品取引法上の投資助言を行うものではありません。実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・年金事務所・税務署等の専門家・公的機関へご確認ください。</span>
       </div>
     </section>
 
@@ -972,9 +1160,9 @@ html, body {
 
       <div id="modeDynamicSlot"></div>
 
-      <div class="mandatory-disclaimer" role="note" aria-label="結果画面の免責事項">
+      <div class="mandatory-disclaimer" role="note" aria-label="結果画面の免責事項" data-testid="result-mandatory-disclaimer">
         <strong>【必ずご確認ください】</strong>
-        <span id="resultMandatoryDisclaimer"></span>
+        <span id="resultMandatoryDisclaimer">本シミュレーターの試算結果は、一般公開されている税率・社会保険料率にもとづく概算比較の目安であり、税理士法第2条に定める個別の税務相談・税務代理・税務書類作成、社会保険労務士業務、または金融商品取引法上の投資助言を行うものではありません。実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・年金事務所・税務署等の専門家・公的機関へご確認ください。</span>
         <div id="resultSupplementDisclaimer" style="margin-top:6px;"></div>
       </div>
     </section>
@@ -986,15 +1174,15 @@ html, body {
   </main>
 
   <footer class="wrap site-footer">
-    <div class="mandatory-disclaimer">
+    <div class="mandatory-disclaimer" data-testid="footer-mandatory-disclaimer">
       <strong>免責事項：</strong>
-      <span id="footerMandatoryDisclaimer">本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。</span>
+      <span id="footerMandatoryDisclaimer">本シミュレーターの試算結果は、一般公開されている税率・社会保険料率にもとづく概算比較の目安であり、税理士法第2条に定める個別の税務相談・税務代理・税務書類作成、社会保険労務士業務、または金融商品取引法上の投資助言を行うものではありません。実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・年金事務所・税務署等の専門家・公的機関へご確認ください。</span>
     </div>
   </footer>
 
   <script>
 window.APP_FORCE_DEMO = true;
-window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","title":"個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター","shortTitle":"個人事業主 vs マイクロ法人比較","subtitle":"5問・30秒・登録不要。事業所得と役員報酬の条件から、税金・社会保険料・法人維持費を含めた損益分岐を誠実に概算比較します。","primaryCtaText":"自分の手取り差額を試算する →","estimatedTime":"約30秒（全5問）","privacyNote":"登録不要・個人情報入力なし（ブラウザ内完結計算）","disclaimer":{"mandatory":"本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。","supplement":"国民健康保険料は自治体ごとに料率・均等割が異なり、個人事業税は業種により税率（0%〜5%）が異なります。またマイクロ法人併用には事業の明確な区分・実態や決算事務コストが必要です。"},"questions":[{"id":"businessIncome","step":1,"title":"年間の事業所得目安（売上 − 経費）を教えてください","help":"青色申告特別控除を引く前の、年間事業所得の目安を選択してください（300万〜2,000万円）。","type":"slider","min":300,"max":2000,"stepValue":50,"defaultValue":700,"unit":"万円","presets":[350,500,700,1000,1500]},{"id":"blueDeduction","step":2,"title":"青色申告特別控除の適用区分を選んでください","help":"確定申告時の控除額により、所得税・住民税・国民健康保険料の概算が変化します。","type":"cards","options":[{"value":"65","label":"青色申告 65万円（電子申告・複式簿記）","desc":"e-Tax等で65万円特別控除を適用する標準パターン"},{"value":"10","label":"青色申告 10万円（簡易簿記等）","desc":"簡易簿記または電子申告未対応の場合"},{"value":"0","label":"白色申告・控除なし","desc":"青色申告特別控除を適用しない場合"}]},{"id":"household","step":3,"title":"世帯構成（扶養対象）を選んでください","help":"配偶者控除・扶養控除および国民年金・国民健康保険の世帯負担モデルに反映します。","type":"cards","options":[{"value":"single","label":"単身（扶養なし）","desc":"本人のみの標準モデルで試算"},{"value":"spouse_1","label":"配偶者あり（扶養1人目安）","desc":"配偶者が国民年金・国保に加入している標準モデルと比較"},{"value":"dependents_2plus","label":"扶養2人以上（配偶者＋子など）","desc":"配偶者＋扶養親族がいる世帯標準モデルと比較"}]},{"id":"ageGroup","step":4,"title":"ご年齢の区分を選んでください","help":"40〜64歳は健康保険に介護保険料（第2号被保険者分）が加算されます。","type":"cards","options":[{"value":"under40","label":"40歳未満（介護保険料なし）","desc":"医療分・後期高齢者支援金分のみで試算"},{"value":"age40_64","label":"40〜64歳（介護保険料あり）","desc":"介護保険料を含めた標準料率で試算"}]},{"id":"officerMonthlySalary","step":5,"title":"マイクロ法人で想定する役員報酬（月額）を選んでください","help":"低め（4.5万円）〜標準（7万円）〜15万円の範囲で設定できます。標準報酬下限（健保5.8万・厚年8.8万）も自動反映します。","type":"slider","min":4.5,"max":15,"stepValue":0.5,"defaultValue":7,"unit":"万円/月","presets":[4.5,6,7,10,15]}],"faqs":[{"q":"役員報酬を月額4.5万円にしても社会保険料がゼロにならないのはなぜですか？","a":"協会けんぽ・厚生年金には最低の標準報酬月額等級（健康保険5.8万円、厚生年金8.8万円）が定められているため、報酬がそれ未満でも最低等級ベースの保険料が発生します。本ツールではこの最低等級を反映して試算しています。"},{"q":"法人維持コスト（年20〜30万円目安）には何が含まれますか？","a":"法人住民税の均等割（年7万円目安）は税金枠に別途計上したうえで、税理士への法人決算申告料・顧問料・法人向け会計ソフト利用料などの一般的な年間事務維持コストを中央値25万円（目安20〜30万円）として損益分岐判定に織り込んでいます。"},{"q":"マイクロ法人を作れば誰でも必ずお得になりますか？","a":"いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。"}]};
+window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","toolId":"sole_vs_microcorp_simulator","version":"1.1.0","updatedAt":"2026-12-15","title":"個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター","shortTitle":"個人事業主 vs マイクロ法人比較","subtitle":"5問・30秒・登録不要。事業所得と役員報酬の条件から、税金・社会保険料・法人維持費を含めた損益分岐を誠実に概算比較します。","primaryCtaText":"自分の手取り差額を試算する →","estimatedTime":"約30秒（全5問）","privacyNote":"登録不要・個人情報入力なし（ブラウザ内完結計算）","modeConfig":{"demoQueryParam":"mode","demoQueryValue":"demo","hideExternalCtaInDemoMode":true,"demoFallbackNotice":{"badge":"デモモード表示中","headline":"診断結果に応じた個別のご案内エリア（サンプル）","body":"※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。","ctaLabel":"貴社のお問い合わせ・予約ページへ（デモボタン）","ctaDisabled":true}},"disclaimer":{"mandatory":"本シミュレーターの試算結果は、一般公開されている税率・社会保険料率にもとづく概算比較の目安であり、税理士法第2条に定める個別の税務相談・税務代理・税務書類作成、社会保険労務士業務、または金融商品取引法上の投資助言を行うものではありません。実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・年金事務所・税務署等の専門家・公的機関へご確認ください。","supplement":"国民健康保険料は自治体ごとに料率・均等割が異なり、個人事業税は業種により税率（0%〜5%）が異なります。またマイクロ法人併用には事業の明確な区分・実態や決算事務コストが必要です。"},"questions":[{"id":"businessIncome","step":1,"title":"年間の事業所得目安（売上 − 経費）を教えてください","help":"青色申告特別控除を引く前の、年間事業所得の目安を選択してください（300万〜2,000万円）。","type":"slider","min":300,"max":2000,"stepValue":50,"defaultValue":700,"unit":"万円","presets":[350,500,700,1000,1500]},{"id":"blueDeduction","step":2,"title":"青色申告特別控除の適用区分を選んでください","help":"確定申告時の控除額により、所得税・住民税・国民健康保険料の概算が変化します。","type":"cards","options":[{"value":"65","label":"青色申告 65万円（電子申告・複式簿記）","desc":"e-Tax等で65万円特別控除を適用する標準パターン"},{"value":"10","label":"青色申告 10万円（簡易簿記等）","desc":"簡易簿記または電子申告未対応の場合"},{"value":"0","label":"白色申告・控除なし（開業準備中含む）","desc":"青色申告特別控除を適用していない・これから開業準備をする場合"}]},{"id":"household","step":3,"title":"世帯構成（扶養対象）を選んでください","help":"配偶者控除・扶養控除および国民年金・国民健康保険の世帯負担モデルに反映します。","type":"cards","options":[{"value":"single","label":"単身（扶養なし）","desc":"本人のみの標準モデルで試算"},{"value":"spouse_1","label":"配偶者あり（扶養1人目安）","desc":"配偶者が国民年金・国保に加入している標準モデルと比較"},{"value":"dependents_2plus","label":"扶養2人以上（配偶者＋子など）","desc":"配偶者＋扶養親族がいる世帯標準モデルと比較"}]},{"id":"ageGroup","step":4,"title":"ご年齢の区分を選んでください","help":"40〜64歳は健康保険に介護保険料（第2号被保険者分）が加算されます。","type":"cards","options":[{"value":"under40","label":"40歳未満（介護保険料なし）","desc":"医療分・後期高齢者支援金分のみで試算"},{"value":"age40_64","label":"40〜64歳（介護保険料あり）","desc":"介護保険料を含めた標準料率で試算"}]},{"id":"officerMonthlySalary","step":5,"title":"マイクロ法人で想定する役員報酬（月額）を選んでください","help":"低め（4.5万円）〜標準（7万円）〜15万円の範囲で設定できます。標準報酬下限（健保5.8万・厚年8.8万）も自動反映します。","type":"slider","min":4.5,"max":15,"stepValue":0.5,"defaultValue":7,"unit":"万円/月","presets":[4.5,6,7,10,15]}],"analyticsEvents":{"simulatorStart":"sim_start","stepComplete":"sim_step_complete","resultViewed":"sim_result_view","primaryCtaClick":"sim_cta_primary_click","secondaryCtaClick":"sim_cta_secondary_click","resultImageSaved":"sim_result_image_save"},"faqs":[{"q":"役員報酬を月額4.5万円にしても社会保険料がゼロにならないのはなぜですか？","a":"協会けんぽ・厚生年金には最低の標準報酬月額等級（健康保険5.8万円、厚生年金8.8万円）が定められているため、報酬がそれ未満でも最低等級ベースの保険料が発生します。本ツールではこの最低等級を反映して試算しています。"},{"q":"法人維持コスト（年20〜30万円目安）には何が含まれますか？","a":"法人住民税の均等割（年7万円目安）は税金枠に別途計上したうえで、税理士への法人決算申告料・顧問料・法人向け会計ソフト利用料などの一般的な年間事務維持コストを中央値25万円（目安20〜30万円）として損益分岐判定に織り込んでいます。"},{"q":"マイクロ法人を作れば誰でも必ずお得になりますか？","a":"いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。"}]};
 </script>
 <script>
 (function (root, factory) {
@@ -1021,6 +1209,15 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     under40: "40歳未満（介護保険なし）",
     age40_64: "40〜64歳（介護保険あり）"
   };
+
+  // URLを持たない純粋ルート構造ルール（単体デモ版クリーン保証用）
+  var DEFAULT_TAX_ROUTE_RULES = [
+    { routeId: "T1_MICROCORP_ADVANTAGE", priority: 10, match: { resultPattern: ["microcorp_advantage"] } },
+    { routeId: "T2_SOLE_PROPRIETOR_OPTIMIZE", priority: 20, match: { resultPattern: ["sole_proprietor_optimize"] } },
+    { routeId: "T3_PRE_LAUNCH_OPENING", priority: 30, match: { resultPattern: ["pre_launch_opening"] } },
+    { routeId: "T4_HOUSEHOLD_CASHFLOW_FP_FIRST", priority: 40, match: { resultPattern: ["household_cashflow_fp_first"] } },
+    { routeId: "T5_FIXED_COST_INSURANCE_REVIEW", priority: 50, match: { resultPattern: ["fixed_cost_insurance_review"] } }
+  ];
 
   function clamp(num, min, max) {
     return Math.min(Math.max(num, min), max);
@@ -1079,9 +1276,6 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
 
   /**
    * 国民健康保険（標準自治体モデル・2026年賦課限度額キャップ適用）
-   * 基礎(医療) 7.7% + 均等割4.7万 (上限65万)
-   * 支援金 2.5% + 均等割1.7万 (上限24万)
-   * 介護(40-64歳) 2.2% + 均等割1.6万 (上限17万)
    */
   function calcNationalHealthInsuranceYen(netIncomeYen, household, ageGroup) {
     var members = household === "single" ? 1 : household === "spouse_1" ? 2 : 3;
@@ -1099,7 +1293,6 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
 
   /**
    * 国民年金（2026年標準目安 月額16,980円×12ヶ月）
-   * 配偶者あり世帯は第1号被保険者2名分で計算
    */
   function calcNationalPensionYen(household) {
     var payers = household === "single" ? 1 : 2;
@@ -1118,7 +1311,7 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
   }
 
   function getStandardPensionBaseMonthly(monthlyYen) {
-    if (monthlyYen < 93000) return 88000; // 厚生年金 最低等級 8.8万円
+    if (monthlyYen < 93000) return 88000;
     var grades = [98000, 104000, 110000, 118000, 126000, 134000, 142000, 150000, 160000];
     for (var i = 0; i < grades.length; i++) {
       if (monthlyYen <= grades[i] + 3000) return grades[i];
@@ -1133,9 +1326,9 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     var healthBase = getStandardHealthBaseMonthly(officerMonthlyYen);
     var pensionBase = getStandardPensionBaseMonthly(officerMonthlyYen);
 
-    var healthRateTotal = ageGroup === "age40_64" ? 0.1158 : 0.0998; // 労使合計（介護込11.58% / 介護無9.98%目安）
-    var pensionRateTotal = 0.183; // 労使合計 18.3%
-    var childRateEmployer = 0.0036; // 法人全額負担 0.36%
+    var healthRateTotal = ageGroup === "age40_64" ? 0.1158 : 0.0998;
+    var pensionRateTotal = 0.183;
+    var childRateEmployer = 0.0036;
 
     var healthEmployee = Math.round(healthBase * 12 * (healthRateTotal / 2));
     var healthEmployer = Math.round(healthBase * 12 * (healthRateTotal / 2));
@@ -1163,24 +1356,65 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
   }
 
   /**
+   * 試算結果と入力条件から 5つの結果パターン（T1〜T5）を決定
+   */
+  function determineResultPattern(verdictZone, businessIncomeMan, blueKey, household, ageGroup, netDiffMidYen) {
+    var safeNetDiffYen = Number(netDiffMidYen) || 0;
+    // 白色申告・開業準備中で所得500万円以下、または法人化メリット非該当かつ青色65万円未適用 → 開業・青色準備フェーズ
+    if ((blueKey === "0" && businessIncomeMan <= 500) || (verdictZone !== "microcorp_consider" && blueKey !== "65")) {
+      return "pre_launch_opening";
+    }
+    // 維持費込みで明確なメリット（年+20万円以上、または事業所得600万円以上で法人化検討ゾーン） → マイクロ法人化検討
+    if (verdictZone === "microcorp_consider" && (safeNetDiffYen >= 200000 || businessIncomeMan >= 600)) {
+      return "microcorp_advantage";
+    }
+    // 法人化メリットが限定的・見送りゾーンで扶養2人以上、または40歳未満配偶者あり → 家計全体キャッシュフロー点検優先
+    if (household === "dependents_2plus" || (household === "spouse_1" && ageGroup === "under40")) {
+      return "household_cashflow_fp_first";
+    }
+    // 法人化メリットが限定的・見送りゾーンで40〜64歳（介護保険加算帯） → 固定費・生命保険点検
+    if (ageGroup === "age40_64") {
+      return "fixed_cost_insurance_review";
+    }
+    // その他（単身・青色申告実施中など） → 個人事業主のまま青色申告・経理最適化
+    return "sole_proprietor_optimize";
+  }
+
+  /**
+   * 5ルート決定木（T1〜T5）を priority 昇順で解決
+   */
+  function resolveTaxRoute(resultPattern, routes) {
+    var list = (Array.isArray(routes) && routes.length > 0 ? routes : DEFAULT_TAX_ROUTE_RULES)
+      .slice()
+      .sort(function (a, b) { return a.priority - b.priority; });
+
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (r.match && Array.isArray(r.match.resultPattern) && r.match.resultPattern.indexOf(resultPattern) !== -1) {
+        return r;
+      }
+    }
+    return list[0];
+  }
+
+  /**
    * メイン比較シミュレーション
    */
-  function simulate(rawInput) {
-    var businessIncomeMan = clamp(Number(rawInput.businessIncome) || 700, 300, 2000);
-    var blueKey = String(rawInput.blueDeduction !== undefined ? rawInput.blueDeduction : "65");
+  function simulate(rawInput, routes) {
+    var src = rawInput || {};
+    var businessIncomeMan = clamp(Number(src.businessIncome) || 700, 300, 2000);
+    var blueKey = String(src.blueDeduction !== undefined ? src.blueDeduction : "65");
     var blueDeductionMan = blueKey === "65" ? 65 : blueKey === "10" ? 10 : 0;
-    var household = HOUSEHOLD_LABELS[rawInput.household] ? rawInput.household : "single";
-    var ageGroup = AGE_LABELS[rawInput.ageGroup] ? rawInput.ageGroup : "under40";
-    var officerMonthlyMan = clamp(Number(rawInput.officerMonthlySalary) || 7, 4.5, 15);
+    var household = HOUSEHOLD_LABELS[src.household] ? src.household : "single";
+    var ageGroup = AGE_LABELS[src.ageGroup] ? src.ageGroup : "under40";
+    var officerMonthlyMan = clamp(Number(src.officerMonthlySalary) || 7, 4.5, 15);
 
     var businessIncomeYen = Math.round(businessIncomeMan * 10000);
     var blueDeductionYen = blueDeductionMan * 10000;
     var officerMonthlyYen = Math.round(officerMonthlyMan * 10000);
     var famDed = getFamilyDeductions(household);
 
-    // =========================================
     // パターンA：個人事業主のみ
-    // =========================================
     var netBizA = Math.max(0, businessIncomeYen - blueDeductionYen);
     var pensionA = calcNationalPensionYen(household);
     var nhiA = calcNationalHealthInsuranceYen(netBizA, household, ageGroup);
@@ -1196,13 +1430,10 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     var totalTaxA = incomeTaxA + residentTaxA + bizTaxA;
     var takeHomeA = Math.max(0, businessIncomeYen - totalTaxA - socialA);
 
-    // =========================================
     // パターンB：個人事業主＋マイクロ法人併用（二刀流モデル）
-    // =========================================
     var corpSocial = calcCorpSocialInsuranceYen(officerMonthlyYen, ageGroup);
     var salaryAnnualYen = officerMonthlyYen * 12;
 
-    // 法人へ移す原資（役員報酬 + 法人負担社保 + 法人住民税均等割7万円）
     var corpCostNeedYen = salaryAnnualYen + corpSocial.employerTotalYen + CORP_PER_CAPITA_TAX_YEN;
     var corpWarning = false;
     var actualSalaryAnnualYen = salaryAnnualYen;
@@ -1228,12 +1459,9 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     var totalTaxB = incomeTaxB + residentTaxB + bizTaxB + CORP_PER_CAPITA_TAX_YEN;
     var totalSocialB = corpSocial.grandTotalYen;
 
-    // 維持コスト（税理士決算・事務目安25万）控除前の手取り
     var takeHomeB_beforeAdvisor = Math.max(0, businessIncomeYen - totalTaxB - totalSocialB);
-    // 維持コスト（年25万円目安）控除後の実質手取り
     var takeHomeB_afterAdvisor = Math.max(0, takeHomeB_beforeAdvisor - ADVISOR_COST_MID_YEN);
 
-    // 差額・損益分岐
     var grossDiffYen = takeHomeB_beforeAdvisor - takeHomeA;
     var netDiffMidYen = takeHomeB_afterAdvisor - takeHomeA;
     var netDiffOptimisticYen = (takeHomeB_beforeAdvisor - ADVISOR_COST_MIN_YEN) - takeHomeA;
@@ -1261,18 +1489,8 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
       verdictComment = "法人住民税均等割（年7万円目安）および税理士決算・法人維持コスト（年20〜30万円目安）を含めると、現時点の所得・条件では個人事業主のまま継続したほうが手取りが残りやすい試算です。まずは青色申告65万円控除や帳簿・経費整理の最適化を優先することをおすすめします。";
     }
 
-    var recommendationKeys = [];
-    if (verdictZone === "microcorp_consider" || verdictZone === "breakeven") {
-      recommendationKeys.push("zeirishi");
-      recommendationKeys.push("mf_cloud");
-    } else {
-      recommendationKeys.push("mf_cloud");
-      if (household !== "single") {
-        recommendationKeys.push("fp_money");
-      } else {
-        recommendationKeys.push("zeirishi");
-      }
-    }
+    var resultPattern = determineResultPattern(verdictZone, businessIncomeMan, blueKey, household, ageGroup, netDiffMidYen);
+    var resolvedRoute = resolveTaxRoute(resultPattern, routes);
 
     return {
       input: {
@@ -1328,12 +1546,16 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
         title: verdictTitle,
         comment: verdictComment
       },
-      recommendationKeys: recommendationKeys
+      resultPattern: resultPattern,
+      routeId: resolvedRoute.routeId,
+      resolvedRoute: resolvedRoute
     };
   }
 
   return {
     simulate: simulate,
+    determineResultPattern: determineResultPattern,
+    resolveTaxRoute: resolveTaxRoute,
     calcNationalHealthInsuranceYen: calcNationalHealthInsuranceYen,
     calcCorpSocialInsuranceYen: calcCorpSocialInsuranceYen,
     calcIncomeTaxYen: calcIncomeTaxYen,
@@ -1376,6 +1598,19 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
       .replace(/"/g, "&quot;");
   }
 
+  function trackEvent(eventKey, payload) {
+    if (!state.config || !state.config.analyticsEvents) return;
+    var eventName = state.config.analyticsEvents[eventKey];
+    if (!eventName) return;
+    var data = Object.assign({ event: eventName, tool_id: state.config.toolId || state.config.appId }, payload || {});
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push(data);
+    }
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload || {});
+    }
+  }
+
   function loadConfig() {
     if (window.INLINE_CONFIG) {
       return Promise.resolve(window.INLINE_CONFIG);
@@ -1396,8 +1631,9 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
   function buildSanitizedDemoConfig(cfg) {
     return {
       appId: cfg.appId,
+      toolId: cfg.toolId,
       version: cfg.version,
-      mode: "demo (external links & PR cards removed at DOM level)",
+      mode: "demo (external links & disclosure cards removed at DOM level)",
       title: cfg.title,
       estimatedTime: cfg.estimatedTime,
       questions: cfg.questions.map(function (q) {
@@ -1411,9 +1647,17 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
         };
       }),
       ctaMappingSlot: {
-        description: "導入先サイトの問い合わせ・個別相談予約・公式LINE導線を判定ゾーン別に設定可能",
-        zones: ["microcorp_consider", "breakeven", "sole_recommended"]
+        description: "導入先サイトの問い合わせ・個別相談予約・公式LINE導線を診断パターン別に自動出し分け可能",
+        routeCount: 5,
+        patterns: [
+          "microcorp_advantage",
+          "sole_proprietor_optimize",
+          "pre_launch_opening",
+          "household_cashflow_fp_first",
+          "fixed_cost_insurance_review"
+        ]
       },
+      analyticsEvents: cfg.analyticsEvents,
       disclaimer: cfg.disclaimer
     };
   }
@@ -1422,7 +1666,10 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     var slot = el("headerModeSlot");
     if (!slot) return;
     if (isDemoMode) {
-      slot.innerHTML = '<span class="badge-demo" data-testid="demo-badge">デモモード表示中（外部誘導なし）</span>';
+      var badgeText = (state.config && state.config.modeConfig && state.config.modeConfig.demoFallbackNotice && state.config.modeConfig.demoFallbackNotice.badge)
+        ? state.config.modeConfig.demoFallbackNotice.badge + "（外部誘導なし）"
+        : "デモモード表示中（外部誘導なし）";
+      slot.innerHTML = '<span class="badge-demo" data-testid="demo-badge">' + escapeHtml(badgeText) + '</span>';
     } else {
       slot.innerHTML = '<span class="badge-free">無料・30秒概算</span>';
     }
@@ -1505,20 +1752,15 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     el("btnNext").textContent = state.stepIndex === total - 1 ? "比較結果を見る →" : "次へ進む →";
   }
 
-  /**
-   * SVG積み上げ比較バーグラフ（税金・社会保険料・法人維持目安・最終手取り）
-   */
   function renderStackedBarSvg(res) {
     var totalIncome = Math.max(res.input.businessIncome, 100);
     var barMaxW = 520;
     var toW = function (val) { return Math.max(0, Math.round((val / totalIncome) * barMaxW)); };
 
-    // パターンA内訳
     var aTake = toW(res.patternA.takeHomeMan);
     var aSocial = toW(res.patternA.totalSocialMan);
     var aTax = Math.max(4, barMaxW - aTake - aSocial);
 
-    // パターンB内訳（維持費25万込み）
     var bTake = toW(res.patternB.takeHomeAfterAdvisorMan);
     var bSocial = toW(res.patternB.totalSocialMan);
     var bTax = toW(res.patternB.totalTaxMan);
@@ -1583,7 +1825,6 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     roundRect(ctx, 44, 44, 1112, 542, 24);
     ctx.fill();
 
-    // ヘッダタグ
     ctx.fillStyle = "#f0fdfa";
     roundRect(ctx, 76, 72, 420, 38, 19);
     ctx.fill();
@@ -1591,7 +1832,6 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     ctx.font = 'bold 18px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText(isDemoMode ? "個人事業主 vs マイクロ法人 概算比較（デモ）" : "個人事業主 vs マイクロ法人 概算比較結果", 94, 98);
 
-    // 条件サマリー
     ctx.fillStyle = "#475569";
     ctx.font = 'bold 20px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText(
@@ -1599,12 +1839,10 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
       76, 146
     );
 
-    // 判定タイトル
     ctx.fillStyle = res.verdict.zone === "microcorp_consider" ? "#0f766e" : "#b45309";
     ctx.font = '900 34px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText("判定：" + res.verdict.badge, 76, 202);
 
-    // 3KPIカード
     var netSign = res.diff.netDiffMidMan >= 0 ? "+" : "";
     var boxes = [
       { label: "A：個人事業主のみ 手取り", val: res.patternA.takeHomeMan + "万円", sub: "社保 " + res.patternA.totalSocialMan + "万 / 税 " + res.patternA.totalTaxMan + "万", color: "#334155" },
@@ -1633,7 +1871,6 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
       ctx.fillText(b.sub, bx + 20, 362);
     });
 
-    // 補足レンジ
     ctx.fillStyle = "#0f172a";
     ctx.font = 'bold 19px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText(
@@ -1643,7 +1880,6 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
       76, 440
     );
 
-    // 必須免責
     ctx.fillStyle = "#fffbeb";
     ctx.strokeStyle = "#fde68a";
     roundRect(ctx, 76, 470, 1048, 86, 12);
@@ -1651,8 +1887,8 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     ctx.stroke();
     ctx.fillStyle = "#78350f";
     ctx.font = 'bold 15px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
-    ctx.fillText("※2026年一般公開基準に基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・", 94, 504);
-    ctx.fillText("  確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。", 94, 532);
+    ctx.fillText("※一般公開税率・社会保険料率による概算比較の目安であり、税理士法・社労士法・金商法上の業務・助言ではありません。", 94, 504);
+    ctx.fillText("  実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・公的機関へご確認ください。", 94, 532);
 
     var dataUrl = canvas.toDataURL("image/png");
     var preview = el("canvasPreviewWrap");
@@ -1666,8 +1902,11 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
   }
 
   function renderResult() {
-    var res = window.Tool2Calc.simulate(state.answers);
+    var cfg = state.config;
+    var res = window.Tool2Calc.simulate(state.answers, isDemoMode ? null : cfg.routes);
     state.lastResult = res;
+
+    trackEvent("resultViewed", { route_id: res.routeId, result_pattern: res.resultPattern, demo_mode: isDemoMode });
 
     el("wizardCard").classList.add("hidden");
     el("resultSection").classList.remove("hidden");
@@ -1693,7 +1932,6 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
       + (res.diff.netDiffConservativeMan >= 0 ? "+" : "") + res.diff.netDiffConservativeMan
       + "〜" + (res.diff.netDiffOptimisticMan >= 0 ? "+" : "") + res.diff.netDiffOptimisticMan + "万円";
 
-    var sSign = res.diff.socialSavingMan >= 0 ? "-" : "+";
     el("kpiSocialSaving").textContent = (res.diff.socialSavingMan >= 0 ? "約" + res.diff.socialSavingMan + "万円 軽減" : "約" + Math.abs(res.diff.socialSavingMan) + "万円 増");
     el("kpiSocialSaving").className = "kpi-val num " + (res.diff.socialSavingMan >= 0 ? "positive" : "negative");
     el("kpiSocialSavingSub").textContent = "健保下限 " + res.patternB.healthBaseMonthlyMan + "万 / 厚年下限 " + res.patternB.pensionBaseMonthlyMan + "万 反映";
@@ -1718,7 +1956,25 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     modeSlot.innerHTML = "";
 
     if (isDemoMode) {
-      var cleanJson = JSON.stringify(buildSanitizedDemoConfig(state.config), null, 2);
+      var notice = (cfg.modeConfig && cfg.modeConfig.demoFallbackNotice) || {
+        badge: "デモモード表示中",
+        headline: "診断結果に応じた個別のご案内エリア（サンプル）",
+        body: "※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。",
+        ctaLabel: "貴社のお問い合わせ・予約ページへ（デモボタン）",
+        ctaDisabled: true
+      };
+
+      var demoBox = document.createElement("section");
+      demoBox.className = "demo-fallback-box";
+      demoBox.setAttribute("data-testid", "demo-fallback-notice");
+      demoBox.innerHTML = ''
+        + '<span class="demo-fallback-badge">' + escapeHtml(notice.badge) + '</span>'
+        + '<h3>' + escapeHtml(notice.headline) + '</h3>'
+        + '<p>' + escapeHtml(notice.body) + '</p>'
+        + '<button type="button" class="btn btn-demo-disabled" data-testid="demo-disabled-cta" disabled aria-disabled="true">' + escapeHtml(notice.ctaLabel) + '</button>';
+      modeSlot.appendChild(demoBox);
+
+      var cleanJson = JSON.stringify(buildSanitizedDemoConfig(cfg), null, 2);
       var panel = document.createElement("section");
       panel.className = "demo-panel";
       panel.setAttribute("data-testid", "demo-config-panel");
@@ -1754,31 +2010,79 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
         }
       });
     } else {
-      var recCfg = state.config.recommendations;
-      var matched = res.recommendationKeys
-        .map(function (k) { return recCfg.items[k]; })
-        .filter(Boolean);
+      var route = res.resolvedRoute;
+      var ux = cfg.commonUxHints || {};
+      if (route && route.primary) {
+        var sec = document.createElement("section");
+        sec.className = "rec-section";
+        sec.setAttribute("data-testid", "live-recommendations");
+        sec.setAttribute("data-route-id", route.routeId);
 
-      var sec = document.createElement("section");
-      sec.className = "rec-section";
-      sec.setAttribute("data-testid", "live-recommendations");
-      sec.innerHTML = ''
-        + '<div class="rec-header">'
-        + '  <h3>試算結果に応じた次の確認・比較記事</h3>'
-        + '  <span class="pr-tag">PR</span>'
-        + '</div>'
-        + '<p class="pr-note">' + escapeHtml(recCfg.prNotice) + '</p>'
-        + '<div class="rec-list">'
-        + matched.map(function (item) {
-            return '<article class="rec-card">'
-              + '<span class="rec-badge">' + escapeHtml(item.badge) + '</span>'
-              + '<h4>' + escapeHtml(item.title) + '</h4>'
-              + '<p>' + escapeHtml(item.description) + '</p>'
-              + '<a class="btn btn-next" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.ctaText) + '</a>'
-              + '</article>';
-          }).join("")
-        + '</div>';
-      modeSlot.appendChild(sec);
+        var badgeHtml = ux.prBadge ? '<span class="pr-tag">' + escapeHtml(ux.prBadge) + '</span>' : '';
+        var prNoteHtml = ux.prDisclosure ? '<p class="pr-note" data-testid="pr-disclosure">' + escapeHtml(ux.prDisclosure) + '</p>' : '';
+
+        var taglineHtml = route.resultTagline
+          ? '<div class="route-tagline-box" data-testid="route-tagline">'
+            + '<span class="route-tagline-label">試算結果に応じたおすすめステップ</span>'
+            + '<p class="route-tagline-text">' + escapeHtml(route.resultTagline) + '</p>'
+            + '</div>'
+          : '';
+
+        var preCheckHtml = Array.isArray(route.preCheckItems) && route.preCheckItems.length > 0
+          ? '<div class="precheck-box" data-testid="pre-check-items">'
+            + '<p class="precheck-title">相談・手続き前に確認しておきたい3点</p>'
+            + '<ul class="precheck-list">'
+            + route.preCheckItems.map(function (item) {
+                return '<li>' + escapeHtml(item) + '</li>';
+              }).join("")
+            + '</ul>'
+            + '</div>'
+          : '';
+
+        var secondaryHtml = route.secondary
+          ? '<div class="rec-secondary-card" data-testid="secondary-cta">'
+            + '<span class="rec-secondary-label">あわせて確認したいサブガイド</span>'
+            + '<p class="rec-secondary-title">' + escapeHtml(route.secondary.title) + '</p>'
+            + '<a id="secondaryCtaLink" class="rec-secondary-link" href="' + escapeHtml(route.secondary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.secondary.ctaLabel) + '</a>'
+            + '</div>'
+          : '';
+
+        var browserTipHtml = ux.standardBrowserTip
+          ? '<p class="browser-tip" data-testid="standard-browser-tip">' + escapeHtml(ux.standardBrowserTip) + '</p>'
+          : '';
+
+        sec.innerHTML = ''
+          + '<div class="rec-header">'
+          + '  <h3>試算結果に応じた次の確認・解説ガイド</h3>'
+          + badgeHtml
+          + '</div>'
+          + prNoteHtml
+          + taglineHtml
+          + '<article class="rec-primary-card">'
+          + '  <span class="rec-badge">試算結果マッチガイド</span>'
+          + '  <h4>' + escapeHtml(route.primary.title) + '</h4>'
+          + '  <a id="primaryCtaLink" class="btn btn-next" data-testid="primary-cta" href="' + escapeHtml(route.primary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.primary.ctaLabel) + '</a>'
+          + (route.primary.microCopy ? '  <p class="cta-microcopy">' + escapeHtml(route.primary.microCopy) + '</p>' : '')
+          + '</article>'
+          + preCheckHtml
+          + secondaryHtml
+          + browserTipHtml;
+
+        modeSlot.appendChild(sec);
+
+        var pLink = el("primaryCtaLink");
+        if (pLink) {
+          pLink.addEventListener("click", function () {
+            trackEvent("primaryCtaClick", { route_id: route.routeId });
+          });
+        }
+        var sLink = el("secondaryCtaLink");
+        if (sLink) {
+          sLink.addEventListener("click", function () {
+            trackEvent("secondaryCtaClick", { route_id: route.routeId });
+          });
+        }
+      }
     }
 
     el("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1786,6 +2090,7 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
 
   function initEvents() {
     el("heroStartBtn").addEventListener("click", function () {
+      trackEvent("simulatorStart", { demo_mode: isDemoMode });
       el("resultSection").classList.add("hidden");
       el("wizardCard").classList.remove("hidden");
       el("wizardCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1799,6 +2104,7 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
     });
 
     el("btnNext").addEventListener("click", function () {
+      trackEvent("stepComplete", { step: state.stepIndex + 1 });
       if (state.stepIndex < state.config.questions.length - 1) {
         state.stepIndex += 1;
         renderStep();
@@ -1817,6 +2123,10 @@ window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","tit
 
     el("btnRegenPng").addEventListener("click", function () {
       if (state.lastResult) generateSummaryPng(state.lastResult);
+    });
+
+    el("btnDownloadPng").addEventListener("click", function () {
+      trackEvent("resultImageSaved", { route_id: state.lastResult ? state.lastResult.routeId : "" });
     });
   }
 

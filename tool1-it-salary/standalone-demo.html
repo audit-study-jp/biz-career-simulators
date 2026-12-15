@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2732%27 y=%2742%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-size=%2728%27 font-weight=%27800%27 fill=%27%23ffffff%27%3EIT%3C/text%3E%3C/svg%3E">
   <title>ITエンジニア・コンサル市場価値＆手取り年収シミュレーター｜無料・30秒完結</title>
-  <meta name="description" content="登録不要・30秒で試算。職種・実務経験年数・現在年収・希望エリア・強みの5問から、ITエンジニア・コンサルの市場価値レンジと手取り年収の現在/想定比較をSVGグラフで可視化します。">
+  <meta name="description" content="登録不要・30秒で試算。職種経験タイプ・実務年数・年齢帯・現在年収・希望エリア・キャリア志向の6問から、市場価値レンジと手取り年収の現在/想定比較をSVGグラフで可視化します。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ITエンジニア・コンサル市場価値＆手取り年収シミュレーター">
-  <meta property="og:description" content="5問・30秒・登録不要。あなたの市場価値レンジと手取り年収の増減目安をブラウザ完結で試算できます。">
+  <meta property="og:description" content="6問・30秒・登録不要。あなたの市場価値レンジと手取り年収の増減目安をブラウザ完結で試算できます。">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EIT%3C/text%3E%3C/svg%3E">
   <style>
 :root {
   --bg: #f3f6fb;
@@ -711,6 +711,194 @@ html, body {
   color: var(--muted);
 }
 
+.route-tagline-box {
+  background: var(--primary-soft);
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.route-tagline-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.route-tagline-text {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.rec-primary-card {
+  background: #ffffff;
+  border: 2px solid #93c5fd;
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.08);
+}
+
+.rec-primary-card .btn-primary {
+  width: 100%;
+  min-height: 54px;
+  font-size: 0.96rem;
+  text-align: center;
+}
+
+.cta-microcopy {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.precheck-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.precheck-title {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.precheck-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.precheck-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.precheck-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--emerald);
+  font-weight: 900;
+}
+
+.rec-secondary-card {
+  margin-top: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rec-secondary-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.rec-secondary-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.rec-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+}
+
+.rec-secondary-link:hover {
+  color: var(--primary-hover);
+}
+
+.browser-tip {
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Demo Fallback Notice */
+.demo-fallback-box {
+  background: #ffffff;
+  border: 2px dashed var(--demo-border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+
+.demo-fallback-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--demo-bg);
+  color: var(--demo-ink);
+  border: 1px solid var(--demo-border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.demo-fallback-box h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.demo-fallback-box p {
+  margin: 0 0 14px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.btn-demo-disabled {
+  width: 100%;
+  background: #e2e8f0;
+  color: #475569;
+  border-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.btn-demo-disabled:active {
+  transform: none;
+}
+
 /* Demo Config Panel */
 .demo-panel {
   background: var(--demo-bg);
@@ -836,7 +1024,7 @@ html, body {
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "All",
         "inLanguage": "ja",
-        "description": "職種・経験年数・現在年収・希望エリア・強みの5問から、ITエンジニア・コンサルの市場価値レンジと手取り年収比較を概算試算する無料Webツール。",
+        "description": "職種経験タイプ・実務年数・年齢帯・現在年収・希望エリア・キャリア志向の6問から、市場価値レンジと手取り年収比較を概算試算する無料Webツール。",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -891,25 +1079,25 @@ html, body {
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-box">
         <div class="hero-meta">
-          <span class="hero-chip">全5問・約30秒</span>
+          <span class="hero-chip">全6問・約30秒</span>
           <span class="hero-chip">登録不要・個人情報入力なし</span>
           <span class="hero-chip">手取り比較＋5軸レーダー</span>
         </div>
         <h1 id="heroTitle">ITエンジニア・コンサル市場価値＆手取り年収シミュレーター</h1>
-        <p id="heroSubtitle">5問・30秒・登録不要。職種・経験・エリア・強みから想定年収レンジと手取り増減を即試算します。</p>
+        <p id="heroSubtitle">6問・30秒・登録不要。職種経験・年数・年齢帯・現在年収・希望エリア・志向から、市場価値レンジと手取り増減を即試算します。</p>
         <button type="button" id="heroStartBtn" class="hero-cta">自分の市場価値を診断する →</button>
       </div>
-      <div id="heroDisclaimer" class="hero-disclaimer"></div>
+      <div id="heroDisclaimer" class="hero-disclaimer">本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。</div>
     </section>
 
     <section id="wizardCard" class="card" aria-label="診断フォーム">
       <div class="progress-wrap">
         <div class="progress-top">
-          <span id="progressStepText" class="progress-step">質問 1 / 5</span>
-          <span id="progressPctText" class="num">20%</span>
+          <span id="progressStepText" class="progress-step">質問 1 / 6</span>
+          <span id="progressPctText" class="num">17%</span>
         </div>
-        <div id="progressTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
-          <div id="progressBar" class="progress-bar" style="width:20%"></div>
+        <div id="progressTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17">
+          <div id="progressBar" class="progress-bar" style="width:17%"></div>
         </div>
       </div>
 
@@ -1003,13 +1191,13 @@ html, body {
   <footer class="wrap site-footer">
     <div class="disclaimer-box">
       <strong>免責事項：</strong>
-      <span id="footerDisclaimer"></span>
+      <span id="footerDisclaimer">本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。</span>
     </div>
   </footer>
 
   <script>
 window.APP_FORCE_DEMO = true;
-window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"ITエンジニア・コンサル市場価値＆手取り年収シミュレーター","shortTitle":"IT市場価値＆手取り診断","subtitle":"5問・30秒・登録不要。職種・経験・エリア・強みから想定年収レンジと手取り増減を即試算します。","primaryCtaText":"自分の市場価値を診断する →","estimatedTime":"約30秒（全5問）","privacyNote":"登録不要・個人情報入力なし（ブラウザ内完結計算）","disclaimer":{"short":"※2026年時点の一般公開されているIT求人相場統計および公的税率・社会保険料率モデルに基づく概算試算です。個別の採用結果や年収・手取り額を保証するものではありません。","full":"本シミュレーターは、2026年時点の一般公開されている給与相場モデル・給与所得控除・所得税率・住民税率・協会けんぽ（東京標準）・厚生年金・雇用保険の標準料率に基づく一般的な概算試算ツールです。扶養控除・医療費控除・ふるさと納税・賞与比率・自治体差等により実際の手取り額は変動します。個別の採用可否・年収保証・税務判断を行うものではありません。"},"questions":[{"id":"role","step":1,"title":"現在の職種（または目指す職種）を選んでください","help":"最も近い業務領域を1つ選択してください。","type":"cards","options":[{"value":"web_app","label":"Web・アプリエンジニア","desc":"フロントエンド / バックエンド / モバイル開発など"},{"value":"infra_sre","label":"インフラ・SRE・クラウド","desc":"AWS・GCP・Azure設計、Kubernetes、信頼性向上など"},{"value":"data_ai","label":"データ・AIエンジニア","desc":"データ基盤、機械学習、生成AIアプリ開発など"},{"value":"it_consult","label":"IT・業務コンサルタント","desc":"DX推進、要件定義、業務改革、ERP/SaaS導入など"},{"value":"pm_pdm","label":"PM・PdM（プロジェクト/プロダクト）","desc":"プロダクト戦略、プロジェクト統括、要件設計など"}]},{"id":"experience","step":2,"title":"IT・関連業務の実務経験年数はどのくらいですか？","help":"開発・運用・コンサル・PMなど通算の経験年数でお選びください。","type":"cards","options":[{"value":"1_2","label":"1〜2年","desc":"基礎実装・定常業務を独力で進められる段階"},{"value":"3_5","label":"3〜5年","desc":"主要機能の設計〜実装、小規模リード経験あり"},{"value":"6_9","label":"6〜9年","desc":"アーキテクチャ設計、チームリード、上流推進"},{"value":"10_plus","label":"10年以上","desc":"大規模案件統括、技術戦略、組織マネジメント"}]},{"id":"currentSalary","step":3,"title":"現在の額面年収（賞与込み目安）を教えてください","help":"スライダーまたはプリセットボタンで簡単に設定できます（350万〜1,500万円）。","type":"slider","min":350,"max":1500,"stepValue":10,"defaultValue":550,"unit":"万円","presets":[400,550,700,900,1200]},{"id":"area","step":4,"title":"ご希望の勤務エリア・働き方はどちらですか？","help":"エリアごとの求人相場係数とマッチする比較記事の選定に使用します。","type":"cards","options":[{"value":"tokyo","label":"東京・首都圏","desc":"東京・神奈川・埼玉・千葉の求人中心"},{"value":"kansai","label":"大阪・関西","desc":"大阪・京都・兵庫エリアの求人中心"},{"value":"major_local","label":"名古屋・福岡・札幌","desc":"主要地方都市の拠点・ハイクラス求人"},{"value":"remote_other","label":"フルリモート・その他","desc":"全国フルリモート前提、またはその他地域"}]},{"id":"strength","step":5,"title":"今後のキャリアで最も重視したい強み・志向は？","help":"ここまでの入力とあわせて、市場価値レンジと5軸レーダーを算出します。","type":"cards","options":[{"value":"modern_dev","label":"モダン技術・開発力","desc":"技術選定・アーキテクチャ・自社プロダクト開発で伸ばす"},{"value":"upstream_mgmt","label":"上流設計・マネジメント","desc":"要件定義・PM・テックリード・組織牽引で年収を伸ばす"},{"value":"biz_consult","label":"事業課題解決・コンサル","desc":"経営・事業課題の整理やDXコンサル領域で単価を上げる"},{"value":"wlb_inhouse","label":"ワークライフバランス・自社開発","desc":"無理のない働き方や社内SE・自社サービス環境を重視する"}]}],"faqs":[{"q":"手取り年収はどのような基準で計算していますか？","a":"2026年時点の一般公開されている給与所得控除、基礎控除、累進所得税率（復興特別所得税含む）、住民税（所得割10%＋均等割5,000円）、社会保険料（協会けんぽ・厚生年金・雇用保険の標準モデル・上限反映）を用いて単身者標準モデルで概算しています。"},{"q":"入力した年収や職種データは外部に送信されますか？","a":"いいえ。すべての計算とグラフ・画像生成はお使いのブラウザ内だけで完結し、氏名やメールアドレス等の個人情報は一切入力不要です。"},{"q":"現在年収が市場価値の中央値より高い場合はどう表示されますか？","a":"現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。"}]};
+window.INLINE_CONFIG = {"appId":"tool1-it-salary","toolId":"career_salary_simulator","version":"1.1.0","updatedAt":"2026-12-15","title":"ITエンジニア・コンサル市場価値＆手取り年収シミュレーター","shortTitle":"IT市場価値＆手取り診断","subtitle":"6問・30秒・登録不要。職種経験・年数・年齢帯・現在年収・希望エリア・志向から、市場価値レンジと手取り増減を即試算します。","primaryCtaText":"自分の市場価値を診断する →","estimatedTime":"約30秒（全6問）","privacyNote":"登録不要・個人情報入力なし（ブラウザ内完結計算）","modeConfig":{"demoQueryParam":"mode","demoQueryValue":"demo","hideExternalCtaInDemoMode":true,"demoFallbackNotice":{"badge":"デモモード表示中","headline":"診断結果に応じた個別のご案内エリア（サンプル）","body":"※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。","ctaLabel":"貴社のお問い合わせ・予約ページへ（デモボタン）","ctaDisabled":true}},"disclaimer":{"short":"本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。","full":"本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。"},"questions":[{"id":"experience","step":1,"title":"現在の職種・実務経験タイプを選んでください","help":"もっとも近いご経歴の区分を1つ選択してください。","type":"cards","options":[{"value":"it_engineer","label":"IT・Webエンジニア実務経験あり","desc":"Web・アプリ開発、インフラ・SRE・クラウド、データ・AI開発など"},{"value":"maker_engineer","label":"製造業・メーカー系エンジニア（設計・生技・品管・保全・研開・メーカーIT）","desc":"機械・電気電子・制御・生産技術・品質管理・研究開発・メーカー社内ITなど"},{"value":"hybrid_it_sales","label":"ITエンジニアと営業・プリセールスの両方の経験あり","desc":"技術理解と顧客折衝の2軸を持つハイブリッド経歴"},{"value":"sales","label":"営業・法人営業・事業開発の経験あり","desc":"SaaS・IT営業、法人新規開拓、アカウント営業、事業開発など"},{"value":"consulting_biz","label":"コンサル・企画・会計・管理部門などの経験あり","desc":"DX推進、IT/業務コンサル、PM、経営企画、会計・管理部門など"},{"value":"inexperienced_young","label":"実務未経験・フリーター・既卒・第二新卒","desc":"これから正社員キャリアやIT・専門職への第一歩を目指す方"}]},{"id":"careerYears","step":2,"title":"関連業務の通算実務経験年数はどのくらいですか？","help":"市場価値レンジとスキル評価スコアの算出に使用します。","type":"cards","options":[{"value":"0_2","label":"未経験〜2年","desc":"基礎習得・定常業務を独力で進め始めた段階"},{"value":"3_5","label":"3〜5年","desc":"主要業務の自走・設計〜推進・小規模リード経験あり"},{"value":"6_9","label":"6〜9年","desc":"上流設計・チームリード・事業課題の推進を担う段階"},{"value":"10_plus","label":"10年以上","desc":"大規模案件統括・専門領域の牽引・組織マネジメント"}]},{"id":"ageBand","step":3,"title":"現在のご年齢帯を選んでください","help":"年代別の市場相場と条件に合うガイドの出し分けに使用します。","type":"cards","options":[{"value":"under_29","label":"〜29歳","desc":"ポテンシャル・第二新卒・若手成長レンジ"},{"value":"30_39","label":"30〜39歳","desc":"即戦力・リード・ハイクラス拡張レンジ"},{"value":"40_44","label":"40〜44歳","desc":"専門特化・マネジメント・上流推進レンジ"},{"value":"45_49","label":"45〜49歳","desc":"事業推進・シニア専門職・統括レンジ"},{"value":"50_plus","label":"50歳〜","desc":"ベテラン専門職・現職比較・顧問/統括レンジ"}]},{"id":"currentSalary","step":4,"title":"現在の額面年収（賞与込み目安）を教えてください","help":"スライダーまたはプリセットボタンで設定できます（250万〜1,500万円）。","type":"slider","min":250,"max":1500,"stepValue":10,"defaultValue":550,"unit":"万円","presets":[350,550,700,900,1200]},{"id":"targetArea","step":5,"title":"ご希望の勤務エリアを選んでください","help":"エリアごとの求人相場係数と対応エリアの照合に使用します。","type":"cards","options":[{"value":"tokyo_osaka","label":"東京・大阪エリア","desc":"東京・首都圏または大阪中心部の求人を幅広く検討"},{"value":"kansai","label":"関西圏（大阪・京都・兵庫）","desc":"関西エリアを拠点としたキャリア展開を重視"},{"value":"major_metro","label":"首都圏・東海・福岡・札幌など主要都市","desc":"名古屋・福岡・札幌を含む主要都市圏の拠点求人"},{"value":"regional_remote","label":"地方エリア・フルリモート中心","desc":"全国フルリモート前提、または地方エリアでの勤務"}]},{"id":"workStyleGoal","step":6,"title":"今後のキャリアで最も重視したい方向性は？","help":"ここまでの入力とあわせて、市場価値レンジ・5軸レーダー・次の一歩を算出します。","type":"cards","options":[{"value":"income_up","label":"年収アップ・好条件転職","desc":"現在のスキル評価を高め、額面・手取りの引き上げを狙う"},{"value":"inhouse_se","label":"社内SE・情シス・ワークライフバランス重視","desc":"客先常駐を卒業し、事業会社の社内SEや安定した働き方を重視"},{"value":"consulting_dx","label":"コンサル・DX企画・ハイクラス転身","desc":"上流工程・経営課題解決・DX領域でキャリアレンジを引き上げる"},{"value":"sales_upgrade","label":"営業ハイクラス・伸びる業界への転向","desc":"SaaS・IT・大手法人営業など伸びる領域で報酬レンジを伸ばす"},{"value":"freelance","label":"フリーランス独立・案件ベース稼働","desc":"案件ベースの手取り・柔軟性と正社員維持を比較検証したい"}]}],"analyticsEvents":{"simulatorStart":"sim_start","stepComplete":"sim_step_complete","resultViewed":"sim_result_view","primaryCtaClick":"sim_cta_primary_click","secondaryCtaClick":"sim_cta_secondary_click","resultImageSaved":"sim_result_image_save"},"faqs":[{"q":"手取り年収はどのような基準で計算していますか？","a":"2026年時点の一般公開されている給与所得控除、基礎控除、累進所得税率（復興特別所得税含む）、住民税（所得割10%＋均等割5,000円）、社会保険料（協会けんぽ・厚生年金・雇用保険の標準モデル・上限反映）を用いて単身者標準モデルで概算しています。"},{"q":"入力した年収や職種データは外部に送信されますか？","a":"いいえ。すべての計算とグラフ・画像生成はお使いのブラウザ内だけで完結し、氏名やメールアドレス等の個人情報は一切入力不要です。"},{"q":"現在年収が市場価値の中央値より高い場合はどう表示されますか？","a":"現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。"}]};
 </script>
 <script>
 (function (root, factory) {
@@ -1021,49 +1209,195 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
 }(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var ROLE_BASE_MAN = {
-    web_app: 560,
-    infra_sre: 600,
-    data_ai: 640,
-    it_consult: 680,
-    pm_pdm: 660
+  // 6職種カテゴリの基準年収（万円・一般公開統計ベースの標準中央値モデル）
+  var EXPERIENCE_BASE_MAN = {
+    it_engineer: 600,
+    maker_engineer: 560,
+    hybrid_it_sales: 640,
+    sales: 550,
+    consulting_biz: 680,
+    inexperienced_young: 380
   };
 
-  var EXP_FACTOR = {
-    "1_2": 0.82,
+  // 実務経験年数係数
+  var CAREER_YEARS_FACTOR = {
+    "0_2": 0.84,
+    "1_2": 0.84,
     "3_5": 1.00,
-    "6_9": 1.18,
-    "10_plus": 1.32
+    "6_9": 1.16,
+    "10_plus": 1.28
   };
 
-  var AREA_FACTOR = {
-    tokyo: 1.08,
-    kansai: 0.98,
-    major_local: 0.94,
-    remote_other: 1.00
+  // 年齢帯の緩やかな相場補正
+  var AGE_BAND_FACTOR = {
+    under_29: 0.94,
+    "30_39": 1.02,
+    "40_44": 1.06,
+    "45_49": 1.07,
+    "50_plus": 1.05
   };
 
-  var STRENGTH_FACTOR = {
-    modern_dev: 1.03,
-    upstream_mgmt: 1.07,
-    biz_consult: 1.08,
-    wlb_inhouse: 0.97
+  // 希望エリア係数
+  var TARGET_AREA_FACTOR = {
+    tokyo_osaka: 1.08,
+    kansai: 0.99,
+    major_metro: 0.96,
+    regional_remote: 0.98
   };
 
-  var ROLE_LABELS = {
-    web_app: "Web・アプリエンジニア",
-    infra_sre: "インフラ・SRE・クラウド",
-    data_ai: "データ・AIエンジニア",
-    it_consult: "IT・業務コンサルタント",
-    pm_pdm: "PM・PdM"
+  // キャリア志向係数
+  var WORK_STYLE_GOAL_FACTOR = {
+    income_up: 1.04,
+    inhouse_se: 0.98,
+    consulting_dx: 1.08,
+    sales_upgrade: 1.05,
+    freelance: 1.12
   };
 
-  var AREA_LABELS = {
-    tokyo: "東京・首都圏",
-    kansai: "大阪・関西",
-    major_local: "名古屋・福岡・札幌",
-    remote_other: "フルリモート・その他"
+  var EXPERIENCE_LABELS = {
+    it_engineer: "IT・Webエンジニア",
+    maker_engineer: "製造業・メーカー系エンジニア",
+    hybrid_it_sales: "ITエンジニア×営業ハイブリッド",
+    sales: "営業・法人営業・事業開発",
+    consulting_biz: "コンサル・企画・会計・管理部門",
+    inexperienced_young: "実務未経験・若手・第二新卒"
   };
+
+  var AGE_BAND_LABELS = {
+    under_29: "〜29歳",
+    "30_39": "30〜39歳",
+    "40_44": "40〜44歳",
+    "45_49": "45〜49歳",
+    "50_plus": "50歳〜"
+  };
+
+  var TARGET_AREA_LABELS = {
+    tokyo_osaka: "東京・大阪エリア",
+    kansai: "関西圏（大阪・京都・兵庫）",
+    major_metro: "首都圏・東海・福岡・札幌など主要都市",
+    regional_remote: "地方エリア・フルリモート中心"
+  };
+
+  var WORK_STYLE_GOAL_LABELS = {
+    income_up: "年収アップ・好条件転職",
+    inhouse_se: "社内SE・情シス・WLB重視",
+    consulting_dx: "コンサル・DX企画・ハイクラス",
+    sales_upgrade: "営業ハイクラス・成長業界転向",
+    freelance: "フリーランス独立・案件ベース"
+  };
+
+  // 公開URLを一切持たない純粋ルート構造ルール（単体デモ版クリーン保証用）
+  var DEFAULT_ROUTE_RULES = [
+    {
+      routeId: "R1_IT_TOKYO_OSAKA_INCOME",
+      priority: 10,
+      match: {
+        experience: ["it_engineer"],
+        ageBand: ["under_29", "30_39", "40_44", "45_49", "50_plus"],
+        targetArea: ["tokyo_osaka"],
+        workStyleGoal: ["income_up"]
+      }
+    },
+    {
+      routeId: "R2_HYBRID_IT_SALES",
+      priority: 20,
+      match: {
+        experience: ["hybrid_it_sales"],
+        ageBand: ["under_29", "30_39", "40_44", "45_49"],
+        targetArea: ["tokyo_osaka", "kansai", "major_metro"],
+        workStyleGoal: ["income_up", "sales_upgrade", "consulting_dx"]
+      }
+    },
+    {
+      routeId: "R3_MAKER_ENGINEER",
+      priority: 25,
+      match: {
+        experience: ["maker_engineer"],
+        ageBand: ["under_29", "30_39", "40_44", "45_49"],
+        targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
+        workStyleGoal: ["income_up", "inhouse_se", "consulting_dx"]
+      }
+    },
+    {
+      routeId: "R4_KANSAI_CONSULTING",
+      priority: 30,
+      match: {
+        experience: ["it_engineer", "maker_engineer", "hybrid_it_sales", "sales", "consulting_biz"],
+        ageBand: ["under_29", "30_39", "40_44"],
+        targetArea: ["kansai"],
+        workStyleGoal: ["consulting_dx", "income_up"]
+      },
+      secondaryVisibleAgeBands: ["under_29", "30_39"]
+    },
+    {
+      routeId: "R5_SALES_CAREER_UPGRADE",
+      priority: 35,
+      match: {
+        experience: ["sales"],
+        ageBand: ["under_29", "30_39", "40_44"],
+        targetArea: ["tokyo_osaka", "kansai", "major_metro"],
+        workStyleGoal: ["sales_upgrade", "income_up", "consulting_dx"]
+      },
+      secondaryVisibleAgeBands: ["under_29", "30_39"]
+    },
+    {
+      routeId: "R6_IT_INHOUSE_SE",
+      priority: 40,
+      match: {
+        experience: ["it_engineer", "hybrid_it_sales"],
+        ageBand: ["under_29", "30_39", "40_44", "45_49", "50_plus"],
+        targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
+        workStyleGoal: ["inhouse_se"]
+      }
+    },
+    {
+      routeId: "R7_IT_FREELANCE",
+      priority: 45,
+      match: {
+        experience: ["it_engineer", "maker_engineer", "hybrid_it_sales"],
+        ageBand: ["under_29", "30_39", "40_44", "45_49", "50_plus"],
+        targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
+        workStyleGoal: ["freelance"]
+      }
+    },
+    {
+      routeId: "R8_HIGHCLASS_6DOMAINS_24_39",
+      priority: 50,
+      match: {
+        experience: ["consulting_biz", "sales", "it_engineer", "maker_engineer"],
+        ageBand: ["under_29", "30_39"],
+        targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
+        workStyleGoal: ["consulting_dx", "income_up", "sales_upgrade"]
+      }
+    },
+    {
+      routeId: "R9_IT_REGIONAL_REMOTE_OR_40PLUS",
+      priority: 60,
+      match: {
+        experience: ["it_engineer"],
+        ageBand: ["under_29", "30_39", "40_44", "45_49", "50_plus"],
+        targetArea: ["kansai", "major_metro", "regional_remote"],
+        workStyleGoal: ["income_up", "consulting_dx"]
+      }
+    },
+    {
+      routeId: "R10_YOUNG_INEXPERIENCED",
+      priority: 70,
+      match: {
+        experience: ["inexperienced_young"],
+        ageBand: ["under_29", "30_39"],
+        targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
+        workStyleGoal: ["income_up", "inhouse_se", "sales_upgrade", "consulting_dx", "freelance"]
+      }
+    },
+    {
+      routeId: "R11_FALLBACK_40PLUS_OR_OTHER",
+      priority: 999,
+      match: {
+        fallback: true
+      }
+    }
+  ];
 
   function clamp(num, min, max) {
     return Math.min(Math.max(num, min), max);
@@ -1071,6 +1405,61 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
 
   function round10Man(valMan) {
     return Math.round(valMan / 10) * 10;
+  }
+
+  /**
+   * 入力正規化（v1.1 6軸 + v1.0 旧キー互換マッピング）
+   */
+  function normalizeInput(rawInput) {
+    var src = rawInput || {};
+
+    var experience = src.experience;
+    var careerYears = src.careerYears;
+
+    // v1.0 旧キー互換: experience に "3_5" 等が入っていた場合は careerYears へ振り替え
+    if (!EXPERIENCE_BASE_MAN[experience]) {
+      if (CAREER_YEARS_FACTOR[experience] && !careerYears) {
+        careerYears = experience;
+      }
+      if (src.role === "it_consult" || src.role === "pm_pdm") {
+        experience = "consulting_biz";
+      } else {
+        experience = "it_engineer";
+      }
+    }
+
+    if (!CAREER_YEARS_FACTOR[careerYears]) {
+      careerYears = experience === "inexperienced_young" ? "0_2" : "3_5";
+    }
+
+    var ageBand = AGE_BAND_FACTOR[src.ageBand] ? src.ageBand : "30_39";
+
+    var targetArea = src.targetArea;
+    if (!TARGET_AREA_FACTOR[targetArea]) {
+      if (src.area === "tokyo") targetArea = "tokyo_osaka";
+      else if (src.area === "kansai") targetArea = "kansai";
+      else if (src.area === "major_local") targetArea = "major_metro";
+      else if (src.area === "remote_other") targetArea = "regional_remote";
+      else targetArea = "tokyo_osaka";
+    }
+
+    var workStyleGoal = src.workStyleGoal;
+    if (!WORK_STYLE_GOAL_FACTOR[workStyleGoal]) {
+      if (src.strength === "wlb_inhouse") workStyleGoal = "inhouse_se";
+      else if (src.strength === "biz_consult") workStyleGoal = "consulting_dx";
+      else workStyleGoal = "income_up";
+    }
+
+    var currentSalary = clamp(Number(src.currentSalary) || 550, 250, 1500);
+
+    return {
+      experience: experience,
+      careerYears: careerYears,
+      ageBand: ageBand,
+      currentSalary: currentSalary,
+      targetArea: targetArea,
+      workStyleGoal: workStyleGoal
+    };
   }
 
   /**
@@ -1145,33 +1534,66 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
   }
 
   /**
-   * 5軸スキル評価（各 35〜96 点）
+   * 5軸スキル評価（各 35〜96 点） - 全6職種カテゴリ対応
    */
   function calcRadarAxes(input, marketMedianMan) {
-    var expScoreMap = { "1_2": 54, "3_5": 70, "6_9": 84, "10_plus": 94 };
-    var expBase = expScoreMap[input.experience] || 70;
+    var yearsScoreMap = { "0_2": 52, "1_2": 52, "3_5": 68, "6_9": 82, "10_plus": 92 };
+    var yearsBase = yearsScoreMap[input.careerYears] || 68;
+    if (input.experience === "inexperienced_young") {
+      yearsBase = Math.min(yearsBase, 56);
+    }
 
-    var techScore = expBase
-      + (input.role === "data_ai" ? 10 : input.role === "infra_sre" ? 8 : input.role === "web_app" ? 6 : -4)
-      + (input.strength === "modern_dev" ? 10 : 0);
+    var techBonus = {
+      it_engineer: 12,
+      maker_engineer: 11,
+      hybrid_it_sales: 8,
+      sales: -6,
+      consulting_biz: 2,
+      inexperienced_young: -10
+    }[input.experience] || 0;
 
-    var upstreamScore = expBase
-      + (input.role === "it_consult" ? 12 : input.role === "pm_pdm" ? 12 : -4)
-      + (input.strength === "upstream_mgmt" ? 10 : input.strength === "biz_consult" ? 12 : 0);
+    var upstreamBonus = {
+      it_engineer: 2,
+      maker_engineer: 4,
+      hybrid_it_sales: 12,
+      sales: 11,
+      consulting_biz: 14,
+      inexperienced_young: -8
+    }[input.experience] || 0;
 
-    var rarityScore = 58
-      + (input.role === "data_ai" ? 18 : input.role === "it_consult" ? 14 : input.role === "infra_sre" ? 13 : input.role === "pm_pdm" ? 14 : 8)
-      + (input.experience === "10_plus" ? 14 : input.experience === "6_9" ? 10 : input.experience === "3_5" ? 5 : 0);
+    var goalTechAdj = input.workStyleGoal === "freelance" ? 6 : input.workStyleGoal === "inhouse_se" ? 3 : 0;
+    var goalUpstreamAdj = input.workStyleGoal === "consulting_dx" ? 10 : input.workStyleGoal === "sales_upgrade" ? 8 : 0;
+
+    var techScore = yearsBase + techBonus + goalTechAdj;
+    var upstreamScore = yearsBase + upstreamBonus + goalUpstreamAdj;
+
+    var rarityBase = {
+      it_engineer: 72,
+      maker_engineer: 74,
+      hybrid_it_sales: 82,
+      sales: 66,
+      consulting_biz: 78,
+      inexperienced_young: 52
+    }[input.experience] || 66;
+    var rarityScore = rarityBase
+      + (input.careerYears === "10_plus" ? 12 : input.careerYears === "6_9" ? 8 : input.careerYears === "3_5" ? 4 : 0)
+      + (input.ageBand === "30_39" ? 4 : 0);
 
     var gapMan = marketMedianMan - input.currentSalary;
     var upsideScore = clamp(Math.round(62 + gapMan * 0.14), 40, 96);
 
-    var areaDemandMap = { tokyo: 92, kansai: 80, major_local: 72, remote_other: 78 };
-    var areaDemand = (areaDemandMap[input.area] || 78) + (input.role === "data_ai" || input.role === "infra_sre" ? 4 : 0);
+    var areaDemandMap = {
+      tokyo_osaka: 92,
+      kansai: 82,
+      major_metro: 76,
+      regional_remote: 74
+    };
+    var areaDemand = (areaDemandMap[input.targetArea] || 76)
+      + (input.experience === "it_engineer" || input.experience === "maker_engineer" || input.experience === "hybrid_it_sales" ? 4 : 0);
 
     return [
-      { key: "tech", label: "専門技術力", score: clamp(Math.round(techScore), 35, 96) },
-      { key: "upstream", label: "上流・推進力", score: clamp(Math.round(upstreamScore), 35, 96) },
+      { key: "tech", label: "専門実務力", score: clamp(Math.round(techScore), 35, 96) },
+      { key: "upstream", label: "上流・折衝力", score: clamp(Math.round(upstreamScore), 35, 96) },
       { key: "rarity", label: "市場希少性", score: clamp(Math.round(rarityScore), 35, 96) },
       { key: "upside", label: "年収伸びしろ", score: clamp(Math.round(upsideScore), 35, 96) },
       { key: "demand", label: "エリア需要", score: clamp(Math.round(areaDemand), 35, 96) }
@@ -1179,90 +1601,96 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
   }
 
   /**
-   * 診断結果に基づく Matched-Funnel 送客優先度（通常モードのみUIが参照）
+   * 11ルート決定木（priority昇順）＋ secondary.visibleAgeBands ガード
+   * - routes が渡された場合は routes（config.json由来）を解決して完全オブジェクトを返す
+   * - routes 未指定時は URL を含まない DEFAULT_ROUTE_RULES で routeId / showSecondary を解決
    */
-  function selectRecommendationKeys(input, gapMan) {
-    var keys = [];
-    var isExperienced = input.experience !== "1_2";
-    var isTokyoOrKansai = input.area === "tokyo" || input.area === "kansai";
-    var isConsultOrUpstream = input.role === "it_consult" || input.role === "pm_pdm" || input.strength === "biz_consult" || input.strength === "upstream_mgmt";
-    var isDevRole = input.role === "web_app" || input.role === "infra_sre" || input.role === "data_ai";
+  function resolveCareerRoute(rawInput, routes) {
+    var input = normalizeInput(rawInput);
+    var list = (Array.isArray(routes) && routes.length > 0 ? routes : DEFAULT_ROUTE_RULES)
+      .slice()
+      .sort(function (a, b) { return a.priority - b.priority; });
 
-    // 最優先ルールの分岐
-    if ((input.role === "it_consult" || input.strength === "biz_consult") && input.area !== "remote_other") {
-      keys.push("sxars");
-    } else if (isExperienced && isDevRole && isTokyoOrKansai && input.strength !== "wlb_inhouse") {
-      if (input.strength === "modern_dev" && input.currentSalary >= 550) {
-        keys.push("techclips");
-        keys.push("meiko");
-      } else {
-        keys.push("meiko");
-        keys.push("techclips");
+    var matched = null;
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      var m = r.match || {};
+      if (m.fallback === true) {
+        matched = r;
+        break;
       }
-    } else if (isConsultOrUpstream && (input.area === "kansai" || input.area === "major_local" || input.area === "tokyo")) {
-      keys.push("sxars");
-    } else if (isExperienced && isDevRole && (input.strength === "modern_dev" || gapMan >= 60)) {
-      keys.push("techclips");
-    } else if (input.strength === "wlb_inhouse") {
-      keys.push("inhouse_se");
-    } else if (input.role === "infra_sre" && !isTokyoOrKansai) {
-      keys.push("makersjob");
+      var expOk = !Array.isArray(m.experience) || m.experience.indexOf(input.experience) !== -1;
+      var ageOk = !Array.isArray(m.ageBand) || m.ageBand.indexOf(input.ageBand) !== -1;
+      var areaOk = !Array.isArray(m.targetArea) || m.targetArea.indexOf(input.targetArea) !== -1;
+      var goalOk = !Array.isArray(m.workStyleGoal) || m.workStyleGoal.indexOf(input.workStyleGoal) !== -1;
+      if (expOk && ageOk && areaOk && goalOk) {
+        matched = r;
+        break;
+      }
     }
 
-    // サブ候補の補完（重複排除して2件揃える）
-    if (isExperienced && isTokyoOrKansai && keys.indexOf("meiko") === -1) {
-      keys.push("meiko");
-    }
-    if (isConsultOrUpstream && keys.indexOf("sxars") === -1) {
-      keys.push("sxars");
-    }
-    if (isDevRole && isExperienced && keys.indexOf("techclips") === -1) {
-      keys.push("techclips");
-    }
-    if (input.role === "infra_sre" && keys.indexOf("makersjob") === -1) {
-      keys.push("makersjob");
-    }
-    if (input.strength === "wlb_inhouse" && keys.indexOf("inhouse_se") === -1) {
-      keys.push("inhouse_se");
-    }
-    if (keys.indexOf("hub_compare") === -1) {
-      keys.push("hub_compare");
+    if (!matched) {
+      matched = list[list.length - 1];
     }
 
-    return keys.slice(0, 2);
+    var secondary = matched.secondary || null;
+    var visibleAgeBands = secondary && Array.isArray(secondary.visibleAgeBands)
+      ? secondary.visibleAgeBands
+      : Array.isArray(matched.secondaryVisibleAgeBands)
+        ? matched.secondaryVisibleAgeBands
+        : null;
+
+    var showSecondary = true;
+    if (visibleAgeBands && visibleAgeBands.indexOf(input.ageBand) === -1) {
+      showSecondary = false;
+    }
+
+    var resolved = {};
+    for (var k in matched) {
+      if (Object.prototype.hasOwnProperty.call(matched, k)) {
+        resolved[k] = matched[k];
+      }
+    }
+    resolved.showSecondary = Boolean(secondary ? showSecondary : showSecondary);
+    resolved.secondary = secondary && showSecondary ? secondary : null;
+    return resolved;
   }
 
   /**
    * メイン計算関数
    */
-  function simulate(rawInput) {
-    var input = {
-      role: ROLE_BASE_MAN[rawInput.role] ? rawInput.role : "web_app",
-      experience: EXP_FACTOR[rawInput.experience] ? rawInput.experience : "3_5",
-      currentSalary: clamp(Number(rawInput.currentSalary) || 550, 350, 1500),
-      area: AREA_FACTOR[rawInput.area] ? rawInput.area : "tokyo",
-      strength: STRENGTH_FACTOR[rawInput.strength] ? rawInput.strength : "modern_dev"
-    };
+  function simulate(rawInput, routes) {
+    var input = normalizeInput(rawInput);
 
-    var rawMedian = ROLE_BASE_MAN[input.role]
-      * EXP_FACTOR[input.experience]
-      * AREA_FACTOR[input.area]
-      * STRENGTH_FACTOR[input.strength];
+    var yearsFactor = CAREER_YEARS_FACTOR[input.careerYears] || 1.00;
+    // 未経験・若手カテゴリは経験年数係数が過大にならないよう現実レンジへ調整
+    if (input.experience === "inexperienced_young") {
+      yearsFactor = Math.min(yearsFactor, 1.04);
+    }
 
-    // 現在年収が非常に高いハイクラス層に対して、現実離れした低下にならないよう緩やかに上限側を補正
-    var marketMedianMan = round10Man(rawMedian);
-    var marketMinMan = round10Man(marketMedianMan * 0.88);
+    var rawMedian = EXPERIENCE_BASE_MAN[input.experience]
+      * yearsFactor
+      * AGE_BAND_FACTOR[input.ageBand]
+      * TARGET_AREA_FACTOR[input.targetArea]
+      * WORK_STYLE_GOAL_FACTOR[input.workStyleGoal];
+
+    var marketMedianMan = Math.max(300, round10Man(rawMedian));
+    var marketMinMan = Math.max(260, round10Man(marketMedianMan * 0.88));
     var marketMaxMan = round10Man(marketMedianMan * 1.16);
+    if (marketMinMan >= marketMedianMan) {
+      marketMinMan = marketMedianMan - 30;
+    }
+    if (marketMaxMan <= marketMedianMan) {
+      marketMaxMan = marketMedianMan + 40;
+    }
 
     if (input.currentSalary > marketMaxMan) {
-      // 標準レンジ超過のトップ層
       marketMaxMan = round10Man(Math.max(marketMaxMan, input.currentSalary * 1.06));
     }
 
     var gapMedianMan = marketMedianMan - input.currentSalary;
     var gapMaxMan = marketMaxMan - input.currentSalary;
 
-    // 転職後の想定年収（比較用：中央値が現年収を上回れば中央値、既に上回っていれば上限レンジを目標値として比較）
     var targetGrossMan = gapMedianMan >= 20 ? marketMedianMan : Math.max(input.currentSalary, marketMaxMan);
 
     var currentTakeHome = calcTakeHomeFromGrossMan(input.currentSalary);
@@ -1276,7 +1704,7 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
     if (gapMedianMan >= 80) {
       segment = "high_upside";
       headline = "年収アップ余地が大きいポジションです（中央値差 +" + gapMedianMan + "万円目安）";
-      comment = "同条件（" + ROLE_LABELS[input.role] + "・" + AREA_LABELS[input.area] + "）の市場水準と比較して、現在年収に大きな伸びしろが見込まれます。複数社のレンジ査定で現在地を確かめる価値が高いゾーンです。";
+      comment = "同条件（" + EXPERIENCE_LABELS[input.experience] + "・" + TARGET_AREA_LABELS[input.targetArea] + "）の市場水準と比較して、現在年収に大きな伸びしろが見込まれます。複数社のレンジ査定で現在地を確かめる価値が高いゾーンです。";
     } else if (gapMedianMan >= 20) {
       segment = "moderate_upside";
       headline = "堅実な年収アップ・環境改善が狙えるレンジです（中央値差 +" + gapMedianMan + "万円目安）";
@@ -1292,12 +1720,14 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
     }
 
     var radarAxes = calcRadarAxes(input, marketMedianMan);
-    var recommendationKeys = selectRecommendationKeys(input, gapMedianMan);
+    var resolvedRoute = resolveCareerRoute(input, routes);
 
     return {
       input: input,
-      roleLabel: ROLE_LABELS[input.role],
-      areaLabel: AREA_LABELS[input.area],
+      roleLabel: EXPERIENCE_LABELS[input.experience],
+      ageBandLabel: AGE_BAND_LABELS[input.ageBand],
+      areaLabel: TARGET_AREA_LABELS[input.targetArea],
+      goalLabel: WORK_STYLE_GOAL_LABELS[input.workStyleGoal],
       marketMinMan: marketMinMan,
       marketMedianMan: marketMedianMan,
       marketMaxMan: marketMaxMan,
@@ -1312,12 +1742,15 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
       headline: headline,
       comment: comment,
       radarAxes: radarAxes,
-      recommendationKeys: recommendationKeys
+      routeId: resolvedRoute.routeId,
+      resolvedRoute: resolvedRoute
     };
   }
 
   return {
     simulate: simulate,
+    resolveCareerRoute: resolveCareerRoute,
+    normalizeInput: normalizeInput,
     calcTakeHomeFromGrossMan: calcTakeHomeFromGrossMan,
     calcEmploymentDeductionYen: calcEmploymentDeductionYen,
     calcIncomeTaxYen: calcIncomeTaxYen,
@@ -1339,11 +1772,12 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
     config: null,
     stepIndex: 0,
     answers: {
-      role: "web_app",
-      experience: "3_5",
+      experience: "it_engineer",
+      careerYears: "3_5",
+      ageBand: "30_39",
       currentSalary: 550,
-      area: "tokyo",
-      strength: "modern_dev"
+      targetArea: "tokyo_osaka",
+      workStyleGoal: "income_up"
     },
     lastResult: null
   };
@@ -1358,6 +1792,19 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function trackEvent(eventKey, payload) {
+    if (!state.config || !state.config.analyticsEvents) return;
+    var eventName = state.config.analyticsEvents[eventKey];
+    if (!eventName) return;
+    var data = Object.assign({ event: eventName, tool_id: state.config.toolId || state.config.appId }, payload || {});
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push(data);
+    }
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload || {});
+    }
   }
 
   function loadConfig() {
@@ -1378,13 +1825,14 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
   }
 
   /**
-   * デモモード用：外部送客URLやPR表記を含まないクリーン設定JSONを生成
+   * デモモード用：外部URLや広告表記を一切含まないクリーン設定JSONを生成
    */
   function buildSanitizedDemoConfig(cfg) {
     return {
       appId: cfg.appId,
+      toolId: cfg.toolId,
       version: cfg.version,
-      mode: "demo (external links & PR cards removed at DOM level)",
+      mode: "demo (external links & disclosure cards removed at DOM level)",
       title: cfg.title,
       estimatedTime: cfg.estimatedTime,
       questions: cfg.questions.map(function (q) {
@@ -1398,9 +1846,11 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
         };
       }),
       ctaMappingSlot: {
-        description: "導入先サイトのお問い合わせ・予約フォーム・公式LINE等をセグメント別に設定可能",
+        description: "導入先サイトのお問い合わせ・予約フォーム・公式LINE等を診断ルート別に自動出し分け可能",
+        routeCount: 11,
         segments: ["high_upside", "moderate_upside", "fair_market", "above_market"]
       },
+      analyticsEvents: cfg.analyticsEvents,
       disclaimer: cfg.disclaimer
     };
   }
@@ -1409,7 +1859,10 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
     var slot = el("headerModeSlot");
     if (!slot) return;
     if (isDemoMode) {
-      slot.innerHTML = '<span class="badge-demo" data-testid="demo-badge">デモモード表示中（外部誘導なし）</span>';
+      var badgeText = (state.config && state.config.modeConfig && state.config.modeConfig.demoFallbackNotice && state.config.modeConfig.demoFallbackNotice.badge)
+        ? state.config.modeConfig.demoFallbackNotice.badge + "（外部誘導なし）"
+        : "デモモード表示中（外部誘導なし）";
+      slot.innerHTML = '<span class="badge-demo" data-testid="demo-badge">' + escapeHtml(badgeText) + '</span>';
     } else {
       slot.innerHTML = '<span class="badge-free">無料・30秒完結</span>';
     }
@@ -1585,37 +2038,31 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
     canvas.height = 630;
     var ctx = canvas.getContext("2d");
 
-    // 背景グラデーション
     var grad = ctx.createLinearGradient(0, 0, 1200, 630);
     grad.addColorStop(0, "#0f172a");
     grad.addColorStop(1, "#1e3a8a");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 1200, 630);
 
-    // 内側カード
     ctx.fillStyle = "#ffffff";
     roundRect(ctx, 44, 44, 1112, 542, 24);
     ctx.fill();
 
-    // ヘッダ帯
     ctx.fillStyle = "#eff6ff";
-    roundRect(ctx, 76, 74, 340, 38, 19);
+    roundRect(ctx, 76, 74, 380, 38, 19);
     ctx.fill();
     ctx.fillStyle = "#1d4ed8";
     ctx.font = 'bold 18px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText(isDemoMode ? "IT市場価値シミュレーション（デモ）" : "IT市場価値＆手取り年収シミュレーション", 94, 100);
 
-    // 職種・エリア
     ctx.fillStyle = "#475569";
-    ctx.font = 'bold 22px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
-    ctx.fillText(res.roleLabel + " ／ " + res.areaLabel, 76, 152);
+    ctx.font = 'bold 21px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+    ctx.fillText(res.roleLabel + " ／ " + res.ageBandLabel + " ／ " + res.areaLabel, 76, 152);
 
-    // 想定レンジ
     ctx.fillStyle = "#0f172a";
     ctx.font = '900 54px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText("市場価値目安：" + res.marketMinMan + "万〜" + res.marketMaxMan + "万円", 76, 224);
 
-    // 中央値・手取り差額ボックス
     var boxes = [
       { label: "市場価値 中央値", val: res.marketMedianMan + "万円", color: "#1d4ed8" },
       { label: "現在手取り（概算）", val: res.currentTakeHome.takeHomeMan + "万円/年", color: "#334155" },
@@ -1639,7 +2086,6 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
       ctx.fillText(b.val, bx + 22, 352);
     });
 
-    // 5軸バー
     ctx.fillStyle = "#0f172a";
     ctx.font = 'bold 20px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText("5軸スキル・市場評価スコア", 76, 430);
@@ -1662,10 +2108,9 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
       ctx.fill();
     });
 
-    // 免責
     ctx.fillStyle = "#64748b";
     ctx.font = '15px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
-    ctx.fillText("※2026年一般公開基準に基づく概算試算であり、個別の年収保証・採用結果を示すものではありません。", 76, 564);
+    ctx.fillText("※一般的な公開統計・入力条件に基づく概算目安であり、特定の内定や提示年収を保証するものではありません。", 76, 564);
 
     var dataUrl = canvas.toDataURL("image/png");
     var preview = el("canvasPreviewWrap");
@@ -1689,8 +2134,11 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
   }
 
   function renderResult() {
-    var res = window.Tool1Calc.simulate(state.answers);
+    var cfg = state.config;
+    var res = window.Tool1Calc.simulate(state.answers, isDemoMode ? null : cfg.routes);
     state.lastResult = res;
+
+    trackEvent("resultViewed", { route_id: res.routeId, segment: res.segment, demo_mode: isDemoMode });
 
     el("wizardCard").classList.add("hidden");
     el("resultSection").classList.remove("hidden");
@@ -1722,7 +2170,6 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
       + '<tr><td>住民税（標準目安）</td><td class="num">-' + res.currentTakeHome.residentTaxMan + '万円</td><td class="num">-' + res.targetTakeHome.residentTaxMan + '万円</td></tr>'
       + '<tr class="total-row"><td>概算 手取り年収</td><td class="num">' + res.currentTakeHome.takeHomeMan + '万円</td><td class="num">' + res.targetTakeHome.takeHomeMan + '万円</td></tr>';
 
-    // Canvasプレビューを初期化して即生成
     generateSummaryPng(res);
 
     // 1ソース・2モード切り替え（DOMレベル完全分離）
@@ -1730,8 +2177,26 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
     modeSlot.innerHTML = "";
 
     if (isDemoMode) {
-      // クリーン技術デモモード：外部リンク・PR表記は一切DOM生成せず、config.json プレビューパネルを表示
-      var cleanJson = JSON.stringify(buildSanitizedDemoConfig(state.config), null, 2);
+      // クリーン技術デモモード：外部リンク・広告表記は一切DOM生成しない
+      var notice = (cfg.modeConfig && cfg.modeConfig.demoFallbackNotice) || {
+        badge: "デモモード表示中",
+        headline: "診断結果に応じた個別のご案内エリア（サンプル）",
+        body: "※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。",
+        ctaLabel: "貴社のお問い合わせ・予約ページへ（デモボタン）",
+        ctaDisabled: true
+      };
+
+      var demoBox = document.createElement("section");
+      demoBox.className = "demo-fallback-box";
+      demoBox.setAttribute("data-testid", "demo-fallback-notice");
+      demoBox.innerHTML = ''
+        + '<span class="demo-fallback-badge">' + escapeHtml(notice.badge) + '</span>'
+        + '<h3>' + escapeHtml(notice.headline) + '</h3>'
+        + '<p>' + escapeHtml(notice.body) + '</p>'
+        + '<button type="button" class="btn btn-demo-disabled" data-testid="demo-disabled-cta" disabled aria-disabled="true">' + escapeHtml(notice.ctaLabel) + '</button>';
+      modeSlot.appendChild(demoBox);
+
+      var cleanJson = JSON.stringify(buildSanitizedDemoConfig(cfg), null, 2);
       var panel = document.createElement("section");
       panel.className = "demo-panel";
       panel.setAttribute("data-testid", "demo-config-panel");
@@ -1740,7 +2205,7 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
         + '  <span class="demo-panel-title">技術デモ機能：config.json 設定分離プレビュー（外部誘導なし）</span>'
         + '  <button type="button" id="btnToggleConfig" class="btn btn-secondary" style="min-height:44px;padding:8px 14px;font-size:0.84rem;" aria-expanded="false">config.json を表示する</button>'
         + '</div>'
-        + '<p style="margin:8px 0 0;font-size:0.82rem;color:#3730a3;">プログラム本体を編集せず、設定JSONを書き換えるだけで設問・選択肢・分岐先・免責文言を差し替えられる設計です。</p>'
+        + '<p style="margin:8px 0 0;font-size:0.82rem;color:#3730a3;">プログラム本体を編集せず、設定JSONを書き換えるだけで設問・選択肢・分岐ルート・免責文言を差し替えられる設計です。</p>'
         + '<div id="demoJsonWrap" class="demo-json-wrap hidden">'
         + '  <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">'
         + '    <button type="button" id="btnCopyJson" class="btn btn-secondary" style="min-height:40px;padding:6px 12px;font-size:0.8rem;">JSONをコピー</button>'
@@ -1767,32 +2232,80 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
         }
       });
     } else {
-      // 通常集客モード：セグメント最適マッチの公開note記事カード（PR表記つき）をDOM生成
-      var recCfg = state.config.recommendations;
-      var matched = res.recommendationKeys
-        .map(function (k) { return recCfg.items[k]; })
-        .filter(Boolean);
+      // 通常集客モード：11ルート決定木に基づくMatched-Funnel送客ブロック
+      var route = res.resolvedRoute;
+      var ux = cfg.commonUxHints || {};
+      if (route && route.primary) {
+        var sec = document.createElement("section");
+        sec.className = "rec-section";
+        sec.setAttribute("data-testid", "live-recommendations");
+        sec.setAttribute("data-route-id", route.routeId);
 
-      var sec = document.createElement("section");
-      sec.className = "rec-section";
-      sec.setAttribute("data-testid", "live-recommendations");
-      sec.innerHTML = ''
-        + '<div class="rec-header">'
-        + '  <h3>あなたの診断結果に合う比較・解説記事</h3>'
-        + '  <span class="pr-tag">PR</span>'
-        + '</div>'
-        + '<p class="pr-note">' + escapeHtml(recCfg.prNotice) + '</p>'
-        + '<div class="rec-list">'
-        + matched.map(function (item) {
-            return '<article class="rec-card">'
-              + '<span class="rec-badge">' + escapeHtml(item.badge) + '</span>'
-              + '<h4>' + escapeHtml(item.title) + '</h4>'
-              + '<p>' + escapeHtml(item.description) + '</p>'
-              + '<a class="btn btn-primary" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.ctaText) + '</a>'
-              + '</article>';
-          }).join("")
-        + '</div>';
-      modeSlot.appendChild(sec);
+        var badgeHtml = ux.prBadge ? '<span class="pr-tag">' + escapeHtml(ux.prBadge) + '</span>' : '';
+        var prNoteHtml = ux.prDisclosure ? '<p class="pr-note" data-testid="pr-disclosure">' + escapeHtml(ux.prDisclosure) + '</p>' : '';
+
+        var taglineHtml = route.resultTagline
+          ? '<div class="route-tagline-box" data-testid="route-tagline">'
+            + '<span class="route-tagline-label">あなたの診断タイプ</span>'
+            + '<p class="route-tagline-text">' + escapeHtml(route.resultTagline) + '</p>'
+            + '</div>'
+          : '';
+
+        var preCheckHtml = Array.isArray(route.preCheckItems) && route.preCheckItems.length > 0
+          ? '<div class="precheck-box" data-testid="pre-check-items">'
+            + '<p class="precheck-title">申込み前に確認しておきたい3点</p>'
+            + '<ul class="precheck-list">'
+            + route.preCheckItems.map(function (item) {
+                return '<li>' + escapeHtml(item) + '</li>';
+              }).join("")
+            + '</ul>'
+            + '</div>'
+          : '';
+
+        var secondaryHtml = route.secondary
+          ? '<div class="rec-secondary-card" data-testid="secondary-cta">'
+            + '<span class="rec-secondary-label">あわせて確認したいサブガイド</span>'
+            + '<p class="rec-secondary-title">' + escapeHtml(route.secondary.title) + '</p>'
+            + '<a id="secondaryCtaLink" class="rec-secondary-link" href="' + escapeHtml(route.secondary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.secondary.ctaLabel) + '</a>'
+            + '</div>'
+          : '';
+
+        var browserTipHtml = ux.standardBrowserTip
+          ? '<p class="browser-tip" data-testid="standard-browser-tip">' + escapeHtml(ux.standardBrowserTip) + '</p>'
+          : '';
+
+        sec.innerHTML = ''
+          + '<div class="rec-header">'
+          + '  <h3>あなたの診断結果に合う次の一歩・解説ガイド</h3>'
+          + badgeHtml
+          + '</div>'
+          + prNoteHtml
+          + taglineHtml
+          + '<article class="rec-primary-card">'
+          + '  <span class="rec-badge">診断タイプ最適ガイド</span>'
+          + '  <h4>' + escapeHtml(route.primary.title) + '</h4>'
+          + '  <a id="primaryCtaLink" class="btn btn-primary" data-testid="primary-cta" href="' + escapeHtml(route.primary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.primary.ctaLabel) + '</a>'
+          + (route.primary.microCopy ? '  <p class="cta-microcopy">' + escapeHtml(route.primary.microCopy) + '</p>' : '')
+          + '</article>'
+          + preCheckHtml
+          + secondaryHtml
+          + browserTipHtml;
+
+        modeSlot.appendChild(sec);
+
+        var pLink = el("primaryCtaLink");
+        if (pLink) {
+          pLink.addEventListener("click", function () {
+            trackEvent("primaryCtaClick", { route_id: route.routeId });
+          });
+        }
+        var sLink = el("secondaryCtaLink");
+        if (sLink) {
+          sLink.addEventListener("click", function () {
+            trackEvent("secondaryCtaClick", { route_id: route.routeId });
+          });
+        }
+      }
     }
 
     el("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1800,6 +2313,7 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
 
   function initEvents() {
     el("heroStartBtn").addEventListener("click", function () {
+      trackEvent("simulatorStart", { demo_mode: isDemoMode });
       el("resultSection").classList.add("hidden");
       el("wizardCard").classList.remove("hidden");
       el("wizardCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1813,6 +2327,7 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
     });
 
     el("btnNext").addEventListener("click", function () {
+      trackEvent("stepComplete", { step: state.stepIndex + 1 });
       if (state.stepIndex < state.config.questions.length - 1) {
         state.stepIndex += 1;
         renderStep();
@@ -1831,6 +2346,10 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","version":"1.0.0","title":"IT�
 
     el("btnRegenPng").addEventListener("click", function () {
       if (state.lastResult) generateSummaryPng(state.lastResult);
+    });
+
+    el("btnDownloadPng").addEventListener("click", function () {
+      trackEvent("resultImageSaved", { route_id: state.lastResult ? state.lastResult.routeId : "" });
     });
   }
 

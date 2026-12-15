@@ -3,122 +3,206 @@
 
   var FALLBACK_CONFIG = {
     appId: "tool1-it-salary",
-    version: "1.0.0",
+    toolId: "career_salary_simulator",
+    version: "1.1.0",
+    updatedAt: "2026-12-15",
     title: "ITエンジニア・コンサル市場価値＆手取り年収シミュレーター",
     shortTitle: "IT市場価値＆手取り診断",
-    subtitle: "5問・30秒・登録不要。職種・経験・エリア・強みから想定年収レンジと手取り増減を即試算します。",
+    subtitle: "6問・30秒・登録不要。職種経験・年数・年齢帯・現在年収・希望エリア・志向から、市場価値レンジと手取り増減を即試算します。",
     primaryCtaText: "自分の市場価値を診断する →",
-    estimatedTime: "約30秒（全5問）",
+    estimatedTime: "約30秒（全6問）",
     privacyNote: "登録不要・個人情報入力なし（ブラウザ内完結計算）",
+    modeConfig: {
+      demoQueryParam: "mode",
+      demoQueryValue: "demo",
+      hideExternalCtaInDemoMode: true,
+      demoFallbackNotice: {
+        badge: "デモモード表示中",
+        headline: "診断結果に応じた個別のご案内エリア（サンプル）",
+        body: "※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。",
+        ctaLabel: "貴社のお問い合わせ・予約ページへ（デモボタン）",
+        ctaDisabled: true
+      }
+    },
+    commonUxHints: {
+      prBadge: "PR",
+      standardBrowserTip: "スマートフォンからご覧の方は、アプリ内画面ではなく Safari や Chrome などの標準ブラウザで開くとページの閲覧や申込フォームの入力がスムーズです。",
+      prDisclosure: "※リンク先の解説記事にはプロモーション（広告）が含まれる場合があります。各相談窓口の利用・相談自体は無料です。"
+    },
     disclaimer: {
-      short: "※2026年時点の一般公開されているIT求人相場統計および公的税率・社会保険料率モデルに基づく概算試算です。個別の採用結果や年収・手取り額を保証するものではありません。",
-      full: "本シミュレーターは、2026年時点の一般公開されている給与相場モデル・給与所得控除・所得税率・住民税率・協会けんぽ（東京標準）・厚生年金・雇用保険の標準料率に基づく一般的な概算試算ツールです。扶養控除・医療費控除・ふるさと納税・賞与比率・自治体差等により実際の手取り額は変動します。個別の採用可否・年収保証・税務判断を行うものではありません。"
+      short: "本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。",
+      full: "本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。"
     },
     questions: [
       {
-        id: "role", step: 1,
-        title: "現在の職種（または目指す職種）を選んでください",
-        help: "最も近い業務領域を1つ選択してください。",
+        id: "experience", step: 1,
+        title: "現在の職種・実務経験タイプを選んでください",
+        help: "もっとも近いご経歴の区分を1つ選択してください。",
         type: "cards",
         options: [
-          { value: "web_app", label: "Web・アプリエンジニア", desc: "フロントエンド / バックエンド / モバイル開発など" },
-          { value: "infra_sre", label: "インフラ・SRE・クラウド", desc: "AWS・GCP・Azure設計、Kubernetes、信頼性向上など" },
-          { value: "data_ai", label: "データ・AIエンジニア", desc: "データ基盤、機械学習、生成AIアプリ開発など" },
-          { value: "it_consult", label: "IT・業務コンサルタント", desc: "DX推進、要件定義、業務改革、ERP/SaaS導入など" },
-          { value: "pm_pdm", label: "PM・PdM（プロジェクト/プロダクト）", desc: "プロダクト戦略、プロジェクト統括、要件設計など" }
+          { value: "it_engineer", label: "IT・Webエンジニア実務経験あり", desc: "Web・アプリ開発、インフラ・SRE・クラウド、データ・AI開発など" },
+          { value: "maker_engineer", label: "製造業・メーカー系エンジニア（設計・生技・品管・保全・研開・メーカーIT）", desc: "機械・電気電子・制御・生産技術・品質管理・研究開発・メーカー社内ITなど" },
+          { value: "hybrid_it_sales", label: "ITエンジニアと営業・プリセールスの両方の経験あり", desc: "技術理解と顧客折衝の2軸を持つハイブリッド経歴" },
+          { value: "sales", label: "営業・法人営業・事業開発の経験あり", desc: "SaaS・IT営業、法人新規開拓、アカウント営業、事業開発など" },
+          { value: "consulting_biz", label: "コンサル・企画・会計・管理部門などの経験あり", desc: "DX推進、IT/業務コンサル、PM、経営企画、会計・管理部門など" },
+          { value: "inexperienced_young", label: "実務未経験・フリーター・既卒・第二新卒", desc: "これから正社員キャリアやIT・専門職への第一歩を目指す方" }
         ]
       },
       {
-        id: "experience", step: 2,
-        title: "IT・関連業務の実務経験年数はどのくらいですか？",
-        help: "開発・運用・コンサル・PMなど通算の経験年数でお選びください。",
+        id: "careerYears", step: 2,
+        title: "関連業務の通算実務経験年数はどのくらいですか？",
+        help: "市場価値レンジとスキル評価スコアの算出に使用します。",
         type: "cards",
         options: [
-          { value: "1_2", label: "1〜2年", desc: "基礎実装・定常業務を独力で進められる段階" },
-          { value: "3_5", label: "3〜5年", desc: "主要機能の設計〜実装、小規模リード経験あり" },
-          { value: "6_9", label: "6〜9年", desc: "アーキテクチャ設計、チームリード、上流推進" },
-          { value: "10_plus", label: "10年以上", desc: "大規模案件統括、技術戦略、組織マネジメント" }
+          { value: "0_2", label: "未経験〜2年", desc: "基礎習得・定常業務を独力で進め始めた段階" },
+          { value: "3_5", label: "3〜5年", desc: "主要業務の自走・設計〜推進・小規模リード経験あり" },
+          { value: "6_9", label: "6〜9年", desc: "上流設計・チームリード・事業課題の推進を担う段階" },
+          { value: "10_plus", label: "10年以上", desc: "大規模案件統括・専門領域の牽引・組織マネジメント" }
         ]
       },
       {
-        id: "currentSalary", step: 3,
+        id: "ageBand", step: 3,
+        title: "現在のご年齢帯を選んでください",
+        help: "年代別の市場相場と条件に合うガイドの出し分けに使用します。",
+        type: "cards",
+        options: [
+          { value: "under_29", label: "〜29歳", desc: "ポテンシャル・第二新卒・若手成長レンジ" },
+          { value: "30_39", label: "30〜39歳", desc: "即戦力・リード・ハイクラス拡張レンジ" },
+          { value: "40_44", label: "40〜44歳", desc: "専門特化・マネジメント・上流推進レンジ" },
+          { value: "45_49", label: "45〜49歳", desc: "事業推進・シニア専門職・統括レンジ" },
+          { value: "50_plus", label: "50歳〜", desc: "ベテラン専門職・現職比較・顧問/統括レンジ" }
+        ]
+      },
+      {
+        id: "currentSalary", step: 4,
         title: "現在の額面年収（賞与込み目安）を教えてください",
-        help: "スライダーまたはプリセットボタンで簡単に設定できます（350万〜1,500万円）。",
-        type: "slider", min: 350, max: 1500, stepValue: 10, defaultValue: 550, unit: "万円",
-        presets: [400, 550, 700, 900, 1200]
+        help: "スライダーまたはプリセットボタンで設定できます（250万〜1,500万円）。",
+        type: "slider", min: 250, max: 1500, stepValue: 10, defaultValue: 550, unit: "万円",
+        presets: [350, 550, 700, 900, 1200]
       },
       {
-        id: "area", step: 4,
-        title: "ご希望の勤務エリア・働き方はどちらですか？",
-        help: "エリアごとの求人相場係数の算出に使用します。",
+        id: "targetArea", step: 5,
+        title: "ご希望の勤務エリアを選んでください",
+        help: "エリアごとの求人相場係数と対応エリアの照合に使用します。",
         type: "cards",
         options: [
-          { value: "tokyo", label: "東京・首都圏", desc: "東京・神奈川・埼玉・千葉の求人中心" },
-          { value: "kansai", label: "大阪・関西", desc: "大阪・京都・兵庫エリアの求人中心" },
-          { value: "major_local", label: "名古屋・福岡・札幌", desc: "主要地方都市の拠点・ハイクラス求人" },
-          { value: "remote_other", label: "フルリモート・その他", desc: "全国フルリモート前提、またはその他地域" }
+          { value: "tokyo_osaka", label: "東京・大阪エリア", desc: "東京・首都圏または大阪中心部の求人を幅広く検討" },
+          { value: "kansai", label: "関西圏（大阪・京都・兵庫）", desc: "関西エリアを拠点としたキャリア展開を重視" },
+          { value: "major_metro", label: "首都圏・東海・福岡・札幌など主要都市", desc: "名古屋・福岡・札幌を含む主要都市圏の拠点求人" },
+          { value: "regional_remote", label: "地方エリア・フルリモート中心", desc: "全国フルリモート前提、または地方エリアでの勤務" }
         ]
       },
       {
-        id: "strength", step: 5,
-        title: "今後のキャリアで最も重視したい強み・志向は？",
-        help: "ここまでの入力とあわせて、市場価値レンジと5軸レーダーを算出します。",
+        id: "workStyleGoal", step: 6,
+        title: "今後のキャリアで最も重視したい方向性は？",
+        help: "ここまでの入力とあわせて、市場価値レンジ・5軸レーダー・次の一歩を算出します。",
         type: "cards",
         options: [
-          { value: "modern_dev", label: "モダン技術・開発力", desc: "技術選定・アーキテクチャ・自社プロダクト開発で伸ばす" },
-          { value: "upstream_mgmt", label: "上流設計・マネジメント", desc: "要件定義・PM・テックリード・組織牽引で年収を伸ばす" },
-          { value: "biz_consult", label: "事業課題解決・コンサル", desc: "経営・事業課題の整理やDXコンサル領域で単価を上げる" },
-          { value: "wlb_inhouse", label: "ワークライフバランス・自社開発", desc: "無理のない働き方や社内SE・自社サービス環境を重視する" }
+          { value: "income_up", label: "年収アップ・好条件転職", desc: "現在のスキル評価を高め、額面・手取りの引き上げを狙う" },
+          { value: "inhouse_se", label: "社内SE・情シス・ワークライフバランス重視", desc: "客先常駐を卒業し、事業会社の社内SEや安定した働き方を重視" },
+          { value: "consulting_dx", label: "コンサル・DX企画・ハイクラス転身", desc: "上流工程・経営課題解決・DX領域でキャリアレンジを引き上げる" },
+          { value: "sales_upgrade", label: "営業ハイクラス・伸びる業界への転向", desc: "SaaS・IT・大手法人営業など伸びる領域で報酬レンジを伸ばす" },
+          { value: "freelance", label: "フリーランス独立・案件ベース稼働", desc: "案件ベースの手取り・柔軟性と正社員維持を比較検証したい" }
         ]
       }
     ],
-    recommendations: {
-      prNotice: "PR：以下の解説記事リンク先にはプロモーションが含まれる場合があります。",
-      items: {
-        meiko: {
-          id: "meiko", badge: "IT経験者・東京/大阪エリア向け",
-          title: "ITエンジニア経験者が東京・大阪で転職相談する前に確認したいポイント",
-          description: "経験者向けの非公開求人・年収査定の進め方と、面談前に準備しておきたい職務経歴の整理法を解説しています。",
-          ctaText: "比較・解説記事を読む（note） →",
-          url: "https://note.com/eng_tenshoku/n/n5ab28159215c"
-        },
-        sxars: {
-          id: "sxars", badge: "コンサル・上流志向 / 主要都市向け",
-          title: "コンサル・上流領域への転職で市場価値を上げる進め方（sXars解説）",
-          description: "大阪・東京・名古屋・福岡・札幌など主要都市でのIT/業務コンサル転職の特徴と、年収レンジを伸ばす面談準備をまとめています。",
-          ctaText: "コンサル転職の解説を読む（note） →",
-          url: "https://note.com/eng_tenshoku/n/n1d182713c96d"
-        },
-        techclips: {
-          id: "techclips", badge: "開発経験者・自社開発/高年収志向向け",
-          title: "現役エンジニアが面談するエージェントの活用法（TechClips解説）",
-          description: "技術スタックや開発環境を正確に評価してもらい、自社開発・高年収ポジションを狙うときのチェックポイントを整理しています。",
-          ctaText: "自社開発・高年収記事を読む（note） →",
-          url: "https://note.com/eng_tenshoku/n/n96fe2c598074"
-        },
-        makersjob: {
-          id: "makersjob", badge: "インフラ・製造/IT横断エンジニア向け",
-          title: "製造業・メーカー系IT／ものづくり領域へのキャリア展開ガイド",
-          description: "インフラ・組み込み・業務基盤など、事業会社・メーカー環境で腰を据えてキャリアを築きたい方向けの整理記事です。",
-          ctaText: "メーカー・事業会社記事を読む（note） →",
-          url: "https://note.com/eng_tenshoku/n/n38ee17896f4f"
-        },
-        inhouse_se: {
-          id: "inhouse_se", badge: "WLB・社内SE志向向け",
-          title: "社内SEへの転職、無料面談で確認すべき3つの視点",
-          description: "残業や開発体制のギャップを防ぎつつ、ワークライフバランスと年収水準を両立するための確認リストです。",
-          ctaText: "社内SE転職の解説を読む（note） →",
-          url: "https://note.com/eng_tenshoku/n/nb8870d09185b"
-        },
-        hub_compare: {
-          id: "hub_compare", badge: "年収査定・総合比較ガイド",
-          title: "エンジニア年収の現在地を知る｜無料面談で聞くべき比較チェックリスト",
-          description: "自分のスキル帯に合う相談先を複数比較しながら、現職維持と転職の両面で後悔なく判断する手順をまとめています。",
-          ctaText: "総合比較ガイドを読む（note） →",
-          url: "https://note.com/eng_tenshoku/n/n5fc53f52c4de"
-        }
+    routes: [
+      {
+        routeId: "R1_IT_TOKYO_OSAKA_INCOME", priority: 10, status: "live",
+        match: { experience: ["it_engineer"], ageBand: ["under_29", "30_39", "40_44", "45_49", "50_plus"], targetArea: ["tokyo_osaka"], workStyleGoal: ["income_up"] },
+        resultTagline: "エンジニア実務経験×東京・大阪圏で年収と働き方の両立を狙えるタイプ",
+        primary: { title: "ITエンジニア経験者が転職相談する前に確認すべき3つのこと｜明光キャリアパートナーズ", noteUrl: "https://note.com/eng_tenshoku/n/n5ab28159215c", ctaLabel: "自分のエンジニア経験で狙える年収と求人を無料確認する →", microCopy: "登録・初回面談とも無料／面談後に動くかどうかは自分で決められます" },
+        secondary: { title: "現役エンジニアが面談する転職エージェントは何が違う？TechClipsエージェントの強み・注意点", noteUrl: "https://note.com/eng_tenshoku/n/n96fe2c598074", ctaLabel: "現役エンジニア目線で事業会社求人の評価も比べてみる →" },
+        preCheckItems: ["ITエンジニアとしての実務経験（開発・インフラ・運用等）があること", "希望エリアの求人対応状況を申込み前に公式サイトで確認すること", "Web申込後の日程調整連絡（メール・電話）に対応できること"]
       },
-      fallbackTopUrl: "https://note.com/eng_tenshoku"
+      {
+        routeId: "R2_HYBRID_IT_SALES", priority: 20, status: "live",
+        match: { experience: ["hybrid_it_sales"], ageBand: ["under_29", "30_39", "40_44", "45_49"], targetArea: ["tokyo_osaka", "kansai", "major_metro"], workStyleGoal: ["income_up", "sales_upgrade", "consulting_dx"] },
+        resultTagline: "技術理解と顧客折衝の2軸を武器にできる希少ハイブリッドタイプ",
+        primary: { title: "エンジニア経験と営業経験の両方がある人は、転職の無料面談をどう使い分ける？", noteUrl: "https://note.com/eng_tenshoku/n/nf388b9aa5979", ctaLabel: "開発軸と営業軸、自分が伸びる相談先の選び方を見る →", microCopy: "2軸の強みを言語化してから1社ずつ無料相談へ進めます" },
+        secondary: { title: "営業職への転職は、なぜ“営業特化”のエージェントが近道なのか", noteUrl: "https://note.com/eng_tenshoku/n/n120da669259f", ctaLabel: "SaaS・IT営業やプリセールス特化の相談方法も確認する →" },
+        preCheckItems: ["次の仕事で「技術」と「顧客折衝」どちらを主軸にしたいか仮決めしておくこと", "同じ経歴を何度も説明しないよう、まずは軸に近い1社から面談すること", "対象エリアなどの最新条件を公式サイトで確認すること"]
+      },
+      {
+        routeId: "R3_MAKER_ENGINEER", priority: 25, status: "live",
+        match: { experience: ["maker_engineer"], ageBand: ["under_29", "30_39", "40_44", "45_49"], targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"], workStyleGoal: ["income_up", "inhouse_se", "consulting_dx"] },
+        resultTagline: "製造業・メーカーの現場経験が専門評価で大きく伸びやすいタイプ",
+        primary: { title: "製造業・メーカー転職、現場経験はどこで評価される？無料面談で確認すべき3つのこと", noteUrl: "https://note.com/eng_tenshoku/n/n38ee17896f4f", ctaLabel: "自分の現場経験が評価されるメーカー求人と年収相場を見る →", microCopy: "設計・生技・品管・保全・研開・メーカーIT特化／面談無料" },
+        secondary: { title: "求人票の上限年収では分からない、エンジニア年収の現在地｜無料面談で聞くべき3つの質問", noteUrl: "https://note.com/eng_tenshoku/n/n5fc53f52c4de", ctaLabel: "IT・事業会社を含めた年収査定の聞き方も確認する →" },
+        preCheckItems: ["製造業・メーカーでの実務経験（担当工程・製品領域）を2行でメモしておくこと", "希望エリアの取り扱い状況を申込み前に公式サイトで確認すること", "在職中のまま平日夜やオンラインで面談できる時間帯を決めておくこと"]
+      },
+      {
+        routeId: "R4_KANSAI_CONSULTING", priority: 30, status: "live",
+        match: { experience: ["it_engineer", "maker_engineer", "hybrid_it_sales", "sales", "consulting_biz"], ageBand: ["under_29", "30_39", "40_44"], targetArea: ["kansai"], workStyleGoal: ["consulting_dx", "income_up"] },
+        resultTagline: "関西圏を拠点にコンサル・DX領域へキャリアを広げやすいタイプ",
+        primary: { title: "関西でコンサル転職を目指すなら何から確認すべき？特化型エージェントの選び方と面談準備", noteUrl: "https://note.com/eng_tenshoku/n/n1d182713c96d", ctaLabel: "自分の経歴で狙える関西コンサル求人と相談手順を見る →", microCopy: "関西特化の無料キャリア相談／選考で伝わる強みの整理から" },
+        secondary: { title: "ハイクラス転職で「今の業界の次」を探すなら｜6領域を横断比較できる無料面談ガイド", noteUrl: "https://note.com/eng_tenshoku/n/n9bc095917aa6", ctaLabel: "他業界も含めて複数領域の年収上限を並べて比較する →", visibleAgeBands: ["under_29", "30_39"] },
+        preCheckItems: ["大阪など関西圏での勤務形態（現地常駐・ハイブリッド等）の希望を整理すること", "ビジネス実務での課題解決実績を「課題・行動・結果」で書き出しておくこと", "年齢・経歴などの最新利用条件を申込み前に公式サイトで確認すること"]
+      },
+      {
+        routeId: "R5_SALES_CAREER_UPGRADE", priority: 35, status: "live",
+        match: { experience: ["sales"], ageBand: ["under_29", "30_39", "40_44"], targetArea: ["tokyo_osaka", "kansai", "major_metro"], workStyleGoal: ["sales_upgrade", "income_up", "consulting_dx"] },
+        resultTagline: "営業実績を伸びる業界へ翻訳して年収レンジを一段上げられるタイプ",
+        primary: { title: "営業職への転職は、なぜ“営業特化”のエージェントが近道なのか｜無料相談で聞くべき3つの質問", noteUrl: "https://note.com/eng_tenshoku/n/n120da669259f", ctaLabel: "自分の営業実績が伸びる業界でいくらになるか無料相談ガイドを見る →", microCopy: "SaaS・IT・大手営業の相場確認と企業別対策まで無料" },
+        secondary: { title: "ハイクラス転職で「今の業界の次」を探すなら｜6領域を横断比較できる無料面談ガイド", noteUrl: "https://note.com/eng_tenshoku/n/n9bc095917aa6", ctaLabel: "コンサルや企画など隣接領域も横断比較してみる →", visibleAgeBands: ["under_29", "30_39"] },
+        preCheckItems: ["直近の営業実績（商材・新規/既存・達成率など）を簡潔に整理しておくこと", "希望勤務地の対応エリアを申込み前に公式サイトで確認すること", "今すぐ転職しない選択肢も含めて現在地を確認するつもりで臨むこと"]
+      },
+      {
+        routeId: "R6_IT_INHOUSE_SE", priority: 40, status: "live",
+        match: { experience: ["it_engineer", "hybrid_it_sales"], ageBand: ["under_29", "30_39", "40_44", "45_49", "50_plus"], targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"], workStyleGoal: ["inhouse_se"] },
+        resultTagline: "客先常駐を卒業し、事業会社の社内SE・情シスで働き方を整えるタイプ",
+        primary: { title: "社内SEへの転職、求人を探す前に無料面談で確認すべき3つのこと", noteUrl: "https://note.com/eng_tenshoku/n/nb8870d09185b", ctaLabel: "一人情シスを避けて社内SE求人の実態を確認する方法を見る →", microCopy: "情シス部門の体制と開発/運用比率を面談前に整理できます" },
+        secondary: { title: "社内SEかフリーランスか迷うエンジニア経験者へ｜申込み前に決める5つの判断軸", noteUrl: "https://note.com/eng_tenshoku/n/n64ed4ac73575", ctaLabel: "フリーランス独立とどちらが自分に合うか5軸で比べる →" },
+        preCheckItems: ["開発寄り・運用寄り・ベンダー管理のどれを中心に担いたいか考えておくこと", "一人情シスかチーム制かなど譲れない体制条件を書き出しておくこと", "利用条件・対応エリアを申込み前に公式サイトで確認すること"]
+      },
+      {
+        routeId: "R7_IT_FREELANCE", priority: 45, status: "live",
+        match: { experience: ["it_engineer", "maker_engineer", "hybrid_it_sales"], ageBand: ["under_29", "30_39", "40_44", "45_49", "50_plus"], targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"], workStyleGoal: ["freelance"] },
+        resultTagline: "エンジニア経験を活かして案件ベースの手取り・柔軟性を検証するタイプ",
+        primary: { title: "社内SEかフリーランスか迷うエンジニア経験者へ｜申込み前に決める5つの判断軸", noteUrl: "https://note.com/eng_tenshoku/n/n64ed4ac73575", ctaLabel: "自分のスキルで狙えるフリーランス案件と正社員比較を見る →", microCopy: "案件月額の目安と正社員維持との違いを5つの判断軸で比較" },
+        secondary: { title: "フリーランスエンジニアになる前に確認することは？案件紹介サービスの選び方", noteUrl: "https://note.com/eng_tenshoku/n/n2b5478fdbe81", ctaLabel: "主要エリアの案件紹介サービス詳細と登録手順を確認する →" },
+        preCheckItems: ["毎月固定の給与と案件ごとの月額変動のどちらを優先するか確認すること", "希望エリア・リモート比率と稼働可能時期を整理しておくこと", "登録前に各公式サイトで対象エリア・利用条件を確認すること"]
+      },
+      {
+        routeId: "R8_HIGHCLASS_6DOMAINS_24_39", priority: 50, status: "live",
+        match: { experience: ["consulting_biz", "sales", "it_engineer", "maker_engineer"], ageBand: ["under_29", "30_39"], targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"], workStyleGoal: ["consulting_dx", "income_up", "sales_upgrade"] },
+        resultTagline: "今の業界の延長と隣接ハイクラス領域を同じ物差しで比べられるタイプ",
+        primary: { title: "ハイクラス転職で「今の業界の次」を探すなら｜6領域を横断比較できる無料面談ガイド", noteUrl: "https://note.com/eng_tenshoku/n/n9bc095917aa6", ctaLabel: "自分の経歴が通用する隣接業界と年収レンジを無料確認する →", microCopy: "コンサル・IT・会計・製造・営業・建設の6領域を1窓口で横断比較" },
+        secondary: { title: "求人票の上限年収では分からない、エンジニア年収の現在地｜無料面談で聞くべき3つの質問", noteUrl: "https://note.com/eng_tenshoku/n/n5fc53f52c4de", ctaLabel: "初回面談で自分の現在地を引き出す3つの質問を見る →" },
+        preCheckItems: ["今の業界に残る案と隣接業界へ移る案の両方を比べる準備をすること", "同系列の他窓口ですでに面談済みでないか確認すること", "年齢・居住エリア等の最新利用条件を申込み前に公式サイトで確認すること"]
+      },
+      {
+        routeId: "R9_IT_REGIONAL_REMOTE_OR_40PLUS", priority: 60, status: "live",
+        match: { experience: ["it_engineer"], ageBand: ["under_29", "30_39", "40_44", "45_49", "50_plus"], targetArea: ["kansai", "major_metro", "regional_remote"], workStyleGoal: ["income_up", "consulting_dx"] },
+        resultTagline: "現役エンジニア目線で技術スタックとリモート対応の事業会社を絞るタイプ",
+        primary: { title: "現役エンジニアが面談する転職エージェントは何が違う？TechClipsエージェントの強み・注意点", noteUrl: "https://note.com/eng_tenshoku/n/n96fe2c598074", ctaLabel: "現役エンジニアに自分の技術評価と事業会社求人を相談する方法を見る →", microCopy: "技術が通じる担当者と「事業会社×高年収」を厳選比較" },
+        secondary: { title: "現職に残るか出るか。数字で比べるための棚卸しシートの作り方", noteUrl: "https://note.com/eng_tenshoku/n/n5ebf0daf971c", ctaLabel: "40代・50代も含めて現職と転職先を数字で棚卸しする →", noteStatus: "ready_after_patch" },
+        preCheckItems: ["自分の技術スタック・担当工程・開発改善の実績を箇条書きにしておくこと", "リモート勤務や希望エリアの対応範囲を申込み前に公式サイトで確認すること", "面談で聞く3つの質問を用意してから予約すること"]
+      },
+      {
+        routeId: "R10_YOUNG_INEXPERIENCED", priority: 70, status: "live",
+        match: { experience: ["inexperienced_young"], ageBand: ["under_29", "30_39"], targetArea: ["tokyo_osaka", "kansai", "major_metro", "regional_remote"], workStyleGoal: ["income_up", "inhouse_se", "sales_upgrade", "consulting_dx", "freelance"] },
+        resultTagline: "正社員未経験・若手から無料研修と1対1相談で着実に正社員を目指すタイプ",
+        primary: { title: "フリーター・既卒から正社員になるには？就職支援サービスで確認すべき5つのポイント", noteUrl: "https://note.com/eng_tenshoku/n/n4fec41ba4437", ctaLabel: "未経験から正社員を目指す無料就職支援の選び方を見る →", microCopy: "書類選考なしルート・手厚い1対1面談ルートの2つを比較できます" },
+        secondary: { title: "はじめに｜「残るか、出るか」で止まっている人へ。このnoteの読み方", noteUrl: "https://note.com/eng_tenshoku/n/n1a9cecc331da", ctaLabel: "全体の準備手順と職種別ガイド一覧を見る →" },
+        preCheckItems: ["希望する就職エリアが各サービスの対応地域に含まれているか確認すること", "年齢条件や無料研修のスケジュールを公式サイトで確認すること", "申込み後に届く面談日程調整の連絡を見落とさないようにすること"]
+      },
+      {
+        routeId: "R11_FALLBACK_40PLUS_OR_OTHER", priority: 999, status: "live",
+        match: { fallback: true },
+        resultTagline: "まずは現職と外の評価を数字で並べて、自分に合う専門窓口を絞り込むタイプ",
+        primary: { title: "現職に残るか出るか。数字で比べるための棚卸しシートの作り方", noteUrl: "https://note.com/eng_tenshoku/n/n5ebf0daf971c", ctaLabel: "お金・時間・経験の4項目で自分の現在地を棚卸しする →", microCopy: "年齢・地域を問わず使える30分の比較シート手順を解説" },
+        secondary: { title: "はじめに｜「残るか、出るか」で止まっているエンジニアへ。このnoteの読み方", noteUrl: "https://note.com/eng_tenshoku/n/n1a9cecc331da", ctaLabel: "目的別の無料相談チェックガイド一覧を見る →" },
+        preCheckItems: ["現職の年収内訳と残業・通勤時間を含めた実質条件を1枚のメモに書くこと", "対象年齢・希望エリアに合う相談窓口を公式サイトで確認して選ぶこと", "焦って決めず「今は動かない」選択肢も含めて比較すること"]
+      }
+    ],
+    analyticsEvents: {
+      simulatorStart: "sim_start",
+      stepComplete: "sim_step_complete",
+      resultViewed: "sim_result_view",
+      primaryCtaClick: "sim_cta_primary_click",
+      secondaryCtaClick: "sim_cta_secondary_click",
+      resultImageSaved: "sim_result_image_save"
     },
     faqs: [
       {
@@ -143,11 +227,12 @@
     config: null,
     stepIndex: 0,
     answers: {
-      role: "web_app",
-      experience: "3_5",
+      experience: "it_engineer",
+      careerYears: "3_5",
+      ageBand: "30_39",
       currentSalary: 550,
-      area: "tokyo",
-      strength: "modern_dev"
+      targetArea: "tokyo_osaka",
+      workStyleGoal: "income_up"
     },
     lastResult: null
   };
@@ -162,6 +247,19 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function trackEvent(eventKey, payload) {
+    if (!state.config || !state.config.analyticsEvents) return;
+    var eventName = state.config.analyticsEvents[eventKey];
+    if (!eventName) return;
+    var data = Object.assign({ event: eventName, tool_id: state.config.toolId || state.config.appId }, payload || {});
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push(data);
+    }
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload || {});
+    }
   }
 
   function loadConfig() {
@@ -182,13 +280,14 @@
   }
 
   /**
-   * デモモード用：外部送客URLやPR表記を含まないクリーン設定JSONを生成
+   * デモモード用：外部URLや広告表記を一切含まないクリーン設定JSONを生成
    */
   function buildSanitizedDemoConfig(cfg) {
     return {
       appId: cfg.appId,
+      toolId: cfg.toolId,
       version: cfg.version,
-      mode: "demo (external links & PR cards removed at DOM level)",
+      mode: "demo (external links & disclosure cards removed at DOM level)",
       title: cfg.title,
       estimatedTime: cfg.estimatedTime,
       questions: cfg.questions.map(function (q) {
@@ -202,9 +301,11 @@
         };
       }),
       ctaMappingSlot: {
-        description: "導入先サイトのお問い合わせ・予約フォーム・公式LINE等をセグメント別に設定可能",
+        description: "導入先サイトのお問い合わせ・予約フォーム・公式LINE等を診断ルート別に自動出し分け可能",
+        routeCount: 11,
         segments: ["high_upside", "moderate_upside", "fair_market", "above_market"]
       },
+      analyticsEvents: cfg.analyticsEvents,
       disclaimer: cfg.disclaimer
     };
   }
@@ -213,7 +314,10 @@
     var slot = el("headerModeSlot");
     if (!slot) return;
     if (isDemoMode) {
-      slot.innerHTML = '<span class="badge-demo" data-testid="demo-badge">デモモード表示中（外部誘導なし）</span>';
+      var badgeText = (state.config && state.config.modeConfig && state.config.modeConfig.demoFallbackNotice && state.config.modeConfig.demoFallbackNotice.badge)
+        ? state.config.modeConfig.demoFallbackNotice.badge + "（外部誘導なし）"
+        : "デモモード表示中（外部誘導なし）";
+      slot.innerHTML = '<span class="badge-demo" data-testid="demo-badge">' + escapeHtml(badgeText) + '</span>';
     } else {
       slot.innerHTML = '<span class="badge-free">無料・30秒完結</span>';
     }
@@ -389,37 +493,31 @@
     canvas.height = 630;
     var ctx = canvas.getContext("2d");
 
-    // 背景グラデーション
     var grad = ctx.createLinearGradient(0, 0, 1200, 630);
     grad.addColorStop(0, "#0f172a");
     grad.addColorStop(1, "#1e3a8a");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 1200, 630);
 
-    // 内側カード
     ctx.fillStyle = "#ffffff";
     roundRect(ctx, 44, 44, 1112, 542, 24);
     ctx.fill();
 
-    // ヘッダ帯
     ctx.fillStyle = "#eff6ff";
-    roundRect(ctx, 76, 74, 340, 38, 19);
+    roundRect(ctx, 76, 74, 380, 38, 19);
     ctx.fill();
     ctx.fillStyle = "#1d4ed8";
     ctx.font = 'bold 18px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText(isDemoMode ? "IT市場価値シミュレーション（デモ）" : "IT市場価値＆手取り年収シミュレーション", 94, 100);
 
-    // 職種・エリア
     ctx.fillStyle = "#475569";
-    ctx.font = 'bold 22px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
-    ctx.fillText(res.roleLabel + " ／ " + res.areaLabel, 76, 152);
+    ctx.font = 'bold 21px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+    ctx.fillText(res.roleLabel + " ／ " + res.ageBandLabel + " ／ " + res.areaLabel, 76, 152);
 
-    // 想定レンジ
     ctx.fillStyle = "#0f172a";
     ctx.font = '900 54px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText("市場価値目安：" + res.marketMinMan + "万〜" + res.marketMaxMan + "万円", 76, 224);
 
-    // 中央値・手取り差額ボックス
     var boxes = [
       { label: "市場価値 中央値", val: res.marketMedianMan + "万円", color: "#1d4ed8" },
       { label: "現在手取り（概算）", val: res.currentTakeHome.takeHomeMan + "万円/年", color: "#334155" },
@@ -443,7 +541,6 @@
       ctx.fillText(b.val, bx + 22, 352);
     });
 
-    // 5軸バー
     ctx.fillStyle = "#0f172a";
     ctx.font = 'bold 20px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText("5軸スキル・市場評価スコア", 76, 430);
@@ -466,10 +563,9 @@
       ctx.fill();
     });
 
-    // 免責
     ctx.fillStyle = "#64748b";
     ctx.font = '15px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
-    ctx.fillText("※2026年一般公開基準に基づく概算試算であり、個別の年収保証・採用結果を示すものではありません。", 76, 564);
+    ctx.fillText("※一般的な公開統計・入力条件に基づく概算目安であり、特定の内定や提示年収を保証するものではありません。", 76, 564);
 
     var dataUrl = canvas.toDataURL("image/png");
     var preview = el("canvasPreviewWrap");
@@ -493,8 +589,11 @@
   }
 
   function renderResult() {
-    var res = window.Tool1Calc.simulate(state.answers);
+    var cfg = state.config;
+    var res = window.Tool1Calc.simulate(state.answers, isDemoMode ? null : cfg.routes);
     state.lastResult = res;
+
+    trackEvent("resultViewed", { route_id: res.routeId, segment: res.segment, demo_mode: isDemoMode });
 
     el("wizardCard").classList.add("hidden");
     el("resultSection").classList.remove("hidden");
@@ -526,7 +625,6 @@
       + '<tr><td>住民税（標準目安）</td><td class="num">-' + res.currentTakeHome.residentTaxMan + '万円</td><td class="num">-' + res.targetTakeHome.residentTaxMan + '万円</td></tr>'
       + '<tr class="total-row"><td>概算 手取り年収</td><td class="num">' + res.currentTakeHome.takeHomeMan + '万円</td><td class="num">' + res.targetTakeHome.takeHomeMan + '万円</td></tr>';
 
-    // Canvasプレビューを初期化して即生成
     generateSummaryPng(res);
 
     // 1ソース・2モード切り替え（DOMレベル完全分離）
@@ -534,8 +632,26 @@
     modeSlot.innerHTML = "";
 
     if (isDemoMode) {
-      // クリーン技術デモモード：外部リンク・PR表記は一切DOM生成せず、config.json プレビューパネルを表示
-      var cleanJson = JSON.stringify(buildSanitizedDemoConfig(state.config), null, 2);
+      // クリーン技術デモモード：外部リンク・広告表記は一切DOM生成しない
+      var notice = (cfg.modeConfig && cfg.modeConfig.demoFallbackNotice) || {
+        badge: "デモモード表示中",
+        headline: "診断結果に応じた個別のご案内エリア（サンプル）",
+        body: "※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。",
+        ctaLabel: "貴社のお問い合わせ・予約ページへ（デモボタン）",
+        ctaDisabled: true
+      };
+
+      var demoBox = document.createElement("section");
+      demoBox.className = "demo-fallback-box";
+      demoBox.setAttribute("data-testid", "demo-fallback-notice");
+      demoBox.innerHTML = ''
+        + '<span class="demo-fallback-badge">' + escapeHtml(notice.badge) + '</span>'
+        + '<h3>' + escapeHtml(notice.headline) + '</h3>'
+        + '<p>' + escapeHtml(notice.body) + '</p>'
+        + '<button type="button" class="btn btn-demo-disabled" data-testid="demo-disabled-cta" disabled aria-disabled="true">' + escapeHtml(notice.ctaLabel) + '</button>';
+      modeSlot.appendChild(demoBox);
+
+      var cleanJson = JSON.stringify(buildSanitizedDemoConfig(cfg), null, 2);
       var panel = document.createElement("section");
       panel.className = "demo-panel";
       panel.setAttribute("data-testid", "demo-config-panel");
@@ -544,7 +660,7 @@
         + '  <span class="demo-panel-title">技術デモ機能：config.json 設定分離プレビュー（外部誘導なし）</span>'
         + '  <button type="button" id="btnToggleConfig" class="btn btn-secondary" style="min-height:44px;padding:8px 14px;font-size:0.84rem;" aria-expanded="false">config.json を表示する</button>'
         + '</div>'
-        + '<p style="margin:8px 0 0;font-size:0.82rem;color:#3730a3;">プログラム本体を編集せず、設定JSONを書き換えるだけで設問・選択肢・分岐先・免責文言を差し替えられる設計です。</p>'
+        + '<p style="margin:8px 0 0;font-size:0.82rem;color:#3730a3;">プログラム本体を編集せず、設定JSONを書き換えるだけで設問・選択肢・分岐ルート・免責文言を差し替えられる設計です。</p>'
         + '<div id="demoJsonWrap" class="demo-json-wrap hidden">'
         + '  <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">'
         + '    <button type="button" id="btnCopyJson" class="btn btn-secondary" style="min-height:40px;padding:6px 12px;font-size:0.8rem;">JSONをコピー</button>'
@@ -571,32 +687,80 @@
         }
       });
     } else {
-      // 通常集客モード：セグメント最適マッチの公開note記事カード（PR表記つき）をDOM生成
-      var recCfg = state.config.recommendations;
-      var matched = res.recommendationKeys
-        .map(function (k) { return recCfg.items[k]; })
-        .filter(Boolean);
+      // 通常集客モード：11ルート決定木に基づくMatched-Funnel送客ブロック
+      var route = res.resolvedRoute;
+      var ux = cfg.commonUxHints || {};
+      if (route && route.primary) {
+        var sec = document.createElement("section");
+        sec.className = "rec-section";
+        sec.setAttribute("data-testid", "live-recommendations");
+        sec.setAttribute("data-route-id", route.routeId);
 
-      var sec = document.createElement("section");
-      sec.className = "rec-section";
-      sec.setAttribute("data-testid", "live-recommendations");
-      sec.innerHTML = ''
-        + '<div class="rec-header">'
-        + '  <h3>あなたの診断結果に合う比較・解説記事</h3>'
-        + '  <span class="pr-tag">PR</span>'
-        + '</div>'
-        + '<p class="pr-note">' + escapeHtml(recCfg.prNotice) + '</p>'
-        + '<div class="rec-list">'
-        + matched.map(function (item) {
-            return '<article class="rec-card">'
-              + '<span class="rec-badge">' + escapeHtml(item.badge) + '</span>'
-              + '<h4>' + escapeHtml(item.title) + '</h4>'
-              + '<p>' + escapeHtml(item.description) + '</p>'
-              + '<a class="btn btn-primary" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.ctaText) + '</a>'
-              + '</article>';
-          }).join("")
-        + '</div>';
-      modeSlot.appendChild(sec);
+        var badgeHtml = ux.prBadge ? '<span class="pr-tag">' + escapeHtml(ux.prBadge) + '</span>' : '';
+        var prNoteHtml = ux.prDisclosure ? '<p class="pr-note" data-testid="pr-disclosure">' + escapeHtml(ux.prDisclosure) + '</p>' : '';
+
+        var taglineHtml = route.resultTagline
+          ? '<div class="route-tagline-box" data-testid="route-tagline">'
+            + '<span class="route-tagline-label">あなたの診断タイプ</span>'
+            + '<p class="route-tagline-text">' + escapeHtml(route.resultTagline) + '</p>'
+            + '</div>'
+          : '';
+
+        var preCheckHtml = Array.isArray(route.preCheckItems) && route.preCheckItems.length > 0
+          ? '<div class="precheck-box" data-testid="pre-check-items">'
+            + '<p class="precheck-title">申込み前に確認しておきたい3点</p>'
+            + '<ul class="precheck-list">'
+            + route.preCheckItems.map(function (item) {
+                return '<li>' + escapeHtml(item) + '</li>';
+              }).join("")
+            + '</ul>'
+            + '</div>'
+          : '';
+
+        var secondaryHtml = route.secondary
+          ? '<div class="rec-secondary-card" data-testid="secondary-cta">'
+            + '<span class="rec-secondary-label">あわせて確認したいサブガイド</span>'
+            + '<p class="rec-secondary-title">' + escapeHtml(route.secondary.title) + '</p>'
+            + '<a id="secondaryCtaLink" class="rec-secondary-link" href="' + escapeHtml(route.secondary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.secondary.ctaLabel) + '</a>'
+            + '</div>'
+          : '';
+
+        var browserTipHtml = ux.standardBrowserTip
+          ? '<p class="browser-tip" data-testid="standard-browser-tip">' + escapeHtml(ux.standardBrowserTip) + '</p>'
+          : '';
+
+        sec.innerHTML = ''
+          + '<div class="rec-header">'
+          + '  <h3>あなたの診断結果に合う次の一歩・解説ガイド</h3>'
+          + badgeHtml
+          + '</div>'
+          + prNoteHtml
+          + taglineHtml
+          + '<article class="rec-primary-card">'
+          + '  <span class="rec-badge">診断タイプ最適ガイド</span>'
+          + '  <h4>' + escapeHtml(route.primary.title) + '</h4>'
+          + '  <a id="primaryCtaLink" class="btn btn-primary" data-testid="primary-cta" href="' + escapeHtml(route.primary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.primary.ctaLabel) + '</a>'
+          + (route.primary.microCopy ? '  <p class="cta-microcopy">' + escapeHtml(route.primary.microCopy) + '</p>' : '')
+          + '</article>'
+          + preCheckHtml
+          + secondaryHtml
+          + browserTipHtml;
+
+        modeSlot.appendChild(sec);
+
+        var pLink = el("primaryCtaLink");
+        if (pLink) {
+          pLink.addEventListener("click", function () {
+            trackEvent("primaryCtaClick", { route_id: route.routeId });
+          });
+        }
+        var sLink = el("secondaryCtaLink");
+        if (sLink) {
+          sLink.addEventListener("click", function () {
+            trackEvent("secondaryCtaClick", { route_id: route.routeId });
+          });
+        }
+      }
     }
 
     el("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -604,6 +768,7 @@
 
   function initEvents() {
     el("heroStartBtn").addEventListener("click", function () {
+      trackEvent("simulatorStart", { demo_mode: isDemoMode });
       el("resultSection").classList.add("hidden");
       el("wizardCard").classList.remove("hidden");
       el("wizardCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -617,6 +782,7 @@
     });
 
     el("btnNext").addEventListener("click", function () {
+      trackEvent("stepComplete", { step: state.stepIndex + 1 });
       if (state.stepIndex < state.config.questions.length - 1) {
         state.stepIndex += 1;
         renderStep();
@@ -635,6 +801,10 @@
 
     el("btnRegenPng").addEventListener("click", function () {
       if (state.lastResult) generateSummaryPng(state.lastResult);
+    });
+
+    el("btnDownloadPng").addEventListener("click", function () {
+      trackEvent("resultImageSaved", { route_id: state.lastResult ? state.lastResult.routeId : "" });
     });
   }
 

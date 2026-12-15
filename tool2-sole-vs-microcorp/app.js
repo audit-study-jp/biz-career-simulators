@@ -3,15 +3,34 @@
 
   var FALLBACK_CONFIG = {
     appId: "tool2-sole-vs-microcorp",
-    version: "1.0.0",
+    toolId: "sole_vs_microcorp_simulator",
+    version: "1.1.0",
+    updatedAt: "2026-12-15",
     title: "個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター",
     shortTitle: "個人事業主 vs マイクロ法人比較",
     subtitle: "5問・30秒・登録不要。事業所得と役員報酬の条件から、税金・社会保険料・法人維持費を含めた損益分岐を誠実に概算比較します。",
     primaryCtaText: "自分の手取り差額を試算する →",
     estimatedTime: "約30秒（全5問）",
     privacyNote: "登録不要・個人情報入力なし（ブラウザ内完結計算）",
+    modeConfig: {
+      demoQueryParam: "mode",
+      demoQueryValue: "demo",
+      hideExternalCtaInDemoMode: true,
+      demoFallbackNotice: {
+        badge: "デモモード表示中",
+        headline: "診断結果に応じた個別のご案内エリア（サンプル）",
+        body: "※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。",
+        ctaLabel: "貴社のお問い合わせ・予約ページへ（デモボタン）",
+        ctaDisabled: true
+      }
+    },
+    commonUxHints: {
+      prBadge: "PR",
+      standardBrowserTip: "スマートフォンからご覧の方は、アプリ内画面ではなく Safari や Chrome などの標準ブラウザで開くとページの閲覧や申込フォームの入力がスムーズです。",
+      prDisclosure: "※リンク先の解説記事にはプロモーション（広告）が含まれる場合があります。各相談窓口の利用・相談自体は無料です。"
+    },
     disclaimer: {
-      mandatory: "本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。",
+      mandatory: "本シミュレーターの試算結果は、一般公開されている税率・社会保険料率にもとづく概算比較の目安であり、税理士法第2条に定める個別の税務相談・税務代理・税務書類作成、社会保険労務士業務、または金融商品取引法上の投資助言を行うものではありません。実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・年金事務所・税務署等の専門家・公的機関へご確認ください。",
       supplement: "国民健康保険料は自治体ごとに料率・均等割が異なり、個人事業税は業種により税率（0%〜5%）が異なります。またマイクロ法人併用には事業の明確な区分・実態や決算事務コストが必要です。"
     },
     questions: [
@@ -30,7 +49,7 @@
         options: [
           { value: "65", label: "青色申告 65万円（電子申告・複式簿記）", desc: "e-Tax等で65万円特別控除を適用する標準パターン" },
           { value: "10", label: "青色申告 10万円（簡易簿記等）", desc: "簡易簿記または電子申告未対応の場合" },
-          { value: "0", label: "白色申告・控除なし", desc: "青色申告特別控除を適用しない場合" }
+          { value: "0", label: "白色申告・控除なし（開業準備中含む）", desc: "青色申告特別控除を適用していない・これから開業準備をする場合" }
         ]
       },
       {
@@ -62,32 +81,55 @@
         presets: [4.5, 6, 7, 10, 15]
       }
     ],
-    recommendations: {
-      prNotice: "PR：以下の解説記事リンク先にはプロモーションが含まれる場合があります。",
-      items: {
-        zeirishi: {
-          id: "zeirishi", badge: "法人化・税理士比較を検討する方向け",
-          title: "法人化や確定申告の相談前に知っておきたい税理士の選び方（税理士ドットコム解説）",
-          description: "マイクロ法人設立の可否や顧問料・スポット決算費用の相場を、事前に比較検討する際の確認ポイントを整理しています。",
-          ctaText: "税理士比較の解説記事を読む（note） →",
-          url: "https://note.com/kakei_tenken_lab/n/n7d675521bc8b"
-        },
-        mf_cloud: {
-          id: "mf_cloud", badge: "個人事業主・青色申告65万円の強化向け",
-          title: "確定申告・会計・開業届を迷わず整えるクラウド会計比較ガイド",
-          description: "個人事業主のまま青色申告65万円控除や日々の経理・帳簿整理を効率化するための比較ポイントをまとめています。",
-          ctaText: "クラウド会計の比較記事を読む（note） →",
-          url: "https://note.com/kakei_tenken_lab/n/nf25c5c07fa90"
-        },
-        fp_money: {
-          id: "fp_money", badge: "世帯あり・家計と将来設計の整理向け",
-          title: "社会保険・老後資金・家計バランスを俯瞰するFP相談の活用メモ",
-          description: "手取りだけでなく将来の年金額・教育費・固定費を含めて世帯全体のキャッシュフローを整理する視点を解説しています。",
-          ctaText: "家計・ライフプラン記事を読む（note） →",
-          url: "https://note.com/kakei_tenken_lab/n/nba964610fe97"
-        }
+    routes: [
+      {
+        routeId: "T1_MICROCORP_ADVANTAGE", priority: 10, status: "live",
+        match: { resultPattern: ["microcorp_advantage"] },
+        resultTagline: "マイクロ法人化の検討余地あり｜法人会計の仕組みと税理士への事前相談が近道",
+        primary: { title: "マネーフォワード クラウド確定申告とクラウド会計の違い｜個人事業主・副業とマイクロ法人の選び方", noteUrl: "https://note.com/kakei_tenken_lab/n/nf25c5c07fa90", ctaLabel: "マイクロ法人の会計準備と税理士への無料相談手順を見る →", microCopy: "個人と法人の帳簿の違い・税理士探しの確認ポイントを整理" },
+        secondary: { title: "確定申告は自分でやる？税理士に任せる？判断の3基準と相談前に確認すること", noteUrl: "https://note.com/kakei_tenken_lab/n/n7d675521bc8b", ctaLabel: "税理士に任せるべきかの3基準と顧問見直しの手順も見る →" },
+        preCheckItems: ["法人と個人事業は別会計になるため、決算や顧問を税理士へ相談するか方針を決めること", "税理士紹介窓口を使う際は、送信後の確認連絡（電話・メール）に出られる連絡先を入れること", "個別の税務判断・設立可否は必ず税理士等の専門家へ確認すること"]
       },
-      fallbackTopUrl: "https://note.com/kakei_tenken_lab"
+      {
+        routeId: "T2_SOLE_PROPRIETOR_OPTIMIZE", priority: 20, status: "live",
+        match: { resultPattern: ["sole_proprietor_optimize"] },
+        resultTagline: "個人事業主のまま最適化が有力｜青色申告の自動化か税理士委託かを3基準で判断",
+        primary: { title: "確定申告は自分でやる？税理士に任せる？判断の3基準と相談前に確認すること", noteUrl: "https://note.com/kakei_tenken_lab/n/n7d675521bc8b", ctaLabel: "自分で申告するか税理士に任せるか、3つの基準で確かめる →", microCopy: "時間・記録の整い具合・判断の不安から最適な進め方が分かります" },
+        secondary: { title: "個人事業主・副業の年末「領収書PDF×クレカ明細」突合チェックリスト", noteUrl: "https://note.com/kakei_tenken_lab/n/n31a0af1f4e47", ctaLabel: "二重計上・領収書漏れを防ぐ実務チェックリストを見る →" },
+        preCheckItems: ["1年分の領収書とクレジットカード明細がそろっているか確認すること", "個人事業主は「法人向け会計」ではなく「個人向け確定申告」を選ぶこと", "迷う経費や按分が多い場合は早めに税理士へ相談する選択肢も比べること"]
+      },
+      {
+        routeId: "T3_PRE_LAUNCH_OPENING", priority: 30, status: "live",
+        match: { resultPattern: ["pre_launch_opening"] },
+        resultTagline: "開業準備・副業拡大フェーズ｜開業届と青色申告の準備順番からスタート",
+        primary: { title: "マネーフォワード クラウド確定申告とクラウド会計の違い｜開業届から始める順番", noteUrl: "https://note.com/kakei_tenken_lab/n/nf25c5c07fa90", ctaLabel: "開業届・青色申告承認申請書から始める正しい順番を見る →", microCopy: "個人開業・確定申告・法人化の分かれ道を1記事で整理" },
+        secondary: { title: "確定申告の前にそろえる記録は5つ｜明細と領収書を1枚の表に並べる手順", noteUrl: "https://note.com/kakei_tenken_lab/n/n0ce5744aef70", ctaLabel: "開業初年度にそろえる5つの記録と表の作り方を確認する →" },
+        preCheckItems: ["開業日から2か月以内など青色申告承認申請書の提出期限を国税庁案内で確認すること", "事業用の口座とクレジットカードを私用と分けておくと記帳が楽になること", "法人設立手続きと個人の開業届は別手続きであることを押さえること"]
+      },
+      {
+        routeId: "T4_HOUSEHOLD_CASHFLOW_FP_FIRST", priority: 40, status: "live",
+        match: { resultPattern: ["household_cashflow_fp_first"] },
+        resultTagline: "まずは家計全体のキャッシュフロー点検｜教育費・老後資金・新NISA/iDeCoをFPと整理",
+        primary: { title: "年末の家計見直しと新NISA・iDeCo、FP無料相談で何を聞けばいい？準備リスト", noteUrl: "https://note.com/kakei_tenken_lab/n/nba964610fe97", ctaLabel: "自分の家計と資産形成プランをFPに無料オンライン相談する手順を見る →", microCopy: "自宅からオンラインで無料相談／聞くべき5つの質問メモ付き" },
+        secondary: { title: "教育費と老後資金、どちらを先に準備する？時期を3枚の表に書き出す家計シート", noteUrl: "https://note.com/kakei_tenken_lab/n/n5a7f15ba9e2b", ctaLabel: "3枚の家計シートで教育費と老後資金の優先順位を整理する →" },
+        preCheckItems: ["毎月の固定費・ライフイベントの時期・現在の預貯金をざっくりメモしておくこと", "FP相談は情報提供・家計整理の場であり、納得しない商品を契約する必要はないこと", "対象条件・相談形式の詳細は申込み前に公式サイトで確認すること"]
+      },
+      {
+        routeId: "T5_FIXED_COST_INSURANCE_REVIEW", priority: 50, status: "live",
+        match: { resultPattern: ["fixed_cost_insurance_review"] },
+        resultTagline: "固定費・生命保険の点検から手取り余力を増やすタイプ",
+        primary: { title: "教育費と老後資金、どちらを先に準備する？時期を3枚の表に書き出す家計シート", noteUrl: "https://note.com/kakei_tenken_lab/n/n5a7f15ba9e2b", ctaLabel: "固定費と将来の支出を3枚の表に並べて無料相談の準備をする →", microCopy: "固定費・保険・積立の優先順位をオンラインFP相談で整理" },
+        secondary: { title: "固定費の棚卸しチェックリスト｜何から確認する？まず4つを並べる「棚卸し」から", noteUrl: "https://note.com/kakei_tenken_lab/n/nf3a7e4e4bb4a", ctaLabel: "保険・通信・光熱費・サブスクの4項目棚卸しチェックリストを見る →", noteStatus: "ready_after_patch" },
+        preCheckItems: ["現在加入中の保険証券や毎月の固定費引き落とし明細を手元に並べておくこと", "提案を受けた場合はその場で即決せず持ち帰って検討する方針を決めておくこと", "利用条件の詳細は申込み前に公式サイトで確認すること"]
+      }
+    ],
+    analyticsEvents: {
+      simulatorStart: "sim_start",
+      stepComplete: "sim_step_complete",
+      resultViewed: "sim_result_view",
+      primaryCtaClick: "sim_cta_primary_click",
+      secondaryCtaClick: "sim_cta_secondary_click",
+      resultImageSaved: "sim_result_image_save"
     },
     faqs: [
       {
@@ -133,6 +175,19 @@
       .replace(/"/g, "&quot;");
   }
 
+  function trackEvent(eventKey, payload) {
+    if (!state.config || !state.config.analyticsEvents) return;
+    var eventName = state.config.analyticsEvents[eventKey];
+    if (!eventName) return;
+    var data = Object.assign({ event: eventName, tool_id: state.config.toolId || state.config.appId }, payload || {});
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push(data);
+    }
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload || {});
+    }
+  }
+
   function loadConfig() {
     if (window.INLINE_CONFIG) {
       return Promise.resolve(window.INLINE_CONFIG);
@@ -153,8 +208,9 @@
   function buildSanitizedDemoConfig(cfg) {
     return {
       appId: cfg.appId,
+      toolId: cfg.toolId,
       version: cfg.version,
-      mode: "demo (external links & PR cards removed at DOM level)",
+      mode: "demo (external links & disclosure cards removed at DOM level)",
       title: cfg.title,
       estimatedTime: cfg.estimatedTime,
       questions: cfg.questions.map(function (q) {
@@ -168,9 +224,17 @@
         };
       }),
       ctaMappingSlot: {
-        description: "導入先サイトの問い合わせ・個別相談予約・公式LINE導線を判定ゾーン別に設定可能",
-        zones: ["microcorp_consider", "breakeven", "sole_recommended"]
+        description: "導入先サイトの問い合わせ・個別相談予約・公式LINE導線を診断パターン別に自動出し分け可能",
+        routeCount: 5,
+        patterns: [
+          "microcorp_advantage",
+          "sole_proprietor_optimize",
+          "pre_launch_opening",
+          "household_cashflow_fp_first",
+          "fixed_cost_insurance_review"
+        ]
       },
+      analyticsEvents: cfg.analyticsEvents,
       disclaimer: cfg.disclaimer
     };
   }
@@ -179,7 +243,10 @@
     var slot = el("headerModeSlot");
     if (!slot) return;
     if (isDemoMode) {
-      slot.innerHTML = '<span class="badge-demo" data-testid="demo-badge">デモモード表示中（外部誘導なし）</span>';
+      var badgeText = (state.config && state.config.modeConfig && state.config.modeConfig.demoFallbackNotice && state.config.modeConfig.demoFallbackNotice.badge)
+        ? state.config.modeConfig.demoFallbackNotice.badge + "（外部誘導なし）"
+        : "デモモード表示中（外部誘導なし）";
+      slot.innerHTML = '<span class="badge-demo" data-testid="demo-badge">' + escapeHtml(badgeText) + '</span>';
     } else {
       slot.innerHTML = '<span class="badge-free">無料・30秒概算</span>';
     }
@@ -262,20 +329,15 @@
     el("btnNext").textContent = state.stepIndex === total - 1 ? "比較結果を見る →" : "次へ進む →";
   }
 
-  /**
-   * SVG積み上げ比較バーグラフ（税金・社会保険料・法人維持目安・最終手取り）
-   */
   function renderStackedBarSvg(res) {
     var totalIncome = Math.max(res.input.businessIncome, 100);
     var barMaxW = 520;
     var toW = function (val) { return Math.max(0, Math.round((val / totalIncome) * barMaxW)); };
 
-    // パターンA内訳
     var aTake = toW(res.patternA.takeHomeMan);
     var aSocial = toW(res.patternA.totalSocialMan);
     var aTax = Math.max(4, barMaxW - aTake - aSocial);
 
-    // パターンB内訳（維持費25万込み）
     var bTake = toW(res.patternB.takeHomeAfterAdvisorMan);
     var bSocial = toW(res.patternB.totalSocialMan);
     var bTax = toW(res.patternB.totalTaxMan);
@@ -340,7 +402,6 @@
     roundRect(ctx, 44, 44, 1112, 542, 24);
     ctx.fill();
 
-    // ヘッダタグ
     ctx.fillStyle = "#f0fdfa";
     roundRect(ctx, 76, 72, 420, 38, 19);
     ctx.fill();
@@ -348,7 +409,6 @@
     ctx.font = 'bold 18px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText(isDemoMode ? "個人事業主 vs マイクロ法人 概算比較（デモ）" : "個人事業主 vs マイクロ法人 概算比較結果", 94, 98);
 
-    // 条件サマリー
     ctx.fillStyle = "#475569";
     ctx.font = 'bold 20px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText(
@@ -356,12 +416,10 @@
       76, 146
     );
 
-    // 判定タイトル
     ctx.fillStyle = res.verdict.zone === "microcorp_consider" ? "#0f766e" : "#b45309";
     ctx.font = '900 34px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText("判定：" + res.verdict.badge, 76, 202);
 
-    // 3KPIカード
     var netSign = res.diff.netDiffMidMan >= 0 ? "+" : "";
     var boxes = [
       { label: "A：個人事業主のみ 手取り", val: res.patternA.takeHomeMan + "万円", sub: "社保 " + res.patternA.totalSocialMan + "万 / 税 " + res.patternA.totalTaxMan + "万", color: "#334155" },
@@ -390,7 +448,6 @@
       ctx.fillText(b.sub, bx + 20, 362);
     });
 
-    // 補足レンジ
     ctx.fillStyle = "#0f172a";
     ctx.font = 'bold 19px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
     ctx.fillText(
@@ -400,7 +457,6 @@
       76, 440
     );
 
-    // 必須免責
     ctx.fillStyle = "#fffbeb";
     ctx.strokeStyle = "#fde68a";
     roundRect(ctx, 76, 470, 1048, 86, 12);
@@ -408,8 +464,8 @@
     ctx.stroke();
     ctx.fillStyle = "#78350f";
     ctx.font = 'bold 15px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
-    ctx.fillText("※2026年一般公開基準に基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・", 94, 504);
-    ctx.fillText("  確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。", 94, 532);
+    ctx.fillText("※一般公開税率・社会保険料率による概算比較の目安であり、税理士法・社労士法・金商法上の業務・助言ではありません。", 94, 504);
+    ctx.fillText("  実際の設立・申告・加入手続きや個別判断は、必ず税理士・社会保険労務士・公的機関へご確認ください。", 94, 532);
 
     var dataUrl = canvas.toDataURL("image/png");
     var preview = el("canvasPreviewWrap");
@@ -423,8 +479,11 @@
   }
 
   function renderResult() {
-    var res = window.Tool2Calc.simulate(state.answers);
+    var cfg = state.config;
+    var res = window.Tool2Calc.simulate(state.answers, isDemoMode ? null : cfg.routes);
     state.lastResult = res;
+
+    trackEvent("resultViewed", { route_id: res.routeId, result_pattern: res.resultPattern, demo_mode: isDemoMode });
 
     el("wizardCard").classList.add("hidden");
     el("resultSection").classList.remove("hidden");
@@ -450,7 +509,6 @@
       + (res.diff.netDiffConservativeMan >= 0 ? "+" : "") + res.diff.netDiffConservativeMan
       + "〜" + (res.diff.netDiffOptimisticMan >= 0 ? "+" : "") + res.diff.netDiffOptimisticMan + "万円";
 
-    var sSign = res.diff.socialSavingMan >= 0 ? "-" : "+";
     el("kpiSocialSaving").textContent = (res.diff.socialSavingMan >= 0 ? "約" + res.diff.socialSavingMan + "万円 軽減" : "約" + Math.abs(res.diff.socialSavingMan) + "万円 増");
     el("kpiSocialSaving").className = "kpi-val num " + (res.diff.socialSavingMan >= 0 ? "positive" : "negative");
     el("kpiSocialSavingSub").textContent = "健保下限 " + res.patternB.healthBaseMonthlyMan + "万 / 厚年下限 " + res.patternB.pensionBaseMonthlyMan + "万 反映";
@@ -475,7 +533,25 @@
     modeSlot.innerHTML = "";
 
     if (isDemoMode) {
-      var cleanJson = JSON.stringify(buildSanitizedDemoConfig(state.config), null, 2);
+      var notice = (cfg.modeConfig && cfg.modeConfig.demoFallbackNotice) || {
+        badge: "デモモード表示中",
+        headline: "診断結果に応じた個別のご案内エリア（サンプル）",
+        body: "※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。",
+        ctaLabel: "貴社のお問い合わせ・予約ページへ（デモボタン）",
+        ctaDisabled: true
+      };
+
+      var demoBox = document.createElement("section");
+      demoBox.className = "demo-fallback-box";
+      demoBox.setAttribute("data-testid", "demo-fallback-notice");
+      demoBox.innerHTML = ''
+        + '<span class="demo-fallback-badge">' + escapeHtml(notice.badge) + '</span>'
+        + '<h3>' + escapeHtml(notice.headline) + '</h3>'
+        + '<p>' + escapeHtml(notice.body) + '</p>'
+        + '<button type="button" class="btn btn-demo-disabled" data-testid="demo-disabled-cta" disabled aria-disabled="true">' + escapeHtml(notice.ctaLabel) + '</button>';
+      modeSlot.appendChild(demoBox);
+
+      var cleanJson = JSON.stringify(buildSanitizedDemoConfig(cfg), null, 2);
       var panel = document.createElement("section");
       panel.className = "demo-panel";
       panel.setAttribute("data-testid", "demo-config-panel");
@@ -511,31 +587,79 @@
         }
       });
     } else {
-      var recCfg = state.config.recommendations;
-      var matched = res.recommendationKeys
-        .map(function (k) { return recCfg.items[k]; })
-        .filter(Boolean);
+      var route = res.resolvedRoute;
+      var ux = cfg.commonUxHints || {};
+      if (route && route.primary) {
+        var sec = document.createElement("section");
+        sec.className = "rec-section";
+        sec.setAttribute("data-testid", "live-recommendations");
+        sec.setAttribute("data-route-id", route.routeId);
 
-      var sec = document.createElement("section");
-      sec.className = "rec-section";
-      sec.setAttribute("data-testid", "live-recommendations");
-      sec.innerHTML = ''
-        + '<div class="rec-header">'
-        + '  <h3>試算結果に応じた次の確認・比較記事</h3>'
-        + '  <span class="pr-tag">PR</span>'
-        + '</div>'
-        + '<p class="pr-note">' + escapeHtml(recCfg.prNotice) + '</p>'
-        + '<div class="rec-list">'
-        + matched.map(function (item) {
-            return '<article class="rec-card">'
-              + '<span class="rec-badge">' + escapeHtml(item.badge) + '</span>'
-              + '<h4>' + escapeHtml(item.title) + '</h4>'
-              + '<p>' + escapeHtml(item.description) + '</p>'
-              + '<a class="btn btn-next" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.ctaText) + '</a>'
-              + '</article>';
-          }).join("")
-        + '</div>';
-      modeSlot.appendChild(sec);
+        var badgeHtml = ux.prBadge ? '<span class="pr-tag">' + escapeHtml(ux.prBadge) + '</span>' : '';
+        var prNoteHtml = ux.prDisclosure ? '<p class="pr-note" data-testid="pr-disclosure">' + escapeHtml(ux.prDisclosure) + '</p>' : '';
+
+        var taglineHtml = route.resultTagline
+          ? '<div class="route-tagline-box" data-testid="route-tagline">'
+            + '<span class="route-tagline-label">試算結果に応じたおすすめステップ</span>'
+            + '<p class="route-tagline-text">' + escapeHtml(route.resultTagline) + '</p>'
+            + '</div>'
+          : '';
+
+        var preCheckHtml = Array.isArray(route.preCheckItems) && route.preCheckItems.length > 0
+          ? '<div class="precheck-box" data-testid="pre-check-items">'
+            + '<p class="precheck-title">相談・手続き前に確認しておきたい3点</p>'
+            + '<ul class="precheck-list">'
+            + route.preCheckItems.map(function (item) {
+                return '<li>' + escapeHtml(item) + '</li>';
+              }).join("")
+            + '</ul>'
+            + '</div>'
+          : '';
+
+        var secondaryHtml = route.secondary
+          ? '<div class="rec-secondary-card" data-testid="secondary-cta">'
+            + '<span class="rec-secondary-label">あわせて確認したいサブガイド</span>'
+            + '<p class="rec-secondary-title">' + escapeHtml(route.secondary.title) + '</p>'
+            + '<a id="secondaryCtaLink" class="rec-secondary-link" href="' + escapeHtml(route.secondary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.secondary.ctaLabel) + '</a>'
+            + '</div>'
+          : '';
+
+        var browserTipHtml = ux.standardBrowserTip
+          ? '<p class="browser-tip" data-testid="standard-browser-tip">' + escapeHtml(ux.standardBrowserTip) + '</p>'
+          : '';
+
+        sec.innerHTML = ''
+          + '<div class="rec-header">'
+          + '  <h3>試算結果に応じた次の確認・解説ガイド</h3>'
+          + badgeHtml
+          + '</div>'
+          + prNoteHtml
+          + taglineHtml
+          + '<article class="rec-primary-card">'
+          + '  <span class="rec-badge">試算結果マッチガイド</span>'
+          + '  <h4>' + escapeHtml(route.primary.title) + '</h4>'
+          + '  <a id="primaryCtaLink" class="btn btn-next" data-testid="primary-cta" href="' + escapeHtml(route.primary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.primary.ctaLabel) + '</a>'
+          + (route.primary.microCopy ? '  <p class="cta-microcopy">' + escapeHtml(route.primary.microCopy) + '</p>' : '')
+          + '</article>'
+          + preCheckHtml
+          + secondaryHtml
+          + browserTipHtml;
+
+        modeSlot.appendChild(sec);
+
+        var pLink = el("primaryCtaLink");
+        if (pLink) {
+          pLink.addEventListener("click", function () {
+            trackEvent("primaryCtaClick", { route_id: route.routeId });
+          });
+        }
+        var sLink = el("secondaryCtaLink");
+        if (sLink) {
+          sLink.addEventListener("click", function () {
+            trackEvent("secondaryCtaClick", { route_id: route.routeId });
+          });
+        }
+      }
     }
 
     el("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -543,6 +667,7 @@
 
   function initEvents() {
     el("heroStartBtn").addEventListener("click", function () {
+      trackEvent("simulatorStart", { demo_mode: isDemoMode });
       el("resultSection").classList.add("hidden");
       el("wizardCard").classList.remove("hidden");
       el("wizardCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -556,6 +681,7 @@
     });
 
     el("btnNext").addEventListener("click", function () {
+      trackEvent("stepComplete", { step: state.stepIndex + 1 });
       if (state.stepIndex < state.config.questions.length - 1) {
         state.stepIndex += 1;
         renderStep();
@@ -574,6 +700,10 @@
 
     el("btnRegenPng").addEventListener("click", function () {
       if (state.lastResult) generateSummaryPng(state.lastResult);
+    });
+
+    el("btnDownloadPng").addEventListener("click", function () {
+      trackEvent("resultImageSaved", { route_id: state.lastResult ? state.lastResult.routeId : "" });
     });
   }
 

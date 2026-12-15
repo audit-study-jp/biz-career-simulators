@@ -23,6 +23,15 @@
     age40_64: "40〜64歳（介護保険あり）"
   };
 
+  // URLを持たない純粋ルート構造ルール（単体デモ版クリーン保証用）
+  var DEFAULT_TAX_ROUTE_RULES = [
+    { routeId: "T1_MICROCORP_ADVANTAGE", priority: 10, match: { resultPattern: ["microcorp_advantage"] } },
+    { routeId: "T2_SOLE_PROPRIETOR_OPTIMIZE", priority: 20, match: { resultPattern: ["sole_proprietor_optimize"] } },
+    { routeId: "T3_PRE_LAUNCH_OPENING", priority: 30, match: { resultPattern: ["pre_launch_opening"] } },
+    { routeId: "T4_HOUSEHOLD_CASHFLOW_FP_FIRST", priority: 40, match: { resultPattern: ["household_cashflow_fp_first"] } },
+    { routeId: "T5_FIXED_COST_INSURANCE_REVIEW", priority: 50, match: { resultPattern: ["fixed_cost_insurance_review"] } }
+  ];
+
   function clamp(num, min, max) {
     return Math.min(Math.max(num, min), max);
   }
@@ -80,9 +89,6 @@
 
   /**
    * 国民健康保険（標準自治体モデル・2026年賦課限度額キャップ適用）
-   * 基礎(医療) 7.7% + 均等割4.7万 (上限65万)
-   * 支援金 2.5% + 均等割1.7万 (上限24万)
-   * 介護(40-64歳) 2.2% + 均等割1.6万 (上限17万)
    */
   function calcNationalHealthInsuranceYen(netIncomeYen, household, ageGroup) {
     var members = household === "single" ? 1 : household === "spouse_1" ? 2 : 3;
@@ -100,7 +106,6 @@
 
   /**
    * 国民年金（2026年標準目安 月額16,980円×12ヶ月）
-   * 配偶者あり世帯は第1号被保険者2名分で計算
    */
   function calcNationalPensionYen(household) {
     var payers = household === "single" ? 1 : 2;
@@ -119,7 +124,7 @@
   }
 
   function getStandardPensionBaseMonthly(monthlyYen) {
-    if (monthlyYen < 93000) return 88000; // 厚生年金 最低等級 8.8万円
+    if (monthlyYen < 93000) return 88000;
     var grades = [98000, 104000, 110000, 118000, 126000, 134000, 142000, 150000, 160000];
     for (var i = 0; i < grades.length; i++) {
       if (monthlyYen <= grades[i] + 3000) return grades[i];
@@ -134,9 +139,9 @@
     var healthBase = getStandardHealthBaseMonthly(officerMonthlyYen);
     var pensionBase = getStandardPensionBaseMonthly(officerMonthlyYen);
 
-    var healthRateTotal = ageGroup === "age40_64" ? 0.1158 : 0.0998; // 労使合計（介護込11.58% / 介護無9.98%目安）
-    var pensionRateTotal = 0.183; // 労使合計 18.3%
-    var childRateEmployer = 0.0036; // 法人全額負担 0.36%
+    var healthRateTotal = ageGroup === "age40_64" ? 0.1158 : 0.0998;
+    var pensionRateTotal = 0.183;
+    var childRateEmployer = 0.0036;
 
     var healthEmployee = Math.round(healthBase * 12 * (healthRateTotal / 2));
     var healthEmployer = Math.round(healthBase * 12 * (healthRateTotal / 2));
@@ -164,24 +169,65 @@
   }
 
   /**
+   * 試算結果と入力条件から 5つの結果パターン（T1〜T5）を決定
+   */
+  function determineResultPattern(verdictZone, businessIncomeMan, blueKey, household, ageGroup, netDiffMidYen) {
+    var safeNetDiffYen = Number(netDiffMidYen) || 0;
+    // 白色申告・開業準備中で所得500万円以下、または法人化メリット非該当かつ青色65万円未適用 → 開業・青色準備フェーズ
+    if ((blueKey === "0" && businessIncomeMan <= 500) || (verdictZone !== "microcorp_consider" && blueKey !== "65")) {
+      return "pre_launch_opening";
+    }
+    // 維持費込みで明確なメリット（年+20万円以上、または事業所得600万円以上で法人化検討ゾーン） → マイクロ法人化検討
+    if (verdictZone === "microcorp_consider" && (safeNetDiffYen >= 200000 || businessIncomeMan >= 600)) {
+      return "microcorp_advantage";
+    }
+    // 法人化メリットが限定的・見送りゾーンで扶養2人以上、または40歳未満配偶者あり → 家計全体キャッシュフロー点検優先
+    if (household === "dependents_2plus" || (household === "spouse_1" && ageGroup === "under40")) {
+      return "household_cashflow_fp_first";
+    }
+    // 法人化メリットが限定的・見送りゾーンで40〜64歳（介護保険加算帯） → 固定費・生命保険点検
+    if (ageGroup === "age40_64") {
+      return "fixed_cost_insurance_review";
+    }
+    // その他（単身・青色申告実施中など） → 個人事業主のまま青色申告・経理最適化
+    return "sole_proprietor_optimize";
+  }
+
+  /**
+   * 5ルート決定木（T1〜T5）を priority 昇順で解決
+   */
+  function resolveTaxRoute(resultPattern, routes) {
+    var list = (Array.isArray(routes) && routes.length > 0 ? routes : DEFAULT_TAX_ROUTE_RULES)
+      .slice()
+      .sort(function (a, b) { return a.priority - b.priority; });
+
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (r.match && Array.isArray(r.match.resultPattern) && r.match.resultPattern.indexOf(resultPattern) !== -1) {
+        return r;
+      }
+    }
+    return list[0];
+  }
+
+  /**
    * メイン比較シミュレーション
    */
-  function simulate(rawInput) {
-    var businessIncomeMan = clamp(Number(rawInput.businessIncome) || 700, 300, 2000);
-    var blueKey = String(rawInput.blueDeduction !== undefined ? rawInput.blueDeduction : "65");
+  function simulate(rawInput, routes) {
+    var src = rawInput || {};
+    var businessIncomeMan = clamp(Number(src.businessIncome) || 700, 300, 2000);
+    var blueKey = String(src.blueDeduction !== undefined ? src.blueDeduction : "65");
     var blueDeductionMan = blueKey === "65" ? 65 : blueKey === "10" ? 10 : 0;
-    var household = HOUSEHOLD_LABELS[rawInput.household] ? rawInput.household : "single";
-    var ageGroup = AGE_LABELS[rawInput.ageGroup] ? rawInput.ageGroup : "under40";
-    var officerMonthlyMan = clamp(Number(rawInput.officerMonthlySalary) || 7, 4.5, 15);
+    var household = HOUSEHOLD_LABELS[src.household] ? src.household : "single";
+    var ageGroup = AGE_LABELS[src.ageGroup] ? src.ageGroup : "under40";
+    var officerMonthlyMan = clamp(Number(src.officerMonthlySalary) || 7, 4.5, 15);
 
     var businessIncomeYen = Math.round(businessIncomeMan * 10000);
     var blueDeductionYen = blueDeductionMan * 10000;
     var officerMonthlyYen = Math.round(officerMonthlyMan * 10000);
     var famDed = getFamilyDeductions(household);
 
-    // =========================================
     // パターンA：個人事業主のみ
-    // =========================================
     var netBizA = Math.max(0, businessIncomeYen - blueDeductionYen);
     var pensionA = calcNationalPensionYen(household);
     var nhiA = calcNationalHealthInsuranceYen(netBizA, household, ageGroup);
@@ -197,13 +243,10 @@
     var totalTaxA = incomeTaxA + residentTaxA + bizTaxA;
     var takeHomeA = Math.max(0, businessIncomeYen - totalTaxA - socialA);
 
-    // =========================================
     // パターンB：個人事業主＋マイクロ法人併用（二刀流モデル）
-    // =========================================
     var corpSocial = calcCorpSocialInsuranceYen(officerMonthlyYen, ageGroup);
     var salaryAnnualYen = officerMonthlyYen * 12;
 
-    // 法人へ移す原資（役員報酬 + 法人負担社保 + 法人住民税均等割7万円）
     var corpCostNeedYen = salaryAnnualYen + corpSocial.employerTotalYen + CORP_PER_CAPITA_TAX_YEN;
     var corpWarning = false;
     var actualSalaryAnnualYen = salaryAnnualYen;
@@ -229,12 +272,9 @@
     var totalTaxB = incomeTaxB + residentTaxB + bizTaxB + CORP_PER_CAPITA_TAX_YEN;
     var totalSocialB = corpSocial.grandTotalYen;
 
-    // 維持コスト（税理士決算・事務目安25万）控除前の手取り
     var takeHomeB_beforeAdvisor = Math.max(0, businessIncomeYen - totalTaxB - totalSocialB);
-    // 維持コスト（年25万円目安）控除後の実質手取り
     var takeHomeB_afterAdvisor = Math.max(0, takeHomeB_beforeAdvisor - ADVISOR_COST_MID_YEN);
 
-    // 差額・損益分岐
     var grossDiffYen = takeHomeB_beforeAdvisor - takeHomeA;
     var netDiffMidYen = takeHomeB_afterAdvisor - takeHomeA;
     var netDiffOptimisticYen = (takeHomeB_beforeAdvisor - ADVISOR_COST_MIN_YEN) - takeHomeA;
@@ -262,18 +302,8 @@
       verdictComment = "法人住民税均等割（年7万円目安）および税理士決算・法人維持コスト（年20〜30万円目安）を含めると、現時点の所得・条件では個人事業主のまま継続したほうが手取りが残りやすい試算です。まずは青色申告65万円控除や帳簿・経費整理の最適化を優先することをおすすめします。";
     }
 
-    var recommendationKeys = [];
-    if (verdictZone === "microcorp_consider" || verdictZone === "breakeven") {
-      recommendationKeys.push("zeirishi");
-      recommendationKeys.push("mf_cloud");
-    } else {
-      recommendationKeys.push("mf_cloud");
-      if (household !== "single") {
-        recommendationKeys.push("fp_money");
-      } else {
-        recommendationKeys.push("zeirishi");
-      }
-    }
+    var resultPattern = determineResultPattern(verdictZone, businessIncomeMan, blueKey, household, ageGroup, netDiffMidYen);
+    var resolvedRoute = resolveTaxRoute(resultPattern, routes);
 
     return {
       input: {
@@ -329,12 +359,16 @@
         title: verdictTitle,
         comment: verdictComment
       },
-      recommendationKeys: recommendationKeys
+      resultPattern: resultPattern,
+      routeId: resolvedRoute.routeId,
+      resolvedRoute: resolvedRoute
     };
   }
 
   return {
     simulate: simulate,
+    determineResultPattern: determineResultPattern,
+    resolveTaxRoute: resolveTaxRoute,
     calcNationalHealthInsuranceYen: calcNationalHealthInsuranceYen,
     calcCorpSocialInsuranceYen: calcCorpSocialInsuranceYen,
     calcIncomeTaxYen: calcIncomeTaxYen,
