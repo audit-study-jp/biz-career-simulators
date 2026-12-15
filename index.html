@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>無料Web診断・計算シミュレーター ポータル｜30秒完結・登録不要</title>
+  <meta name="description" content="登録不要・30秒で試算できる無料Web診断・計算シミュレーター集。ITエンジニア・コンサルの市場価値＆手取り年収比較、個人事業主とマイクロ法人の社会保険・手取り概算比較をブラウザ完結で体験できます。">
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/">
+  <meta property="og:title" content="無料Web診断・計算シミュレーター ポータル">
+  <meta property="og:description" content="30秒完結・登録不要の無料Web診断・計算ツール集。通常モードと外部誘導なしの技術デモモード（?mode=demo）を切り替えて確認できます。">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "無料Web診断・計算シミュレーター ポータル",
+    "description": "ITエンジニア・コンサル市場価値＆手取り年収シミュレーター、および個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーターの総合ランチャー。",
+    "inLanguage": "ja",
+    "hasPart": [
+      {
+        "@type": "WebApplication",
+        "name": "ITエンジニア・コンサル市場価値＆手取り年収シミュレーター",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/"
+      }
+    ],
+    "url": "https://audit-study-jp.github.io/biz-career-simulators/"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --teal: #0f766e;
+      --teal-hover: #115e59;
+      --accent-soft: #eff6ff;
+      --teal-soft: #f0fdfa;
+      --demo-bg: #eef2ff;
+      --demo-ink: #3730a3;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-switch a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .mode-switch a.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .hero {
+      padding: 40px 0 28px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #172554 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      color: #cbd5e1;
+      max-width: 760px;
+      font-size: 0.98rem;
+    }
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .demo-banner {
+      margin: 18px 0 0;
+      background: var(--demo-bg);
+      border: 1px solid #c7d2fe;
+      color: var(--demo-ink);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+    }
+    .demo-banner.visible { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin: 12px 0 36px;
+    }
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tool-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag-blue { background: var(--accent-soft); color: var(--primary); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
+    .meta-time {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tool-card h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+    .tool-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .spec-list li::before {
+      content: "✓";
+      color: var(--teal);
+      font-weight: 800;
+      margin-right: 8px;
+    }
+    .btn-group {
+      margin-top: auto;
+      display: grid;
+      gap: 10px;
+      padding-top: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+      text-align: center;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+    }
+    .btn-teal:hover { background: var(--teal-hover); }
+    .btn-demo {
+      background: var(--demo-bg);
+      color: var(--demo-ink);
+      border-color: #c7d2fe;
+    }
+    .btn-demo:hover { background: #e0e7ff; }
+    .btn-ghost {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .btn-ghost:hover { background: var(--surface-alt); }
+    .hooks-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+    .hooks-section h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+    .hooks-section > p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .hooks-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .hook-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .hook-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hook-item h3 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+    .hook-item p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .disclaimer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 44px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .disclaimer p { margin: 0 0 6px; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .hooks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 20px 0 16px; }
+      .hero-card { padding: 24px 18px; border-radius: 16px; }
+      .tool-card { padding: 20px 18px; }
+      .hooks-section { padding: 20px 18px; }
+      .hooks-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">WS</span>
+        <span>Web診断・計算シミュレーター ポータル</span>
+      </div>
+      <nav class="mode-switch" aria-label="表示モード切替">
+        <a id="navStandard" href="./index.html">通常プレビュー</a>
+        <a id="navDemo" href="./index.html?mode=demo">技術デモ専用（?mode=demo）</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="portal-heading">
+      <div class="hero-card">
+        <div class="hero-eyebrow">1ソース・2モード切り替え対応 ／ 外部CDN依存ゼロ・軽量静的Webアプリ</div>
+        <h1 id="portal-heading">30秒・登録不要で実課題を解決する<br>無料Web診断・計算シミュレーター</h1>
+        <p>スマートフォン片手操作に最適化した1問1画面UX、入力連動の軽量SVGグラフ、HTML Canvasによる結果カードPNG保存、そして設問や分岐を分離管理できる <code>config.json</code> アーキテクチャを実装しています。</p>
+        <div class="feature-pills">
+          <span class="pill">5問・30秒完結</span>
+          <span class="pill">SVG比較グラフ＆レーダー</span>
+          <span class="pill">Canvas PNG画像保存</span>
+          <span class="pill">config.json 設定分離</span>
+          <span class="pill">単体HTMLオフライン版同梱</span>
+        </div>
+      </div>
+      <div id="demoBanner" class="demo-banner" role="status">
+        デモモード表示中（外部誘導なし）：各ツールのクリーン技術デモ版（<code>?mode=demo</code>）および単体HTMLポータブル版のみを表示しています。
+      </div>
+    </section>
+
+    <section class="grid" aria-label="ツール一覧">
+      <article class="tool-card">
+        <div class="tool-header">
+          <span class="tag tag-blue">ツール 01 ｜ キャリア・年収試算</span>
+          <span class="meta-time">全5問・約30秒</span>
+        </div>
+        <h2>ITエンジニア・コンサル市場価値＆手取り年収シミュレーター</h2>
+        <p class="tool-desc">職種・実務経験年数・現在年収・希望エリア・強みから、市場価値レンジと手取り年収の現在／想定比較、5軸スキル適性レーダーを即時に可視化します。</p>
+        <ul class="spec-list">
+          <li>現在年収 vs 市場価値中央値の手取り比較SVGバーグラフ</li>
+          <li>5軸スキル評価SVGレーダーチャート＋アップ余地目安</li>
+          <li>結果サマリー画像（1200×630 PNG）をワンタップ保存</li>
+        </ul>
+        <div class="btn-group">
+          <a class="btn btn-primary live-only" href="./tool1-it-salary/index.html">通常モードで開く →</a>
+          <a class="btn btn-demo" href="./tool1-it-salary/index.html?mode=demo">クリーン技術デモ（?mode=demo）で開く →</a>
+          <a class="btn btn-ghost" href="./tool1-it-salary/standalone-demo.html">単体HTMLポータブル版を開く（オフライン完結）</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-header">
+          <span class="tag tag-teal">ツール 02 ｜ 法人化・社保概算比較</span>
+          <span class="meta-time">全5問・約30秒</span>
+        </div>
+        <h2>個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター</h2>
+        <p class="tool-desc">年間事業所得・青色控除・世帯構成・年齢区分・役員報酬月額から、個人事業主単独とマイクロ法人併用モデルの税金・社会保険料・維持費込み損益分岐を誠実に試算します。</p>
+        <ul class="spec-list">
+          <li>税金・社会保険料・法人維持コスト・手取りのSVG積み上げ比較</li>
+          <li>法人維持費（均等割＋顧問/事務目安）込みの誠実な損益分岐コメント</li>
+          <li>結果サマリー画像（1200×630 PNG）＋公的基準免責コンポーネント</li>
+        </ul>
+        <div class="btn-group">
+          <a class="btn btn-teal live-only" href="./tool2-sole-vs-microcorp/index.html">通常モードで開く →</a>
+          <a class="btn btn-demo" href="./tool2-sole-vs-microcorp/index.html?mode=demo">クリーン技術デモ（?mode=demo）で開く →</a>
+          <a class="btn btn-ghost" href="./tool2-sole-vs-microcorp/standalone-demo.html">単体HTMLポータブル版を開く（オフライン完結）</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="hooks-section" aria-labelledby="hooks-heading">
+      <h2 id="hooks-heading">共通アーキテクチャ：5つの標準機能</h2>
+      <p>両シミュレーターはデータベース不要の静的HTML/CSS/JavaScript構成で実装されており、既存サイトへの組み込みや設問カスタマイズが容易です。</p>
+      <div class="hooks-grid">
+        <div class="hook-item">
+          <span class="hook-num">01</span>
+          <h3>1問1画面＋進捗バー</h3>
+          <p>スマホ片手操作（タップ領域48px以上）と戻るボタンで離脱を防ぎます。</p>
+        </div>
+        <div class="hook-item">
+          <span class="hook-num">02</span>
+          <h3>軽量SVG比較グラフ</h3>
+          <p>外部ライブラリ不使用。入力結果に連動して鮮明な比較グラフを即時描画。</p>
+        </div>
+        <div class="hook-item">
+          <span class="hook-num">03</span>
+          <h3>Canvas PNG保存</h3>
+          <p>診断結果を1枚のサマリー画像として自動生成し、そのまま端末保存可能。</p>
+        </div>
+        <div class="hook-item">
+          <span class="hook-num">04</span>
+          <h3>config.json 分離</h3>
+          <p>設問・選択肢・分岐・免責文言をJSON管理。デモ時は中身を画面内で確認可能。</p>
+        </div>
+        <div class="hook-item">
+          <span class="hook-num">05</span>
+          <h3>免責・安全設計</h3>
+          <p>一般公開基準の概算試算である旨を明記し、個人情報入力を一切求めません。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container disclaimer">
+    <p><strong>ご利用上の注意（共通免責）：</strong>本ポータルに掲載している各シミュレーターは、2026年時点の一般公開されている統計水準・公的税率・社会保険料率モデルをもとにした<strong>一般的な概算試算ツール</strong>です。</p>
+    <p>個別の年収保証・採用可否の判定、または個別具体的な税務判断・節税助言・確定申告や法人設立の可否判定・法律相談を行うものではありません。具体的なキャリア・税務の判断は各専門家へご相談ください。</p>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var isDemo = params.get("mode") === "demo";
+      var navStandard = document.getElementById("navStandard");
+      var navDemo = document.getElementById("navDemo");
+      var demoBanner = document.getElementById("demoBanner");
+      if (isDemo) {
+        navDemo.classList.add("active");
+        demoBanner.classList.add("visible");
+        document.querySelectorAll(".live-only").forEach(function (el) {
+          el.remove();
+        });
+      } else {
+        navStandard.classList.add("active");
+      }
+    })();
+  </script>
+</body>
+</html>

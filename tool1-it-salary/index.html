@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITエンジニア・コンサル市場価値＆手取り年収シミュレーター｜無料・30秒完結</title>
+  <meta name="description" content="登録不要・30秒で試算。職種・実務経験年数・現在年収・希望エリア・強みの5問から、ITエンジニア・コンサルの市場価値レンジと手取り年収の現在/想定比較をSVGグラフで可視化します。">
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/">
+  <meta property="og:title" content="ITエンジニア・コンサル市場価値＆手取り年収シミュレーター">
+  <meta property="og:description" content="5問・30秒・登録不要。あなたの市場価値レンジと手取り年収の増減目安をブラウザ完結で試算できます。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ITエンジニア・コンサル市場価値＆手取り年収シミュレーター",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ja",
+        "description": "職種・経験年数・現在年収・希望エリア・強みの5問から、ITエンジニア・コンサルの市場価値レンジと手取り年収比較を概算試算する無料Webツール。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "手取り年収はどのような基準で計算していますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026年時点の一般公開されている給与所得控除、基礎控除、累進所得税率（復興特別所得税含む）、住民税（所得割10%＋均等割5,000円）、社会保険料（協会けんぽ・厚生年金・雇用保険の標準モデル・上限反映）を用いて単身者標準モデルで概算しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "入力した年収や職種データは外部に送信されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。すべての計算とグラフ・画像生成はお使いのブラウザ内だけで完結し、氏名やメールアドレス等の個人情報は一切入力不要です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "現在年収が市場価値の中央値より高い場合はどう表示されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">IT</span>
+        <span>IT市場価値＆手取り年収シミュレーター</span>
+      </div>
+      <div id="headerModeSlot"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-box">
+        <div class="hero-meta">
+          <span class="hero-chip">全5問・約30秒</span>
+          <span class="hero-chip">登録不要・個人情報入力なし</span>
+          <span class="hero-chip">手取り比較＋5軸レーダー</span>
+        </div>
+        <h1 id="heroTitle">ITエンジニア・コンサル市場価値＆手取り年収シミュレーター</h1>
+        <p id="heroSubtitle">5問・30秒・登録不要。職種・経験・エリア・強みから想定年収レンジと手取り増減を即試算します。</p>
+        <button type="button" id="heroStartBtn" class="hero-cta">自分の市場価値を診断する →</button>
+      </div>
+      <div id="heroDisclaimer" class="hero-disclaimer"></div>
+    </section>
+
+    <section id="wizardCard" class="card" aria-label="診断フォーム">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressStepText" class="progress-step">質問 1 / 5</span>
+          <span id="progressPctText" class="num">20%</span>
+        </div>
+        <div id="progressTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+          <div id="progressBar" class="progress-bar" style="width:20%"></div>
+        </div>
+      </div>
+
+      <h2 id="questionTitle" class="q-title">読み込み中...</h2>
+      <p id="questionHelp" class="q-help"></p>
+      <div id="questionBody"></div>
+
+      <div class="wizard-actions">
+        <button type="button" id="btnBack" class="btn btn-back hidden">← 戻る</button>
+        <button type="button" id="btnNext" class="btn btn-next">次へ進む →</button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden" aria-live="polite" aria-label="診断結果">
+      <div class="result-banner">
+        <div class="result-kicker">あなたの概算シミュレーション結果</div>
+        <div id="resRange" class="result-range"></div>
+        <p id="resHeadline" class="result-headline"></p>
+        <p id="resComment" class="result-comment"></p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">市場中央値とのギャップ</div>
+          <div id="kpiGap" class="kpi-val num"></div>
+          <div id="kpiGapSub" class="kpi-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">現在の概算手取り年収</div>
+          <div id="kpiCurNet" class="kpi-val num"></div>
+          <div id="kpiCurNetSub" class="kpi-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">想定レンジ到達時の手取り差</div>
+          <div id="kpiNetDiff" class="kpi-val num"></div>
+          <div id="kpiNetDiffSub" class="kpi-sub"></div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-panel">
+          <h3>現在年収 vs 想定レンジ（手取り比較）</h3>
+          <div id="compareSvgHolder" class="svg-holder"></div>
+        </div>
+        <div class="chart-panel">
+          <h3>5軸スキル・市場適性レーダー</h3>
+          <div id="radarSvgHolder" class="svg-holder"></div>
+        </div>
+      </div>
+
+      <div class="chart-panel" style="margin-bottom:20px;">
+        <h3>税金・社会保険料・手取りの概算内訳（年額）</h3>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>現在年収</th>
+              <th>想定レンジ目安</th>
+            </tr>
+          </thead>
+          <tbody id="breakdownBody"></tbody>
+        </table>
+      </div>
+
+      <div class="share-box">
+        <h3>診断結果サマリー画像（PNG保存）</h3>
+        <p>ブラウザ内のHTML Canvasで1200×630pxのサマリー画像を自動生成しています。メモ保存や振り返りにご活用ください。</p>
+        <div class="share-actions">
+          <a id="btnDownloadPng" class="btn btn-emerald hidden" href="#" download="it-salary-simulation-result.png">結果画像をPNG保存する</a>
+          <button type="button" id="btnRegenPng" class="btn btn-secondary">画像を再生成</button>
+          <button type="button" id="btnRestart" class="btn btn-secondary">条件を変えて再診断</button>
+        </div>
+        <canvas id="summaryCanvas" class="hidden" aria-hidden="true"></canvas>
+        <div id="canvasPreviewWrap" class="canvas-preview hidden"></div>
+      </div>
+
+      <div id="modeDynamicSlot"></div>
+
+      <div class="disclaimer-box">
+        <strong>ご注意（概算試算の前提）：</strong>
+        <span id="resultDisclaimer"></span>
+      </div>
+    </section>
+
+    <section class="faq-card" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">よくある質問</h2>
+      <div id="faqList"></div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div class="disclaimer-box">
+      <strong>免責事項：</strong>
+      <span id="footerDisclaimer"></span>
+    </div>
+  </footer>
+
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

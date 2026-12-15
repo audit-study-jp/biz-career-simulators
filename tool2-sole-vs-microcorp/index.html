@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター｜無料・30秒完結</title>
+  <meta name="description" content="登録不要・30秒で概算比較。年間事業所得・青色控除・世帯構成・年齢・役員報酬から、個人事業主単独とマイクロ法人併用モデルの税金・社会保険料・法人維持費込み損益分岐をSVGグラフで可視化します。">
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/">
+  <meta property="og:title" content="個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター">
+  <meta property="og:description" content="5問・30秒・登録不要。公的公開基準モデルで個人事業主とマイクロ法人併用の手取り差額・損益分岐を概算比較できます。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ja",
+        "description": "2026年時点の一般公開されている税率・社会保険料率の標準モデルに基づき、個人事業主とマイクロ法人併用の手取り概算と維持費込み損益分岐を比較する無料Webツール。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "役員報酬を月額4.5万円にしても社会保険料がゼロにならないのはなぜですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "協会けんぽ・厚生年金には最低の標準報酬月額等級（健康保険5.8万円、厚生年金8.8万円）が定められているため、報酬がそれ未満でも最低等級ベースの保険料が発生します。本ツールではこの最低等級を反映して試算しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "法人維持コスト（年20〜30万円目安）には何が含まれますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "法人住民税の均等割（年7万円目安）は税金枠に別途計上したうえで、税理士への法人決算申告料・顧問料・法人向け会計ソフト利用料などの一般的な年間事務維持コストを中央値25万円（目安20〜30万円）として損益分岐判定に織り込んでいます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "マイクロ法人を作れば誰でも必ずお得になりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">MC</span>
+        <span>個人事業主 vs マイクロ法人 概算比較</span>
+      </div>
+      <div id="headerModeSlot"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-box">
+        <div class="hero-meta">
+          <span class="hero-chip">全5問・約30秒</span>
+          <span class="hero-chip">維持費込み損益分岐つき</span>
+          <span class="hero-chip">登録不要・ブラウザ内完結</span>
+        </div>
+        <h1 id="heroTitle">個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター</h1>
+        <p id="heroSubtitle">5問・30秒・登録不要。事業所得と役員報酬の条件から、税金・社会保険料・法人維持費を含めた損益分岐を誠実に概算比較します。</p>
+        <button type="button" id="heroStartBtn" class="hero-cta">自分の手取り差額を試算する →</button>
+      </div>
+      <div class="mandatory-disclaimer" role="note" aria-label="重要な免責事項">
+        <strong>【重要・免責事項】</strong>
+        <span id="heroMandatoryDisclaimer">本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。</span>
+      </div>
+    </section>
+
+    <section id="wizardCard" class="card" aria-label="比較試算フォーム">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressStepText" class="progress-step">質問 1 / 5</span>
+          <span id="progressPctText" class="num">20%</span>
+        </div>
+        <div id="progressTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+          <div id="progressBar" class="progress-bar" style="width:20%"></div>
+        </div>
+      </div>
+
+      <h2 id="questionTitle" class="q-title">読み込み中...</h2>
+      <p id="questionHelp" class="q-help"></p>
+      <div id="questionBody"></div>
+
+      <div class="wizard-actions">
+        <button type="button" id="btnBack" class="btn btn-back hidden">← 戻る</button>
+        <button type="button" id="btnNext" class="btn btn-next">次へ進む →</button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden" aria-live="polite" aria-label="比較シミュレーション結果">
+      <div id="verdictBox" class="verdict-box">
+        <span id="verdictBadge" class="verdict-badge"></span>
+        <h2 id="verdictTitle" class="verdict-title"></h2>
+        <p id="verdictComment" class="verdict-comment"></p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">税・社保ベース差額（維持費前）</div>
+          <div id="kpiGrossDiff" class="kpi-val num"></div>
+          <div id="kpiGrossDiffSub" class="kpi-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">維持費目安(年25万)込み差額</div>
+          <div id="kpiNetDiff" class="kpi-val num"></div>
+          <div id="kpiNetDiffSub" class="kpi-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">社会保険料の概算差（労使計）</div>
+          <div id="kpiSocialSaving" class="kpi-val num"></div>
+          <div id="kpiSocialSavingSub" class="kpi-sub"></div>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>税金・社会保険料・法人維持費・最終手取りの比較（SVG積み上げ）</h3>
+        <div id="stackedSvgHolder" class="svg-holder"></div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>パターンA vs パターンB 詳細内訳（年額概算）</h3>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>A：個人事業主のみ</th>
+              <th>B：マイクロ法人併用</th>
+            </tr>
+          </thead>
+          <tbody id="breakdownBody"></tbody>
+        </table>
+      </div>
+
+      <div class="share-box">
+        <h3>比較結果サマリー画像（PNG保存）</h3>
+        <p>ブラウザ内のHTML Canvasで1200×630pxのサマリー画像を自動生成しています。検討メモとして保存できます。</p>
+        <div class="share-actions">
+          <a id="btnDownloadPng" class="btn btn-navy hidden" href="#" download="sole-vs-microcorp-simulation-result.png">比較画像をPNG保存する</a>
+          <button type="button" id="btnRegenPng" class="btn btn-secondary">画像を再生成</button>
+          <button type="button" id="btnRestart" class="btn btn-secondary">条件を変えて再試算</button>
+        </div>
+        <canvas id="summaryCanvas" class="hidden" aria-hidden="true"></canvas>
+        <div id="canvasPreviewWrap" class="canvas-preview hidden"></div>
+      </div>
+
+      <div id="modeDynamicSlot"></div>
+
+      <div class="mandatory-disclaimer" role="note" aria-label="結果画面の免責事項">
+        <strong>【必ずご確認ください】</strong>
+        <span id="resultMandatoryDisclaimer"></span>
+        <div id="resultSupplementDisclaimer" style="margin-top:6px;"></div>
+      </div>
+    </section>
+
+    <section class="faq-card" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">よくある質問</h2>
+      <div id="faqList"></div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div class="mandatory-disclaimer">
+      <strong>免責事項：</strong>
+      <span id="footerMandatoryDisclaimer">本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。</span>
+    </div>
+  </footer>
+
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

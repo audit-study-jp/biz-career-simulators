@@ -1,0 +1,12 @@
+# 内部向けファイル・テスト・検証アセットの公開混入を防止
+README.md
+DEPLOY-REPORT.md
+tests/
+screenshots/
+*.log
+*.py
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*

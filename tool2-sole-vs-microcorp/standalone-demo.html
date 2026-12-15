@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター｜無料・30秒完結</title>
+  <meta name="description" content="登録不要・30秒で概算比較。年間事業所得・青色控除・世帯構成・年齢・役員報酬から、個人事業主単独とマイクロ法人併用モデルの税金・社会保険料・法人維持費込み損益分岐をSVGグラフで可視化します。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター">
+  <meta property="og:description" content="5問・30秒・登録不要。公的公開基準モデルで個人事業主とマイクロ法人併用の手取り差額・損益分岐を概算比較できます。">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+:root {
+  --bg: #f3f7f6;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #d8e3e0;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-soft: #f0fdfa;
+  --navy: #1e3a8a;
+  --navy-soft: #eff6ff;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --demo-bg: #eef2ff;
+  --demo-border: #c7d2fe;
+  --demo-ink: #3730a3;
+  --radius: 16px;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 58px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #0f766e, #1e3a8a);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.badge-demo {
+  display: inline-flex;
+  align-items: center;
+  background: var(--demo-bg);
+  color: var(--demo-ink);
+  border: 1px solid var(--demo-border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.badge-free {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid #99f6e4;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+/* Hero */
+.hero {
+  padding: 24px 0 18px;
+}
+
+.hero-box {
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hero-chip {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.3rem, 3.6vw, 1.84rem);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin: 0 0 18px;
+  color: #ccfbf1;
+  font-size: 0.93rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  background: #ffffff;
+  color: #115e59;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  max-width: 340px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+  transition: transform 0.12s, background 0.15s;
+}
+
+.hero-cta:hover {
+  background: #f0fdfa;
+}
+
+.mandatory-disclaimer {
+  margin-top: 12px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-left: 4px solid #d97706;
+  color: #78350f;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.8rem;
+  line-height: 1.58;
+}
+
+.mandatory-disclaimer strong {
+  color: #78350f;
+}
+
+/* Wizard */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.progress-wrap {
+  margin-bottom: 20px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.progress-step {
+  color: var(--primary);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0f766e, #14b8a6);
+  border-radius: 999px;
+  transition: width 0.22s ease;
+}
+
+.q-title {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.q-help {
+  margin: 0 0 18px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.options-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 58px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.option-btn:hover {
+  border-color: #5eead4;
+  background: #f6fefd;
+}
+
+.option-btn[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.option-label {
+  font-weight: 800;
+  font-size: 0.96rem;
+}
+
+.option-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* Slider */
+.slider-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 16px;
+}
+
+.slider-readout {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.slider-value {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.slider-unit {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-left: 4px;
+}
+
+.slider-input {
+  width: 100%;
+  height: 36px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: center;
+}
+
+.preset-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.preset-btn.active,
+.preset-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.wizard-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.14s, transform 0.1s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-back {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+  color: var(--ink);
+  flex: 0 0 auto;
+  min-width: 92px;
+}
+
+.btn-next {
+  background: var(--primary);
+  color: #fff;
+  flex: 1 1 auto;
+}
+
+.btn-next:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: #fff;
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-subtle);
+}
+
+.btn-navy {
+  background: var(--navy);
+  color: #fff;
+}
+
+.btn-navy:hover {
+  background: #1e40af;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Result */
+.verdict-box {
+  border-radius: 16px;
+  padding: 20px 18px;
+  margin-bottom: 18px;
+  border: 1px solid #99f6e4;
+  background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+}
+
+.verdict-box.zone-sole {
+  border-color: #fde68a;
+  background: linear-gradient(135deg, #fffbeb 0%, #f8fafc 100%);
+}
+
+.verdict-box.zone-breakeven {
+  border-color: #cbd5e1;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+}
+
+.verdict-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.verdict-box.zone-sole .verdict-badge {
+  background: #b45309;
+}
+
+.verdict-box.zone-breakeven .verdict-badge {
+  background: #334155;
+}
+
+.verdict-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.16rem, 3.8vw, 1.48rem);
+  line-height: 1.35;
+  font-weight: 900;
+}
+
+.verdict-comment {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 12px;
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.kpi-val {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.kpi-val.positive {
+  color: var(--primary);
+}
+
+.kpi-val.negative {
+  color: var(--amber);
+}
+
+.kpi-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.chart-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.chart-panel h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.svg-holder {
+  width: 100%;
+  overflow: hidden;
+}
+
+.svg-holder svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.breakdown-table th,
+.breakdown-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.breakdown-table th:first-child,
+.breakdown-table td:first-child {
+  text-align: left;
+}
+
+.breakdown-table thead th {
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.breakdown-table td.num {
+  white-space: nowrap;
+}
+
+.breakdown-table tr.total-row td {
+  font-weight: 900;
+  background: #f0fdfa;
+  color: var(--primary);
+}
+
+.breakdown-table tr.sub-total-row td {
+  font-weight: 800;
+  background: #f8fafc;
+}
+
+.share-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.share-box h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.share-box p {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.canvas-preview {
+  margin-top: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.canvas-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Recommendations (Live Only) */
+.rec-section {
+  background: #fff;
+  border: 2px solid #99f6e4;
+  border-radius: 16px;
+  padding: 20px 18px;
+  margin-bottom: 20px;
+}
+
+.rec-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rec-header h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.pr-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.pr-note {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.rec-list {
+  display: grid;
+  gap: 12px;
+}
+
+.rec-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rec-badge {
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.rec-card h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.rec-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Demo Config Panel */
+.demo-panel {
+  background: var(--demo-bg);
+  border: 1px solid var(--demo-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.demo-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.demo-panel-title {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--demo-ink);
+}
+
+.demo-json-wrap {
+  margin-top: 12px;
+}
+
+.demo-json-pre {
+  margin: 0;
+  padding: 14px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  max-height: 360px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* FAQ & Footer */
+.faq-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.faq-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.04rem;
+}
+
+.faq-item {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.faq-item:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.faq-item summary {
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item p {
+  margin: 8px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.site-footer {
+  padding: 12px 0 40px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-box {
+    padding: 22px 18px;
+  }
+  .card {
+    padding: 20px 16px;
+  }
+  .share-actions .btn {
+    width: 100%;
+  }
+}
+
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ja",
+        "description": "2026年時点の一般公開されている税率・社会保険料率の標準モデルに基づき、個人事業主とマイクロ法人併用の手取り概算と維持費込み損益分岐を比較する無料Webツール。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "役員報酬を月額4.5万円にしても社会保険料がゼロにならないのはなぜですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "協会けんぽ・厚生年金には最低の標準報酬月額等級（健康保険5.8万円、厚生年金8.8万円）が定められているため、報酬がそれ未満でも最低等級ベースの保険料が発生します。本ツールではこの最低等級を反映して試算しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "法人維持コスト（年20〜30万円目安）には何が含まれますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "法人住民税の均等割（年7万円目安）は税金枠に別途計上したうえで、税理士への法人決算申告料・顧問料・法人向け会計ソフト利用料などの一般的な年間事務維持コストを中央値25万円（目安20〜30万円）として損益分岐判定に織り込んでいます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "マイクロ法人を作れば誰でも必ずお得になりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">MC</span>
+        <span>個人事業主 vs マイクロ法人 概算比較</span>
+      </div>
+      <div id="headerModeSlot"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-box">
+        <div class="hero-meta">
+          <span class="hero-chip">全5問・約30秒</span>
+          <span class="hero-chip">維持費込み損益分岐つき</span>
+          <span class="hero-chip">登録不要・ブラウザ内完結</span>
+        </div>
+        <h1 id="heroTitle">個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター</h1>
+        <p id="heroSubtitle">5問・30秒・登録不要。事業所得と役員報酬の条件から、税金・社会保険料・法人維持費を含めた損益分岐を誠実に概算比較します。</p>
+        <button type="button" id="heroStartBtn" class="hero-cta">自分の手取り差額を試算する →</button>
+      </div>
+      <div class="mandatory-disclaimer" role="note" aria-label="重要な免責事項">
+        <strong>【重要・免責事項】</strong>
+        <span id="heroMandatoryDisclaimer">本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。</span>
+      </div>
+    </section>
+
+    <section id="wizardCard" class="card" aria-label="比較試算フォーム">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressStepText" class="progress-step">質問 1 / 5</span>
+          <span id="progressPctText" class="num">20%</span>
+        </div>
+        <div id="progressTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+          <div id="progressBar" class="progress-bar" style="width:20%"></div>
+        </div>
+      </div>
+
+      <h2 id="questionTitle" class="q-title">読み込み中...</h2>
+      <p id="questionHelp" class="q-help"></p>
+      <div id="questionBody"></div>
+
+      <div class="wizard-actions">
+        <button type="button" id="btnBack" class="btn btn-back hidden">← 戻る</button>
+        <button type="button" id="btnNext" class="btn btn-next">次へ進む →</button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden" aria-live="polite" aria-label="比較シミュレーション結果">
+      <div id="verdictBox" class="verdict-box">
+        <span id="verdictBadge" class="verdict-badge"></span>
+        <h2 id="verdictTitle" class="verdict-title"></h2>
+        <p id="verdictComment" class="verdict-comment"></p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">税・社保ベース差額（維持費前）</div>
+          <div id="kpiGrossDiff" class="kpi-val num"></div>
+          <div id="kpiGrossDiffSub" class="kpi-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">維持費目安(年25万)込み差額</div>
+          <div id="kpiNetDiff" class="kpi-val num"></div>
+          <div id="kpiNetDiffSub" class="kpi-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">社会保険料の概算差（労使計）</div>
+          <div id="kpiSocialSaving" class="kpi-val num"></div>
+          <div id="kpiSocialSavingSub" class="kpi-sub"></div>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>税金・社会保険料・法人維持費・最終手取りの比較（SVG積み上げ）</h3>
+        <div id="stackedSvgHolder" class="svg-holder"></div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>パターンA vs パターンB 詳細内訳（年額概算）</h3>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>A：個人事業主のみ</th>
+              <th>B：マイクロ法人併用</th>
+            </tr>
+          </thead>
+          <tbody id="breakdownBody"></tbody>
+        </table>
+      </div>
+
+      <div class="share-box">
+        <h3>比較結果サマリー画像（PNG保存）</h3>
+        <p>ブラウザ内のHTML Canvasで1200×630pxのサマリー画像を自動生成しています。検討メモとして保存できます。</p>
+        <div class="share-actions">
+          <a id="btnDownloadPng" class="btn btn-navy hidden" href="#" download="sole-vs-microcorp-simulation-result.png">比較画像をPNG保存する</a>
+          <button type="button" id="btnRegenPng" class="btn btn-secondary">画像を再生成</button>
+          <button type="button" id="btnRestart" class="btn btn-secondary">条件を変えて再試算</button>
+        </div>
+        <canvas id="summaryCanvas" class="hidden" aria-hidden="true"></canvas>
+        <div id="canvasPreviewWrap" class="canvas-preview hidden"></div>
+      </div>
+
+      <div id="modeDynamicSlot"></div>
+
+      <div class="mandatory-disclaimer" role="note" aria-label="結果画面の免責事項">
+        <strong>【必ずご確認ください】</strong>
+        <span id="resultMandatoryDisclaimer"></span>
+        <div id="resultSupplementDisclaimer" style="margin-top:6px;"></div>
+      </div>
+    </section>
+
+    <section class="faq-card" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">よくある質問</h2>
+      <div id="faqList"></div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div class="mandatory-disclaimer">
+      <strong>免責事項：</strong>
+      <span id="footerMandatoryDisclaimer">本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。</span>
+    </div>
+  </footer>
+
+  <script>
+window.APP_FORCE_DEMO = true;
+window.INLINE_CONFIG = {"appId":"tool2-sole-vs-microcorp","version":"1.0.0","title":"個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター","shortTitle":"個人事業主 vs マイクロ法人比較","subtitle":"5問・30秒・登録不要。事業所得と役員報酬の条件から、税金・社会保険料・法人維持費を含めた損益分岐を誠実に概算比較します。","primaryCtaText":"自分の手取り差額を試算する →","estimatedTime":"約30秒（全5問）","privacyNote":"登録不要・個人情報入力なし（ブラウザ内完結計算）","disclaimer":{"mandatory":"本ツールは2026年時点の一般公開されている所得税率・住民税率・基礎控除・青色申告特別控除・国民健康保険/国民年金/協会けんぽ・厚生年金の標準モデルに基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。","supplement":"国民健康保険料は自治体ごとに料率・均等割が異なり、個人事業税は業種により税率（0%〜5%）が異なります。またマイクロ法人併用には事業の明確な区分・実態や決算事務コストが必要です。"},"questions":[{"id":"businessIncome","step":1,"title":"年間の事業所得目安（売上 − 経費）を教えてください","help":"青色申告特別控除を引く前の、年間事業所得の目安を選択してください（300万〜2,000万円）。","type":"slider","min":300,"max":2000,"stepValue":50,"defaultValue":700,"unit":"万円","presets":[350,500,700,1000,1500]},{"id":"blueDeduction","step":2,"title":"青色申告特別控除の適用区分を選んでください","help":"確定申告時の控除額により、所得税・住民税・国民健康保険料の概算が変化します。","type":"cards","options":[{"value":"65","label":"青色申告 65万円（電子申告・複式簿記）","desc":"e-Tax等で65万円特別控除を適用する標準パターン"},{"value":"10","label":"青色申告 10万円（簡易簿記等）","desc":"簡易簿記または電子申告未対応の場合"},{"value":"0","label":"白色申告・控除なし","desc":"青色申告特別控除を適用しない場合"}]},{"id":"household","step":3,"title":"世帯構成（扶養対象）を選んでください","help":"配偶者控除・扶養控除および国民年金・国民健康保険の世帯負担モデルに反映します。","type":"cards","options":[{"value":"single","label":"単身（扶養なし）","desc":"本人のみの標準モデルで試算"},{"value":"spouse_1","label":"配偶者あり（扶養1人目安）","desc":"配偶者が国民年金・国保に加入している標準モデルと比較"},{"value":"dependents_2plus","label":"扶養2人以上（配偶者＋子など）","desc":"配偶者＋扶養親族がいる世帯標準モデルと比較"}]},{"id":"ageGroup","step":4,"title":"ご年齢の区分を選んでください","help":"40〜64歳は健康保険に介護保険料（第2号被保険者分）が加算されます。","type":"cards","options":[{"value":"under40","label":"40歳未満（介護保険料なし）","desc":"医療分・後期高齢者支援金分のみで試算"},{"value":"age40_64","label":"40〜64歳（介護保険料あり）","desc":"介護保険料を含めた標準料率で試算"}]},{"id":"officerMonthlySalary","step":5,"title":"マイクロ法人で想定する役員報酬（月額）を選んでください","help":"低め（4.5万円）〜標準（7万円）〜15万円の範囲で設定できます。標準報酬下限（健保5.8万・厚年8.8万）も自動反映します。","type":"slider","min":4.5,"max":15,"stepValue":0.5,"defaultValue":7,"unit":"万円/月","presets":[4.5,6,7,10,15]}],"faqs":[{"q":"役員報酬を月額4.5万円にしても社会保険料がゼロにならないのはなぜですか？","a":"協会けんぽ・厚生年金には最低の標準報酬月額等級（健康保険5.8万円、厚生年金8.8万円）が定められているため、報酬がそれ未満でも最低等級ベースの保険料が発生します。本ツールではこの最低等級を反映して試算しています。"},{"q":"法人維持コスト（年20〜30万円目安）には何が含まれますか？","a":"法人住民税の均等割（年7万円目安）は税金枠に別途計上したうえで、税理士への法人決算申告料・顧問料・法人向け会計ソフト利用料などの一般的な年間事務維持コストを中央値25万円（目安20〜30万円）として損益分岐判定に織り込んでいます。"},{"q":"マイクロ法人を作れば誰でも必ずお得になりますか？","a":"いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。"}]};
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.Tool2Calc = factory();
+  }
+}(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var ADVISOR_COST_MIN_YEN = 200000;
+  var ADVISOR_COST_MID_YEN = 250000;
+  var ADVISOR_COST_MAX_YEN = 300000;
+  var CORP_PER_CAPITA_TAX_YEN = 70000; // 法人住民税均等割の標準目安
+
+  var HOUSEHOLD_LABELS = {
+    single: "単身（扶養なし）",
+    spouse_1: "配偶者あり（扶養1人目安）",
+    dependents_2plus: "扶養2人以上"
+  };
+
+  var AGE_LABELS = {
+    under40: "40歳未満（介護保険なし）",
+    age40_64: "40〜64歳（介護保険あり）"
+  };
+
+  function clamp(num, min, max) {
+    return Math.min(Math.max(num, min), max);
+  }
+
+  function toMan1(yen) {
+    return Math.round((yen / 10000) * 10) / 10;
+  }
+
+  /**
+   * 給与所得控除（円） - 2026年一般公開基準モデル
+   */
+  function calcEmploymentDeductionYen(grossYen) {
+    if (grossYen <= 0) return 0;
+    if (grossYen <= 1625000) return Math.min(grossYen, 550000);
+    if (grossYen <= 1800000) return Math.floor(grossYen * 0.4 - 100000);
+    if (grossYen <= 3600000) return Math.floor(grossYen * 0.3 + 80000);
+    if (grossYen <= 6600000) return Math.floor(grossYen * 0.2 + 440000);
+    if (grossYen <= 8500000) return Math.floor(grossYen * 0.1 + 1100000);
+    return 1950000;
+  }
+
+  /**
+   * 累進所得税（復興特別所得税 2.1% 込み・円）
+   */
+  function calcIncomeTaxYen(taxableYen) {
+    var t = Math.floor(Math.max(0, taxableYen) / 1000) * 1000;
+    if (t <= 0) return 0;
+    var base = 0;
+    if (t <= 1949000) base = t * 0.05;
+    else if (t <= 3299000) base = t * 0.10 - 97500;
+    else if (t <= 6949000) base = t * 0.20 - 427500;
+    else if (t <= 8999000) base = t * 0.23 - 636000;
+    else if (t <= 17999000) base = t * 0.33 - 1536000;
+    else if (t <= 39999000) base = t * 0.40 - 2796000;
+    else base = t * 0.45 - 4796000;
+    return Math.max(0, Math.floor(base * 1.021));
+  }
+
+  /**
+   * 住民税（所得割10% + 均等割5,000円）
+   */
+  function calcResidentTaxYen(taxableYen) {
+    var t = Math.floor(Math.max(0, taxableYen) / 1000) * 1000;
+    if (t <= 0) return 0;
+    return Math.floor(t * 0.10) + 5000;
+  }
+
+  /**
+   * 個人事業税目安（標準業種5%・事業主控除290万円）
+   */
+  function calcBusinessTaxYen(businessProfitBeforeBlueYen) {
+    var taxable = Math.max(0, businessProfitBeforeBlueYen - 2900000);
+    return Math.floor(taxable * 0.05);
+  }
+
+  /**
+   * 国民健康保険（標準自治体モデル・2026年賦課限度額キャップ適用）
+   * 基礎(医療) 7.7% + 均等割4.7万 (上限65万)
+   * 支援金 2.5% + 均等割1.7万 (上限24万)
+   * 介護(40-64歳) 2.2% + 均等割1.6万 (上限17万)
+   */
+  function calcNationalHealthInsuranceYen(netIncomeYen, household, ageGroup) {
+    var members = household === "single" ? 1 : household === "spouse_1" ? 2 : 3;
+    var adultMembers = household === "single" ? 1 : 2;
+    var baseIncome = Math.max(0, netIncomeYen - 430000);
+
+    var medical = Math.min(650000, Math.round(baseIncome * 0.077 + members * 47000));
+    var support = Math.min(240000, Math.round(baseIncome * 0.025 + members * 17000));
+    var care = ageGroup === "age40_64"
+      ? Math.min(170000, Math.round(baseIncome * 0.022 + adultMembers * 16000))
+      : 0;
+
+    return medical + support + care;
+  }
+
+  /**
+   * 国民年金（2026年標準目安 月額16,980円×12ヶ月）
+   * 配偶者あり世帯は第1号被保険者2名分で計算
+   */
+  function calcNationalPensionYen(household) {
+    var payers = household === "single" ? 1 : 2;
+    return payers * 16980 * 12;
+  }
+
+  /**
+   * 協会けんぽ＋厚生年金の標準報酬月額マッピング（下限・近似等級を反映）
+   */
+  function getStandardHealthBaseMonthly(monthlyYen) {
+    var grades = [58000, 68000, 78000, 88000, 98000, 104000, 110000, 118000, 126000, 134000, 142000, 150000, 160000];
+    for (var i = 0; i < grades.length; i++) {
+      if (monthlyYen <= grades[i] + 3000) return grades[i];
+    }
+    return Math.min(1390000, Math.round(monthlyYen / 10000) * 10000);
+  }
+
+  function getStandardPensionBaseMonthly(monthlyYen) {
+    if (monthlyYen < 93000) return 88000; // 厚生年金 最低等級 8.8万円
+    var grades = [98000, 104000, 110000, 118000, 126000, 134000, 142000, 150000, 160000];
+    for (var i = 0; i < grades.length; i++) {
+      if (monthlyYen <= grades[i] + 3000) return grades[i];
+    }
+    return Math.min(650000, Math.round(monthlyYen / 10000) * 10000);
+  }
+
+  /**
+   * マイクロ法人 社会保険料（協会けんぽ東京標準目安 + 厚生年金 + 子ども子育て拠出金）
+   */
+  function calcCorpSocialInsuranceYen(officerMonthlyYen, ageGroup) {
+    var healthBase = getStandardHealthBaseMonthly(officerMonthlyYen);
+    var pensionBase = getStandardPensionBaseMonthly(officerMonthlyYen);
+
+    var healthRateTotal = ageGroup === "age40_64" ? 0.1158 : 0.0998; // 労使合計（介護込11.58% / 介護無9.98%目安）
+    var pensionRateTotal = 0.183; // 労使合計 18.3%
+    var childRateEmployer = 0.0036; // 法人全額負担 0.36%
+
+    var healthEmployee = Math.round(healthBase * 12 * (healthRateTotal / 2));
+    var healthEmployer = Math.round(healthBase * 12 * (healthRateTotal / 2));
+    var pensionEmployee = Math.round(pensionBase * 12 * (pensionRateTotal / 2));
+    var pensionEmployer = Math.round(pensionBase * 12 * (pensionRateTotal / 2));
+    var childEmployer = Math.round(pensionBase * 12 * childRateEmployer);
+
+    return {
+      healthBaseMonthlyYen: healthBase,
+      pensionBaseMonthlyYen: pensionBase,
+      employeeTotalYen: healthEmployee + pensionEmployee,
+      employerTotalYen: healthEmployer + pensionEmployer + childEmployer,
+      grandTotalYen: healthEmployee + pensionEmployee + healthEmployer + pensionEmployer + childEmployer
+    };
+  }
+
+  function getFamilyDeductions(household) {
+    if (household === "spouse_1") {
+      return { incomeTaxYen: 380000, residentTaxYen: 330000 };
+    }
+    if (household === "dependents_2plus") {
+      return { incomeTaxYen: 760000, residentTaxYen: 660000 };
+    }
+    return { incomeTaxYen: 0, residentTaxYen: 0 };
+  }
+
+  /**
+   * メイン比較シミュレーション
+   */
+  function simulate(rawInput) {
+    var businessIncomeMan = clamp(Number(rawInput.businessIncome) || 700, 300, 2000);
+    var blueKey = String(rawInput.blueDeduction !== undefined ? rawInput.blueDeduction : "65");
+    var blueDeductionMan = blueKey === "65" ? 65 : blueKey === "10" ? 10 : 0;
+    var household = HOUSEHOLD_LABELS[rawInput.household] ? rawInput.household : "single";
+    var ageGroup = AGE_LABELS[rawInput.ageGroup] ? rawInput.ageGroup : "under40";
+    var officerMonthlyMan = clamp(Number(rawInput.officerMonthlySalary) || 7, 4.5, 15);
+
+    var businessIncomeYen = Math.round(businessIncomeMan * 10000);
+    var blueDeductionYen = blueDeductionMan * 10000;
+    var officerMonthlyYen = Math.round(officerMonthlyMan * 10000);
+    var famDed = getFamilyDeductions(household);
+
+    // =========================================
+    // パターンA：個人事業主のみ
+    // =========================================
+    var netBizA = Math.max(0, businessIncomeYen - blueDeductionYen);
+    var pensionA = calcNationalPensionYen(household);
+    var nhiA = calcNationalHealthInsuranceYen(netBizA, household, ageGroup);
+    var socialA = pensionA + nhiA;
+
+    var taxableIncomeA = Math.max(0, netBizA - socialA - 480000 - famDed.incomeTaxYen);
+    var incomeTaxA = calcIncomeTaxYen(taxableIncomeA);
+
+    var taxableResidentA = Math.max(0, netBizA - socialA - 430000 - famDed.residentTaxYen);
+    var residentTaxA = calcResidentTaxYen(taxableResidentA);
+
+    var bizTaxA = calcBusinessTaxYen(businessIncomeYen);
+    var totalTaxA = incomeTaxA + residentTaxA + bizTaxA;
+    var takeHomeA = Math.max(0, businessIncomeYen - totalTaxA - socialA);
+
+    // =========================================
+    // パターンB：個人事業主＋マイクロ法人併用（二刀流モデル）
+    // =========================================
+    var corpSocial = calcCorpSocialInsuranceYen(officerMonthlyYen, ageGroup);
+    var salaryAnnualYen = officerMonthlyYen * 12;
+
+    // 法人へ移す原資（役員報酬 + 法人負担社保 + 法人住民税均等割7万円）
+    var corpCostNeedYen = salaryAnnualYen + corpSocial.employerTotalYen + CORP_PER_CAPITA_TAX_YEN;
+    var corpWarning = false;
+    var actualSalaryAnnualYen = salaryAnnualYen;
+    if (corpCostNeedYen > businessIncomeYen) {
+      corpWarning = true;
+      actualSalaryAnnualYen = Math.max(0, businessIncomeYen - corpSocial.employerTotalYen - CORP_PER_CAPITA_TAX_YEN);
+    }
+
+    var remainingBizBeforeBlueYen = Math.max(0, businessIncomeYen - actualSalaryAnnualYen - corpSocial.employerTotalYen - CORP_PER_CAPITA_TAX_YEN);
+    var remainingBizNetYen = Math.max(0, remainingBizBeforeBlueYen - blueDeductionYen);
+
+    var salaryDeductionYen = calcEmploymentDeductionYen(actualSalaryAnnualYen);
+    var earnedIncomeB = Math.max(0, actualSalaryAnnualYen - salaryDeductionYen);
+    var totalPersonalIncomeB = remainingBizNetYen + earnedIncomeB;
+
+    var taxableIncomeB = Math.max(0, totalPersonalIncomeB - corpSocial.employeeTotalYen - 480000 - famDed.incomeTaxYen);
+    var incomeTaxB = calcIncomeTaxYen(taxableIncomeB);
+
+    var taxableResidentB = Math.max(0, totalPersonalIncomeB - corpSocial.employeeTotalYen - 430000 - famDed.residentTaxYen);
+    var residentTaxB = calcResidentTaxYen(taxableResidentB);
+
+    var bizTaxB = calcBusinessTaxYen(remainingBizBeforeBlueYen);
+    var totalTaxB = incomeTaxB + residentTaxB + bizTaxB + CORP_PER_CAPITA_TAX_YEN;
+    var totalSocialB = corpSocial.grandTotalYen;
+
+    // 維持コスト（税理士決算・事務目安25万）控除前の手取り
+    var takeHomeB_beforeAdvisor = Math.max(0, businessIncomeYen - totalTaxB - totalSocialB);
+    // 維持コスト（年25万円目安）控除後の実質手取り
+    var takeHomeB_afterAdvisor = Math.max(0, takeHomeB_beforeAdvisor - ADVISOR_COST_MID_YEN);
+
+    // 差額・損益分岐
+    var grossDiffYen = takeHomeB_beforeAdvisor - takeHomeA;
+    var netDiffMidYen = takeHomeB_afterAdvisor - takeHomeA;
+    var netDiffOptimisticYen = (takeHomeB_beforeAdvisor - ADVISOR_COST_MIN_YEN) - takeHomeA;
+    var netDiffConservativeYen = (takeHomeB_beforeAdvisor - ADVISOR_COST_MAX_YEN) - takeHomeA;
+
+    var verdictZone = "sole_recommended";
+    var verdictBadge = "";
+    var verdictTitle = "";
+    var verdictComment = "";
+
+    if (netDiffMidYen >= 50000) {
+      verdictZone = "microcorp_consider";
+      verdictBadge = "法人化検討ゾーン";
+      verdictTitle = "維持費目安（年25万円）を差し引いても、年間 約+" + toMan1(netDiffMidYen) + "万円 のメリット見込み";
+      verdictComment = "社会保険料と税金の軽減幅（維持費控除前 約+" + toMan1(grossDiffYen) + "万円）が、税理士決算・事務維持コスト目安（年20〜30万円）を上回る試算です。実務上の事業区分や将来の年金額の変化も含め、税理士へ具体条件を確認する価値が高い水準です。";
+    } else if (netDiffMidYen >= -50000) {
+      verdictZone = "breakeven";
+      verdictBadge = "損益分岐ライン付近（慎重検討）";
+      verdictTitle = "維持費目安を含めると年間差額は 約" + (netDiffMidYen >= 0 ? "+" : "") + toMan1(netDiffMidYen) + "万円 と拮抗しています";
+      verdictComment = "税・社保ベースでは約" + (grossDiffYen >= 0 ? "+" : "") + toMan1(grossDiffYen) + "万円の差が出ますが、税理士決算・事務コスト（年20〜30万円目安）と経理の手間を含めるとほぼ損益分岐ラインです。今後の所得拡大見込みや顧問料水準とあわせて慎重に比較してください。";
+    } else {
+      verdictZone = "sole_recommended";
+      verdictBadge = "個人事業主の継続が有利な可能性";
+      verdictTitle = "法人維持費を含めると、個人事業主のままが年間 約" + toMan1(Math.abs(netDiffMidYen)) + "万円 有利な試算";
+      verdictComment = "法人住民税均等割（年7万円目安）および税理士決算・法人維持コスト（年20〜30万円目安）を含めると、現時点の所得・条件では個人事業主のまま継続したほうが手取りが残りやすい試算です。まずは青色申告65万円控除や帳簿・経費整理の最適化を優先することをおすすめします。";
+    }
+
+    var recommendationKeys = [];
+    if (verdictZone === "microcorp_consider" || verdictZone === "breakeven") {
+      recommendationKeys.push("zeirishi");
+      recommendationKeys.push("mf_cloud");
+    } else {
+      recommendationKeys.push("mf_cloud");
+      if (household !== "single") {
+        recommendationKeys.push("fp_money");
+      } else {
+        recommendationKeys.push("zeirishi");
+      }
+    }
+
+    return {
+      input: {
+        businessIncome: businessIncomeMan,
+        blueDeduction: blueKey,
+        household: household,
+        ageGroup: ageGroup,
+        officerMonthlySalary: officerMonthlyMan
+      },
+      labels: {
+        household: HOUSEHOLD_LABELS[household],
+        ageGroup: AGE_LABELS[ageGroup]
+      },
+      patternA: {
+        incomeTaxMan: toMan1(incomeTaxA),
+        residentTaxMan: toMan1(residentTaxA),
+        businessTaxMan: toMan1(bizTaxA),
+        totalTaxMan: toMan1(totalTaxA),
+        nationalPensionMan: toMan1(pensionA),
+        nhiMan: toMan1(nhiA),
+        totalSocialMan: toMan1(socialA),
+        takeHomeMan: toMan1(takeHomeA)
+      },
+      patternB: {
+        officerAnnualMan: toMan1(actualSalaryAnnualYen),
+        healthBaseMonthlyMan: toMan1(corpSocial.healthBaseMonthlyYen),
+        pensionBaseMonthlyMan: toMan1(corpSocial.pensionBaseMonthlyYen),
+        incomeTaxMan: toMan1(incomeTaxB),
+        residentTaxMan: toMan1(residentTaxB),
+        businessTaxMan: toMan1(bizTaxB),
+        corpPerCapitaTaxMan: toMan1(CORP_PER_CAPITA_TAX_YEN),
+        totalTaxMan: toMan1(totalTaxB),
+        socialEmployeeMan: toMan1(corpSocial.employeeTotalYen),
+        socialEmployerMan: toMan1(corpSocial.employerTotalYen),
+        totalSocialMan: toMan1(totalSocialB),
+        advisorCostMidMan: toMan1(ADVISOR_COST_MID_YEN),
+        advisorCostRangeText: "20〜30万円",
+        takeHomeBeforeAdvisorMan: toMan1(takeHomeB_beforeAdvisor),
+        takeHomeAfterAdvisorMan: toMan1(takeHomeB_afterAdvisor),
+        corpWarning: corpWarning
+      },
+      diff: {
+        grossDiffMan: toMan1(grossDiffYen),
+        netDiffMidMan: toMan1(netDiffMidYen),
+        netDiffOptimisticMan: toMan1(netDiffOptimisticYen),
+        netDiffConservativeMan: toMan1(netDiffConservativeYen),
+        socialSavingMan: toMan1(socialA - totalSocialB),
+        taxDiffMan: toMan1(totalTaxA - totalTaxB)
+      },
+      verdict: {
+        zone: verdictZone,
+        badge: verdictBadge,
+        title: verdictTitle,
+        comment: verdictComment
+      },
+      recommendationKeys: recommendationKeys
+    };
+  }
+
+  return {
+    simulate: simulate,
+    calcNationalHealthInsuranceYen: calcNationalHealthInsuranceYen,
+    calcCorpSocialInsuranceYen: calcCorpSocialInsuranceYen,
+    calcIncomeTaxYen: calcIncomeTaxYen,
+    calcBusinessTaxYen: calcBusinessTaxYen
+  };
+}));
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var FALLBACK_CONFIG = window.INLINE_CONFIG;
+
+  var params = new URLSearchParams(window.location.search);
+  var isDemoMode = window.APP_FORCE_DEMO === true || params.get("mode") === "demo";
+
+  var state = {
+    config: null,
+    stepIndex: 0,
+    answers: {
+      businessIncome: 700,
+      blueDeduction: "65",
+      household: "single",
+      ageGroup: "under40",
+      officerMonthlySalary: 7
+    },
+    lastResult: null
+  };
+
+  function el(id) {
+    return document.getElementById(id);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function loadConfig() {
+    if (window.INLINE_CONFIG) {
+      return Promise.resolve(window.INLINE_CONFIG);
+    }
+    if (window.location.protocol === "file:") {
+      return Promise.resolve(FALLBACK_CONFIG);
+    }
+    return fetch("./config.json", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .catch(function () {
+        return FALLBACK_CONFIG;
+      });
+  }
+
+  function buildSanitizedDemoConfig(cfg) {
+    return {
+      appId: cfg.appId,
+      version: cfg.version,
+      mode: "demo (external links & PR cards removed at DOM level)",
+      title: cfg.title,
+      estimatedTime: cfg.estimatedTime,
+      questions: cfg.questions.map(function (q) {
+        return {
+          id: q.id,
+          step: q.step,
+          title: q.title,
+          type: q.type,
+          optionCount: q.options ? q.options.length : undefined,
+          range: q.type === "slider" ? { min: q.min, max: q.max, step: q.stepValue, unit: q.unit } : undefined
+        };
+      }),
+      ctaMappingSlot: {
+        description: "導入先サイトの問い合わせ・個別相談予約・公式LINE導線を判定ゾーン別に設定可能",
+        zones: ["microcorp_consider", "breakeven", "sole_recommended"]
+      },
+      disclaimer: cfg.disclaimer
+    };
+  }
+
+  function renderHeaderBadges() {
+    var slot = el("headerModeSlot");
+    if (!slot) return;
+    if (isDemoMode) {
+      slot.innerHTML = '<span class="badge-demo" data-testid="demo-badge">デモモード表示中（外部誘導なし）</span>';
+    } else {
+      slot.innerHTML = '<span class="badge-free">無料・30秒概算</span>';
+    }
+  }
+
+  function renderFaqs() {
+    var faqList = el("faqList");
+    if (!faqList || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item) {
+      return '<details class="faq-item"><summary>' + escapeHtml(item.q) + '</summary><p>' + escapeHtml(item.a) + '</p></details>';
+    }).join("");
+  }
+
+  function renderStep() {
+    var qs = state.config.questions;
+    var q = qs[state.stepIndex];
+    var total = qs.length;
+    var pct = Math.round(((state.stepIndex + 1) / total) * 100);
+
+    el("progressStepText").textContent = "質問 " + (state.stepIndex + 1) + " / " + total;
+    el("progressPctText").textContent = pct + "%";
+    el("progressBar").style.width = pct + "%";
+    el("progressTrack").setAttribute("aria-valuenow", String(pct));
+
+    el("questionTitle").textContent = q.title;
+    el("questionHelp").textContent = q.help;
+
+    var body = el("questionBody");
+    if (q.type === "cards") {
+      var currentVal = String(state.answers[q.id]);
+      body.innerHTML = '<div class="options-grid">' + q.options.map(function (opt) {
+        var pressed = currentVal === String(opt.value) ? "true" : "false";
+        return '<button type="button" class="option-btn" data-q="' + escapeHtml(q.id) + '" data-val="' + escapeHtml(opt.value) + '" aria-pressed="' + pressed + '">'
+          + '<span class="option-label">' + escapeHtml(opt.label) + '</span>'
+          + '<span class="option-desc">' + escapeHtml(opt.desc) + '</span>'
+          + '</button>';
+      }).join("") + '</div>';
+
+      body.querySelectorAll(".option-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var qid = btn.getAttribute("data-q");
+          var val = btn.getAttribute("data-val");
+          state.answers[qid] = val;
+          body.querySelectorAll(".option-btn").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+        });
+      });
+    } else if (q.type === "slider") {
+      var valNum = Number(state.answers[q.id]);
+      body.innerHTML = ''
+        + '<div class="slider-box">'
+        + '  <div class="slider-readout"><span id="sliderDisplay" class="slider-value num">' + valNum + '</span><span class="slider-unit">' + escapeHtml(q.unit) + '</span></div>'
+        + '  <input id="activeSlider" class="slider-input" type="range" min="' + q.min + '" max="' + q.max + '" step="' + q.stepValue + '" value="' + valNum + '" aria-label="' + escapeHtml(q.title) + '">'
+        + '  <div class="slider-scale num"><span>' + q.min + q.unit + '</span><span>' + q.max + q.unit + '</span></div>'
+        + '  <div class="preset-row">' + q.presets.map(function (p) {
+            var active = Number(p) === valNum ? " active" : "";
+            return '<button type="button" class="preset-btn' + active + '" data-preset="' + p + '">' + p + q.unit + '</button>';
+          }).join("") + '</div>'
+        + '</div>';
+
+      var slider = el("activeSlider");
+      var display = el("sliderDisplay");
+      var syncSlider = function (newVal) {
+        var n = Math.min(Math.max(Number(newVal), q.min), q.max);
+        state.answers[q.id] = n;
+        slider.value = String(n);
+        display.textContent = String(n);
+        body.querySelectorAll(".preset-btn").forEach(function (pb) {
+          pb.classList.toggle("active", Number(pb.getAttribute("data-preset")) === n);
+        });
+      };
+      slider.addEventListener("input", function (e) { syncSlider(e.target.value); });
+      body.querySelectorAll(".preset-btn").forEach(function (pb) {
+        pb.addEventListener("click", function () { syncSlider(pb.getAttribute("data-preset")); });
+      });
+    }
+
+    el("btnBack").classList.toggle("hidden", state.stepIndex === 0);
+    el("btnNext").textContent = state.stepIndex === total - 1 ? "比較結果を見る →" : "次へ進む →";
+  }
+
+  /**
+   * SVG積み上げ比較バーグラフ（税金・社会保険料・法人維持目安・最終手取り）
+   */
+  function renderStackedBarSvg(res) {
+    var totalIncome = Math.max(res.input.businessIncome, 100);
+    var barMaxW = 520;
+    var toW = function (val) { return Math.max(0, Math.round((val / totalIncome) * barMaxW)); };
+
+    // パターンA内訳
+    var aTake = toW(res.patternA.takeHomeMan);
+    var aSocial = toW(res.patternA.totalSocialMan);
+    var aTax = Math.max(4, barMaxW - aTake - aSocial);
+
+    // パターンB内訳（維持費25万込み）
+    var bTake = toW(res.patternB.takeHomeAfterAdvisorMan);
+    var bSocial = toW(res.patternB.totalSocialMan);
+    var bTax = toW(res.patternB.totalTaxMan);
+    var bMaint = Math.max(4, barMaxW - bTake - bSocial - bTax);
+
+    return ''
+      + '<svg viewBox="0 0 640 230" role="img" aria-label="個人事業主とマイクロ法人併用の税金・社会保険料・維持費・手取りの積み上げ比較グラフ" xmlns="http://www.w3.org/2000/svg">'
+      + '  <rect x="0" y="0" width="640" height="230" fill="#ffffff"/>'
+      + '  <text x="12" y="24" font-size="13" font-weight="800" fill="#0f172a">パターンA：個人事業主のみ（最終手取り目安 ' + res.patternA.takeHomeMan + '万円）</text>'
+      + '  <g transform="translate(12, 36)">'
+      + '    <rect x="0" y="0" width="' + aTake + '" height="38" rx="6" fill="#0f766e"/>'
+      + '    <rect x="' + aTake + '" y="0" width="' + aSocial + '" height="38" fill="#2563eb"/>'
+      + '    <rect x="' + (aTake + aSocial) + '" y="0" width="' + aTax + '" height="38" rx="6" fill="#64748b"/>'
+      + '    <text x="' + (barMaxW + 10) + '" y="24" font-size="12" font-weight="800" fill="#0f766e">' + res.patternA.takeHomeMan + '万</text>'
+      + '  </g>'
+      + '  <text x="12" y="92" font-size="11" fill="#475569">手取り ' + res.patternA.takeHomeMan + '万 ／ 社保 ' + res.patternA.totalSocialMan + '万 ／ 税金 ' + res.patternA.totalTaxMan + '万</text>'
+
+      + '  <line x1="12" y1="108" x2="628" y2="108" stroke="#e2e8f0" stroke-dasharray="4 4"/>'
+
+      + '  <text x="12" y="132" font-size="13" font-weight="800" fill="#0f172a">パターンB：マイクロ法人併用（維持費25万目安控除後 ' + res.patternB.takeHomeAfterAdvisorMan + '万円）</text>'
+      + '  <g transform="translate(12, 144)">'
+      + '    <rect x="0" y="0" width="' + bTake + '" height="38" rx="6" fill="#0d9488"/>'
+      + '    <rect x="' + bTake + '" y="0" width="' + bSocial + '" height="38" fill="#2563eb"/>'
+      + '    <rect x="' + (bTake + bSocial) + '" y="0" width="' + bTax + '" height="38" fill="#64748b"/>'
+      + '    <rect x="' + (bTake + bSocial + bTax) + '" y="0" width="' + bMaint + '" height="38" rx="6" fill="#d97706"/>'
+      + '    <text x="' + (barMaxW + 10) + '" y="24" font-size="12" font-weight="800" fill="#0d9488">' + res.patternB.takeHomeAfterAdvisorMan + '万</text>'
+      + '  </g>'
+      + '  <text x="12" y="200" font-size="11" fill="#475569">手取り ' + res.patternB.takeHomeAfterAdvisorMan + '万 ／ 社保(労使計) ' + res.patternB.totalSocialMan + '万 ／ 税金(均等割込) ' + res.patternB.totalTaxMan + '万 ／ 維持費目安 ' + res.patternB.advisorCostMidMan + '万</text>'
+
+      + '  <g transform="translate(12, 214)">'
+      + '    <rect x="0" y="0" width="10" height="10" rx="2" fill="#0f766e"/><text x="15" y="9" font-size="11" fill="#475569">最終手取り</text>'
+      + '    <rect x="94" y="0" width="10" height="10" rx="2" fill="#2563eb"/><text x="109" y="9" font-size="11" fill="#475569">社会保険料</text>'
+      + '    <rect x="190" y="0" width="10" height="10" rx="2" fill="#64748b"/><text x="205" y="9" font-size="11" fill="#475569">税金（均等割込）</text>'
+      + '    <rect x="316" y="0" width="10" height="10" rx="2" fill="#d97706"/><text x="331" y="9" font-size="11" fill="#475569">法人維持費目安（税理士・決算等）</text>'
+      + '  </g>'
+      + '</svg>';
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function generateSummaryPng(res) {
+    var canvas = el("summaryCanvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    var ctx = canvas.getContext("2d");
+
+    var grad = ctx.createLinearGradient(0, 0, 1200, 630);
+    grad.addColorStop(0, "#0f172a");
+    grad.addColorStop(1, "#134e4a");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1200, 630);
+
+    ctx.fillStyle = "#ffffff";
+    roundRect(ctx, 44, 44, 1112, 542, 24);
+    ctx.fill();
+
+    // ヘッダタグ
+    ctx.fillStyle = "#f0fdfa";
+    roundRect(ctx, 76, 72, 420, 38, 19);
+    ctx.fill();
+    ctx.fillStyle = "#0f766e";
+    ctx.font = 'bold 18px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+    ctx.fillText(isDemoMode ? "個人事業主 vs マイクロ法人 概算比較（デモ）" : "個人事業主 vs マイクロ法人 概算比較結果", 94, 98);
+
+    // 条件サマリー
+    ctx.fillStyle = "#475569";
+    ctx.font = 'bold 20px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+    ctx.fillText(
+      "事業所得 " + res.input.businessIncome + "万円 ／ 青色控除 " + res.input.blueDeduction + "万円 ／ " + res.labels.household + " ／ 役員報酬 月" + res.input.officerMonthlySalary + "万円",
+      76, 146
+    );
+
+    // 判定タイトル
+    ctx.fillStyle = res.verdict.zone === "microcorp_consider" ? "#0f766e" : "#b45309";
+    ctx.font = '900 34px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+    ctx.fillText("判定：" + res.verdict.badge, 76, 202);
+
+    // 3KPIカード
+    var netSign = res.diff.netDiffMidMan >= 0 ? "+" : "";
+    var boxes = [
+      { label: "A：個人事業主のみ 手取り", val: res.patternA.takeHomeMan + "万円", sub: "社保 " + res.patternA.totalSocialMan + "万 / 税 " + res.patternA.totalTaxMan + "万", color: "#334155" },
+      { label: "B：法人併用（維持費25万込）", val: res.patternB.takeHomeAfterAdvisorMan + "万円", sub: "社保 " + res.patternB.totalSocialMan + "万 / 税 " + res.patternB.totalTaxMan + "万", color: "#0f766e" },
+      { label: "維持費込み年間差額目安", val: netSign + res.diff.netDiffMidMan + "万円/年", sub: "維持費控除前: " + (res.diff.grossDiffMan >= 0 ? "+" : "") + res.diff.grossDiffMan + "万円", color: res.diff.netDiffMidMan >= 0 ? "#0f766e" : "#b45309" }
+    ];
+    boxes.forEach(function (b, idx) {
+      var bx = 76 + idx * 356;
+      ctx.fillStyle = "#f8fafc";
+      ctx.strokeStyle = "#d8e3e0";
+      ctx.lineWidth = 2;
+      roundRect(ctx, bx, 232, 336, 152, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = 'bold 18px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+      ctx.fillText(b.label, bx + 20, 268);
+
+      ctx.fillStyle = b.color;
+      ctx.font = '900 34px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+      ctx.fillText(b.val, bx + 20, 324);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = '16px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+      ctx.fillText(b.sub, bx + 20, 362);
+    });
+
+    // 補足レンジ
+    ctx.fillStyle = "#0f172a";
+    ctx.font = 'bold 19px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+    ctx.fillText(
+      "法人維持コスト（年20〜30万円）変動時の実質差額レンジ： "
+      + (res.diff.netDiffConservativeMan >= 0 ? "+" : "") + res.diff.netDiffConservativeMan + "万円 〜 "
+      + (res.diff.netDiffOptimisticMan >= 0 ? "+" : "") + res.diff.netDiffOptimisticMan + "万円 / 年",
+      76, 440
+    );
+
+    // 必須免責
+    ctx.fillStyle = "#fffbeb";
+    ctx.strokeStyle = "#fde68a";
+    roundRect(ctx, 76, 470, 1048, 86, 12);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#78350f";
+    ctx.font = 'bold 15px "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
+    ctx.fillText("※2026年一般公開基準に基づく一般的な概算シミュレーションです。個別の税務判断・節税助言・", 94, 504);
+    ctx.fillText("  確定申告や法人設立の可否判定を行うものではありません。具体的な税務判断は税理士へご相談ください。", 94, 532);
+
+    var dataUrl = canvas.toDataURL("image/png");
+    var preview = el("canvasPreviewWrap");
+    preview.innerHTML = '<img src="' + dataUrl + '" alt="比較結果サマリー画像プレビュー">';
+    preview.classList.remove("hidden");
+
+    var dl = el("btnDownloadPng");
+    dl.href = dataUrl;
+    dl.download = "sole-vs-microcorp-simulation-result.png";
+    dl.classList.remove("hidden");
+  }
+
+  function renderResult() {
+    var res = window.Tool2Calc.simulate(state.answers);
+    state.lastResult = res;
+
+    el("wizardCard").classList.add("hidden");
+    el("resultSection").classList.remove("hidden");
+
+    var vBox = el("verdictBox");
+    vBox.classList.remove("zone-sole", "zone-breakeven");
+    if (res.verdict.zone === "sole_recommended") vBox.classList.add("zone-sole");
+    if (res.verdict.zone === "breakeven") vBox.classList.add("zone-breakeven");
+
+    el("verdictBadge").textContent = res.verdict.badge;
+    el("verdictTitle").textContent = res.verdict.title;
+    el("verdictComment").textContent = res.verdict.comment;
+
+    var gSign = res.diff.grossDiffMan >= 0 ? "+" : "";
+    el("kpiGrossDiff").textContent = gSign + res.diff.grossDiffMan + "万円/年";
+    el("kpiGrossDiff").className = "kpi-val num " + (res.diff.grossDiffMan >= 0 ? "positive" : "negative");
+    el("kpiGrossDiffSub").textContent = "均等割7万控除後・顧問費控除前";
+
+    var nSign = res.diff.netDiffMidMan >= 0 ? "+" : "";
+    el("kpiNetDiff").textContent = nSign + res.diff.netDiffMidMan + "万円/年";
+    el("kpiNetDiff").className = "kpi-val num " + (res.diff.netDiffMidMan >= 0 ? "positive" : "negative");
+    el("kpiNetDiffSub").textContent = "維持費20〜30万変動時: "
+      + (res.diff.netDiffConservativeMan >= 0 ? "+" : "") + res.diff.netDiffConservativeMan
+      + "〜" + (res.diff.netDiffOptimisticMan >= 0 ? "+" : "") + res.diff.netDiffOptimisticMan + "万円";
+
+    var sSign = res.diff.socialSavingMan >= 0 ? "-" : "+";
+    el("kpiSocialSaving").textContent = (res.diff.socialSavingMan >= 0 ? "約" + res.diff.socialSavingMan + "万円 軽減" : "約" + Math.abs(res.diff.socialSavingMan) + "万円 増");
+    el("kpiSocialSaving").className = "kpi-val num " + (res.diff.socialSavingMan >= 0 ? "positive" : "negative");
+    el("kpiSocialSavingSub").textContent = "健保下限 " + res.patternB.healthBaseMonthlyMan + "万 / 厚年下限 " + res.patternB.pensionBaseMonthlyMan + "万 反映";
+
+    el("stackedSvgHolder").innerHTML = renderStackedBarSvg(res);
+
+    el("breakdownBody").innerHTML = ''
+      + '<tr><td>年間事業所得（売上−経費）</td><td class="num">' + res.input.businessIncome + '万円</td><td class="num">' + res.input.businessIncome + '万円</td></tr>'
+      + '<tr><td>所得税（復興特別税含む）</td><td class="num">-' + res.patternA.incomeTaxMan + '万円</td><td class="num">-' + res.patternB.incomeTaxMan + '万円</td></tr>'
+      + '<tr><td>住民税（個人）</td><td class="num">-' + res.patternA.residentTaxMan + '万円</td><td class="num">-' + res.patternB.residentTaxMan + '万円</td></tr>'
+      + '<tr><td>個人事業税目安（5%標準）</td><td class="num">-' + res.patternA.businessTaxMan + '万円</td><td class="num">-' + res.patternB.businessTaxMan + '万円</td></tr>'
+      + '<tr><td>法人住民税 均等割目安</td><td class="num">0万円</td><td class="num">-' + res.patternB.corpPerCapitaTaxMan + '万円</td></tr>'
+      + '<tr><td>社会保険料（年金・健康保険計）</td><td class="num">-' + res.patternA.totalSocialMan + '万円</td><td class="num">-' + res.patternB.totalSocialMan + '万円</td></tr>'
+      + '<tr class="sub-total-row"><td>税・社保控除後の手取り目安</td><td class="num">' + res.patternA.takeHomeMan + '万円</td><td class="num">' + res.patternB.takeHomeBeforeAdvisorMan + '万円</td></tr>'
+      + '<tr><td>法人維持コスト目安（税理士決算・事務）</td><td class="num">0万円</td><td class="num">-' + res.patternB.advisorCostMidMan + '万円<br><small style="color:#64748b;font-weight:400;">目安' + res.patternB.advisorCostRangeText + '</small></td></tr>'
+      + '<tr class="total-row"><td>維持費込み 実質手取り目安</td><td class="num">' + res.patternA.takeHomeMan + '万円</td><td class="num">' + res.patternB.takeHomeAfterAdvisorMan + '万円</td></tr>';
+
+    generateSummaryPng(res);
+
+    // 1ソース・2モード切り替え（DOMレベル完全分離）
+    var modeSlot = el("modeDynamicSlot");
+    modeSlot.innerHTML = "";
+
+    if (isDemoMode) {
+      var cleanJson = JSON.stringify(buildSanitizedDemoConfig(state.config), null, 2);
+      var panel = document.createElement("section");
+      panel.className = "demo-panel";
+      panel.setAttribute("data-testid", "demo-config-panel");
+      panel.innerHTML = ''
+        + '<div class="demo-panel-head">'
+        + '  <span class="demo-panel-title">技術デモ機能：config.json 設定分離プレビュー（外部誘導なし）</span>'
+        + '  <button type="button" id="btnToggleConfig" class="btn btn-secondary" style="min-height:44px;padding:8px 14px;font-size:0.84rem;" aria-expanded="false">config.json を表示する</button>'
+        + '</div>'
+        + '<p style="margin:8px 0 0;font-size:0.82rem;color:#3730a3;">プログラムを改変せず、設定JSONを差し替えるだけで設問・選択肢・判定分岐・免責文言を更新できる構造です。</p>'
+        + '<div id="demoJsonWrap" class="demo-json-wrap hidden">'
+        + '  <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">'
+        + '    <button type="button" id="btnCopyJson" class="btn btn-secondary" style="min-height:40px;padding:6px 12px;font-size:0.8rem;">JSONをコピー</button>'
+        + '  </div>'
+        + '  <pre id="demoJsonPre" class="demo-json-pre"></pre>'
+        + '</div>';
+      modeSlot.appendChild(panel);
+      el("demoJsonPre").textContent = cleanJson;
+
+      el("btnToggleConfig").addEventListener("click", function () {
+        var wrap = el("demoJsonWrap");
+        var expanded = wrap.classList.toggle("hidden") === false;
+        this.setAttribute("aria-expanded", String(expanded));
+        this.textContent = expanded ? "config.json を閉じる" : "config.json を表示する";
+      });
+
+      el("btnCopyJson").addEventListener("click", function () {
+        var btn = this;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cleanJson).then(function () {
+            btn.textContent = "コピーしました";
+            setTimeout(function () { btn.textContent = "JSONをコピー"; }, 1800);
+          });
+        }
+      });
+    } else {
+      var recCfg = state.config.recommendations;
+      var matched = res.recommendationKeys
+        .map(function (k) { return recCfg.items[k]; })
+        .filter(Boolean);
+
+      var sec = document.createElement("section");
+      sec.className = "rec-section";
+      sec.setAttribute("data-testid", "live-recommendations");
+      sec.innerHTML = ''
+        + '<div class="rec-header">'
+        + '  <h3>試算結果に応じた次の確認・比較記事</h3>'
+        + '  <span class="pr-tag">PR</span>'
+        + '</div>'
+        + '<p class="pr-note">' + escapeHtml(recCfg.prNotice) + '</p>'
+        + '<div class="rec-list">'
+        + matched.map(function (item) {
+            return '<article class="rec-card">'
+              + '<span class="rec-badge">' + escapeHtml(item.badge) + '</span>'
+              + '<h4>' + escapeHtml(item.title) + '</h4>'
+              + '<p>' + escapeHtml(item.description) + '</p>'
+              + '<a class="btn btn-next" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.ctaText) + '</a>'
+              + '</article>';
+          }).join("")
+        + '</div>';
+      modeSlot.appendChild(sec);
+    }
+
+    el("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function initEvents() {
+    el("heroStartBtn").addEventListener("click", function () {
+      el("resultSection").classList.add("hidden");
+      el("wizardCard").classList.remove("hidden");
+      el("wizardCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    el("btnBack").addEventListener("click", function () {
+      if (state.stepIndex > 0) {
+        state.stepIndex -= 1;
+        renderStep();
+      }
+    });
+
+    el("btnNext").addEventListener("click", function () {
+      if (state.stepIndex < state.config.questions.length - 1) {
+        state.stepIndex += 1;
+        renderStep();
+      } else {
+        renderResult();
+      }
+    });
+
+    el("btnRestart").addEventListener("click", function () {
+      state.stepIndex = 0;
+      el("resultSection").classList.add("hidden");
+      el("wizardCard").classList.remove("hidden");
+      renderStep();
+      el("wizardCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    el("btnRegenPng").addEventListener("click", function () {
+      if (state.lastResult) generateSummaryPng(state.lastResult);
+    });
+  }
+
+  loadConfig().then(function (cfg) {
+    state.config = cfg;
+    renderHeaderBadges();
+    el("heroTitle").textContent = cfg.title;
+    el("heroSubtitle").textContent = cfg.subtitle;
+    el("heroStartBtn").textContent = cfg.primaryCtaText;
+    el("heroMandatoryDisclaimer").textContent = cfg.disclaimer.mandatory;
+    el("resultMandatoryDisclaimer").textContent = cfg.disclaimer.mandatory;
+    el("resultSupplementDisclaimer").textContent = cfg.disclaimer.supplement;
+    el("footerMandatoryDisclaimer").textContent = cfg.disclaimer.mandatory;
+    renderFaqs();
+    initEvents();
+    renderStep();
+  });
+})();
+
+</script>
+</body>
+</html>

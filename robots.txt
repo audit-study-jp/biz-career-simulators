@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://audit-study-jp.github.io/biz-career-simulators/sitemap.xml
