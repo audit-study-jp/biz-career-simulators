@@ -1,0 +1,422 @@
+{
+  "meta": {
+    "toolId": "tool8-b2b-ai-roi",
+    "version": "1.0.0",
+    "title": "法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーター",
+    "shortTitle": "法人向け AI業務自動化 ROI試算",
+    "tagline": "登録不要・6問30秒で、対象業務の年間削減工数・人件費・投資回収月・初年度ROIと社内稟議サマリーをブラウザ完結で即時試算します。",
+    "canonicalUrl": "https://audit-study-jp.github.io/biz-career-simulators/tool8-b2b-ai-roi/",
+    "ogImage": "https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool8.png",
+    "updatedAt": "2026-12-16"
+  },
+  "disclaimers": {
+    "hero": "本ツールの試算結果は、ご入力いただいた工数・人件費単価および一般的な業務自動化モデルに基づく概算シミュレーションです。特定の導入効果・コスト削減額・投資回収期間を保証するものではありません。実際の導入時は業務フロー・データ構造・社内セキュリティ規定を踏まえた個別見積をご確認のうえご判断ください。",
+    "result": "上記は入力条件と標準的な自動化係数に基づく社内検討用の概算試算値です。実際の削減率や初期投資・運用費用は、対象データの整備状況・権限設計・社内運用定着度により変動します。最終的な投資判断・稟議決裁にあたっては、要件定義に基づく個別見積をご確認ください。",
+    "footer": "本シミュレーターはブラウザ内のみで計算・グラフ描画・画像生成を完結し、入力された工数や単価データを外部サーバーへ送信・保存することはありません。掲載の数値・ロードマップは一般的な参考目安であり、特定の成果や投資回収を保証するものではありません。"
+  },
+  "questions": [
+    {
+      "id": "category",
+      "step": 1,
+      "title": "自動化・AI導入を検討している対象業務は？",
+      "help": "もっとも工数負担が大きい業務領域を1つお選びください。業務特性に応じた削減係数と導入ステップを適用します。",
+      "options": [
+        {
+          "value": "accounting",
+          "label": "経理・領収書突合・仕訳CSV",
+          "sub": "請求書・領収書の照合、明細突合、会計ソフト向けCSV整備など"
+        },
+        {
+          "value": "secure_ai",
+          "label": "社内文書検索・セキュアAI導入",
+          "sub": "規程・マニュアル・過去資料の検索、機密を外に出さないAI運用"
+        },
+        {
+          "value": "sales_dx",
+          "label": "集客Web診断・提案スライド・AI検索DX",
+          "sub": "見込み客向け診断ツール、営業提案資料、サイト構造・AI検索対応"
+        },
+        {
+          "value": "sheet_ops",
+          "label": "Excel・スプレッドシート・月次データ集計",
+          "sub": "売上・在庫・予実レポートの統合、定例表の手集計や転記作業"
+        },
+        {
+          "value": "cs_faq",
+          "label": "問い合わせ対応・社内FAQ自動化",
+          "sub": "定型質問への一次回答、社内ヘルプデスクや顧客サポート対応"
+        }
+      ]
+    },
+    {
+      "id": "headcount",
+      "step": 2,
+      "title": "対象業務に関わっている人数は？",
+      "help": "兼任メンバーを含め、毎月その作業に携わっている人数規模をお選びください。",
+      "options": [
+        {
+          "value": 1,
+          "label": "1名（専任・兼任）",
+          "sub": "担当者1名で対応している定例業務"
+        },
+        {
+          "value": 3,
+          "label": "2〜3名（チーム単位）",
+          "sub": "小規模チーム（計算基準：3名）"
+        },
+        {
+          "value": 7,
+          "label": "4〜10名（部署単位）",
+          "sub": "1部署・課全体（計算基準：7名）"
+        },
+        {
+          "value": 15,
+          "label": "11名以上（複数部署・全社）",
+          "sub": "複数部門にまたがる業務（計算基準：15名）"
+        }
+      ]
+    },
+    {
+      "id": "monthlyHoursPerPerson",
+      "step": 3,
+      "title": "1人あたりの月間作業時間はどれくらいですか？",
+      "help": "調査・入力・確認・手戻り修正を含めた1人あたり月間工数の目安をお選びください。",
+      "options": [
+        {
+          "value": 5,
+          "label": "月 5時間",
+          "sub": "週1時間強（月末・月初中心の作業）"
+        },
+        {
+          "value": 10,
+          "label": "月 10時間",
+          "sub": "週2.5時間程度（隔日〜週次の定例）"
+        },
+        {
+          "value": 20,
+          "label": "月 20時間",
+          "sub": "1日約1時間（毎日のルーチン作業）"
+        },
+        {
+          "value": 40,
+          "label": "月 40時間",
+          "sub": "1日約2時間（主業務の約1/4を占有）"
+        },
+        {
+          "value": 60,
+          "label": "月 60時間",
+          "sub": "1日約3時間（逼迫・残業要因レベル）"
+        }
+      ]
+    },
+    {
+      "id": "hourlyRate",
+      "step": 4,
+      "title": "対象メンバーの人件費単価（間接費込目安）は？",
+      "help": "給与に法定福利費・賞与等を含めた実質時間単価（社内稟議でよく使う基準）をお選びください。",
+      "options": [
+        {
+          "value": 2000,
+          "label": "2,000円 / 時間",
+          "sub": "事務・オペレーター・アルバイト基準目安"
+        },
+        {
+          "value": 3000,
+          "label": "3,000円 / 時間",
+          "sub": "一般総合職・経理・営業担当の標準目安"
+        },
+        {
+          "value": 4000,
+          "label": "4,000円 / 時間",
+          "sub": "主任・リーダー・専門職クラス目安"
+        },
+        {
+          "value": 5000,
+          "label": "5,000円 / 時間",
+          "sub": "管理職・シニアエンジニア・企画職目安"
+        },
+        {
+          "value": 6500,
+          "label": "6,500円 / 時間",
+          "sub": "役員・事業責任者・高度専門職目安"
+        }
+      ]
+    },
+    {
+      "id": "maturity",
+      "step": 5,
+      "title": "現状の手作業・手戻り度はどの段階ですか？",
+      "help": "現在の業務プロセスの自動化余地と手戻り発生状況を判定します。",
+      "options": [
+        {
+          "value": "manual_high",
+          "label": "ほぼ手作業・ミスや手戻りが多発",
+          "sub": "目視チェックや手入力が中心で、差し戻し・確認コストが大きい"
+        },
+        {
+          "value": "partial_macro",
+          "label": "一部マクロ等はあるが属人化している",
+          "sub": "作成者しか直せない関数・手順が残っており保守が負担"
+        },
+        {
+          "value": "tool_silo",
+          "label": "複数ツール間の転記・整形が手作業",
+          "sub": "SaaS・Excel・PDF間のCSV変換やコピペ作業が毎月発生"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "step": 6,
+      "title": "希望する導入スタイル・進め方は？",
+      "help": "初期投資の規模感・投資回収スピード・社内ルール整備の優先度に合わせて試算します。",
+      "options": [
+        {
+          "value": "spot",
+          "label": "まずは小規模スポット自動化から着手",
+          "sub": "低予算・短納期で1つのボトルネックから早期回収を狙う"
+        },
+        {
+          "value": "package",
+          "label": "定額パッケージでスピード導入",
+          "sub": "要件が明確な一連フローを定額・非対面テキスト完結で一気に自動化"
+        },
+        {
+          "value": "governance",
+          "label": "セキュリティ・ルール整備から段階導入",
+          "sub": "社内ガイドラインや権限設計を固めつつ安全に複数部門へ展開"
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "category": "accounting",
+    "headcount": 3,
+    "monthlyHoursPerPerson": 20,
+    "hourlyRate": 3000,
+    "maturity": "manual_high",
+    "approach": "package"
+  },
+  "modelParams": {
+    "categories": {
+      "accounting": {
+        "name": "経理・領収書突合・仕訳CSV",
+        "shortName": "経理・仕訳自動化",
+        "baseRate": 0.56,
+        "costFactor": 1.0,
+        "routeId": "R1"
+      },
+      "secure_ai": {
+        "name": "社内文書検索・セキュアAI導入",
+        "shortName": "セキュアAI・文書検索",
+        "baseRate": 0.42,
+        "costFactor": 1.15,
+        "routeId": "R2"
+      },
+      "sales_dx": {
+        "name": "集客Web診断・提案スライド・AI検索DX",
+        "shortName": "集客・営業DX",
+        "baseRate": 0.45,
+        "costFactor": 1.05,
+        "routeId": "R3"
+      },
+      "sheet_ops": {
+        "name": "Excel・スプレッドシート・月次データ集計",
+        "shortName": "Excel・月次集計",
+        "baseRate": 0.60,
+        "costFactor": 0.92,
+        "routeId": "R4"
+      },
+      "cs_faq": {
+        "name": "問い合わせ対応・社内FAQ自動化",
+        "shortName": "FAQ・問い合わせ自動化",
+        "baseRate": 0.52,
+        "costFactor": 1.08,
+        "routeId": "R5"
+      }
+    },
+    "maturityAdjust": {
+      "manual_high": { "rateDelta": 0.08, "label": "ほぼ手作業・ミス手戻り多発" },
+      "tool_silo": { "rateDelta": 0.04, "label": "複数ツール間の転記が手作業" },
+      "partial_macro": { "rateDelta": -0.04, "label": "一部マクロ等あるが属人化" }
+    },
+    "approachConfig": {
+      "spot": {
+        "label": "まずは小規模スポット自動化",
+        "rateDelta": -0.04,
+        "baseInitialYen": 60000,
+        "minFactor": 0.75,
+        "maxFactor": 1.35,
+        "baseMonthlyOpsYen": 3000
+      },
+      "package": {
+        "label": "定額パッケージでスピード導入",
+        "rateDelta": 0.02,
+        "baseInitialYen": 150000,
+        "minFactor": 0.78,
+        "maxFactor": 1.35,
+        "baseMonthlyOpsYen": 6000
+      },
+      "governance": {
+        "label": "セキュリティ・ルール整備から段階導入",
+        "rateDelta": -0.02,
+        "baseInitialYen": 240000,
+        "minFactor": 0.80,
+        "maxFactor": 1.40,
+        "baseMonthlyOpsYen": 10000
+      }
+    },
+    "headcountScale": {
+      "1": { "rateDelta": 0.0, "costMultiplier": 0.85, "label": "1名" },
+      "3": { "rateDelta": 0.01, "costMultiplier": 1.0, "label": "2〜3名（基準3名）" },
+      "7": { "rateDelta": 0.02, "costMultiplier": 1.2, "label": "4〜10名（基準7名）" },
+      "15": { "rateDelta": 0.03, "costMultiplier": 1.45, "label": "11名以上（基準15名）" }
+    }
+  },
+  "routes": {
+    "R1": {
+      "id": "R1",
+      "badge": "ルート R1 ｜ 経理・仕訳自動化パッケージ",
+      "title": "領収書突合・仕訳CSV化から経理フロー全体を定額で短縮",
+      "summary": "毎月の領収書・請求書チェックと明細突合を自動化し、会計ソフト取込用CSV出力まで一気に省力化する実務向けパッケージです。",
+      "primary": {
+        "title": "領収書×明細AI突合＆仕訳CSV変換",
+        "desc": "バラバラの領収書・利用明細をAIで照合し、主要会計ソフト対応の仕訳CSV形式へ自動整形する仕組みを構築します。",
+        "ctaLabel": "定額パッケージの最新料金・納期をココナラで確認する（非対面テキスト完結）",
+        "url": "https://coconala.com/services/4577079"
+      },
+      "secondary": [
+        {
+          "title": "経理業務のAI効率化診断",
+          "desc": "現行の月次締め・仕訳・請求フローを棚卸しし、費用対効果が高い自動化ポイントと手順書を作成します。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4512002"
+        },
+        {
+          "title": "生成AIの社内利用ガイドライン作成",
+          "desc": "経理情報・個人情報を安全に扱うための社内ルール・禁止事項・運用チェックリストを整備します。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4545367"
+        }
+      ]
+    },
+    "R2": {
+      "id": "R2",
+      "badge": "ルート R2 ｜ セキュアAI・社内文書活用パッケージ",
+      "title": "機密文書を外に出さないAI導入診断＆社内ガイドライン整備",
+      "summary": "情報漏えい・学習利用リスクを抑えた構成設計と、情シス・法務の稟議を通しやすい利用ルール整備を同時に進めます。",
+      "primary": {
+        "title": "社内文書を外に出さないAI導入診断",
+        "desc": "社内のPDF・規程・過去ナレッジを安全に検索活用するための構成案・ツール選定・段階導入プランを作成します。",
+        "ctaLabel": "定額パッケージの最新料金・納期をココナラで確認する（非対面テキスト完結）",
+        "url": "https://coconala.com/services/4511995"
+      },
+      "secondary": [
+        {
+          "title": "生成AIの社内利用ガイドライン作成",
+          "desc": "部署別の入力可否基準・レビュー手順・情報管理ルールを社内規程フォーマットで納品します。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4545367"
+        },
+        {
+          "title": "顧客情報を守るAIチャットボット構築",
+          "desc": "個人情報・機密データの送信を抑止する設計を取り入れた社内／顧客向けAI応答環境を構築します。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4523405"
+        }
+      ]
+    },
+    "R3": {
+      "id": "R3",
+      "badge": "ルート R3 ｜ 集客Web診断・提案DXパッケージ",
+      "title": "営業・集客を自動化するWeb診断ツール＆単体HTML提案スライド制作",
+      "summary": "このROIシミュレーターと同型のWeb診断ツールや、オフラインでも動く提案スライド、AI検索対応パッチで商談創出を加速します。",
+      "primary": {
+        "title": "集客用のWeb診断・料金シミュレーター制作",
+        "desc": "貴社の商材・単価・分岐ロジックに合わせた静的HTML/JS製の診断・ROI試算ツールを自社ブランド仕様で制作します。",
+        "ctaLabel": "定額パッケージの最新料金・納期をココナラで確認する（非対面テキスト完結）",
+        "url": "https://coconala.com/services/4587256"
+      },
+      "secondary": [
+        {
+          "title": "単体HTMLで動く提案書・紹介スライド制作",
+          "desc": "メール添付やオフライン商談でそのまま開ける軽量・高視認な単体HTML提案書を制作します。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4587236"
+        },
+        {
+          "title": "速度・構造化データ・AI検索パッチ作成",
+          "desc": "既存Webサイトの表示高速化・JSON-LD構造化データ・llms.txt対応で検索とAI引用を強化します。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4587253"
+        }
+      ]
+    },
+    "R4": {
+      "id": "R4",
+      "badge": "ルート R4 ｜ Excel・月次データ集計自動化パッケージ",
+      "title": "手集計・転記ミスをゼロにするExcel／スプレッドシート＆月次売上自動化",
+      "summary": "属人化した関数や毎月のCSV合算を自動化し、ボタン1つ・自動トリガーで月次レポートが完成する体制を作ります。",
+      "primary": {
+        "title": "Excel・スプレッドシート集計自動化",
+        "desc": "複数シートの結合・クレンジング・定例集計・出力を自動化し、属人化を解消する保守マニュアル付きで納品します。",
+        "ctaLabel": "定額パッケージの最新料金・納期をココナラで確認する（非対面テキスト完結）",
+        "url": "https://coconala.com/services/4545316"
+      },
+      "secondary": [
+        {
+          "title": "月次売上データ集計自動化",
+          "desc": "EC・店舗・請求CSVなど複数チャネルの月次売上データを自動突合し、経営会議用サマリーを即時出力します。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4545376"
+        },
+        {
+          "title": "経理業務のAI効率化診断",
+          "desc": "集計の前後工程（請求・仕訳・予実確認）も含めた業務全体の自動化優先順位を整理します。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4512002"
+        }
+      ]
+    },
+    "R5": {
+      "id": "R5",
+      "badge": "ルート R5 ｜ FAQ・問い合わせAIチャットボットパッケージ",
+      "title": "セキュリティ配慮型の問い合わせ一次対応・社内FAQ自動化構築",
+      "summary": "繰り返される定型質問をAIチャットボットへ委譲し、担当者が判断業務・高付加価値対応へ集中できる環境を構築します。",
+      "primary": {
+        "title": "顧客情報を守るAIチャットボット構築",
+        "desc": "顧客情報や機密の保護設計を組み込んだうえで、FAQ・マニュアルに基づく正確な一次回答ボットを構築します。",
+        "ctaLabel": "定額パッケージの最新料金・納期をココナラで確認する（非対面テキスト完結）",
+        "url": "https://coconala.com/services/4523405"
+      },
+      "secondary": [
+        {
+          "title": "社内文書を外に出さないAI導入診断",
+          "desc": "社内ナレッジの保管・アクセス権限・モデル選定を安全面から設計し、稟議通過に必要な整理を行います。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4511995"
+        },
+        {
+          "title": "生成AIの社内利用ガイドライン作成",
+          "desc": "問い合わせ対応時のAI回答チェック基準・エスカレーション手順・情報管理ポリシーを策定します。",
+          "ctaLabel": "最新料金・詳細をココナラで確認する",
+          "url": "https://coconala.com/services/4545367"
+        }
+      ]
+    }
+  },
+  "catalogLink": {
+    "label": "全20出品・非対面テキスト完結サービス一覧を見る（無料見積相談）",
+    "url": "https://coconala.com/users/4188561#services"
+  },
+  "demoMode": {
+    "badge": "自社導入デモモード（外部誘導なし）",
+    "headline": "このROIシミュレーターを貴社サイト・営業提案書へ自社ブランドで導入できます",
+    "description": "設問文言・削減係数・投資目安レンジ・導入ステップ・配色を config.json だけで差し替え可能な1ソース設計です。データベース不要・外部CDN依存ゼロのため、貴社コーポレートサイト・LP・オフライン商談用単体HTML（standalone-demo.html）としてそのまま展開できます。",
+    "highlights": [
+      "config.json 差し替えのみで業種別ROI・料金試算へ即カスタマイズ可能",
+      "完全ブラウザ完結（個人情報・試算数値の外部送信ゼロ）で法人稟議・セキュリティ審査に適合",
+      "SVGグラフ2本・1200×630 PNG稟議カード生成・稟議メモワンクリックコピーを標準搭載"
+    ]
+  }
+}

@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーター｜無料Web診断</title>
+  <meta name="description" content="登録不要・6問30秒で、経理・社内文書AI・Excel集計・FAQ対応・営業DXの年間削減工数・人件費・投資回収期間・初年度ROIをブラウザ完結で試算。社内稟議用1200×630 PNGカード＆メモ出力対応。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="無料Web診断・計算シミュレーター集">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーター">
+  <meta property="og:description" content="6問・30秒・登録不要。年間削減工数・人件費・投資回収月・初年度ROIと12ヶ月ブレイクイーブン曲線・社内稟議カードを即時可視化。">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーター">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーター">
+  <meta name="twitter:description" content="6問・30秒・登録不要。対象業務・人数・作業時間・人件費単価から年間削減コスト・投資回収期間・初年度ROIをブラウザ完結で試算。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1a32'/%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='none' stroke='%2314b8a6' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3EROI%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #f1f5fa;
+  --surface-tint: #eef7f7;
+  --ink: #0c1a32;
+  --ink-soft: #26364f;
+  --muted: #4b5d75;
+  --border: #d5dfec;
+  --border-strong: #b6c6db;
+  --navy: #0c1a32;
+  --navy-mid: #163056;
+  --navy-light: #214578;
+  --teal: #0f766e;
+  --teal-hover: #115e59;
+  --teal-soft: #e6f6f4;
+  --teal-border: #99d8d1;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --amber-border: #f5d08a;
+  --demo-bg: #eef2ff;
+  --demo-border: #c7d2fe;
+  --demo-ink: #3730a3;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 28px rgba(12, 26, 50, 0.06);
+  --shadow-lg: 0 18px 42px rgba(12, 26, 50, 0.14);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ヘッダー */
+.site-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+.badge-free {
+  display: inline-flex;
+  align-items: center;
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid var(--teal-border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge-demo {
+  display: inline-flex;
+  align-items: center;
+  background: var(--demo-bg);
+  color: var(--demo-ink);
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* パンくず */
+.breadcrumb {
+  margin: 14px 0 0;
+}
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.breadcrumb-list li + li::before {
+  content: "›";
+  margin-right: 6px;
+  color: #94a3b8;
+}
+
+.breadcrumb-list a {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.breadcrumb-list a:hover {
+  text-decoration: underline;
+}
+
+/* ヒーロー */
+.hero {
+  padding: 20px 0 18px;
+}
+
+.hero-box {
+  background: linear-gradient(135deg, #0c1a32 0%, #163056 58%, #0f5f64 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 32px 30px;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.hero-chip.teal {
+  background: rgba(20, 184, 166, 0.22);
+  border-color: rgba(94, 234, 212, 0.48);
+  color: #ccfbf1;
+}
+
+.hero-box h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.32rem, 3.1vw, 2rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.hero-box p {
+  margin: 0 0 20px;
+  color: #dbeafe;
+  font-size: 0.94rem;
+  max-width: 820px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: #14b8a6;
+  color: #042f2e;
+  font-weight: 900;
+  font-size: 0.96rem;
+  transition: transform 0.12s, background 0.15s;
+}
+
+.hero-cta:hover {
+  background: #2dd4bf;
+}
+
+.hero-cta:active {
+  transform: translateY(1px);
+}
+
+.hero-sub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.hero-sub-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* 必須免責 */
+.mandatory-disclaimer {
+  margin: 14px 0 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy-light);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.mandatory-disclaimer strong {
+  color: var(--ink);
+}
+
+/* カード共通 */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+  margin: 18px 0 24px;
+}
+
+/* 入力モード切替＆進捗バー */
+.input-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.input-mode-tabs {
+  display: inline-flex;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.mode-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.mode-tab-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.live-preview-badge {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid var(--teal-border);
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+.progress-wrap {
+  margin-bottom: 18px;
+}
+
+.progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--navy-light), var(--teal));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.q-title {
+  margin: 0 0 6px;
+  font-size: 1.18rem;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.q-help {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  border: 2px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.option-btn:hover {
+  border-color: var(--teal);
+  background: #f7fcfb;
+}
+
+.option-btn.selected {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.option-label {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.option-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.wizard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* 全6問一括モード */
+.bulk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bulk-field {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.bulk-field label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.bulk-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.bulk-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ボタン共通 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+  text-align: center;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--teal-hover);
+}
+
+.btn-navy {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.btn-navy:hover {
+  background: var(--navy-mid);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--navy);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-alt);
+}
+
+.btn-back {
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  border-color: var(--border);
+}
+
+.btn-back:hover {
+  background: #e2e8f0;
+}
+
+/* 結果ヒーロー */
+.result-hero {
+  background: linear-gradient(135deg, #0c1a32 0%, #153159 60%, #0e6367 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 26px 24px;
+  margin-bottom: 20px;
+}
+
+.result-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.result-hero-copy {
+  flex: 1;
+  min-width: 240px;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(20, 184, 166, 0.24);
+  border: 1px solid rgba(94, 234, 212, 0.52);
+  color: #ccfbf1;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.result-headline {
+  margin: 0 0 8px;
+  font-size: clamp(1.22rem, 2.8vw, 1.66rem);
+  line-height: 1.35;
+}
+
+.result-summary {
+  margin: 0;
+  color: #dbeafe;
+  font-size: 0.9rem;
+}
+
+.grade-box {
+  min-width: 150px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 14px 18px;
+  text-align: center;
+}
+
+.grade-box-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ccfbf1;
+}
+
+.grade-box-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 4px 0;
+  color: #ffffff;
+}
+
+.grade-box-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: #dbeafe;
+  font-weight: 700;
+}
+
+/* KPI 4カード */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 14px;
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.kpi-val {
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.kpi-val.teal {
+  color: var(--teal);
+}
+
+.kpi-val.amber {
+  color: var(--amber);
+}
+
+.kpi-sub {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* 前提条件バー */
+.conditions-strip {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.conditions-strip-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.conditions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cond-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* 3シナリオ比較表 */
+.scenario-panel {
+  margin-bottom: 22px;
+}
+
+.section-sub-heading {
+  margin: 0 0 10px;
+  font-size: 1.04rem;
+  color: var(--navy);
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scenario-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.scenario-card.featured {
+  border: 2px solid var(--teal);
+  background: #f5fbfa;
+}
+
+.scenario-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.scenario-card.featured .scenario-tag {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.scenario-main {
+  font-size: 1.32rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.scenario-metrics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* 2大SVGグラフ */
+.charts-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.chart-panel {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+
+.chart-panel h3 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  color: var(--navy);
+}
+
+.svg-holder {
+  width: 100%;
+  overflow: hidden;
+}
+
+.svg-holder svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-note {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* 3段階ロードマップ */
+.roadmap-panel {
+  margin-bottom: 22px;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.roadmap-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.roadmap-phase {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.roadmap-card h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.roadmap-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.roadmap-deliverable {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+/* 稟議・共有ツールボックス */
+.share-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.share-box h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.share-box > p {
+  margin: 0 0 14px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.copy-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.ringi-memo-preview {
+  width: 100%;
+  min-height: 150px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+
+.canvas-preview {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0c1a32;
+}
+
+.canvas-preview img,
+.canvas-preview canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 通常モード：B2B送客カード */
+.route-panel {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+  border: 2px solid var(--teal-border);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.route-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.route-panel h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: var(--navy);
+}
+
+.route-summary {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.route-primary-card {
+  background: #ffffff;
+  border: 2px solid var(--teal);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.route-primary-card h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.route-primary-card p {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.route-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.route-sub-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.route-sub-card h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--navy);
+}
+
+.route-sub-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.route-sub-card .btn {
+  margin-top: auto;
+  min-height: 42px;
+  font-size: 0.82rem;
+  padding: 8px 12px;
+}
+
+.route-catalog-wrap {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.route-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* デモモード専用カード＆config.jsonプレビュー */
+.demo-panel {
+  background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+  border: 2px solid var(--demo-border);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.demo-panel-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--demo-ink);
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.demo-panel h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  color: var(--navy);
+}
+
+.demo-panel p {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.demo-highlights {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  display: grid;
+  gap: 6px;
+}
+
+.config-preview-box {
+  margin-top: 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  max-height: 360px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+/* GEOサマリー表・FAQ・関連ツール */
+.geo-summary-card,
+.faq-card,
+.cross-tool-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 0 0 22px;
+}
+
+.geo-summary-card h2,
+.faq-card h2,
+.cross-tool-section h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  color: var(--navy);
+}
+
+.geo-summary-lead,
+.cross-tool-lead {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.geo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.geo-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.geo-spec-table th,
+.geo-spec-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.geo-spec-table th {
+  width: 24%;
+  background: var(--surface-alt);
+  color: var(--navy);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.geo-spec-table tr:last-child th,
+.geo-spec-table tr:last-child td {
+  border-bottom: none;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  background: var(--surface-alt);
+  margin-bottom: 10px;
+}
+
+.faq-item:last-child {
+  margin-bottom: 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.91rem;
+  color: var(--navy);
+  list-style: none;
+}
+
+.faq-item summary::before {
+  content: "Q. ";
+  color: var(--teal);
+  font-weight: 900;
+}
+
+.faq-item p {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.cross-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cross-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.cross-tool-card:hover {
+  border-color: var(--teal);
+  background: #ffffff;
+}
+
+.cross-tool-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.cross-tool-title {
+  font-size: 0.9rem;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.cross-tool-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.cross-tool-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--navy-light);
+}
+
+.cross-tool-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cross-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.cross-portal-btn:hover {
+  background: var(--surface-alt);
+}
+
+.site-footer {
+  padding-bottom: 42px;
+}
+
+/* レスポンシブ */
+@media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .charts-two-col,
+  .scenario-grid,
+  .roadmap-grid,
+  .cross-tool-grid,
+  .route-secondary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0 14px;
+  }
+  .hero-box {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+  .card,
+  .geo-summary-card,
+  .faq-card,
+  .cross-tool-section {
+    padding: 18px 14px;
+  }
+  .option-grid,
+  .bulk-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .geo-spec-table th {
+    white-space: normal;
+    width: 34%;
+  }
+}
+
+/* 社内稟議・PDF印刷向けスタイル */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .site-header,
+  .breadcrumb,
+  .hero-actions,
+  #inputSection,
+  .share-actions,
+  .cross-tool-section,
+  .route-panel {
+    display: none !important;
+  }
+  .card,
+  .result-hero,
+  .chart-panel,
+  .scenario-card,
+  .roadmap-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
+
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーター（オフライン技術デモ版）",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "description": "登録不要・6問30秒で、対象業務の年間削減工数・人件費・投資回収月・初年度ROIと社内稟議サマリーをブラウザ完結で即時試算します。"
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">ROI</span>
+        <span id="headerTitle">法人向け AI業務自動化・工数＆人件費削減ROI試算</span>
+      </div>
+      <div id="headerBadgeSlot">
+        <span class="badge-free">無料・登録不要・ブラウザ完結</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ヒーロー -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-box">
+        <div class="hero-meta">
+          <span class="hero-chip">全6問・約30秒</span>
+          <span class="hero-chip">登録不要・外部送信ゼロ</span>
+          <span class="hero-chip teal">社内稟議PNGカード＆メモ出力対応</span>
+        </div>
+        <h1 id="heroHeading">法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーター</h1>
+        <p id="heroSubtitle">経理・社内文書AI・営業DX・Excel月次集計・FAQ対応の5領域に対応。対象人数・月間作業時間・人件費単価など6問に答えるだけで、年間削減工数・コスト（3シナリオ）・投資回収期間・12ヶ月ブレイクイーブン曲線・社内稟議サマリーをその場で算出します。</p>
+        <div class="hero-actions">
+          <button id="startBtn" type="button" class="hero-cta">30秒でAI自動化のROIを試算する →</button>
+          <button id="jumpBulkBtn" type="button" class="hero-sub-btn">全6問を一覧で調整する</button>
+        </div>
+      </div>
+
+      <!-- ① 必須免責：FV下部 -->
+      <aside class="mandatory-disclaimer" data-disclaimer="hero" role="note" aria-label="ご利用前の確認事項">
+        <strong>【ご利用前の確認】</strong>
+        本ツールの試算結果は、ご入力いただいた工数・人件費単価および一般的な業務自動化モデルに基づく概算シミュレーションです。特定の導入効果・コスト削減額・投資回収期間を保証するものではありません。実際の導入時は業務フロー・データ構造・社内セキュリティ規定を踏まえた個別見積をご確認のうえご判断ください。
+      </aside>
+    </section>
+
+    <!-- 設問入力セクション（ステップ ⇔ 一括切替対応） -->
+    <section id="inputSection" class="card" aria-labelledby="questionHeading">
+      <div class="input-header-bar">
+        <div class="input-mode-tabs" role="tablist" aria-label="入力モード切替">
+          <button id="tabStepMode" type="button" class="mode-tab-btn active" role="tab" aria-selected="true">1問ずつ回答（30秒）</button>
+          <button id="tabBulkMode" type="button" class="mode-tab-btn" role="tab" aria-selected="false">全6問を一覧で調整</button>
+        </div>
+        <div id="liveCostBadge" class="live-preview-badge num">現状対象コスト目安：年間 216.0万円</div>
+      </div>
+
+      <!-- ステップモード -->
+      <div id="stepModePanel">
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="progressStepText">質問 1 / 6</span>
+            <span id="progressPercentText" class="num">17%</span>
+          </div>
+          <div id="progressBarTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17">
+            <div id="progressBarFill" class="progress-bar" style="width: 17%"></div>
+          </div>
+        </div>
+
+        <h2 id="questionHeading" class="q-title">読み込み中...</h2>
+        <p id="questionHelp" class="q-help"></p>
+        <div id="questionBody" class="option-grid" role="group" aria-labelledby="questionHeading"></div>
+
+        <div class="wizard-actions">
+          <button id="backBtn" type="button" class="btn btn-back hidden">← 前の質問へ</button>
+          <button id="nextBtn" type="button" class="btn btn-primary">次の質問へ →</button>
+        </div>
+      </div>
+
+      <!-- 全6問一括モード -->
+      <div id="bulkModePanel" class="hidden">
+        <div id="bulkFormGrid" class="bulk-grid"></div>
+        <div class="bulk-actions">
+          <button id="bulkCalcBtn" type="button" class="btn btn-primary">この条件でROI・回収期間を試算する →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 試算結果セクション -->
+    <section id="resultSection" class="card hidden" aria-live="polite" aria-labelledby="resultHeading">
+      <div class="result-hero">
+        <div class="result-hero-top">
+          <div class="result-hero-copy">
+            <span id="resultRouteBadge" class="rank-badge">導入優先度 RANK A ｜ 経理・仕訳自動化</span>
+            <h2 id="resultHeading" class="result-headline">年間 約138.2万円・461時間 の工数削減が見込めます（標準シナリオ）</h2>
+            <p id="resultSummaryText" class="result-summary"></p>
+          </div>
+          <div class="grade-box" aria-label="投資回収目安と初年度ROI">
+            <span class="grade-box-label">投資回収目安（標準）</span>
+            <span id="heroPaybackVal" class="grade-box-value num">1.6ヶ月</span>
+            <span id="heroRoiSub" class="grade-box-sub num">初年度ROI 520%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI 4カード -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">現状の年間対象コスト</div>
+          <div id="kpiCurrentCost" class="kpi-val num">216.0万円</div>
+          <div id="kpiCurrentHours" class="kpi-sub num">月60h ／ 年間720h</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">年間削減見込（標準）</div>
+          <div id="kpiSavedCost" class="kpi-val teal num">138.2万円</div>
+          <div id="kpiSavedHours" class="kpi-sub num">年間461h削減（削減率64%）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">初期導入投資目安</div>
+          <div id="kpiInvestRange" class="kpi-val num">12〜20万円</div>
+          <div id="kpiMonthlyOps" class="kpi-sub num">試算基準15万円 ／ 月額運用0.6万円</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">初年度純効果・ROI</div>
+          <div id="kpiNetBenefit" class="kpi-val amber num">+116.0万円</div>
+          <div id="kpiRoiRate" class="kpi-sub num">初年度ROI 522%（回収1.4ヶ月）</div>
+        </div>
+      </div>
+
+      <!-- 試算条件サマリー -->
+      <div class="conditions-strip">
+        <div class="conditions-strip-title">今回の試算前提条件</div>
+        <div id="conditionsList" class="conditions-list"></div>
+      </div>
+
+      <!-- 3シナリオ比較（保守的・標準・上位） -->
+      <div class="scenario-panel">
+        <h3 class="section-sub-heading">3シナリオ別 削減見込＆投資回収比較</h3>
+        <div id="scenarioGrid" class="scenario-grid"></div>
+      </div>
+
+      <!-- 2大SVGグラフ -->
+      <div class="charts-two-col">
+        <div class="chart-panel">
+          <h3>Before / After 年間工数＆人件費比較</h3>
+          <div id="beforeAfterSvgHolder" class="svg-holder" aria-label="Before After 年間工数および人件費比較バーチャート"></div>
+          <p id="beforeAfterNote" class="chart-note"></p>
+        </div>
+        <div class="chart-panel">
+          <h3>12ヶ月累積コスト削減＆投資回収ブレイクイーブン曲線</h3>
+          <div id="breakevenSvgHolder" class="svg-holder" aria-label="12ヶ月累積コスト削減と投資回収ブレイクイーブン曲線"></div>
+          <p id="breakevenNote" class="chart-note"></p>
+        </div>
+      </div>
+
+      <!-- 3段階導入ロードマップ -->
+      <div class="roadmap-panel">
+        <h3 class="section-sub-heading">おすすめ導入ステップ（3段階ロードマップ）</h3>
+        <div id="roadmapGrid" class="roadmap-grid"></div>
+      </div>
+
+      <!-- 社内稟議・共有ツール（Canvas PNG保存＆稟議メモコピー） -->
+      <div class="share-box">
+        <h3>社内稟議・チーム共有用サマリー出力（ブラウザ完結）</h3>
+        <p>稟議書・経営会議スライドへそのまま添付できる 1200×630 PNG サマリーカードと、Slack / Teams 貼り付け用の構造化稟議メモを即座に出力できます。</p>
+        <div class="share-actions">
+          <a id="downloadPngBtn" class="btn btn-navy" download="b2b-ai-roi-summary.png" href="#">稟議カードをPNG保存（1200×630）</a>
+          <button id="copyMemoBtn" type="button" class="btn btn-primary">稟議メモをワンクリックコピー</button>
+          <button id="retryBtn" type="button" class="btn btn-secondary">条件を変えて再試算する</button>
+          <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <textarea id="ringiMemoArea" class="ringi-memo-preview" readonly aria-label="社内稟議メモテキストプレビュー"></textarea>
+        <div id="canvasPreview" class="canvas-preview"></div>
+      </div>
+
+      <!-- 1ソース・2モード動的スロット（通常: ココナラB2BルートR1〜R5 ／ デモ: 自社導入デモ＆config.jsonプレビュー） -->
+      <div id="modeDynamicSlot"></div>
+
+      <!-- ② 必須免責：結果直下 -->
+      <aside class="mandatory-disclaimer" data-disclaimer="result" role="note" aria-label="試算結果に関する免責事項">
+        <strong>【免責事項】</strong>
+        上記は入力条件と標準的な自動化係数に基づく社内検討用の概算試算値です。実際の削減率や初期投資・運用費用は、対象データの整備状況・権限設計・社内運用定着度により変動します。最終的な投資判断・稟議決裁にあたっては、要件定義に基づく個別見積をご確認ください。
+      </aside>
+    </section>
+
+    <!-- 静的GEO抽出ブロック -->
+    <section class="geo-summary-card" aria-labelledby="geoSummaryHeading">
+      <h2 id="geoSummaryHeading">法人向け AI業務自動化 ROIシミュレーターの算出仕様・活用シーン</h2>
+      <p class="geo-summary-lead">法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーターは、対象業務（経理・社内文書AI・集客/営業DX・Excel月次集計・FAQ対応）・対象人数・月間作業時間・人件費単価・手作業度・導入スタイルの全6問から、現状の年間工数と人件費、3シナリオ別の削減効果、投資回収期間（ヶ月）、初年度純効果・ROI、3段階導入ステップを登録不要・ブラウザ完結で可視化するB2B実務ツールです。</p>
+      <div class="geo-table-wrap">
+        <table class="geo-spec-table">
+          <tbody>
+            <tr><th scope="row">主な利用者</th><td>情報システム部門・経理責任者・事業部長・経営企画・中小企業経営者など、AI業務自動化の費用対効果を社内稟議用に素早く概算したい法人担当者</td></tr>
+            <tr><th scope="row">設問数・所要時間</th><td>全6問（対象業務・人数・月間作業時間・人件費単価・手作業度・導入スタイル）／約30秒・1問ステップと一括調整の両モード対応</td></tr>
+            <tr><th scope="row">主な算出指標</th><td>現状の月間/年間工数と人件費、保守的/標準/上位3シナリオの削減時間・削減コスト、初期投資レンジ、投資回収期間（ヶ月）、初年度純効果・初年度ROI</td></tr>
+            <tr><th scope="row">出力・共有機能</th><td>Before/After比較バーSVG、12ヶ月累積ブレイクイーブン曲線SVG、1200×630 PNG稟議サマリーカード保存、稟議メモワンクリックコピー、PDF印刷最適化</td></tr>
+            <tr><th scope="row">データ保全・免責</th><td>完全クライアントサイド計算（外部送信・保存ゼロ）。一般的な自動化係数による概算目安であり、導入効果を保証するものではありません</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 可視FAQ 5問（JSON-LD FAQPage と100%完全一致） -->
+    <section class="faq-card" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">よくある質問（FAQ）</h2>
+      <div id="faqList">
+        <details class="faq-item" open>
+          <summary>このAI業務自動化ROIシミュレーターは無料・登録不要で使えますか？入力データは送信されますか？</summary>
+          <p>はい、完全無料・登録不要で何度でもご利用いただけます。会社名やメールアドレスの入力は不要で、工数・人件費の計算・SVGグラフ描画・1200×630 PNG稟議カードの生成まですべてお使いのブラウザ内だけで完結し、外部サーバーへの送信は一切行いません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>削減工数や投資回収期間・初年度ROIはどのように算出していますか？</summary>
+          <p>対象人数×1人あたり月間作業時間×12ヶ月×人件費単価で現状の年間対象人件費を算出し、対象業務・手作業度・導入スタイルに応じた削減係数（保守的・標準・上位の3シナリオ）を乗じて削減見込を出しています。さらに導入規模に応じた初期構築費と月額運用費の目安から、投資回収期間（ヶ月）と初年度純効果・初年度ROIを算出しています。</p>
+        </details>
+        <details class="faq-item">
+          <summary>人件費単価（間接費込目安）はどの基準で選べばよいですか？</summary>
+          <p>社内稟議でよく用いられるのは、月給・賞与に社会保険料の会社負担分などの間接費を加えた実質時間単価です。事務・オペレーター業務なら2,000〜3,000円/h、経理・総合職は3,000〜4,000円/h、リーダー・管理職・専門職は4,000〜6,500円/hを目安にお選びください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>試算結果をそのまま社内稟議書やSlack・Teamsで共有できますか？</summary>
+          <p>はい。結果画面の「稟議カードをPNG保存（1200×630）」ボタンで要点サマリー画像を端末へ保存できるほか、「稟議メモをコピー」ボタンで前提条件・3シナリオ比較・回収期間・3段階ロードマップを整形済みテキストとしてそのまま貼り付けできます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>試算結果どおりのコスト削減や投資回収が保証されますか？</summary>
+          <p>いいえ。本ツールの数値は一般的な自動化モデルに基づく概算シミュレーションであり、特定の削減額や投資回収を保証するものではありません。実際の導入では既存データ形式・社内セキュリティ要件・運用定着度により前後するため、個別要件に基づく正式見積をご確認ください。</p>
+        </details>
+      </div>
+    </section>
+
+    </main>
+
+  <!-- ③ 必須免責：フッター -->
+  <footer class="wrap site-footer">
+    <aside class="mandatory-disclaimer" data-disclaimer="footer" role="note" aria-label="フッター免責事項">
+      <strong>【ご利用上の注意】</strong>
+      本シミュレーターはブラウザ内のみで計算・グラフ描画・画像生成を完結し、入力された工数や単価データを外部サーバーへ送信・保存することはありません。掲載の数値・ロードマップは一般的な参考目安であり、特定の成果や投資回収を保証するものではありません。
+    </aside>
+  </footer>
+
+  <script>
+window.__STANDALONE_DEMO__ = true;
+window.__INLINE_CONFIG__ = {"meta":{"toolId":"tool8-b2b-ai-roi","version":"1.0.0","title":"法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーター","shortTitle":"法人向け AI業務自動化 ROI試算","tagline":"登録不要・6問30秒で、対象業務の年間削減工数・人件費・投資回収月・初年度ROIと社内稟議サマリーをブラウザ完結で即時試算します。","updatedAt":"2026-12-16","mode":"standalone-offline-demo"},"disclaimers":{"hero":"本ツールの試算結果は、ご入力いただいた工数・人件費単価および一般的な業務自動化モデルに基づく概算シミュレーションです。特定の導入効果・コスト削減額・投資回収期間を保証するものではありません。実際の導入時は業務フロー・データ構造・社内セキュリティ規定を踏まえた個別見積をご確認のうえご判断ください。","result":"上記は入力条件と標準的な自動化係数に基づく社内検討用の概算試算値です。実際の削減率や初期投資・運用費用は、対象データの整備状況・権限設計・社内運用定着度により変動します。最終的な投資判断・稟議決裁にあたっては、要件定義に基づく個別見積をご確認ください。","footer":"本シミュレーターはブラウザ内のみで計算・グラフ描画・画像生成を完結し、入力された工数や単価データを外部サーバーへ送信・保存することはありません。掲載の数値・ロードマップは一般的な参考目安であり、特定の成果や投資回収を保証するものではありません。"},"questions":[{"id":"category","step":1,"title":"自動化・AI導入を検討している対象業務は？","help":"もっとも工数負担が大きい業務領域を1つお選びください。業務特性に応じた削減係数と導入ステップを適用します。","options":[{"value":"accounting","label":"経理・領収書突合・仕訳CSV","sub":"請求書・領収書の照合、明細突合、会計ソフト向けCSV整備など"},{"value":"secure_ai","label":"社内文書検索・セキュアAI導入","sub":"規程・マニュアル・過去資料の検索、機密を外に出さないAI運用"},{"value":"sales_dx","label":"集客Web診断・提案スライド・AI検索DX","sub":"見込み客向け診断ツール、営業提案資料、サイト構造・AI検索対応"},{"value":"sheet_ops","label":"Excel・スプレッドシート・月次データ集計","sub":"売上・在庫・予実レポートの統合、定例表の手集計や転記作業"},{"value":"cs_faq","label":"問い合わせ対応・社内FAQ自動化","sub":"定型質問への一次回答、社内ヘルプデスクや顧客サポート対応"}]},{"id":"headcount","step":2,"title":"対象業務に関わっている人数は？","help":"兼任メンバーを含め、毎月その作業に携わっている人数規模をお選びください。","options":[{"value":1,"label":"1名（専任・兼任）","sub":"担当者1名で対応している定例業務"},{"value":3,"label":"2〜3名（チーム単位）","sub":"小規模チーム（計算基準：3名）"},{"value":7,"label":"4〜10名（部署単位）","sub":"1部署・課全体（計算基準：7名）"},{"value":15,"label":"11名以上（複数部署・全社）","sub":"複数部門にまたがる業務（計算基準：15名）"}]},{"id":"monthlyHoursPerPerson","step":3,"title":"1人あたりの月間作業時間はどれくらいですか？","help":"調査・入力・確認・手戻り修正を含めた1人あたり月間工数の目安をお選びください。","options":[{"value":5,"label":"月 5時間","sub":"週1時間強（月末・月初中心の作業）"},{"value":10,"label":"月 10時間","sub":"週2.5時間程度（隔日〜週次の定例）"},{"value":20,"label":"月 20時間","sub":"1日約1時間（毎日のルーチン作業）"},{"value":40,"label":"月 40時間","sub":"1日約2時間（主業務の約1/4を占有）"},{"value":60,"label":"月 60時間","sub":"1日約3時間（逼迫・残業要因レベル）"}]},{"id":"hourlyRate","step":4,"title":"対象メンバーの人件費単価（間接費込目安）は？","help":"給与に法定福利費・賞与等を含めた実質時間単価（社内稟議でよく使う基準）をお選びください。","options":[{"value":2000,"label":"2,000円 / 時間","sub":"事務・オペレーター・アルバイト基準目安"},{"value":3000,"label":"3,000円 / 時間","sub":"一般総合職・経理・営業担当の標準目安"},{"value":4000,"label":"4,000円 / 時間","sub":"主任・リーダー・専門職クラス目安"},{"value":5000,"label":"5,000円 / 時間","sub":"管理職・シニアエンジニア・企画職目安"},{"value":6500,"label":"6,500円 / 時間","sub":"役員・事業責任者・高度専門職目安"}]},{"id":"maturity","step":5,"title":"現状の手作業・手戻り度はどの段階ですか？","help":"現在の業務プロセスの自動化余地と手戻り発生状況を判定します。","options":[{"value":"manual_high","label":"ほぼ手作業・ミスや手戻りが多発","sub":"目視チェックや手入力が中心で、差し戻し・確認コストが大きい"},{"value":"partial_macro","label":"一部マクロ等はあるが属人化している","sub":"作成者しか直せない関数・手順が残っており保守が負担"},{"value":"tool_silo","label":"複数ツール間の転記・整形が手作業","sub":"SaaS・Excel・PDF間のCSV変換やコピペ作業が毎月発生"}]},{"id":"approach","step":6,"title":"希望する導入スタイル・進め方は？","help":"初期投資の規模感・投資回収スピード・社内ルール整備の優先度に合わせて試算します。","options":[{"value":"spot","label":"まずは小規模スポット自動化から着手","sub":"低予算・短納期で1つのボトルネックから早期回収を狙う"},{"value":"package","label":"定額パッケージでスピード導入","sub":"要件が明確な一連フローを定額・非対面テキスト完結で一気に自動化"},{"value":"governance","label":"セキュリティ・ルール整備から段階導入","sub":"社内ガイドラインや権限設計を固めつつ安全に複数部門へ展開"}]}],"defaults":{"category":"accounting","headcount":3,"monthlyHoursPerPerson":20,"hourlyRate":3000,"maturity":"manual_high","approach":"package"},"modelParams":{"categories":{"accounting":{"name":"経理・領収書突合・仕訳CSV","shortName":"経理・仕訳自動化","baseRate":0.56,"costFactor":1,"routeId":"R1"},"secure_ai":{"name":"社内文書検索・セキュアAI導入","shortName":"セキュアAI・文書検索","baseRate":0.42,"costFactor":1.15,"routeId":"R2"},"sales_dx":{"name":"集客Web診断・提案スライド・AI検索DX","shortName":"集客・営業DX","baseRate":0.45,"costFactor":1.05,"routeId":"R3"},"sheet_ops":{"name":"Excel・スプレッドシート・月次データ集計","shortName":"Excel・月次集計","baseRate":0.6,"costFactor":0.92,"routeId":"R4"},"cs_faq":{"name":"問い合わせ対応・社内FAQ自動化","shortName":"FAQ・問い合わせ自動化","baseRate":0.52,"costFactor":1.08,"routeId":"R5"}},"maturityAdjust":{"manual_high":{"rateDelta":0.08,"label":"ほぼ手作業・ミス手戻り多発"},"tool_silo":{"rateDelta":0.04,"label":"複数ツール間の転記が手作業"},"partial_macro":{"rateDelta":-0.04,"label":"一部マクロ等あるが属人化"}},"approachConfig":{"spot":{"label":"まずは小規模スポット自動化","rateDelta":-0.04,"baseInitialYen":60000,"minFactor":0.75,"maxFactor":1.35,"baseMonthlyOpsYen":3000},"package":{"label":"定額パッケージでスピード導入","rateDelta":0.02,"baseInitialYen":150000,"minFactor":0.78,"maxFactor":1.35,"baseMonthlyOpsYen":6000},"governance":{"label":"セキュリティ・ルール整備から段階導入","rateDelta":-0.02,"baseInitialYen":240000,"minFactor":0.8,"maxFactor":1.4,"baseMonthlyOpsYen":10000}},"headcountScale":{"1":{"rateDelta":0,"costMultiplier":0.85,"label":"1名"},"3":{"rateDelta":0.01,"costMultiplier":1,"label":"2〜3名（基準3名）"},"7":{"rateDelta":0.02,"costMultiplier":1.2,"label":"4〜10名（基準7名）"},"15":{"rateDelta":0.03,"costMultiplier":1.45,"label":"11名以上（基準15名）"}}},"demoMode":{"badge":"自社導入デモモード（外部誘導なし）","headline":"このROIシミュレーターを貴社サイト・営業提案書へ自社ブランドで導入できます","description":"設問文言・削減係数・投資目安レンジ・導入ステップ・配色を config.json だけで差し替え可能な1ソース設計です。データベース不要・外部CDN依存ゼロのため、貴社コーポレートサイト・LP・オフライン商談用単体HTML（standalone-demo.html）としてそのまま展開できます。","highlights":["config.json 差し替えのみで業種別ROI・料金試算へ即カスタマイズ可能","完全ブラウザ完結（個人情報・試算数値の外部送信ゼロ）で法人稟議・セキュリティ審査に適合","SVGグラフ2本・1200×630 PNG稟議カード生成・稟議メモワンクリックコピーを標準搭載"]}};
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.B2BAiRoiCalc = factory();
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  var VALID_CATEGORIES = ["accounting", "secure_ai", "sales_dx", "sheet_ops", "cs_faq"];
+  var VALID_HEADCOUNTS = [1, 3, 7, 15];
+  var VALID_HOURS = [5, 10, 20, 40, 60];
+  var VALID_RATES = [2000, 3000, 4000, 5000, 6500];
+  var VALID_MATURITIES = ["manual_high", "partial_macro", "tool_silo"];
+  var VALID_APPROACHES = ["spot", "package", "governance"];
+
+  var DEFAULT_MODEL_PARAMS = {
+    categories: {
+      accounting: {
+        name: "経理・領収書突合・仕訳CSV",
+        shortName: "経理・仕訳自動化",
+        baseRate: 0.56,
+        costFactor: 1.0,
+        routeId: "R1"
+      },
+      secure_ai: {
+        name: "社内文書検索・セキュアAI導入",
+        shortName: "セキュアAI・文書検索",
+        baseRate: 0.42,
+        costFactor: 1.15,
+        routeId: "R2"
+      },
+      sales_dx: {
+        name: "集客Web診断・提案スライド・AI検索DX",
+        shortName: "集客・営業DX",
+        baseRate: 0.45,
+        costFactor: 1.05,
+        routeId: "R3"
+      },
+      sheet_ops: {
+        name: "Excel・スプレッドシート・月次データ集計",
+        shortName: "Excel・月次集計",
+        baseRate: 0.60,
+        costFactor: 0.92,
+        routeId: "R4"
+      },
+      cs_faq: {
+        name: "問い合わせ対応・社内FAQ自動化",
+        shortName: "FAQ・問い合わせ自動化",
+        baseRate: 0.52,
+        costFactor: 1.08,
+        routeId: "R5"
+      }
+    },
+    maturityAdjust: {
+      manual_high: { rateDelta: 0.08, label: "ほぼ手作業・ミス手戻り多発" },
+      tool_silo: { rateDelta: 0.04, label: "複数ツール間の転記が手作業" },
+      partial_macro: { rateDelta: -0.04, label: "一部マクロ等あるが属人化" }
+    },
+    approachConfig: {
+      spot: {
+        label: "まずは小規模スポット自動化",
+        rateDelta: -0.04,
+        baseInitialYen: 60000,
+        minFactor: 0.75,
+        maxFactor: 1.35,
+        baseMonthlyOpsYen: 3000
+      },
+      package: {
+        label: "定額パッケージでスピード導入",
+        rateDelta: 0.02,
+        baseInitialYen: 150000,
+        minFactor: 0.78,
+        maxFactor: 1.35,
+        baseMonthlyOpsYen: 6000
+      },
+      governance: {
+        label: "セキュリティ・ルール整備から段階導入",
+        rateDelta: -0.02,
+        baseInitialYen: 240000,
+        minFactor: 0.80,
+        maxFactor: 1.40,
+        baseMonthlyOpsYen: 10000
+      }
+    },
+    headcountScale: {
+      "1": { rateDelta: 0.0, costMultiplier: 0.85, label: "1名" },
+      "3": { rateDelta: 0.01, costMultiplier: 1.0, label: "2〜3名（基準3名）" },
+      "7": { rateDelta: 0.02, costMultiplier: 1.2, label: "4〜10名（基準7名）" },
+      "15": { rateDelta: 0.03, costMultiplier: 1.45, label: "11名以上（基準15名）" }
+    }
+  };
+
+  function round1(n) {
+    return Math.round(n * 10) / 10;
+  }
+
+  function round2(n) {
+    return Math.round(n * 100) / 100;
+  }
+
+  function clamp(n, min, max) {
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function roundToThousand(n) {
+    return Math.max(15000, Math.round(n / 1000) * 1000);
+  }
+
+  function normalizeInput(raw) {
+    var src = raw && typeof raw === "object" ? raw : {};
+    var category = VALID_CATEGORIES.indexOf(src.category) >= 0 ? src.category : "accounting";
+    var headcountNum = Number(src.headcount);
+    var headcount = VALID_HEADCOUNTS.indexOf(headcountNum) >= 0 ? headcountNum : 3;
+    var hoursNum = Number(src.monthlyHoursPerPerson);
+    var monthlyHoursPerPerson = VALID_HOURS.indexOf(hoursNum) >= 0 ? hoursNum : 20;
+    var rateNum = Number(src.hourlyRate);
+    var hourlyRate = VALID_RATES.indexOf(rateNum) >= 0 ? rateNum : 3000;
+    var maturity = VALID_MATURITIES.indexOf(src.maturity) >= 0 ? src.maturity : "manual_high";
+    var approach = VALID_APPROACHES.indexOf(src.approach) >= 0 ? src.approach : "package";
+
+    return {
+      category: category,
+      headcount: headcount,
+      monthlyHoursPerPerson: monthlyHoursPerPerson,
+      hourlyRate: hourlyRate,
+      maturity: maturity,
+      approach: approach
+    };
+  }
+
+  function buildRoadmap(input, catMeta, approachMeta) {
+    var phase1Map = {
+      accounting: "現行の領収書・請求書フォーマットと会計ソフトCSV仕様を整理し、テストデータ20件で自動突合精度を検証",
+      secure_ai: "社外持ち出し不可情報の範囲と対象文書（規程・マニュアル等）を分類し、閉域／学習オフ構成を選定",
+      sales_dx: "商談でよく受ける質問・比較軸を5〜6問へ整理し、Web診断ツールまたは単体HTML提案書の試作版を構築",
+      sheet_ops: "散在するExcel・CSVの入力規則と転記箇所を一覧化し、自動化スクリプトの入出力仕様を確定",
+      cs_faq: "直近3ヶ月の問い合わせ履歴から頻出トップ30件を抽出し、個人情報マスキング方針とFAQ正本を整備"
+    };
+    var phase2Map = {
+      accounting: "月次締め1サイクルで並行運用テストを実施し、例外仕訳の目視確認ルールとチェックリストを定着",
+      secure_ai: "先行チームで社内文書検索AIを試験運用し、回答引用元の確認ルールと利用ガイドラインを適用",
+      sales_dx: "自社サイト・営業メールへ診断ツール／提案書を組み込み、商談化率と初回ヒアリング短縮時間を計測",
+      sheet_ops: "本番データで月次集計を自動実行し、既存集計結果と1円単位で突合して属人マクロからの切替を完了",
+      cs_faq: "一次回答ボットを限定公開し、回答精度のチューニングと有人エスカレーション導線を定着"
+    };
+    var phase3Map = {
+      accounting: "部門別集計・予実管理や他拠点の証憑処理へ横展開し、削減工数を分析・資金繰り業務へシフト",
+      secure_ai: "全社展開・アクセス権限の定期棚卸しを仕組み化し、新着ドキュメントの自動更新フローを運用",
+      sales_dx: "診断ログの傾向から営業トーク・LP訴求・構造化データ（AI検索対応）を継続改善",
+      sheet_ops: "週次ダッシュボード化や関連部署の定例レポートへ横展開し、月次報告のリードタイムを短縮",
+      cs_faq: "未回答ログからFAQを月次更新する仕組みを回し、顧客対応と社内ヘルプデスク双方へ展開"
+    };
+
+    var p1Title = input.approach === "governance"
+      ? "Phase 1（1〜2週目）：規定整理・安全設計"
+      : "Phase 1（1〜2週目）：業務棚卸し・プロトタイプ検証";
+    var p2Title = input.approach === "spot"
+      ? "Phase 2（3〜4週目）：スポット本番稼働・検証"
+      : "Phase 2（3〜4週目）：パイロット導入・現場定着";
+    var p3Title = "Phase 3（2ヶ月目〜）：横展開・ROI定着";
+
+    return [
+      {
+        phase: "STEP 1",
+        title: p1Title,
+        detail: phase1Map[input.category],
+        deliverable: input.approach === "governance" ? "利用方針・セキュリティ要件メモ" : "自動化プロトタイプ＆精度確認表"
+      },
+      {
+        phase: "STEP 2",
+        title: p2Title,
+        detail: phase2Map[input.category],
+        deliverable: "本番運用フロー＆担当者向け手順書（" + catMeta.shortName + "）"
+      },
+      {
+        phase: "STEP 3",
+        title: p3Title,
+        detail: phase3Map[input.category],
+        deliverable: "月次削減工数レポート＆次期自動化候補リスト（" + approachMeta.label + "）"
+      }
+    ];
+  }
+
+  function buildScenario(name, label, rate, current, initialYen, monthlyOpsYen) {
+    var monthlySavedHours = round1(current.monthlyHours * rate);
+    var annualSavedHours = Math.round(current.annualHours * rate);
+    var monthlySavedYen = Math.round(current.monthlyCostYen * rate);
+    var annualSavedYen = Math.round(current.annualCostYen * rate);
+    var afterAnnualHours = Math.max(0, current.annualHours - annualSavedHours);
+    var afterAnnualCostYen = Math.max(0, current.annualCostYen - annualSavedYen);
+
+    var netMonthlyBenefitYen = Math.max(1000, monthlySavedYen - monthlyOpsYen);
+    var paybackMonths = round1(initialYen / netMonthlyBenefitYen);
+    if (paybackMonths < 0.2) paybackMonths = 0.2;
+
+    var firstYearInvestmentYen = initialYen + monthlyOpsYen * 12;
+    var firstYearNetBenefitYen = annualSavedYen - firstYearInvestmentYen;
+    var firstYearRoiPct = Math.round((firstYearNetBenefitYen / firstYearInvestmentYen) * 100);
+    var paybackMultiple = round2(annualSavedYen / firstYearInvestmentYen);
+
+    return {
+      key: name,
+      label: label,
+      rate: round2(rate),
+      ratePct: Math.round(rate * 100),
+      monthlySavedHours: monthlySavedHours,
+      annualSavedHours: annualSavedHours,
+      monthlySavedYen: monthlySavedYen,
+      annualSavedYen: annualSavedYen,
+      monthlySavedMan: round1(monthlySavedYen / 10000),
+      annualSavedMan: round1(annualSavedYen / 10000),
+      afterAnnualHours: afterAnnualHours,
+      afterAnnualCostYen: afterAnnualCostYen,
+      afterAnnualCostMan: round1(afterAnnualCostYen / 10000),
+      netMonthlyBenefitYen: netMonthlyBenefitYen,
+      paybackMonths: paybackMonths,
+      firstYearInvestmentYen: firstYearInvestmentYen,
+      firstYearInvestmentMan: round1(firstYearInvestmentYen / 10000),
+      firstYearNetBenefitYen: firstYearNetBenefitYen,
+      firstYearNetBenefitMan: round1(firstYearNetBenefitYen / 10000),
+      firstYearRoiPct: firstYearRoiPct,
+      paybackMultiple: paybackMultiple
+    };
+  }
+
+  function computeRoi(rawInput, customParams) {
+    var input = normalizeInput(rawInput);
+    var params = customParams && customParams.categories ? customParams : DEFAULT_MODEL_PARAMS;
+
+    var catMeta = params.categories[input.category] || DEFAULT_MODEL_PARAMS.categories[input.category];
+    var matMeta = params.maturityAdjust[input.maturity] || DEFAULT_MODEL_PARAMS.maturityAdjust[input.maturity];
+    var appMeta = params.approachConfig[input.approach] || DEFAULT_MODEL_PARAMS.approachConfig[input.approach];
+    var hcMeta = params.headcountScale[String(input.headcount)] || DEFAULT_MODEL_PARAMS.headcountScale[String(input.headcount)];
+
+    var currentMonthlyHours = input.headcount * input.monthlyHoursPerPerson;
+    var currentAnnualHours = currentMonthlyHours * 12;
+    var currentMonthlyCostYen = currentMonthlyHours * input.hourlyRate;
+    var currentAnnualCostYen = currentAnnualHours * input.hourlyRate;
+
+    var current = {
+      monthlyHours: currentMonthlyHours,
+      annualHours: currentAnnualHours,
+      monthlyCostYen: currentMonthlyCostYen,
+      annualCostYen: currentAnnualCostYen,
+      monthlyCostMan: round1(currentMonthlyCostYen / 10000),
+      annualCostMan: round1(currentAnnualCostYen / 10000)
+    };
+
+    var stdRate = clamp(
+      round2(catMeta.baseRate + matMeta.rateDelta + appMeta.rateDelta + hcMeta.rateDelta),
+      0.28,
+      0.76
+    );
+    var consRate = clamp(round2(stdRate * 0.72), 0.20, round2(stdRate - 0.06));
+    var optRate = clamp(round2(stdRate * 1.22), round2(stdRate + 0.06), 0.84);
+
+    // 規模と年間削減ポテンシャルに応じた現実的導入投資目安
+    // 小規模は買い切りスポット枠へスケーリングし、中〜大規模はシステム連携・権限設計・社内展開費を滑らかに加味
+    var baseInitialYen = appMeta.baseInitialYen * catMeta.costFactor * hcMeta.costMultiplier;
+    var annualPotentialStdYen = currentAnnualCostYen * stdRate;
+    var scaleAddYen = annualPotentialStdYen > 600000
+      ? (annualPotentialStdYen - 600000) * 0.085
+      : 0;
+    var rawInitialYen = baseInitialYen + scaleAddYen;
+    var scopedInitialCap = Math.max(18000, annualPotentialStdYen * 0.55);
+    var effectiveInitialYen = roundToThousand(Math.min(rawInitialYen, scopedInitialCap));
+
+    var initialMinYen = roundToThousand(effectiveInitialYen * appMeta.minFactor);
+    var initialMaxYen = roundToThousand(effectiveInitialYen * appMeta.maxFactor);
+    if (initialMinYen > effectiveInitialYen) initialMinYen = effectiveInitialYen;
+    if (initialMaxYen < effectiveInitialYen) initialMaxYen = effectiveInitialYen;
+
+    // 月額API・ツール実費目安（極小規模はローカル/無料枠の買い切り運用＝0円、中〜大規模は利用量連動）
+    var consMonthlySavedPreview = Math.round(currentMonthlyCostYen * consRate);
+    var monthlyOpsYen = 0;
+    if (currentMonthlyCostYen >= 40000) {
+      var rawMonthlyOps = Math.round(appMeta.baseMonthlyOpsYen * hcMeta.costMultiplier + scaleAddYen * 0.028);
+      var maxOpsCap = Math.floor(consMonthlySavedPreview * 0.14);
+      monthlyOpsYen = Math.max(0, Math.round(Math.min(rawMonthlyOps, maxOpsCap) / 500) * 500);
+    }
+
+    var investment = {
+      initialBaseYen: effectiveInitialYen,
+      initialBaseMan: round1(effectiveInitialYen / 10000),
+      initialMinYen: initialMinYen,
+      initialMinMan: round1(initialMinYen / 10000),
+      initialMaxYen: initialMaxYen,
+      initialMaxMan: round1(initialMaxYen / 10000),
+      monthlyOpsYen: monthlyOpsYen,
+      monthlyOpsMan: round1(monthlyOpsYen / 10000),
+      firstYearTotalYen: effectiveInitialYen + monthlyOpsYen * 12,
+      firstYearTotalMan: round1((effectiveInitialYen + monthlyOpsYen * 12) / 10000),
+      isRightSized: rawInitialYen > scopedInitialCap
+    };
+
+    var conservative = buildScenario("conservative", "保守的シナリオ", consRate, current, effectiveInitialYen, monthlyOpsYen);
+    var standard = buildScenario("standard", "標準シナリオ", stdRate, current, effectiveInitialYen, monthlyOpsYen);
+    var optimistic = buildScenario("optimistic", "上位シナリオ", optRate, current, effectiveInitialYen, monthlyOpsYen);
+
+    // 12ヶ月累積推移（ブレイクイーブン曲線用）
+    var timeline = [];
+    for (var m = 0; m <= 12; m++) {
+      var cumCostYen = effectiveInitialYen + monthlyOpsYen * m;
+      var cumStdYen = standard.monthlySavedYen * m;
+      var cumConsYen = conservative.monthlySavedYen * m;
+      var cumOptYen = optimistic.monthlySavedYen * m;
+      timeline.push({
+        month: m,
+        cumCostYen: cumCostYen,
+        cumCostMan: round1(cumCostYen / 10000),
+        cumStdYen: cumStdYen,
+        cumStdMan: round1(cumStdYen / 10000),
+        cumConsYen: cumConsYen,
+        cumConsMan: round1(cumConsYen / 10000),
+        cumOptYen: cumOptYen,
+        cumOptMan: round1(cumOptYen / 10000),
+        netStdYen: cumStdYen - cumCostYen,
+        netStdMan: round1((cumStdYen - cumCostYen) / 10000)
+      });
+    }
+
+    // 稟議優先度ランク判定（標準回収期間と年間削減額に基づく）
+    var grade = "B";
+    var gradeLabel = "着実改善（スモールスタート推奨）";
+    if (standard.paybackMonths <= 3.0 && standard.annualSavedYen >= 500000) {
+      grade = "S";
+      gradeLabel = "最優先で導入推奨（短期回収・高ROI）";
+    } else if (standard.paybackMonths <= 6.0 && standard.annualSavedYen >= 250000) {
+      grade = "A";
+      gradeLabel = "導入効果が高い優先領域（半年以内回収目安）";
+    } else if (standard.paybackMonths <= 10.0) {
+      grade = "B";
+      gradeLabel = "着実な費用対効果（初年度回収目安）";
+    } else {
+      grade = "C";
+      gradeLabel = "小規模スポット着手から効果検証を推奨";
+    }
+
+    // 最適パッケージルート判定（R1〜R5）
+    var routeId = catMeta.routeId;
+
+    var roadmap = buildRoadmap(input, catMeta, appMeta);
+
+    return {
+      input: input,
+      labels: {
+        categoryName: catMeta.name,
+        categoryShort: catMeta.shortName,
+        headcountLabel: hcMeta.label,
+        maturityLabel: matMeta.label,
+        approachLabel: appMeta.label
+      },
+      current: current,
+      investment: investment,
+      scenarios: {
+        conservative: conservative,
+        standard: standard,
+        optimistic: optimistic
+      },
+      timeline: timeline,
+      grade: grade,
+      gradeLabel: gradeLabel,
+      routeId: routeId,
+      roadmap: roadmap
+    };
+  }
+
+  function formatRingiMemo(result, disclaimerText) {
+    var std = result.scenarios.standard;
+    var cons = result.scenarios.conservative;
+    var opt = result.scenarios.optimistic;
+    var cur = result.current;
+    var inv = result.investment;
+
+    var lines = [
+      "【AI業務自動化・工数＆人件費削減 ROI概算メモ】",
+      "■ 試算前提",
+      "・対象業務：" + result.labels.categoryName,
+      "・対象規模：" + result.labels.headcountLabel + " ／ 1人あたり月 " + result.input.monthlyHoursPerPerson + "時間 ／ 人件費単価 " + result.input.hourlyRate.toLocaleString("ja-JP") + "円/h",
+      "・現状プロセス：" + result.labels.maturityLabel,
+      "・希望導入スタイル：" + result.labels.approachLabel,
+      "",
+      "■ 現状の対象工数・コスト（年間）",
+      "・月間工数：" + cur.monthlyHours.toLocaleString("ja-JP") + "時間（年間 " + cur.annualHours.toLocaleString("ja-JP") + "時間）",
+      "・年間対象人件費：約 " + cur.annualCostMan.toLocaleString("ja-JP") + "万円（月額 約" + cur.monthlyCostMan.toLocaleString("ja-JP") + "万円）",
+      "",
+      "■ 自動化による削減見込（3シナリオ）",
+      "・標準シナリオ（削減率 " + std.ratePct + "%）：年間 " + std.annualSavedHours.toLocaleString("ja-JP") + "時間 ／ 約 " + std.annualSavedMan.toLocaleString("ja-JP") + "万円削減（月額 約" + std.monthlySavedMan + "万円）",
+      "・保守的シナリオ（削減率 " + cons.ratePct + "%）：年間 " + cons.annualSavedHours.toLocaleString("ja-JP") + "時間 ／ 約 " + cons.annualSavedMan.toLocaleString("ja-JP") + "万円削減",
+      "・上位シナリオ（削減率 " + opt.ratePct + "%）：年間 " + opt.annualSavedHours.toLocaleString("ja-JP") + "時間 ／ 約 " + opt.annualSavedMan.toLocaleString("ja-JP") + "万円削減",
+      "",
+      "■ 投資対効果（標準シナリオ試算）",
+      "・初期導入投資目安：" + inv.initialMinMan + "万〜" + inv.initialMaxMan + "万円（試算基準：" + inv.initialBaseMan + "万円／月額運用費目安：" + inv.monthlyOpsMan + "万円）",
+      "・投資回収期間目安：約 " + std.paybackMonths + "ヶ月",
+      "・初年度純効果：約 " + std.firstYearNetBenefitMan.toLocaleString("ja-JP") + "万円（初年度ROI：" + std.firstYearRoiPct + "%）",
+      "・導入優先度評価：RANK " + result.grade + "（" + result.gradeLabel + "）",
+      "",
+      "■ 推奨3段階導入ステップ"
+    ];
+
+    for (var i = 0; i < result.roadmap.length; i++) {
+      var st = result.roadmap[i];
+      lines.push("・" + st.title + "：" + st.detail);
+    }
+
+    lines.push("");
+    lines.push("※注記：" + (disclaimerText || "本数値は一般的な自動化モデルによる概算試算であり、導入効果を保証するものではありません。"));
+    return lines.join("\n");
+  }
+
+  return {
+    VALID_CATEGORIES: VALID_CATEGORIES,
+    VALID_HEADCOUNTS: VALID_HEADCOUNTS,
+    VALID_HOURS: VALID_HOURS,
+    VALID_RATES: VALID_RATES,
+    VALID_MATURITIES: VALID_MATURITIES,
+    VALID_APPROACHES: VALID_APPROACHES,
+    DEFAULT_MODEL_PARAMS: DEFAULT_MODEL_PARAMS,
+    normalizeInput: normalizeInput,
+    computeRoi: computeRoi,
+    formatRingiMemo: formatRingiMemo
+  };
+});
+
+</script>
+<script>
+(function (global) {
+  "use strict";
+
+  var Calc = global.B2BAiRoiCalc;
+
+  var FALLBACK_CLEAN_CONFIG = {
+    meta: {
+      toolId: "tool8-b2b-ai-roi",
+      version: "1.0.0",
+      title: "法人向け AI業務自動化・工数＆人件費削減ROI 30秒試算シミュレーター",
+      shortTitle: "法人向け AI業務自動化 ROI試算"
+    },
+    disclaimers: {
+      hero: "本ツールの試算結果は、ご入力いただいた工数・人件費単価および一般的な業務自動化モデルに基づく概算シミュレーションです。特定の導入効果・コスト削減額・投資回収期間を保証するものではありません。",
+      result: "上記は入力条件と標準的な自動化係数に基づく社内検討用の概算試算値です。最終的な投資判断・稟議決裁にあたっては、要件定義に基づく個別見積をご確認ください。",
+      footer: "本シミュレーターはブラウザ内のみで計算・グラフ描画・画像生成を完結し、入力データを外部サーバーへ送信・保存することはありません。"
+    },
+    defaults: {
+      category: "accounting",
+      headcount: 3,
+      monthlyHoursPerPerson: 20,
+      hourlyRate: 3000,
+      maturity: "manual_high",
+      approach: "package"
+    },
+    questions: [
+      {
+        id: "category",
+        step: 1,
+        title: "自動化・AI導入を検討している対象業務は？",
+        help: "もっとも工数負担が大きい業務領域を1つお選びください。",
+        options: [
+          { value: "accounting", label: "経理・領収書突合・仕訳CSV", sub: "請求書・領収書の照合、明細突合、仕訳CSV整備" },
+          { value: "secure_ai", label: "社内文書検索・セキュアAI導入", sub: "規程・マニュアル検索、機密を外に出さないAI運用" },
+          { value: "sales_dx", label: "集客Web診断・提案スライド・AI検索DX", sub: "Web診断ツール、提案スライド、AI検索対応" },
+          { value: "sheet_ops", label: "Excel・スプレッドシート・月次データ集計", sub: "売上・予実レポート統合、定例表の手集計" },
+          { value: "cs_faq", label: "問い合わせ対応・社内FAQ自動化", sub: "定型質問への一次回答、社内ヘルプデスク自動化" }
+        ]
+      },
+      {
+        id: "headcount",
+        step: 2,
+        title: "対象業務に関わっている人数は？",
+        help: "兼任を含めた対象人数規模をお選びください。",
+        options: [
+          { value: 1, label: "1名（専任・兼任）", sub: "担当者1名で対応" },
+          { value: 3, label: "2〜3名（チーム単位）", sub: "小規模チーム（基準3名）" },
+          { value: 7, label: "4〜10名（部署単位）", sub: "1部署・課全体（基準7名）" },
+          { value: 15, label: "11名以上（複数部署・全社）", sub: "複数部門（基準15名）" }
+        ]
+      },
+      {
+        id: "monthlyHoursPerPerson",
+        step: 3,
+        title: "1人あたりの月間作業時間はどれくらいですか？",
+        help: "手戻りや確認時間を含めた1人あたり月間工数をお選びください。",
+        options: [
+          { value: 5, label: "月 5時間", sub: "週1時間強" },
+          { value: 10, label: "月 10時間", sub: "週2.5時間程度" },
+          { value: 20, label: "月 20時間", sub: "1日約1時間" },
+          { value: 40, label: "月 40時間", sub: "1日約2時間" },
+          { value: 60, label: "月 60時間", sub: "1日約3時間" }
+        ]
+      },
+      {
+        id: "hourlyRate",
+        step: 4,
+        title: "対象メンバーの人件費単価（間接費込目安）は？",
+        help: "給与・賞与・法定福利費を含めた時間単価の目安をお選びください。",
+        options: [
+          { value: 2000, label: "2,000円 / 時間", sub: "事務・オペレーター目安" },
+          { value: 3000, label: "3,000円 / 時間", sub: "一般総合職・経理目安" },
+          { value: 4000, label: "4,000円 / 時間", sub: "リーダー・専門職目安" },
+          { value: 5000, label: "5,000円 / 時間", sub: "管理職・エンジニア目安" },
+          { value: 6500, label: "6,500円 / 時間", sub: "役員・高度専門職目安" }
+        ]
+      },
+      {
+        id: "maturity",
+        step: 5,
+        title: "現状の手作業・手戻り度はどの段階ですか？",
+        help: "現在の業務プロセスの自動化余地を判定します。",
+        options: [
+          { value: "manual_high", label: "ほぼ手作業・ミスや手戻りが多発", sub: "目視チェックや手入力が中心" },
+          { value: "partial_macro", label: "一部マクロ等はあるが属人化している", sub: "作成者しか保守できない" },
+          { value: "tool_silo", label: "複数ツール間の転記・整形が手作業", sub: "CSV変換やコピペが毎月発生" }
+        ]
+      },
+      {
+        id: "approach",
+        step: 6,
+        title: "希望する導入スタイル・進め方は？",
+        help: "初期投資規模と回収スピードの目安に合わせて試算します。",
+        options: [
+          { value: "spot", label: "まずは小規模スポット自動化から着手", sub: "低予算・短納期で早期回収" },
+          { value: "package", label: "定額パッケージでスピード導入", sub: "一連フローを定額で一気に自動化" },
+          { value: "governance", label: "セキュリティ・ルール整備から段階導入", sub: "ガイドラインと権限設計を先行整備" }
+        ]
+      }
+    ],
+    demoMode: {
+      badge: "自社導入デモモード（外部誘導なし）",
+      headline: "このROIシミュレーターを貴社サイト・営業提案書へ自社ブランドで導入できます",
+      description: "設問文言・削減係数・投資目安レンジ・導入ステップを config.json 差し替えのみでカスタマイズ可能な1ソース設計です。",
+      highlights: [
+        "config.json 差し替えのみで業種別ROI・料金試算へ即カスタマイズ可能",
+        "完全ブラウザ完結（試算数値の外部送信ゼロ）で社内稟議に適合",
+        "SVGグラフ2本・1200×630 PNG稟議カード生成・稟議メモコピーを標準搭載"
+      ]
+    }
+  };
+
+  function detectDemoMode() {
+    if (global.__STANDALONE_DEMO__ === true) {
+      return true;
+    }
+    try {
+      var search = global.location && global.location.search ? global.location.search : "";
+      var params = new URLSearchParams(search);
+      return params.get("mode") === "demo";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatNumber(n) {
+    var num = Number(n);
+    if (!isFinite(num)) return "0";
+    return num.toLocaleString("ja-JP");
+  }
+
+  function sanitizeConfigForDemo(cfg) {
+    var safeMeta = {
+      toolId: cfg.meta && cfg.meta.toolId ? cfg.meta.toolId : "tool8-b2b-ai-roi",
+      version: cfg.meta && cfg.meta.version ? cfg.meta.version : "1.0.0",
+      title: cfg.meta && cfg.meta.title ? cfg.meta.title : "",
+      shortTitle: cfg.meta && cfg.meta.shortTitle ? cfg.meta.shortTitle : "",
+      mode: "demo-clean (external-links-removed)"
+    };
+    return {
+      meta: safeMeta,
+      defaults: cfg.defaults || FALLBACK_CLEAN_CONFIG.defaults,
+      questions: (cfg.questions || FALLBACK_CLEAN_CONFIG.questions).map(function (q) {
+        return {
+          id: q.id,
+          step: q.step,
+          title: q.title,
+          optionCount: q.options ? q.options.length : 0
+        };
+      }),
+      modelParams: cfg.modelParams || Calc.DEFAULT_MODEL_PARAMS,
+      disclaimers: cfg.disclaimers || FALLBACK_CLEAN_CONFIG.disclaimers,
+      demoMode: cfg.demoMode || FALLBACK_CLEAN_CONFIG.demoMode
+    };
+  }
+
+  function buildBeforeAfterSvg(result) {
+    var cur = result.current;
+    var cons = result.scenarios.conservative;
+    var std = result.scenarios.standard;
+    var opt = result.scenarios.optimistic;
+
+    var w = 540;
+    var h = 300;
+    var maxCost = Math.max(1, cur.annualCostMan);
+    var barLeft = 148;
+    var barMaxW = 290;
+
+    var rows = [
+      { label: "現状（自動化前）", costMan: cur.annualCostMan, hours: cur.annualHours, fill: "#64748b", note: "基準 100%" },
+      { label: "導入後（保守的）", costMan: cons.afterAnnualCostMan, hours: cons.afterAnnualHours, fill: "#0284c7", note: "-" + cons.ratePct + "%" },
+      { label: "導入後（標準）", costMan: std.afterAnnualCostMan, hours: std.afterAnnualHours, fill: "#0f766e", note: "-" + std.ratePct + "%" },
+      { label: "導入後（上位）", costMan: opt.afterAnnualCostMan, hours: opt.afterAnnualHours, fill: "#059669", note: "-" + opt.ratePct + "%" }
+    ];
+
+    var parts = [];
+    parts.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Before After 年間工数および人件費比較バーチャート">');
+    parts.push('<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="12" fill="#f8fafc"/>');
+    parts.push('<text x="18" y="28" font-size="13" font-weight="800" fill="#0c1a32">年間人件費（万円） ＆ 残存工数（時間/年）の比較</text>');
+    parts.push('<text x="18" y="46" font-size="11" fill="#4b5d75">標準シナリオで年間 ' + formatNumber(std.annualSavedMan) + '万円（' + formatNumber(std.annualSavedHours) + '時間）の削減見込</text>');
+
+    var startY = 72;
+    var rowGap = 54;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var y = startY + i * rowGap;
+      var bw = Math.max(8, Math.round((r.costMan / maxCost) * barMaxW));
+      var savedW = Math.max(0, barMaxW - bw);
+
+      parts.push('<text x="18" y="' + (y + 15) + '" font-size="12" font-weight="700" fill="#1e293b">' + escapeHtml(r.label) + '</text>');
+      parts.push('<text x="18" y="' + (y + 32) + '" font-size="10.5" fill="#64748b">' + formatNumber(r.hours) + 'h / 年</text>');
+
+      // 背景トラック（削減分を淡いティールで可視化）
+      parts.push('<rect x="' + barLeft + '" y="' + (y + 4) + '" width="' + barMaxW + '" height="24" rx="6" fill="#e2e8f0"/>');
+      if (i > 0 && savedW > 2) {
+        parts.push('<rect x="' + (barLeft + bw) + '" y="' + (y + 4) + '" width="' + savedW + '" height="24" rx="4" fill="#ccfbf1" stroke="#5eead4" stroke-dasharray="3 2"/>');
+      }
+      parts.push('<rect x="' + barLeft + '" y="' + (y + 4) + '" width="' + bw + '" height="24" rx="6" fill="' + r.fill + '"/>');
+
+      var valText = formatNumber(r.costMan) + '万円 (' + r.note + ')';
+      parts.push('<text x="' + (barLeft + barMaxW + 8) + '" y="' + (y + 20) + '" font-size="11" font-weight="800" fill="#0c1a32">' + escapeHtml(valText) + '</text>');
+    }
+
+    // 凡例
+    parts.push('<rect x="18" y="276" width="12" height="10" rx="2" fill="#0f766e"/>');
+    parts.push('<text x="35" y="285" font-size="10.5" fill="#475569">自動化後の残存コスト</text>');
+    parts.push('<rect x="165" y="276" width="12" height="10" rx="2" fill="#ccfbf1" stroke="#5eead4"/>');
+    parts.push('<text x="182" y="285" font-size="10.5" fill="#0f766e">自動化による削減余地</text>');
+    parts.push('</svg>');
+    return parts.join("");
+  }
+
+  function buildBreakevenSvg(result) {
+    var tl = result.timeline;
+    var std = result.scenarios.standard;
+    var inv = result.investment;
+
+    var w = 540;
+    var h = 300;
+    var padL = 56;
+    var padR = 24;
+    var padT = 56;
+    var padB = 46;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+
+    var maxY = 1;
+    for (var i = 0; i < tl.length; i++) {
+      maxY = Math.max(maxY, tl[i].cumStdMan, tl[i].cumCostMan, tl[i].cumConsMan);
+    }
+    maxY = maxY * 1.15;
+
+    function xAt(m) {
+      return padL + (m / 12) * plotW;
+    }
+    function yAt(man) {
+      return padT + plotH - (man / maxY) * plotH;
+    }
+
+    var costPts = [];
+    var stdPts = [];
+    var consPts = [];
+    for (var m = 0; m < tl.length; m++) {
+      costPts.push(xAt(tl[m].month).toFixed(1) + "," + yAt(tl[m].cumCostMan).toFixed(1));
+      stdPts.push(xAt(tl[m].month).toFixed(1) + "," + yAt(tl[m].cumStdMan).toFixed(1));
+      consPts.push(xAt(tl[m].month).toFixed(1) + "," + yAt(tl[m].cumConsMan).toFixed(1));
+    }
+
+    var parts = [];
+    parts.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="12ヶ月累積コスト削減と投資回収ブレイクイーブン曲線">');
+    parts.push('<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="12" fill="#f8fafc"/>');
+    parts.push('<text x="18" y="26" font-size="13" font-weight="800" fill="#0c1a32">12ヶ月累積コスト削減 ＆ 投資回収ブレイクイーブン</text>');
+    parts.push('<text x="18" y="43" font-size="11" fill="#4b5d75">標準回収目安：約' + std.paybackMonths + 'ヶ月 ／ 12ヶ月目純効果：' + (std.firstYearNetBenefitMan >= 0 ? '+' : '') + formatNumber(std.firstYearNetBenefitMan) + '万円</text>');
+
+    // 横グリッド線（4本）
+    for (var g = 0; g <= 4; g++) {
+      var val = (maxY * g) / 4;
+      var gy = yAt(val);
+      parts.push('<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1"/>');
+      parts.push('<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748b">' + Math.round(val) + '万</text>');
+    }
+
+    // X軸目盛り（0, 3, 6, 9, 12ヶ月）
+    var xTicks = [0, 3, 6, 9, 12];
+    for (var t = 0; t < xTicks.length; t++) {
+      var tm = xTicks[t];
+      var tx = xAt(tm);
+      parts.push('<line x1="' + tx.toFixed(1) + '" y1="' + padT + '" x2="' + tx.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#edf2f7" stroke-width="1"/>');
+      parts.push('<text x="' + tx.toFixed(1) + '" y="' + (padT + plotH + 18) + '" text-anchor="middle" font-size="10.5" fill="#475569">' + tm + 'ヶ月</text>');
+    }
+
+    // 保守的累積削減ライン（点線）
+    parts.push('<polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4" points="' + consPts.join(" ") + '"/>');
+    // 累積投資コストライン
+    parts.push('<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="' + costPts.join(" ") + '"/>');
+    // 標準累積削減ライン
+    parts.push('<polyline fill="none" stroke="#0f766e" stroke-width="3.2" points="' + stdPts.join(" ") + '"/>');
+
+    // ブレイクイーブン点マーカー
+    if (std.paybackMonths <= 12) {
+      var bx = xAt(std.paybackMonths);
+      var bValMan = (inv.initialBaseYen + inv.monthlyOpsYen * std.paybackMonths) / 10000;
+      var by = yAt(bValMan);
+      parts.push('<line x1="' + bx.toFixed(1) + '" y1="' + padT + '" x2="' + bx.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 3"/>');
+      parts.push('<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="6" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>');
+      var labelX = bx > w - 165 ? bx - 122 : bx + 10;
+      var labelY = Math.max(padT + 14, by - 14);
+      parts.push('<rect x="' + labelX.toFixed(1) + '" y="' + (labelY - 12).toFixed(1) + '" width="112" height="22" rx="6" fill="#0c1a32"/>');
+      parts.push('<text x="' + (labelX + 56).toFixed(1) + '" y="' + (labelY + 3).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">回収 ' + std.paybackMonths + 'ヶ月</text>');
+    }
+
+    // 凡例
+    var ly = h - 10;
+    parts.push('<line x1="20" y1="' + (ly - 4) + '" x2="36" y2="' + (ly - 4) + '" stroke="#0f766e" stroke-width="3"/>');
+    parts.push('<text x="41" y="' + ly + '" font-size="10.5" fill="#0c1a32">累積削減（標準）</text>');
+    parts.push('<line x1="152" y1="' + (ly - 4) + '" x2="168" y2="' + (ly - 4) + '" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>');
+    parts.push('<text x="173" y="' + ly + '" font-size="10.5" fill="#475569">累積削減（保守的）</text>');
+    parts.push('<line x1="296" y1="' + (ly - 4) + '" x2="312" y2="' + (ly - 4) + '" stroke="#d97706" stroke-width="2.5"/>');
+    parts.push('<text x="317" y="' + ly + '" font-size="10.5" fill="#b45309">累積投資コスト</text>');
+    parts.push('</svg>');
+    return parts.join("");
+  }
+
+  function renderSummaryCanvas(result, isDemo) {
+    var doc = global.document;
+    if (!doc || typeof doc.createElement !== "function") {
+      return "";
+    }
+    var canvas = doc.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    var ctx = canvas.getContext ? canvas.getContext("2d") : null;
+    if (!ctx) {
+      return "";
+    }
+
+    var std = result.scenarios.standard;
+    var cons = result.scenarios.conservative;
+    var opt = result.scenarios.optimistic;
+    var cur = result.current;
+    var inv = result.investment;
+
+    // 背景グラデーション
+    var grad = ctx.createLinearGradient(0, 0, 1200, 630);
+    grad.addColorStop(0, "#0c1a32");
+    grad.addColorStop(0.6, "#163056");
+    grad.addColorStop(1, "#0f5f64");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1200, 630);
+
+    // 左アクセントバー
+    ctx.fillStyle = "#14b8a6";
+    ctx.fillRect(0, 0, 14, 630);
+
+    // 上部バッジ＆タイトル
+    ctx.fillStyle = "rgba(20, 184, 166, 0.22)";
+    ctx.fillRect(54, 42, 430, 38);
+    ctx.fillStyle = "#ccfbf1";
+    ctx.font = "bold 18px 'Hiragino Sans', sans-serif";
+    ctx.fillText(
+      "AI業務自動化 ROI試算サマリー ｜ RANK " + result.grade + (isDemo ? "（DEMO）" : ""),
+      70,
+      67
+    );
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 34px 'Hiragino Sans', sans-serif";
+    ctx.fillText(result.labels.categoryName, 54, 126);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "600 18px 'Hiragino Sans', sans-serif";
+    ctx.fillText(
+      "前提：" + result.labels.headcountLabel + " × 月" + result.input.monthlyHoursPerPerson + "h × " + formatNumber(result.input.hourlyRate) + "円/h（現状年間 " + formatNumber(cur.annualCostMan) + "万円 / " + formatNumber(cur.annualHours) + "h）",
+      54,
+      160
+    );
+
+    // メインKPI 4ボックス
+    var cards = [
+      { label: "年間削減コスト（標準）", val: formatNumber(std.annualSavedMan) + "万円", sub: "削減率 " + std.ratePct + "% / 月" + formatNumber(std.monthlySavedMan) + "万円", accent: "#2dd4bf" },
+      { label: "年間削減時間（標準）", val: formatNumber(std.annualSavedHours) + "時間", sub: "月間 " + formatNumber(std.monthlySavedHours) + "時間削減", accent: "#38bdf8" },
+      { label: "投資回収目安", val: "約" + std.paybackMonths + "ヶ月", sub: "初期目安 " + inv.initialMinMan + "〜" + inv.initialMaxMan + "万円", accent: "#fbbf24" },
+      { label: "初年度ROI / 純効果", val: std.firstYearRoiPct + "%", sub: "純効果 +" + formatNumber(std.firstYearNetBenefitMan) + "万円", accent: "#34d399" }
+    ];
+
+    var cw = 258;
+    var gap = 20;
+    for (var i = 0; i < cards.length; i++) {
+      var cx = 54 + i * (cw + gap);
+      var cy = 194;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.10)";
+      ctx.fillRect(cx, cy, cw, 152);
+      ctx.fillStyle = cards[i].accent;
+      ctx.fillRect(cx, cy, cw, 6);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 16px 'Hiragino Sans', sans-serif";
+      ctx.fillText(cards[i].label, cx + 18, cy + 38);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 36px 'Hiragino Sans', sans-serif";
+      ctx.fillText(cards[i].val, cx + 18, cy + 94);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "600 15px 'Hiragino Sans', sans-serif";
+      ctx.fillText(cards[i].sub, cx + 18, cy + 130);
+    }
+
+    // 3シナリオ比較バー
+    ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+    ctx.fillRect(54, 372, 1092, 174);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 19px 'Hiragino Sans', sans-serif";
+    ctx.fillText("3シナリオ別 年間削減見込 ＆ 導入優先度：" + result.gradeLabel, 78, 408);
+
+    var scRows = [
+      "・保守的（-" + cons.ratePct + "%）：年間 " + formatNumber(cons.annualSavedMan) + "万円 / " + formatNumber(cons.annualSavedHours) + "時間削減 ／ 回収 " + cons.paybackMonths + "ヶ月 ／ 初年度ROI " + cons.firstYearRoiPct + "%",
+      "・標準　（-" + std.ratePct + "%）：年間 " + formatNumber(std.annualSavedMan) + "万円 / " + formatNumber(std.annualSavedHours) + "時間削減 ／ 回収 " + std.paybackMonths + "ヶ月 ／ 初年度ROI " + std.firstYearRoiPct + "%",
+      "・上位　（-" + opt.ratePct + "%）：年間 " + formatNumber(opt.annualSavedMan) + "万円 / " + formatNumber(opt.annualSavedHours) + "時間削減 ／ 回収 " + opt.paybackMonths + "ヶ月 ／ 初年度ROI " + opt.firstYearRoiPct + "%"
+    ];
+    ctx.font = "600 17px 'Hiragino Sans', sans-serif";
+    for (var s = 0; s < scRows.length; s++) {
+      ctx.fillStyle = s === 1 ? "#5eead4" : "#e2e8f0";
+      ctx.fillText(scRows[s], 78, 446 + s * 32);
+    }
+
+    // フッター免責
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "14px 'Hiragino Sans', sans-serif";
+    ctx.fillText(
+      "※ 本カードは一般的な業務自動化モデルに基づく概算試算であり、導入効果や投資回収を保証するものではありません（ブラウザ内完結生成）。",
+      54,
+      592
+    );
+
+    try {
+      return typeof canvas.toDataURL === "function" ? canvas.toDataURL("image/png") : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function createApp() {
+    var doc = global.document;
+    var isDemo = detectDemoMode();
+    var config = null;
+    var state = {
+      stepIndex: 0,
+      inputMode: "step",
+      answers: {
+        category: "accounting",
+        headcount: 3,
+        monthlyHoursPerPerson: 20,
+        hourlyRate: 3000,
+        maturity: "manual_high",
+        approach: "package"
+      },
+      lastResult: null,
+      configPreviewOpen: false
+    };
+
+    function byId(id) {
+      return doc.getElementById(id);
+    }
+
+    function applyDemoModeDomCleanup() {
+      if (!isDemo) return;
+      var liveNodes = doc.querySelectorAll('[data-live-only="true"], .live-only');
+      for (var i = 0; i < liveNodes.length; i++) {
+        if (liveNodes[i] && liveNodes[i].parentNode) {
+          liveNodes[i].parentNode.removeChild(liveNodes[i]);
+        }
+      }
+      var badgeSlot = byId("headerBadgeSlot");
+      if (badgeSlot) {
+        var demoLabel = (config && config.demoMode && config.demoMode.badge)
+          ? config.demoMode.badge
+          : "自社導入デモモード（外部誘導なし）";
+        badgeSlot.innerHTML = '<span class="badge-demo" data-testid="demo-header-badge">' + escapeHtml(demoLabel) + '</span>';
+      }
+    }
+
+    function updateLiveCostBadge() {
+      var badge = byId("liveCostBadge");
+      if (!badge || !Calc) return;
+      var res = Calc.computeRoi(state.answers, config && config.modelParams);
+      badge.textContent = "現状対象コスト目安：年間 " + formatNumber(res.current.annualCostMan) + "万円（" + formatNumber(res.current.annualHours) + "h）";
+    }
+
+    function renderStepQuestion() {
+      var questions = config.questions;
+      var q = questions[state.stepIndex];
+      if (!q) return;
+
+      var total = questions.length;
+      var pct = Math.round(((state.stepIndex + 1) / total) * 100);
+
+      var stepText = byId("progressStepText");
+      var pctText = byId("progressPercentText");
+      var barTrack = byId("progressBarTrack");
+      var barFill = byId("progressBarFill");
+      if (stepText) stepText.textContent = "質問 " + (state.stepIndex + 1) + " / " + total;
+      if (pctText) pctText.textContent = pct + "%";
+      if (barTrack) barTrack.setAttribute("aria-valuenow", String(pct));
+      if (barFill) barFill.style.width = pct + "%";
+
+      var heading = byId("questionHeading");
+      var help = byId("questionHelp");
+      if (heading) heading.textContent = "Q" + q.step + ". " + q.title;
+      if (help) help.textContent = q.help || "";
+
+      var body = byId("questionBody");
+      if (body) {
+        var currentVal = state.answers[q.id];
+        var html = [];
+        for (var i = 0; i < q.options.length; i++) {
+          var opt = q.options[i];
+          var isSelected = String(currentVal) === String(opt.value);
+          html.push(
+            '<button type="button" class="option-btn' + (isSelected ? ' selected' : '') + '" data-qid="' + escapeHtml(q.id) + '" data-val="' + escapeHtml(opt.value) + '" aria-pressed="' + (isSelected ? 'true' : 'false') + '">' +
+              '<span class="option-label">' + escapeHtml(opt.label) + '</span>' +
+              '<span class="option-sub">' + escapeHtml(opt.sub || "") + '</span>' +
+            '</button>'
+          );
+        }
+        body.innerHTML = html.join("");
+        var btns = body.querySelectorAll(".option-btn");
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].addEventListener("click", onOptionClick);
+        }
+      }
+
+      var backBtn = byId("backBtn");
+      var nextBtn = byId("nextBtn");
+      if (backBtn) {
+        if (state.stepIndex === 0) {
+          backBtn.classList.add("hidden");
+        } else {
+          backBtn.classList.remove("hidden");
+        }
+      }
+      if (nextBtn) {
+        nextBtn.textContent = state.stepIndex === total - 1
+          ? "ROI・投資回収期間を試算する →"
+          : "次の質問へ →";
+      }
+
+      updateLiveCostBadge();
+    }
+
+    function onOptionClick(ev) {
+      var btn = ev.currentTarget;
+      var qid = btn.getAttribute("data-qid");
+      var rawVal = btn.getAttribute("data-val");
+      var isNumericField = qid === "headcount" || qid === "monthlyHoursPerPerson" || qid === "hourlyRate";
+      state.answers[qid] = isNumericField ? Number(rawVal) : rawVal;
+      renderStepQuestion();
+      renderBulkForm();
+    }
+
+    function renderBulkForm() {
+      var grid = byId("bulkFormGrid");
+      if (!grid) return;
+      var questions = config.questions;
+      var html = [];
+      for (var i = 0; i < questions.length; i++) {
+        var q = questions[i];
+        var selectId = "bulk_" + q.id;
+        var optsHtml = [];
+        for (var j = 0; j < q.options.length; j++) {
+          var o = q.options[j];
+          var sel = String(state.answers[q.id]) === String(o.value) ? ' selected' : '';
+          optsHtml.push('<option value="' + escapeHtml(o.value) + '"' + sel + '>' + escapeHtml(o.label) + '</option>');
+        }
+        html.push(
+          '<div class="bulk-field">' +
+            '<label for="' + selectId + '">Q' + q.step + '. ' + escapeHtml(q.title) + '</label>' +
+            '<select id="' + selectId + '" class="bulk-select" data-qid="' + escapeHtml(q.id) + '">' +
+              optsHtml.join("") +
+            '</select>' +
+          '</div>'
+        );
+      }
+      grid.innerHTML = html.join("");
+      var selects = grid.querySelectorAll("select");
+      for (var s = 0; s < selects.length; s++) {
+        selects[s].addEventListener("change", function (ev) {
+          var selEl = ev.currentTarget;
+          var qid = selEl.getAttribute("data-qid");
+          var isNum = qid === "headcount" || qid === "monthlyHoursPerPerson" || qid === "hourlyRate";
+          state.answers[qid] = isNum ? Number(selEl.value) : selEl.value;
+          updateLiveCostBadge();
+        });
+      }
+    }
+
+    function switchInputMode(mode) {
+      state.inputMode = mode === "bulk" ? "bulk" : "step";
+      var stepPanel = byId("stepModePanel");
+      var bulkPanel = byId("bulkModePanel");
+      var tabStep = byId("tabStepMode");
+      var tabBulk = byId("tabBulkMode");
+
+      if (state.inputMode === "bulk") {
+        if (stepPanel) stepPanel.classList.add("hidden");
+        if (bulkPanel) bulkPanel.classList.remove("hidden");
+        if (tabStep) { tabStep.classList.remove("active"); tabStep.setAttribute("aria-selected", "false"); }
+        if (tabBulk) { tabBulk.classList.add("active"); tabBulk.setAttribute("aria-selected", "true"); }
+        renderBulkForm();
+      } else {
+        if (bulkPanel) bulkPanel.classList.add("hidden");
+        if (stepPanel) stepPanel.classList.remove("hidden");
+        if (tabBulk) { tabBulk.classList.remove("active"); tabBulk.setAttribute("aria-selected", "false"); }
+        if (tabStep) { tabStep.classList.add("active"); tabStep.setAttribute("aria-selected", "true"); }
+        renderStepQuestion();
+      }
+    }
+
+    function renderModeDynamicSlot(result) {
+      var slot = byId("modeDynamicSlot");
+      if (!slot) return;
+
+      if (isDemo) {
+        var dm = (config && config.demoMode) || FALLBACK_CLEAN_CONFIG.demoMode;
+        var safeJsonStr = JSON.stringify(sanitizeConfigForDemo(config), null, 2);
+        var liHtml = (dm.highlights || []).map(function (item) {
+          return "<li>" + escapeHtml(item) + "</li>";
+        }).join("");
+
+        slot.innerHTML =
+          '<section class="demo-panel" data-testid="demo-cta-panel" aria-label="自社導入技術デモ案内">' +
+            '<span class="demo-panel-badge">' + escapeHtml(dm.badge || "自社導入デモモード（外部誘導なし）") + '</span>' +
+            '<h3>' + escapeHtml(dm.headline) + '</h3>' +
+            '<p>' + escapeHtml(dm.description) + '</p>' +
+            '<ul class="demo-highlights">' + liHtml + '</ul>' +
+            '<div>' +
+              '<button id="toggleConfigBtn" type="button" class="btn btn-secondary" aria-expanded="' + (state.configPreviewOpen ? 'true' : 'false') + '">' +
+                (state.configPreviewOpen ? 'config.json プレビューを閉じる' : 'config.json プレビューを開く（差し替え設定を確認）') +
+              '</button>' +
+            '</div>' +
+            '<pre id="configPreviewBox" class="config-preview-box' + (state.configPreviewOpen ? '' : ' hidden') + '">' + escapeHtml(safeJsonStr) + '</pre>' +
+          '</section>';
+
+        var toggleBtn = byId("toggleConfigBtn");
+        var previewBox = byId("configPreviewBox");
+        if (toggleBtn && previewBox) {
+          toggleBtn.addEventListener("click", function () {
+            state.configPreviewOpen = !state.configPreviewOpen;
+            if (state.configPreviewOpen) {
+              previewBox.classList.remove("hidden");
+              toggleBtn.setAttribute("aria-expanded", "true");
+              toggleBtn.textContent = "config.json プレビューを閉じる";
+            } else {
+              previewBox.classList.add("hidden");
+              toggleBtn.setAttribute("aria-expanded", "false");
+              toggleBtn.textContent = "config.json プレビューを開く（差し替え設定を確認）";
+            }
+          });
+        }
+        return;
+      }
+
+      // 通常モード：実在ココナラB2B出品ルート R1〜R5
+      var routes = config && config.routes ? config.routes : {};
+      var route = routes[result.routeId] || routes.R1;
+      if (!route) {
+        slot.innerHTML = "";
+        return;
+      }
+
+      var secHtml = (route.secondary || []).map(function (svc) {
+        return (
+          '<article class="route-sub-card">' +
+            '<h4>' + escapeHtml(svc.title) + '</h4>' +
+            '<p>' + escapeHtml(svc.desc) + '</p>' +
+            '<a class="btn btn-secondary" href="' + escapeHtml(svc.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(svc.ctaLabel) + ' →</a>' +
+          '</article>'
+        );
+      }).join("");
+
+      var catalog = config.catalogLink;
+      var catalogHtml = catalog && catalog.url
+        ? '<a class="btn btn-navy" href="' + escapeHtml(catalog.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(catalog.label) + ' →</a>'
+        : "";
+
+      slot.innerHTML =
+        '<section class="route-panel" data-testid="live-b2b-cta" data-route="' + escapeHtml(route.id) + '" aria-label="試算結果に応じた導入相談パッケージ">' +
+          '<span class="route-badge">' + escapeHtml(route.badge) + '</span>' +
+          '<h3>' + escapeHtml(route.title) + '</h3>' +
+          '<p class="route-summary">' + escapeHtml(route.summary) + '</p>' +
+          '<div class="route-primary-card">' +
+            '<h4>おすすめ主提案：' + escapeHtml(route.primary.title) + '</h4>' +
+            '<p>' + escapeHtml(route.primary.desc) + '</p>' +
+            '<a class="btn btn-primary" href="' + escapeHtml(route.primary.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.primary.ctaLabel) + ' →</a>' +
+          '</div>' +
+          '<div class="route-secondary-grid">' + secHtml + '</div>' +
+          '<div class="route-catalog-wrap">' +
+            '<p class="route-note">すべて非対面テキスト完結・事前見積相談に対応しています。最新の料金・納期・納品仕様は各サービスページをご確認ください。</p>' +
+            catalogHtml +
+          '</div>' +
+        '</section>';
+    }
+
+    function renderResult() {
+      var res = Calc.computeRoi(state.answers, config && config.modelParams);
+      state.lastResult = res;
+
+      var resultSection = byId("resultSection");
+      if (resultSection) resultSection.classList.remove("hidden");
+
+      var std = res.scenarios.standard;
+      var cons = res.scenarios.conservative;
+      var opt = res.scenarios.optimistic;
+      var cur = res.current;
+      var inv = res.investment;
+
+      var routeBadge = byId("resultRouteBadge");
+      if (routeBadge) {
+        routeBadge.textContent = "導入優先度 RANK " + res.grade + " ｜ " + res.labels.categoryShort;
+      }
+
+      var resultHeading = byId("resultHeading");
+      if (resultHeading) {
+        resultHeading.textContent = "年間 約" + formatNumber(std.annualSavedMan) + "万円・" + formatNumber(std.annualSavedHours) + "時間 の削減が見込めます（標準シナリオ）";
+      }
+
+      var resultSummaryText = byId("resultSummaryText");
+      if (resultSummaryText) {
+        resultSummaryText.textContent = res.gradeLabel + "。現状の年間対象人件費 " + formatNumber(cur.annualCostMan) + "万円に対し、初期投資目安 " + inv.initialMinMan + "〜" + inv.initialMaxMan + "万円で約" + std.paybackMonths + "ヶ月での投資回収が見込まれます。";
+      }
+
+      var heroPaybackVal = byId("heroPaybackVal");
+      if (heroPaybackVal) heroPaybackVal.textContent = "約" + std.paybackMonths + "ヶ月";
+      var heroRoiSub = byId("heroRoiSub");
+      if (heroRoiSub) heroRoiSub.textContent = "初年度ROI " + formatNumber(std.firstYearRoiPct) + "%";
+
+      var kpiCurrentCost = byId("kpiCurrentCost");
+      if (kpiCurrentCost) kpiCurrentCost.textContent = formatNumber(cur.annualCostMan) + "万円";
+      var kpiCurrentHours = byId("kpiCurrentHours");
+      if (kpiCurrentHours) kpiCurrentHours.textContent = "月" + formatNumber(cur.monthlyHours) + "h ／ 年間" + formatNumber(cur.annualHours) + "h";
+
+      var kpiSavedCost = byId("kpiSavedCost");
+      if (kpiSavedCost) kpiSavedCost.textContent = formatNumber(std.annualSavedMan) + "万円";
+      var kpiSavedHours = byId("kpiSavedHours");
+      if (kpiSavedHours) kpiSavedHours.textContent = "年間" + formatNumber(std.annualSavedHours) + "h削減（削減率" + std.ratePct + "%）";
+
+      var kpiInvestRange = byId("kpiInvestRange");
+      if (kpiInvestRange) kpiInvestRange.textContent = inv.initialMinMan + "〜" + inv.initialMaxMan + "万円";
+      var kpiMonthlyOps = byId("kpiMonthlyOps");
+      if (kpiMonthlyOps) {
+        kpiMonthlyOps.textContent = "試算基準" + inv.initialBaseMan + "万円 ／ 月額運用" + (inv.monthlyOpsYen === 0 ? "0円（買い切り目安）" : inv.monthlyOpsMan + "万円");
+      }
+
+      var kpiNetBenefit = byId("kpiNetBenefit");
+      if (kpiNetBenefit) kpiNetBenefit.textContent = (std.firstYearNetBenefitMan >= 0 ? "+" : "") + formatNumber(std.firstYearNetBenefitMan) + "万円";
+      var kpiRoiRate = byId("kpiRoiRate");
+      if (kpiRoiRate) kpiRoiRate.textContent = "初年度ROI " + formatNumber(std.firstYearRoiPct) + "%（回収" + std.paybackMonths + "ヶ月）";
+
+      // 条件チップ
+      var condList = byId("conditionsList");
+      if (condList) {
+        var chips = [
+          "業務：" + res.labels.categoryShort,
+          "人数：" + res.labels.headcountLabel,
+          "月間工数：" + res.input.monthlyHoursPerPerson + "h/人",
+          "単価：" + formatNumber(res.input.hourlyRate) + "円/h",
+          "現状：" + res.labels.maturityLabel,
+          "導入：" + res.labels.approachLabel
+        ];
+        condList.innerHTML = chips.map(function (c) {
+          return '<span class="cond-chip">' + escapeHtml(c) + '</span>';
+        }).join("");
+      }
+
+      // 3シナリオカード
+      var scenarioGrid = byId("scenarioGrid");
+      if (scenarioGrid) {
+        var list = [cons, std, opt];
+        scenarioGrid.innerHTML = list.map(function (sc) {
+          var isStd = sc.key === "standard";
+          return (
+            '<div class="scenario-card' + (isStd ? ' featured' : '') + '">' +
+              '<span class="scenario-tag">' + escapeHtml(sc.label) + (isStd ? '（稟議基準）' : '') + '</span>' +
+              '<div class="scenario-main num">年間 ' + formatNumber(sc.annualSavedMan) + '万円削減</div>' +
+              '<ul class="scenario-metrics num">' +
+                '<li>削減率：<strong>' + sc.ratePct + '%</strong>（年間 ' + formatNumber(sc.annualSavedHours) + '時間）</li>' +
+                '<li>月額換算削減：約 ' + formatNumber(sc.monthlySavedMan) + '万円 / 月</li>' +
+                '<li>投資回収目安：約 <strong>' + sc.paybackMonths + 'ヶ月</strong></li>' +
+                '<li>初年度純効果：' + (sc.firstYearNetBenefitMan >= 0 ? '+' : '') + formatNumber(sc.firstYearNetBenefitMan) + '万円（ROI ' + formatNumber(sc.firstYearRoiPct) + '%）</li>' +
+              '</ul>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      // SVG 1: Before / After 比較バー
+      var beforeAfterHolder = byId("beforeAfterSvgHolder");
+      if (beforeAfterHolder) {
+        beforeAfterHolder.innerHTML = buildBeforeAfterSvg(res);
+      }
+      var beforeAfterNote = byId("beforeAfterNote");
+      if (beforeAfterNote) {
+        beforeAfterNote.textContent = "現状年間 " + formatNumber(cur.annualHours) + "時間（" + formatNumber(cur.annualCostMan) + "万円）が、標準シナリオでは年間 " + formatNumber(std.afterAnnualHours) + "時間（" + formatNumber(std.afterAnnualCostMan) + "万円）へ圧縮される試算です。";
+      }
+
+      // SVG 2: 12ヶ月累積ブレイクイーブン曲線
+      var breakevenHolder = byId("breakevenSvgHolder");
+      if (breakevenHolder) {
+        breakevenHolder.innerHTML = buildBreakevenSvg(res);
+      }
+      var breakevenNote = byId("breakevenNote");
+      if (breakevenNote) {
+        breakevenNote.textContent = "初期投資 " + inv.initialBaseMan + "万円＋月額運用費の累積ラインを、標準シナリオでは約" + std.paybackMonths + "ヶ月目で上回る推移です。";
+      }
+
+      // 3段階導入ロードマップ
+      var roadmapGrid = byId("roadmapGrid");
+      if (roadmapGrid) {
+        roadmapGrid.innerHTML = res.roadmap.map(function (st) {
+          return (
+            '<div class="roadmap-card">' +
+              '<span class="roadmap-phase">' + escapeHtml(st.phase) + '</span>' +
+              '<h4>' + escapeHtml(st.title) + '</h4>' +
+              '<p>' + escapeHtml(st.detail) + '</p>' +
+              '<div class="roadmap-deliverable">主な成果物：' + escapeHtml(st.deliverable) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      // 稟議メモテキスト
+      var memoText = Calc.formatRingiMemo(res, config && config.disclaimers && config.disclaimers.result);
+      var memoArea = byId("ringiMemoArea");
+      if (memoArea) {
+        memoArea.value = memoText;
+      }
+
+      // Canvas 1200x630 PNG 生成
+      var dataUrl = renderSummaryCanvas(res, isDemo);
+      var dlBtn = byId("downloadPngBtn");
+      var canvasPreview = byId("canvasPreview");
+      if (dlBtn && dataUrl) {
+        dlBtn.setAttribute("href", dataUrl);
+      }
+      if (canvasPreview) {
+        if (dataUrl) {
+          canvasPreview.innerHTML = '<img src="' + dataUrl + '" alt="社内稟議用 AI業務自動化ROIサマリーカード（1200x630 PNG）">';
+        } else {
+          canvasPreview.innerHTML = "";
+        }
+      }
+
+      // 1ソース・2モード動的スロット描画
+      renderModeDynamicSlot(res);
+    }
+
+    function copyRingiMemo() {
+      var memoArea = byId("ringiMemoArea");
+      var statusEl = byId("copyStatus");
+      if (!memoArea) return;
+      var text = memoArea.value || "";
+
+      function done() {
+        if (statusEl) statusEl.textContent = "稟議メモをコピーしました ✓";
+      }
+
+      if (global.navigator && global.navigator.clipboard && typeof global.navigator.clipboard.writeText === "function") {
+        global.navigator.clipboard.writeText(text).then(done).catch(function () {
+          try {
+            memoArea.select();
+            if (typeof doc.execCommand === "function") doc.execCommand("copy");
+            done();
+          } catch (e) {
+            if (statusEl) statusEl.textContent = "テキスト欄を選択してコピーしてください";
+          }
+        });
+      } else {
+        try {
+          if (typeof memoArea.select === "function") memoArea.select();
+          if (typeof doc.execCommand === "function") doc.execCommand("copy");
+          done();
+        } catch (e) {
+          if (statusEl) statusEl.textContent = "テキスト欄を選択してコピーしてください";
+        }
+      }
+    }
+
+    function bindEvents() {
+      var startBtn = byId("startBtn");
+      if (startBtn) {
+        startBtn.addEventListener("click", function () {
+          switchInputMode("step");
+          var inputSec = byId("inputSection");
+          if (inputSec && typeof inputSec.scrollIntoView === "function") {
+            inputSec.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
+
+      var jumpBulkBtn = byId("jumpBulkBtn");
+      if (jumpBulkBtn) {
+        jumpBulkBtn.addEventListener("click", function () {
+          switchInputMode("bulk");
+          var inputSec = byId("inputSection");
+          if (inputSec && typeof inputSec.scrollIntoView === "function") {
+            inputSec.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
+
+      var tabStep = byId("tabStepMode");
+      if (tabStep) {
+        tabStep.addEventListener("click", function () { switchInputMode("step"); });
+      }
+      var tabBulk = byId("tabBulkMode");
+      if (tabBulk) {
+        tabBulk.addEventListener("click", function () { switchInputMode("bulk"); });
+      }
+
+      var backBtn = byId("backBtn");
+      if (backBtn) {
+        backBtn.addEventListener("click", function () {
+          if (state.stepIndex > 0) {
+            state.stepIndex -= 1;
+            renderStepQuestion();
+          }
+        });
+      }
+
+      var nextBtn = byId("nextBtn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          if (state.stepIndex < config.questions.length - 1) {
+            state.stepIndex += 1;
+            renderStepQuestion();
+          } else {
+            renderResult();
+            var resSec = byId("resultSection");
+            if (resSec && typeof resSec.scrollIntoView === "function") {
+              resSec.scrollIntoView({ behavior: "smooth" });
+            }
+          }
+        });
+      }
+
+      var bulkCalcBtn = byId("bulkCalcBtn");
+      if (bulkCalcBtn) {
+        bulkCalcBtn.addEventListener("click", function () {
+          renderResult();
+          var resSec = byId("resultSection");
+          if (resSec && typeof resSec.scrollIntoView === "function") {
+            resSec.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
+
+      var copyMemoBtn = byId("copyMemoBtn");
+      if (copyMemoBtn) {
+        copyMemoBtn.addEventListener("click", copyRingiMemo);
+      }
+
+      var retryBtn = byId("retryBtn");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", function () {
+          var inputSec = byId("inputSection");
+          if (inputSec && typeof inputSec.scrollIntoView === "function") {
+            inputSec.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
+    }
+
+    function bootWithConfig(loadedConfig) {
+      config = loadedConfig || FALLBACK_CLEAN_CONFIG;
+      if (config.defaults) {
+        state.answers = Object.assign({}, state.answers, config.defaults);
+      }
+      applyDemoModeDomCleanup();
+      bindEvents();
+      renderStepQuestion();
+      renderBulkForm();
+
+      global.__B2B_ROI_APP__ = {
+        isDemo: isDemo,
+        getState: function () { return state; },
+        setAnswers: function (patch) {
+          state.answers = Object.assign({}, state.answers, patch || {});
+          renderStepQuestion();
+          renderBulkForm();
+        },
+        runSimulation: function () {
+          renderResult();
+          return state.lastResult;
+        },
+        renderSummaryCanvas: function () {
+          return renderSummaryCanvas(state.lastResult || Calc.computeRoi(state.answers, config.modelParams), isDemo);
+        }
+      };
+    }
+
+    function init() {
+      if (global.__INLINE_CONFIG__) {
+        bootWithConfig(global.__INLINE_CONFIG__);
+        return;
+      }
+      if (typeof global.fetch === "function") {
+        global.fetch("./config.json")
+          .then(function (res) {
+            if (!res.ok) throw new Error("config load failed");
+            return res.json();
+          })
+          .then(function (json) {
+            bootWithConfig(json);
+          })
+          .catch(function () {
+            bootWithConfig(FALLBACK_CLEAN_CONFIG);
+          });
+      } else {
+        bootWithConfig(FALLBACK_CLEAN_CONFIG);
+      }
+    }
+
+    if (doc.readyState === "loading") {
+      doc.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  }
+
+  createApp();
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+</body>
+</html>
