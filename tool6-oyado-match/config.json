@@ -1,0 +1,616 @@
+{
+  "appId": "tool6-oyado-match",
+  "toolId": "oyado_private_stay_match_diagnosis",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "title": "30秒 あなたにぴったりのプライベート宿タイプ診断（客室サウナ×家族旅行）",
+  "shortTitle": "プライベート宿タイプ30秒診断（客室サウナ×家族旅行）",
+  "subtitle": "全5問・30秒・登録不要。同行者・重視したい体験・希望エリア・1泊予算・出発時期から、あなたに最適なプライベート宿タイプ（6分類）・総合マッチ度・5軸トラベル志向レーダー・予算フィット比較をブラウザ内で即時判定します。",
+  "primaryCtaText": "30秒で自分にぴったりの宿タイプを診断する →",
+  "estimatedTime": "全5問・約30秒",
+  "privacyNote": "登録不要・個人情報入力なし・ブラウザ内完結",
+  "modeConfig": {
+    "demoQueryParam": "mode",
+    "demoQueryValue": "demo",
+    "hideExternalCtaInDemoMode": true,
+    "demoFallbackNotice": {
+      "badge": "デモモード表示中",
+      "headline": "診断結果に応じた宿泊プラン・空室検索のご案内エリア（サンプル枠）",
+      "body": "※デモモード：本番導入時は、診断結果の宿タイプ（客室サウナ・一棟貸しヴィラ・赤ちゃん歓迎旅館・三世代二間客室など）と希望エリア・予算帯に合わせて、貴社公式サイトの客室一覧・空室検索ページ・特集ページ・公式LINEなどへ自動で誘導を出し分けられます。",
+      "ctaLabel": "貴社公式プラン一覧・空室検索・公式LINEへ（デモボタン）",
+      "ctaDisabled": true
+    }
+  },
+  "commonUxHints": {
+    "prBadge": "PR",
+    "prNotice": "本セクションにはプロモーション（広告）が含まれる宿泊施設紹介メディアの公開特集ページへの案内リンクを掲載しています。宿選び・条件比較の参考情報としてご覧ください。",
+    "standardBrowserTip": "スマートフォンからご覧の方は、アプリ内画面ではなく Safari や Chrome などの標準ブラウザで開くと特集ページの閲覧や空室確認・予約画面への移動がスムーズです。",
+    "fallbackSaunaUrl": "https://saunaoyado.com/",
+    "fallbackKazokuUrl": "https://kazokuoyado.com/"
+  },
+  "disclaimer": {
+    "mandatory": "本診断の判定結果・想定予算レンジ・おすすめ宿タイプは、ご選択いただいた条件に基づく一般的な目安・参考情報です。掲載料金・空室・設備条件（客室サウナ温度・水風呂・部屋食対応・ベビー備品・貸切風呂等）は時期・曜日・宿泊プランにより変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。",
+    "assumptionNote": "1泊あたりの相場レンジは1室または大人2名利用を想定した一般的な目安帯です。ハイシーズン・連休・食事グレード・人数追加により変動します。"
+  },
+  "questions": [
+    {
+      "id": "companion",
+      "step": 1,
+      "title": "今回の旅行はどなたと行く予定ですか？（同行者・旅のスタイル）",
+      "help": "同行者構成に合わせて、客室プライベートサウナ中心か、部屋食・二間・ベビー安心設計の家族宿中心かを判定します。",
+      "type": "cards",
+      "options": [
+        {
+          "value": "couple",
+          "label": "カップル・夫婦2人旅",
+          "desc": "ふたりの時間を大切に、客室サウナや露天風呂でプライベートな非日常を満喫"
+        },
+        {
+          "value": "baby_family",
+          "label": "赤ちゃん・乳幼児連れファミリー",
+          "desc": "部屋食・客室風呂・ベビー備品など、周囲に気兼ねせず安心して泊まれる宿を優先"
+        },
+        {
+          "value": "multi_family",
+          "label": "子ども〜三世代の家族旅行",
+          "desc": "二間続きの和室や離れ・貸切風呂など、世代を問わずゆったりくつろげる空間"
+        },
+        {
+          "value": "friends_group",
+          "label": "友人3〜5人グループ・女子旅",
+          "desc": "一棟貸しヴィラや広めのサウナ付き客室で、時間を気にせず語らえる滞在"
+        },
+        {
+          "value": "solo_reward",
+          "label": "ひとりご褒美旅",
+          "desc": "自分のペースで何度もととのい、温泉や読書に没頭できるおこもりステイ"
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "step": 2,
+      "title": "今回の宿でいちばん重視したい体験はどれですか？",
+      "help": "5軸トラベル志向（プライベート感・サウナ/温浴・ファミリー安心・ラグジュアリー・アクセス）の重みづけに反映します。",
+      "type": "cards",
+      "options": [
+        {
+          "value": "private_sauna",
+          "label": "客室プライベートサウナ＆水風呂でととのう",
+          "desc": "セルフロウリュ・水風呂・外気浴を、滞在中いつでも好きなタイミングで満喫"
+        },
+        {
+          "value": "private_onsen",
+          "label": "客室露天風呂・貸切風呂でのんびり",
+          "desc": "名湯や半露天風呂を自分たちだけの空間でゆったり楽しむ温泉重視ステイ"
+        },
+        {
+          "value": "spacious_villa",
+          "label": "広い二間客室・一棟貸しヴィラで気兼ねなく",
+          "desc": "足音や会話を気にせず過ごせる独立空間・離れ・プライベートヴィラを重視"
+        },
+        {
+          "value": "balance_value",
+          "label": "食事・温泉・コスパのバランス重視",
+          "desc": "部屋食や地元料理、温泉の質、アクセスと価格帯のトータル満足度を重視"
+        }
+      ]
+    },
+    {
+      "id": "area",
+      "step": 3,
+      "title": "希望エリアはどこですか？",
+      "help": "選択したエリアに合わせて、該当地域の特集ページや移動・季節のチェックポイントを最適化します。",
+      "type": "cards",
+      "options": [
+        {
+          "value": "hakone_izu_atami",
+          "label": "箱根・伊豆・熱海［関東近郊］",
+          "desc": "首都圏からアクセス良好。客室サウナ・部屋食ファミリー旅館の選択肢が豊富"
+        },
+        {
+          "value": "nasu_karuizawa",
+          "label": "那須・軽井沢・甲信越",
+          "desc": "高原の自然外気浴・一棟貸しヴィラ・子連れに優しいリゾート宿が充実"
+        },
+        {
+          "value": "kansai_tokai",
+          "label": "関西・東海［京都・城崎・有馬等］",
+          "desc": "有馬・城崎・淡路・伊勢など、名湯とプライベート空間を両立できる人気圏"
+        },
+        {
+          "value": "nationwide_resort",
+          "label": "北海道・東北・九州・沖縄［全国］",
+          "desc": "雪見サウナ・九州の名湯離れ・海絶景リゾートまで全国からベスト候補を探索"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "step": 4,
+      "title": "1泊あたりの予算目安（1室または大人2名目安）はどのくらいですか？",
+      "help": "希望予算帯と各宿タイプの一般的な相場レンジを比較し、予算フィット度とコスパ重視の選び方を可視化します。",
+      "type": "cards",
+      "options": [
+        {
+          "value": "under_40k",
+          "label": "3万円未満〜4万円台",
+          "desc": "コスパ良く客室サウナや家族向け温泉宿を探したい標準エントリー帯"
+        },
+        {
+          "value": "50k_70k",
+          "label": "5万円〜7万円台",
+          "desc": "食事・温泉・客室設備のバランスが最も充実する王道プライス帯"
+        },
+        {
+          "value": "80k_110k",
+          "label": "8万円〜11万円台",
+          "desc": "記念日やご褒美旅行に、ワンランク上の専用サウナ・露天・部屋食を満喫"
+        },
+        {
+          "value": "over_120k",
+          "label": "12万円以上のラグジュアリー",
+          "desc": "1日1組限定ヴィラやスイート客室で極上のプライベート滞在を実現"
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "step": 5,
+      "title": "出発時期やこだわり条件に近いものを選んでください",
+      "help": "季節・移動手段・検討フェーズに合わせて、宿選びで失敗しない3ステップと最適な特集ページをご案内します。",
+      "type": "cards",
+      "options": [
+        {
+          "value": "winter_snow",
+          "label": "冬の雪見・温泉シーズン",
+          "desc": "澄んだ冷気の外気浴や雪見露天、冬の味覚をじっくり味わいたい"
+        },
+        {
+          "value": "weekend_refresh",
+          "label": "週末・連休の近場リフレッシュ",
+          "desc": "1泊2日で移動負担を抑え、チェックインから満喫できる宿を選びたい"
+        },
+        {
+          "value": "train_access",
+          "label": "車なし・電車アクセス重視",
+          "desc": "新幹線・特急と送迎バスや徒歩で無理なく行ける駅近・送迎付き宿を優先"
+        },
+        {
+          "value": "comparing_first",
+          "label": "まだ決まっていない・まず候補を比較したい",
+          "desc": "条件に合う定番エリアと人気宿のタイプを広く見比べてから決めたい"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "routeId": "SAUNA_COUPLE_RETREAT",
+      "mediaBrand": "saunaoyado",
+      "mediaName": "サウなお宿",
+      "resultTagline": "極上おこもり・ふたりサウナステイ型｜客室サウナ＆水風呂でふたりの非日常をととのえる",
+      "primary": {
+        "badge": "客室サウナ専門メディア『サウなお宿』",
+        "title": "カップル・夫婦におすすめの客室サウナ付き宿特集",
+        "desc": "セルフロウリュ・水風呂・外気浴テラスを備えた2人旅向けの客室サウナ付きホテル・旅館を厳選比較しています。",
+        "url": "https://saunaoyado.com/articles/couples-sauna-rooms.html",
+        "ctaLabel": "自分に合うカップル向け客室サウナ宿を見る →",
+        "microCopy": "無料公開・登録不要／エリア・水風呂・予算帯で絞り込み可能"
+      },
+      "secondary": {
+        "title": "失敗しない客室サウナ付き宿の予約前チェックリスト",
+        "url": "https://saunaoyado.com/articles/booking-checklist-sauna-room.html",
+        "ctaLabel": "予約前に見るべきサウナ温度・水風呂チェックリストを確認する →"
+      },
+      "areaOverrides": {
+        "hakone_izu_atami": {
+          "title": "箱根・湯河原の客室サウナ付き宿おすすめ特集",
+          "desc": "都心から行きやすい箱根・湯河原エリアで、客室サウナと温泉・外気浴を満喫できる人気宿を比較できます。",
+          "url": "https://saunaoyado.com/articles/hakone-yugawara-sauna-rooms.html",
+          "ctaLabel": "箱根・関東近郊の客室サウナ宿候補を見る →"
+        },
+        "nasu_karuizawa": {
+          "title": "軽井沢・那須高原の客室サウナ付き宿特集",
+          "desc": "高原の澄んだ空気で外気浴を楽しめる軽井沢の客室サウナ・ヴィラ候補を予算と設備で比較できます。",
+          "url": "https://saunaoyado.com/articles/karuizawa-sauna-rooms.html",
+          "ctaLabel": "軽井沢・那須エリアの客室サウナ宿を見る →"
+        },
+        "kansai_tokai": {
+          "title": "関西エリアの客室サウナ付き宿一覧",
+          "desc": "京都・兵庫・淡路・和歌山など関西圏でプライベートサウナを堪能できる注目宿を一覧比較できます。",
+          "url": "https://saunaoyado.com/area/kansai.html",
+          "ctaLabel": "関西エリアの客室サウナ付き宿を見る →"
+        },
+        "nationwide_resort": {
+          "title": "全国の客室サウナ付き宿おすすめ完全ガイド",
+          "desc": "北海道・東北から九州・沖縄まで、全国の人気客室サウナ付きホテル・ヴィラをエリア別に探せます。",
+          "url": "https://saunaoyado.com/articles/sauna-rooms-nationwide.html",
+          "ctaLabel": "全国の客室サウナ付き宿候補を見る →"
+        }
+      },
+      "timingSecondary": {
+        "winter_snow": {
+          "title": "冬の雪見・外気浴を楽しむ客室サウナ付き宿特集",
+          "url": "https://saunaoyado.com/articles/snow-season-sauna-rooms.html",
+          "ctaLabel": "冬の雪見・外気浴が楽しめる客室サウナ特集も見る →"
+        },
+        "train_access": {
+          "title": "車なし・電車アクセスで行ける客室サウナ付き宿特集",
+          "url": "https://saunaoyado.com/articles/train-access-sauna-rooms.html",
+          "ctaLabel": "電車・新幹線で行ける客室サウナ宿特集も見る →"
+        },
+        "weekend_refresh": {
+          "title": "週末1泊2日で満喫する客室サウナ旅ガイド",
+          "url": "https://saunaoyado.com/articles/weekend-sauna-trip-guide.html",
+          "ctaLabel": "週末1泊2日の客室サウナ旅ガイドも確認する →"
+        }
+      },
+      "preCheckItems": [
+        "客室サウナの熱源・最高温度・セルフロウリュ可否と、水風呂（チラー有無・水温目安）の仕様を公式ページで確認すること",
+        "チェックイン〜チェックアウト時刻と、夜間のサウナ利用可能時間（24時間利用可か時間指定か）を確認すること",
+        "掲載料金や食事有無（素泊まり／2食付き）は日程で変動するため、必ず最新の空室カレンダーと総額を確認すること"
+      ]
+    },
+    {
+      "routeId": "SAUNA_SOLO_TOTONOU",
+      "mediaBrand": "saunaoyado",
+      "mediaName": "サウなお宿",
+      "resultTagline": "ひとり没入・ご褒美ととのい宿型｜誰にも邪魔されず自分のリズムでととのう",
+      "primary": {
+        "badge": "客室サウナ専門メディア『サウなお宿』",
+        "title": "ひとり旅・1名利用OKの客室サウナ付き宿特集",
+        "desc": "1名利用プランに対応し、気兼ねなくセルフロウリュや水風呂・温泉を独り占めできるご褒美宿を厳選しています。",
+        "url": "https://saunaoyado.com/articles/solo-sauna-rooms.html",
+        "ctaLabel": "自分に合うひとり旅OKの客室サウナ宿を見る →",
+        "microCopy": "無料公開・登録不要／1名宿泊対応・電車アクセス・予算帯で比較"
+      },
+      "secondary": {
+        "title": "目的・予算別の客室サウナ付き宿の選び方ガイド",
+        "url": "https://saunaoyado.com/articles/choose-by-purpose-and-budget.html",
+        "ctaLabel": "予算帯別の客室サウナ宿の選び方ガイドを見る →"
+      },
+      "areaOverrides": {
+        "hakone_izu_atami": {
+          "title": "熱海・箱根エリアの客室サウナ付き宿特集",
+          "desc": "新幹線や特急でふらっと行ける熱海エリアを中心に、ひとりでも満喫しやすい客室サウナ宿を比較できます。",
+          "url": "https://saunaoyado.com/articles/atami-sauna-rooms.html",
+          "ctaLabel": "熱海・関東近郊の客室サウナ宿候補を見る →"
+        },
+        "nasu_karuizawa": {
+          "title": "那須エリアの客室サウナ付き宿おすすめ特集",
+          "desc": "静かな森と高原の空気に包まれてととのえる那須のプライベートサウナ宿を比較できます。",
+          "url": "https://saunaoyado.com/articles/nasu-sauna-rooms.html",
+          "ctaLabel": "那須・高原エリアの客室サウナ宿を見る →"
+        },
+        "kansai_tokai": {
+          "title": "関西エリアの客室サウナ付き宿一覧",
+          "desc": "京都・神戸・有馬・淡路など、ひとり旅でも動きやすい関西エリアの客室サウナ宿を一覧で確認できます。",
+          "url": "https://saunaoyado.com/area/kansai.html",
+          "ctaLabel": "関西エリアの客室サウナ付き宿を見る →"
+        },
+        "nationwide_resort": {
+          "title": "北海道・東北の客室サウナ付き宿おすすめ特集",
+          "desc": "大自然の外気浴や名湯とともに非日常を味わえる北日本の客室サウナ付き宿を厳選紹介しています。",
+          "url": "https://saunaoyado.com/articles/hokkaido-tohoku-sauna-rooms.html",
+          "ctaLabel": "全国の客室サウナ付きご褒美宿を見る →"
+        }
+      },
+      "timingSecondary": {
+        "train_access": {
+          "title": "車なし・電車で行ける客室サウナ付き宿特集",
+          "url": "https://saunaoyado.com/articles/train-access-sauna-rooms.html",
+          "ctaLabel": "車なし・電車で行ける客室サウナ宿特集を見る →"
+        },
+        "winter_snow": {
+          "title": "冬の雪見・外気浴を楽しむ客室サウナ付き宿特集",
+          "url": "https://saunaoyado.com/articles/snow-season-sauna-rooms.html",
+          "ctaLabel": "冬の雪見・外気浴サウナ宿特集も見る →"
+        },
+        "weekend_refresh": {
+          "title": "週末1泊2日で満喫する客室サウナ旅ガイド",
+          "url": "https://saunaoyado.com/articles/weekend-sauna-trip-guide.html",
+          "ctaLabel": "週末1泊2日の客室サウナ旅ガイドを見る →"
+        }
+      },
+      "preCheckItems": [
+        "1名利用プランの設定有無（曜日によって1名予約不可の宿もあるため事前確認）と総額をチェックすること",
+        "最寄駅からの送迎予約の要否・終電/バス時刻と、チェックイン後の食事導線（素泊まり時の周辺飲食等）を確認すること",
+        "客室サウナの予熱時間・水風呂の有無・アメニティ（サウナハットや館内着）を予約前に公式情報で確認すること"
+      ]
+    },
+    {
+      "routeId": "SAUNA_GROUP_VILLA",
+      "mediaBrand": "saunaoyado",
+      "mediaName": "サウなお宿",
+      "resultTagline": "一棟貸し・仲間と貸切サウナヴィラ型｜広々空間とプライベートサウナをみんなで満喫",
+      "primary": {
+        "badge": "客室サウナ専門メディア『サウなお宿』",
+        "title": "大人数・グループOK＆一棟貸しプライベートサウナヴィラ特集",
+        "desc": "友人3〜5人のグループ旅や女子旅に最適な、一棟貸しヴィラ・広いリビング・プライベートサウナ付き宿を比較しています。",
+        "url": "https://saunaoyado.com/articles/private-villa-sauna-guide.html",
+        "ctaLabel": "自分に合う一棟貸し・グループ向けサウナヴィラを見る →",
+        "microCopy": "無料公開・登録不要／定員・1人あたりコスパ・設備条件で比較"
+      },
+      "secondary": {
+        "title": "大人数で泊まれる客室サウナ付き宿特集",
+        "url": "https://saunaoyado.com/articles/large-group-sauna-rooms.html",
+        "ctaLabel": "大人数・グループ対応の客室サウナ宿一覧も見る →"
+      },
+      "areaOverrides": {
+        "hakone_izu_atami": {
+          "title": "伊豆エリアの客室サウナ付き宿・ヴィラ特集",
+          "desc": "海景色や温泉とともにプライベートサウナを貸切できる伊豆のヴィラ・宿候補を比較できます。",
+          "url": "https://saunaoyado.com/articles/izu-sauna-rooms.html",
+          "ctaLabel": "伊豆・関東近郊のサウナヴィラ・宿を見る →"
+        },
+        "nasu_karuizawa": {
+          "title": "那須エリアの客室サウナ付き宿・ヴィラ特集",
+          "desc": "森に囲まれた一棟貸しやバレルサウナ付きヴィラが集まる那須エリアの人気宿を比較できます。",
+          "url": "https://saunaoyado.com/articles/nasu-sauna-rooms.html",
+          "ctaLabel": "那須・軽井沢エリアのサウナヴィラを見る →"
+        },
+        "kansai_tokai": {
+          "title": "中部・東海エリアの客室サウナ付き宿一覧",
+          "desc": "富士五湖・静岡・三重・信州など、グループ旅で人気の東海・中部圏サウナヴィラを一覧比較できます。",
+          "url": "https://saunaoyado.com/area/chubu.html",
+          "ctaLabel": "東海・関西圏のサウナヴィラ候補を見る →"
+        },
+        "nationwide_resort": {
+          "title": "九州・沖縄の客室サウナ付き宿・リゾート特集",
+          "desc": "沖縄の海絶景ヴィラや九州の温泉サウナ宿まで、仲間と行くリゾート旅に映える名宿を厳選しています。",
+          "url": "https://saunaoyado.com/articles/kyushu-okinawa-sauna-rooms.html",
+          "ctaLabel": "全国・リゾートエリアのサウナヴィラを見る →"
+        }
+      },
+      "timingSecondary": {
+        "winter_snow": {
+          "title": "冬の雪見・外気浴を楽しむ客室サウナ付き宿特集",
+          "url": "https://saunaoyado.com/articles/snow-season-sauna-rooms.html",
+          "ctaLabel": "冬の雪見・外気浴サウナ特集もチェックする →"
+        },
+        "train_access": {
+          "title": "車なし・電車アクセスで行ける客室サウナ付き宿特集",
+          "url": "https://saunaoyado.com/articles/train-access-sauna-rooms.html",
+          "ctaLabel": "電車アクセス重視の客室サウナ宿特集も見る →"
+        },
+        "comparing_first": {
+          "title": "サウなお宿 検索ページで定員・エリアから絞り込む",
+          "url": "https://saunaoyado.com/search/",
+          "ctaLabel": "条件検索で定員・エリア・予算から絞り込む →"
+        }
+      },
+      "preCheckItems": [
+        "1棟料金か1人あたり料金か、また定員（3〜5名以上）時のベッド数・布団追加条件を予約前に確認すること",
+        "水着着用の要否、BBQ・キッチン利用ルール、夜間21時以降の屋外会話ルール（静粛時間）を確認すること",
+        "駐車場台数や食材の買い出し場所・事前予約制オプション（薪追加・アロマ等）の料金を公式情報で確認すること"
+      ]
+    },
+    {
+      "routeId": "SAUNA_ONSEN_BALANCE",
+      "mediaBrand": "saunaoyado",
+      "mediaName": "サウなお宿",
+      "resultTagline": "温泉×客室サウナ・欲張りリフレッシュ型｜客室露天とサウナ・食事コスパをバランス良く堪能",
+      "primary": {
+        "badge": "客室サウナ専門メディア『サウなお宿』",
+        "title": "客室温泉露天風呂×プライベートサウナ付き宿特集",
+        "desc": "天然温泉や露天風呂の心地よさと、プライベートサウナ＆水風呂の爽快感をどちらも楽しめる名宿を厳選しています。",
+        "url": "https://saunaoyado.com/articles/onsen-roten-sauna-rooms.html",
+        "ctaLabel": "自分に合う温泉露天×客室サウナ宿を見る →",
+        "microCopy": "無料公開・登録不要／温泉・食事・予算バランスで比較可能"
+      },
+      "secondary": {
+        "title": "目的・予算別に選ぶ客室サウナ付き宿ガイド",
+        "url": "https://saunaoyado.com/articles/choose-by-purpose-and-budget.html",
+        "ctaLabel": "予算帯・目的別の選び方ガイドも確認する →"
+      },
+      "areaOverrides": {
+        "hakone_izu_atami": {
+          "title": "箱根・湯河原の客室サウナ＆温泉宿特集",
+          "desc": "名湯の温泉露天と客室サウナをどちらも楽しめる箱根・湯河原エリアのおすすめ宿を比較できます。",
+          "url": "https://saunaoyado.com/articles/hakone-yugawara-sauna-rooms.html",
+          "ctaLabel": "箱根・関東近郊の温泉×サウナ宿を見る →"
+        },
+        "nasu_karuizawa": {
+          "title": "那須の温泉＆客室サウナ付き宿特集",
+          "desc": "那須温泉の湯とプライベートサウナをバランス良く満喫できる宿を予算帯別に比較できます。",
+          "url": "https://saunaoyado.com/articles/nasu-sauna-rooms.html",
+          "ctaLabel": "那須・軽井沢エリアの温泉×サウナ宿を見る →"
+        },
+        "kansai_tokai": {
+          "title": "関西の温泉＆客室サウナ付き宿一覧",
+          "desc": "関西エリアで温泉・食事・プライベート空間の満足度が高い客室サウナ宿を一覧で比較できます。",
+          "url": "https://saunaoyado.com/area/kansai.html",
+          "ctaLabel": "関西・東海エリアの温泉×サウナ宿を見る →"
+        },
+        "nationwide_resort": {
+          "title": "全国の客室サウナ付き宿おすすめ完全ガイド",
+          "desc": "全国の温泉地・リゾートから、温泉露天とサウナを両立した高評価の宿を横断比較できます。",
+          "url": "https://saunaoyado.com/articles/sauna-rooms-nationwide.html",
+          "ctaLabel": "全国の温泉×客室サウナ宿候補を見る →"
+        }
+      },
+      "timingSecondary": {
+        "winter_snow": {
+          "title": "冬の雪見・温泉サウナ宿特集",
+          "url": "https://saunaoyado.com/articles/snow-season-sauna-rooms.html",
+          "ctaLabel": "冬の雪見・温泉サウナ特集も確認する →"
+        },
+        "train_access": {
+          "title": "電車・新幹線で行ける客室サウナ付き宿特集",
+          "url": "https://saunaoyado.com/articles/train-access-sauna-rooms.html",
+          "ctaLabel": "電車で行ける客室サウナ宿特集も見る →"
+        },
+        "comparing_first": {
+          "title": "予算3万円未満から探すコスパ良好な客室サウナ宿",
+          "url": "https://saunaoyado.com/articles/budget-under-30000.html",
+          "ctaLabel": "コスパ重視の価格帯別おすすめ宿を見る →"
+        }
+      },
+      "preCheckItems": [
+        "客室露天風呂が「天然温泉（源泉かけ流し／循環）」か「沸かし湯」か、入湯税の別途有無を公式情報で確認すること",
+        "夕食・朝食の提供形式（部屋食・個室食事処・ビュッフェ）とアレルギー対応の事前連絡期限を確認すること",
+        "週末・連休は客室サウナ付き部屋から先に満室になりやすいため、キャンセル規定と合わせて早めの空室確認を行うこと"
+      ]
+    },
+    {
+      "routeId": "FAMILY_BABY_ANSHIN",
+      "mediaBrand": "kazokuoyado",
+      "mediaName": "かぞくお宿",
+      "resultTagline": "赤ちゃん安心・部屋食＆客室露天デビュー型｜周りに気兼ねなく初めての家族温泉旅行へ",
+      "primary": {
+        "badge": "家族・子連れ温泉旅館メディア『かぞくお宿』",
+        "title": "ウェルカムベビー＆ベビー備品が充実した家族向け温泉旅館特集",
+        "desc": "朝夕部屋食・客室露天風呂・貸切風呂・おむつ用ゴミ箱やベビーバス等の安心設備が整った子連れ歓迎旅館を厳選しています。",
+        "url": "https://kazokuoyado.com/articles/welcome-baby-and-babygoods.html",
+        "ctaLabel": "赤ちゃん連れで安心できる家族向け温泉旅館を見る →",
+        "microCopy": "無料公開・登録不要／部屋食・ベビー備品・貸切風呂の有無で比較"
+      },
+      "secondary": {
+        "title": "赤ちゃん・子連れ初めての温泉旅行チェックリスト",
+        "url": "https://kazokuoyado.com/articles/first-onsen-checklist.html",
+        "ctaLabel": "初めての赤ちゃん温泉旅行チェックリストも確認する →"
+      },
+      "areaOverrides": {
+        "hakone_izu_atami": {
+          "title": "箱根の赤ちゃん連れ・部屋食おすすめ温泉旅館特集",
+          "desc": "都心から近く移動負担が少ない箱根で、部屋食と貸切風呂・客室風呂が安心の子連れ歓迎宿を比較できます。",
+          "url": "https://kazokuoyado.com/articles/hakone-baby-room-dining.html",
+          "ctaLabel": "箱根・関東近郊の赤ちゃん歓迎温泉宿を見る →"
+        },
+        "nasu_karuizawa": {
+          "title": "那須・軽井沢の子連れファミリー向け温泉旅館特集",
+          "desc": "自然豊かな那須・軽井沢エリアで、赤ちゃん連れでも安心して過ごせるファミリー歓迎宿を厳選比較しています。",
+          "url": "https://kazokuoyado.com/articles/nasu-karuizawa-family.html",
+          "ctaLabel": "那須・軽井沢の赤ちゃん安心ファミリー宿を見る →"
+        },
+        "kansai_tokai": {
+          "title": "関西・四国の家族・子連れ向けおすすめ温泉旅館特集",
+          "desc": "有馬・城崎・白浜など関西圏で、部屋食や貸切風呂など赤ちゃん連れへの配慮が厚い名旅館を比較できます。",
+          "url": "https://kazokuoyado.com/articles/kansai-shikoku-family-ryokan.html",
+          "ctaLabel": "関西・東海の赤ちゃん安心ファミリー旅館を見る →"
+        },
+        "nationwide_resort": {
+          "title": "北海道・東北・九州の家族向け温泉旅館特集",
+          "desc": "全国の人気温泉地から、乳幼児連れでも気兼ねなくくつろげる部屋食・離れ・貸切風呂の宿を厳選しています。",
+          "url": "https://kazokuoyado.com/articles/hokkaido-tohoku-kyushu-onsen.html",
+          "ctaLabel": "全国の赤ちゃん歓迎ファミリー温泉宿を見る →"
+        }
+      },
+      "timingSecondary": {
+        "train_access": {
+          "title": "熱海・新幹線で行ける子連れファミリー温泉旅館特集",
+          "url": "https://kazokuoyado.com/articles/atami-shinkansen-family.html",
+          "ctaLabel": "新幹線・電車で行きやすい子連れ温泉旅館特集も見る →"
+        },
+        "weekend_refresh": {
+          "title": "朝夕どちらも部屋食で過ごせる家族向け温泉旅館特集",
+          "url": "https://kazokuoyado.com/articles/in-room-both-dining-ryokan.html",
+          "ctaLabel": "朝夕部屋食の安心ファミリー旅館特集も見る →"
+        },
+        "comparing_first": {
+          "title": "かぞくお宿 検索ページで条件別に絞り込む",
+          "url": "https://kazokuoyado.com/search/",
+          "ctaLabel": "条件検索で部屋食・貸切風呂・エリアから絞り込む →"
+        }
+      },
+      "preCheckItems": [
+        "添い寝幼児の施設使用料・食事有無の年齢区分と、ベビーベッド・バンボ・調乳ポット等の貸出備品（要予約か）を確認すること",
+        "食事場所が「完全部屋食」「個室食事処」のどちらか、また離乳食の温め・持ち込み可否を予約前に宿へ確認すること",
+        "赤ちゃんが入浴できる湯温調整可否（客室風呂／貸切風呂の泉質・刺激の強さ）を必ず施設公式情報で確認すること"
+      ]
+    },
+    {
+      "routeId": "FAMILY_FUTAMA_GENERATION",
+      "mediaBrand": "kazokuoyado",
+      "mediaName": "かぞくお宿",
+      "resultTagline": "二間・離れでゆったり三世代ファミリー旅館型｜広い客室と温泉・食事で世代みんなが笑顔に",
+      "primary": {
+        "badge": "家族・子連れ温泉旅館メディア『かぞくお宿』",
+        "title": "三世代・二間続き客室＆離れが充実した家族温泉旅館特集",
+        "desc": "親・子・孫の三世代旅行や小学生連れの家族旅行でも、就寝リズムを分けて快適に過ごせる二間客室・離れ宿を厳選しています。",
+        "url": "https://kazokuoyado.com/articles/three-generation-futama-rooms.html",
+        "ctaLabel": "自分に合う二間客室・三世代向け家族旅館を見る →",
+        "microCopy": "無料公開・登録不要／定員・二間客室・部屋食/個室食で比較"
+      },
+      "secondary": {
+        "title": "朝夕どちらも部屋食でくつろげる家族温泉旅館特集",
+        "url": "https://kazokuoyado.com/articles/in-room-both-dining-ryokan.html",
+        "ctaLabel": "朝夕部屋食でゆったり過ごせる家族旅館特集も見る →"
+      },
+      "areaOverrides": {
+        "hakone_izu_atami": {
+          "title": "関東近郊（箱根・伊豆・熱海）の家族向け温泉旅館特集",
+          "desc": "祖父母世代も移動しやすい関東近郊で、広い客室と温泉・食事の評判が高いファミリー向け名旅館を比較できます。",
+          "url": "https://kazokuoyado.com/articles/kanto-onsen-family-ryokan.html",
+          "ctaLabel": "箱根・関東近郊の家族・三世代向け旅館を見る →"
+        },
+        "nasu_karuizawa": {
+          "title": "那須・軽井沢の家族・三世代向け温泉旅館特集",
+          "desc": "観光スポットも豊富な那須・軽井沢エリアで、家族みんなでゆったり滞在できる広い客室の宿を比較できます。",
+          "url": "https://kazokuoyado.com/articles/nasu-karuizawa-family.html",
+          "ctaLabel": "那須・軽井沢の家族・三世代向け宿を見る →"
+        },
+        "kansai_tokai": {
+          "title": "東海・北陸・関西の家族向け温泉旅館特集",
+          "desc": "加賀・下呂・伊勢・有馬など、三世代旅行の定番温泉地で評価の高い家族歓迎旅館をまとめて比較できます。",
+          "url": "https://kazokuoyado.com/articles/tokai-hokuriku-family-ryokan.html",
+          "ctaLabel": "関西・東海エリアの家族・三世代旅館を見る →"
+        },
+        "nationwide_resort": {
+          "title": "北海道・東北・九州の家族向け温泉旅館特集",
+          "desc": "別府・由布院の離れや北海道・東北の名湯など、特別な家族旅行に選びたい全国のファミリー旅館を厳選しています。",
+          "url": "https://kazokuoyado.com/articles/hokkaido-tohoku-kyushu-onsen.html",
+          "ctaLabel": "全国の家族・三世代向け温泉旅館を見る →"
+        }
+      },
+      "timingSecondary": {
+        "train_access": {
+          "title": "熱海・新幹線アクセス抜群のファミリー温泉旅館特集",
+          "url": "https://kazokuoyado.com/articles/atami-shinkansen-family.html",
+          "ctaLabel": "新幹線で行きやすい家族向け温泉旅館特集も見る →"
+        },
+        "comparing_first": {
+          "title": "かぞくお宿 検索ページでエリア・条件から絞り込む",
+          "url": "https://kazokuoyado.com/search/",
+          "ctaLabel": "エリア・部屋食・貸切風呂の条件検索で比較する →"
+        }
+      },
+      "preCheckItems": [
+        "和洋室・二間客室の間取り（ベッド有無・襖や扉で仕切れるか）と、館内エレベーター・段差（バリアフリー配慮）を確認すること",
+        "子ども料金（小学生・幼児の食事内容と布団有無）および三世代全員が一緒の席で食べられる個室食・部屋食対応を確認すること",
+        "二間・離れ・大人数対応客室は室数が少ないため、連休や冬休みシーズンは早めに空室とキャンセルポリシーを確認すること"
+      ]
+    }
+  ],
+  "analyticsEvents": {
+    "simulatorStart": "oyado_sim_start",
+    "stepComplete": "oyado_sim_step_complete",
+    "resultViewed": "oyado_sim_result_view",
+    "primaryCtaClick": "oyado_sim_cta_primary_click",
+    "secondaryCtaClick": "oyado_sim_cta_secondary_click",
+    "resultImageSaved": "oyado_sim_result_image_save"
+  },
+  "faqs": [
+    {
+      "q": "このプライベート宿タイプ診断は本当に無料・登録不要で使えますか？",
+      "a": "はい、完全無料・登録不要で何度でもご利用いただけます。氏名やメールアドレスの入力は一切不要で、回答内容の判定・レーダーチャート描画・1200×630 PNG結果画像の生成まですべてお使いのブラウザ内だけで完結します。"
+    },
+    {
+      "q": "6つの宿タイプと総合マッチ度スコアはどのように判定していますか？",
+      "a": "同行者スタイル・重視したい体験・希望エリア・1泊あたりの予算目安・出発時期の5つの回答から、プライベート感・サウナ/温浴重視・ファミリー安心度・ラグジュアリー度・アクセス気軽さの5軸を数値化し、客室サウナ系4タイプ・家族温泉旅館系2タイプの計6タイプから最適な宿スタイルを判定しています。"
+    },
+    {
+      "q": "客室サウナ付き宿と家族向け温泉旅館、どちらの候補も探せますか？",
+      "a": "はい。カップル・ひとり旅・友人グループや客室サウナ重視の方にはプライベートサウナ宿の特集へ、赤ちゃん連れ・子ども〜三世代の家族旅行の方には部屋食・二間客室・ベビー備品対応の家族温泉旅館特集へと、条件に合わせて最適な比較ページをご案内します。"
+    },
+    {
+      "q": "表示される1泊あたりの予算レンジは、実際の宿泊料金と一致しますか？",
+      "a": "いいえ。表示される金額レンジは1室または大人2名利用を想定した一般的な相場目安です。実際の宿泊料金・空室・設備条件（サウナ温度・水風呂・部屋食・貸切風呂等）は日程・曜日・プランにより大きく変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。"
+    },
+    {
+      "q": "診断結果のサマリー画像をスマートフォンやPCに保存できますか？",
+      "a": "はい。結果画面の「結果画像をPNG保存」ボタンを押すと、宿タイプ名・総合マッチ度スコア・5軸トラベル志向バランス・予算フィット目安を1枚にまとめた1200×630pxのPNG画像をブラウザ内で自動生成し、そのまま端末へ保存できます。"
+    }
+  ]
+}

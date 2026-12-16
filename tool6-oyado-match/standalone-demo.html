@@ -1,0 +1,2862 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>30秒 あなたにぴったりのプライベート宿タイプ診断（客室サウナ×家族旅行）｜無料Web診断</title>
+  <meta name="description" content="登録不要・5問30秒で、客室プライベートサウナ付き宿や赤ちゃん・三世代向け家族温泉旅館から自分にぴったりのプライベート宿タイプ（全6分類）を無料診断。総合マッチ度・5軸トラベル志向レーダー・予算フィット比較SVG・1200×630 PNG結果画像をブラウザ完結で即時生成します。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="無料Web診断・計算シミュレーター集">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="30秒 あなたにぴったりのプライベート宿タイプ診断（客室サウナ×家族旅行）">
+  <meta property="og:description" content="全5問・30秒・登録不要。同行者・重視したい体験・エリア・1泊予算・出発時期から6つの宿タイプ・5軸トラベル志向・予算フィットをブラウザ内で即時診断。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="30秒 あなたにぴったりのプライベート宿タイプ診断（客室サウナ×家族旅行）">
+  <meta name="twitter:description" content="全5問・30秒・登録不要。客室サウナと家族向け温泉旅館から自分に合う6宿タイプ・5軸レーダー・予算フィットを即時判定。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162228'/%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='none' stroke='%23f59e0b' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3EOY%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-alt: #f3efe6;
+  --ink: #1c262b;
+  --ink-mid: #26353c;
+  --muted: #4b5563;
+  --border: #ddd6c7;
+  --primary: #1b5e54;
+  --primary-hover: #144840;
+  --primary-soft: #ecf7f4;
+  --amber: #b45309;
+  --amber-soft: #fff7ed;
+  --amber-border: #fed7aa;
+  --demo-bg: #eef2ff;
+  --demo-border: #c7d2fe;
+  --demo-ink: #3730a3;
+  --radius: 16px;
+  --shadow: 0 12px 30px rgba(28, 38, 43, 0.07);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Header */
+.site-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1c262b, #1b5e54);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.badge-free {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid #b5dfd6;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge-demo {
+  display: inline-flex;
+  align-items: center;
+  background: var(--demo-bg);
+  color: var(--demo-ink);
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb-list li:not(:last-child)::after {
+  content: "›";
+  margin-left: 6px;
+  color: #9ca3af;
+}
+
+.breadcrumb-list a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Hero */
+.hero {
+  padding: 20px 0 18px;
+}
+
+.hero-box {
+  background: linear-gradient(135deg, #162228 0%, #1d3c3d 54%, #1b5e54 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 32px 28px;
+  box-shadow: 0 18px 40px rgba(22, 34, 40, 0.2);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.hero-chip.amber {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(253, 224, 71, 0.45);
+  color: #fef3c7;
+}
+
+.hero-box h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.32rem, 3.2vw, 2.02rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.hero-box p {
+  margin: 0 0 22px;
+  color: #e2f1ee;
+  font-size: 0.94rem;
+  max-width: 780px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 13px 26px;
+  border-radius: 14px;
+  border: none;
+  background: #f59e0b;
+  color: #1c1917;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  transition: transform 0.12s, background 0.15s;
+}
+
+.hero-cta:hover {
+  background: #fbbf24;
+}
+
+.hero-cta:active {
+  transform: translateY(1px);
+}
+
+/* Mandatory Disclaimer */
+.mandatory-disclaimer {
+  margin-top: 14px;
+  background: #fffcf6;
+  border: 1px solid #e7d9bf;
+  border-left: 4px solid var(--amber);
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.62;
+}
+
+.mandatory-disclaimer strong {
+  color: #7c2d12;
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+/* Progress */
+.progress-wrap {
+  margin-bottom: 20px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1b5e54, #f59e0b);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.q-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.12rem, 2.5vw, 1.38rem);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.q-help {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Option Cards */
+.option-grid {
+  display: grid;
+  gap: 11px;
+}
+
+.option-btn {
+  width: 100%;
+  min-height: 64px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.14s, background 0.14s, transform 0.1s;
+  font-family: inherit;
+}
+
+.option-btn:hover {
+  border-color: #79b4a9;
+  background: #fafdfb;
+}
+
+.option-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 2px rgba(27, 94, 84, 0.14);
+}
+
+.option-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #9ca3af;
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+}
+
+.option-btn.selected .option-radio {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.option-btn.selected .option-radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.option-content {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.option-label {
+  font-weight: 800;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.option-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Buttons */
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+  text-align: center;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-next {
+  margin-left: auto;
+  background: var(--primary);
+  color: #ffffff;
+  min-width: 190px;
+}
+
+.btn-next:hover {
+  background: var(--primary-hover);
+}
+
+.btn-back {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--border);
+  min-width: 124px;
+}
+
+.btn-back:hover {
+  background: var(--surface-alt);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background: var(--ink-mid);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-alt);
+}
+
+/* Result Hero */
+.score-hero {
+  background: linear-gradient(135deg, #162228 0%, #1d3c3d 56%, #1b5e54 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 24px 22px;
+  margin-bottom: 18px;
+}
+
+.score-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.score-hero-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245, 158, 11, 0.24);
+  border: 1px solid rgba(253, 224, 71, 0.48);
+  color: #fef3c7;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.score-headline {
+  margin: 0 0 8px;
+  font-size: clamp(1.24rem, 2.8vw, 1.66rem);
+  line-height: 1.34;
+}
+
+.score-summary {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: #e2f1ee;
+}
+
+.highlight-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.highlight-chip {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.score-dial {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 3px solid #f59e0b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.score-dial-rank {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #fde68a;
+  letter-spacing: 0.04em;
+}
+
+.score-dial-num {
+  font-size: 2.15rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.score-dial-unit {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 14px;
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.kpi-val {
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.kpi-val.teal {
+  color: var(--primary);
+}
+
+.kpi-val.amber {
+  color: var(--amber);
+}
+
+.kpi-sub {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Conditions Strip */
+.conditions-strip {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.conditions-strip-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.conditions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cond-pill {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
+.cond-pill strong {
+  color: var(--primary);
+  margin-right: 4px;
+}
+
+/* Charts */
+.charts-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.chart-panel {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 15px;
+  min-width: 0;
+}
+
+.chart-panel h3 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.svg-holder {
+  width: 100%;
+  overflow: hidden;
+}
+
+.svg-holder svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-note {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Steps Checklist */
+.steps-panel {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 20px;
+}
+
+.steps-panel h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.steps-sub {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.checklist {
+  display: grid;
+  gap: 10px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  cursor: pointer;
+  min-height: 54px;
+}
+
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.check-item.checked {
+  background: var(--primary-soft);
+  border-color: #99d4c7;
+}
+
+.check-item.checked .check-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.check-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.check-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.priority-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+}
+
+.check-title {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.check-detail {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Canvas Share Box */
+.share-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 20px;
+}
+
+.share-box h3 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.share-box p {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.canvas-preview {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #162228;
+}
+
+.canvas-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Matched-Funnel Box (Live Mode) */
+.funnel-box {
+  background: linear-gradient(180deg, #ffffff 0%, #f5fbf9 100%);
+  border: 2px solid #99d4c7;
+  border-radius: 16px;
+  padding: 20px 18px;
+  margin-bottom: 16px;
+}
+
+.funnel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pr-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.funnel-media-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid #b5dfd6;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.pr-notice {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.funnel-title {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.funnel-desc {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: #374151;
+}
+
+.funnel-primary-cta {
+  width: 100%;
+  min-height: 54px;
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 12px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 18px;
+  text-align: center;
+  transition: background 0.15s;
+}
+
+.funnel-primary-cta:hover {
+  background: var(--primary-hover);
+}
+
+.funnel-micro {
+  margin: 8px 0 14px;
+  font-size: 0.78rem;
+  color: var(--primary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.precheck-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+}
+
+.precheck-box strong {
+  display: block;
+  font-size: 0.83rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.precheck-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.8rem;
+  color: #374151;
+  display: grid;
+  gap: 5px;
+}
+
+.funnel-secondary-cta {
+  width: 100%;
+  min-height: 48px;
+  background: #ffffff;
+  color: var(--primary);
+  border: 1px solid #99d4c7;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  text-align: center;
+}
+
+.funnel-secondary-cta:hover {
+  background: var(--primary-soft);
+}
+
+.browser-tip {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* Demo Fallback Box (?mode=demo) */
+.demo-slot-box {
+  background: var(--demo-bg);
+  border: 2px dashed var(--demo-border);
+  border-radius: 16px;
+  padding: 20px 18px;
+  margin-bottom: 16px;
+}
+
+.demo-slot-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--demo-ink);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.demo-slot-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.04rem;
+  color: var(--demo-ink);
+}
+
+.demo-slot-box p {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: #312e81;
+}
+
+.demo-disabled-btn {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 12px;
+  border: 1px solid #a5b4fc;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: not-allowed;
+  font-family: inherit;
+}
+
+.demo-config-panel {
+  margin-top: 14px;
+  background: #ffffff;
+  border: 1px solid var(--demo-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.demo-config-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.demo-config-head strong {
+  font-size: 0.84rem;
+  color: var(--demo-ink);
+}
+
+.demo-config-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-mini {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--demo-border);
+  background: var(--demo-bg);
+  color: var(--demo-ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.demo-config-pre {
+  margin: 10px 0 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 260px;
+}
+
+/* GEO Summary & Spec Table */
+.geo-summary-card,
+.faq-card,
+.cross-tool-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.geo-summary-card h2,
+.faq-card h2,
+.cross-tool-head h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+
+.geo-summary-lead,
+.cross-tool-lead {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.geo-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.geo-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.geo-spec-table th,
+.geo-spec-table td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.geo-spec-table th {
+  width: 26%;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.geo-spec-table td {
+  color: #374151;
+  background: #ffffff;
+}
+
+/* FAQ */
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  background: #fffdf9;
+}
+
+.faq-item:last-child {
+  margin-bottom: 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "＋";
+  color: var(--primary);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+/* Cross-Tool Navigation */
+.cross-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cross-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  text-decoration: none;
+  transition: border-color 0.14s, transform 0.12s;
+}
+
+.cross-tool-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.cross-tool-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.cross-tool-title {
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.cross-tool-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.cross-tool-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.cross-tool-footer {
+  text-align: center;
+}
+
+.cross-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+/* Footer */
+.site-footer {
+  padding-bottom: 42px;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .kpi-grid,
+  .charts-two-col,
+  .cross-tool-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding: 0 14px;
+  }
+  .hero-box {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+  .hero-cta {
+    width: 100%;
+    font-size: 0.92rem;
+    padding: 12px 16px;
+  }
+  .card,
+  .geo-summary-card,
+  .faq-card,
+  .cross-tool-section {
+    padding: 18px 15px;
+  }
+  .wizard-actions {
+    flex-direction: column-reverse;
+  }
+  .btn-next,
+  .btn-back,
+  .share-actions .btn {
+    width: 100%;
+    margin-left: 0;
+  }
+  .geo-spec-table th {
+    width: 34%;
+  }
+}
+
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "30秒 あなたにぴったりのプライベート宿タイプ診断（客室サウナ×家族旅行）",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "JavaScript対応モダンブラウザ",
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "description": "登録不要・5問30秒で、客室プライベートサウナ付き宿や赤ちゃん・三世代向け家族温泉旅館から自分にぴったりのプライベート宿タイプ（全6分類）を無料診断。総合マッチ度・5軸トラベル志向レーダー・予算フィット比較SVG・1200×630 PNG結果画像をブラウザ完結で即時生成します。",
+        "featureList": [
+          "同行者・重視したい体験・希望エリア・1泊予算・出発時期の全5問30秒診断",
+          "客室サウナ4タイプ＋家族温泉旅館2タイプの全6宿タイプ判定と総合マッチ度スコア（0〜100点）",
+          "5軸トラベル志向レーダーSVGと希望予算帯vs宿カテゴリ相場レンジ比較SVGバー",
+          "失敗しない宿選び3ステップチェックリストと1200×630 PNG結果サマリー画像生成"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "このプライベート宿タイプ診断は本当に無料・登録不要で使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい、完全無料・登録不要で何度でもご利用いただけます。氏名やメールアドレスの入力は一切不要で、回答内容の判定・レーダーチャート描画・1200×630 PNG結果画像の生成まですべてお使いのブラウザ内だけで完結します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "6つの宿タイプと総合マッチ度スコアはどのように判定していますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "同行者スタイル・重視したい体験・希望エリア・1泊あたりの予算目安・出発時期の5つの回答から、プライベート感・サウナ/温浴重視・ファミリー安心度・ラグジュアリー度・アクセス気軽さの5軸を数値化し、客室サウナ系4タイプ・家族温泉旅館系2タイプの計6タイプから最適な宿スタイルを判定しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "客室サウナ付き宿と家族向け温泉旅館、どちらの候補も探せますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。カップル・ひとり旅・友人グループや客室サウナ重視の方にはプライベートサウナ宿の特集へ、赤ちゃん連れ・子ども〜三世代の家族旅行の方には部屋食・二間客室・ベビー備品対応の家族温泉旅館特集へと、条件に合わせて最適な比較ページをご案内します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "表示される1泊あたりの予算レンジは、実際の宿泊料金と一致しますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。表示される金額レンジは1室または大人2名利用を想定した一般的な相場目安です。実際の宿泊料金・空室・設備条件（サウナ温度・水風呂・部屋食・貸切風呂等）は日程・曜日・プランにより大きく変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "診断結果のサマリー画像をスマートフォンやPCに保存できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。結果画面の「結果画像をPNG保存」ボタンを押すと、宿タイプ名・総合マッチ度スコア・5軸トラベル志向バランス・予算フィット目安を1枚にまとめた1200×630pxのPNG画像をブラウザ内で自動生成し、そのまま端末へ保存できます。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">OY</span>
+        <span id="headerTitle">プライベート宿タイプ30秒診断（客室サウナ×家族旅行）</span>
+      </div>
+      <div id="headerBadgeSlot">
+        <span class="badge-free">無料・登録不要</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ヒーロー -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-box">
+        <div class="hero-meta">
+          <span class="hero-chip">全5問・約30秒</span>
+          <span class="hero-chip">登録不要・ブラウザ完結</span>
+          <span class="hero-chip amber">客室サウナ4タイプ × 家族温泉旅館2タイプ</span>
+        </div>
+        <h1 id="heroHeading">30秒 あなたにぴったりのプライベート宿タイプ診断（客室サウナ×家族旅行）</h1>
+        <p id="heroSubtitle">全5問・30秒・登録不要。同行者・重視したい体験・希望エリア・1泊予算・出発時期から、あなたに最適なプライベート宿タイプ（6分類）・総合マッチ度・5軸トラベル志向レーダー・予算フィット比較をブラウザ内で即時判定します。</p>
+        <button id="startBtn" type="button" class="hero-cta">30秒で自分にぴったりの宿タイプを診断する →</button>
+      </div>
+
+      <!-- ① 必須免責：ヒーロー直下 -->
+      <aside class="mandatory-disclaimer" role="note" aria-label="ご利用前の確認事項">
+        <strong>【ご利用前の確認】</strong>
+        本診断の判定結果・想定予算レンジ・おすすめ宿タイプは、ご選択いただいた条件に基づく一般的な目安・参考情報です。掲載料金・空室・設備条件（客室サウナ温度・水風呂・部屋食対応・ベビー備品・貸切風呂等）は時期・曜日・宿泊プランにより変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。
+      </aside>
+    </section>
+
+    <!-- 設問ウィザード（全5問・1問1画面） -->
+    <section id="wizardSection" class="card" aria-labelledby="questionHeading">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressStepText" class="progress-step">質問 1 / 5</span>
+          <span id="progressPercentText" class="num">20%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="progressBarTrack">
+          <div id="progressBarFill" class="progress-bar" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <h2 id="questionHeading" class="q-title">読み込み中...</h2>
+      <p id="questionHelp" class="q-help"></p>
+
+      <div id="questionBody" role="group" aria-labelledby="questionHeading"></div>
+
+      <div class="wizard-actions">
+        <button id="backBtn" type="button" class="btn btn-back hidden">← 戻る</button>
+        <button id="nextBtn" type="button" class="btn btn-next">次の質問へ →</button>
+      </div>
+    </section>
+
+    <!-- 診断結果画面 -->
+    <section id="resultSection" class="card hidden" aria-live="polite" aria-labelledby="resultHeading">
+      <div id="scoreHeroBox" class="score-hero">
+        <div class="score-hero-top">
+          <div class="score-hero-copy">
+            <span id="typeCodeBadge" class="rank-badge">TYPE 01 ｜ 総合マッチ度 A</span>
+            <h2 id="resultHeading" class="score-headline">あなたにぴったりの宿タイプを判定しました</h2>
+            <p id="typeTagline" class="score-summary"></p>
+            <div id="highlightChips" class="highlight-chips"></div>
+          </div>
+          <div class="score-dial" aria-label="総合マッチ度スコア">
+            <span id="dialGrade" class="score-dial-rank">MATCH A</span>
+            <span id="dialScore" class="score-dial-num num">88</span>
+            <span class="score-dial-unit">/ 100点</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI 3カード -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">おすすめ宿カテゴリ・相場目安</div>
+          <div id="kpiPriceRange" class="kpi-val teal num">5.5〜11.5万円/泊</div>
+          <div id="kpiCategorySub" class="kpi-sub">1室または大人2名目安</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">希望予算帯とのフィット判定</div>
+          <div id="kpiBudgetFit" class="kpi-val amber">ジャストフィット</div>
+          <div id="kpiBudgetSub" class="kpi-sub num">希望：5〜7.9万円/泊</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">最も際立つトラベル志向軸</div>
+          <div id="kpiStrongAxis" class="kpi-val">プライベート感</div>
+          <div id="kpiStrongAxisSub" class="kpi-sub num">スコア 90 / 100点</div>
+        </div>
+      </div>
+
+      <!-- 選択条件サマリー -->
+      <div class="conditions-strip">
+        <div class="conditions-strip-title">今回の診断条件サマリー</div>
+        <div id="conditionsList" class="conditions-list"></div>
+      </div>
+
+      <!-- 2大SVGグラフ（5軸レーダーSVG ＋ 予算＆条件フィット比較SVGバー） -->
+      <div class="charts-two-col">
+        <div class="chart-panel">
+          <h3>5軸トラベル志向レーダーチャート</h3>
+          <div id="radarSvgHolder" class="svg-holder" aria-label="5軸トラベル志向レーダーチャート"></div>
+          <p class="chart-note">プライベート感・サウナ/温浴重視・ファミリー安心度・ラグジュアリー度・アクセス気軽さの5軸を100点満点で可視化しています。</p>
+        </div>
+        <div class="chart-panel">
+          <h3>希望予算 vs おすすめ宿カテゴリの相場レンジ比較</h3>
+          <div id="budgetSvgHolder" class="svg-holder" aria-label="予算および宿カテゴリ相場レンジ比較グラフ"></div>
+          <p id="budgetChartNote" class="chart-note"></p>
+        </div>
+      </div>
+
+      <!-- 失敗しない宿選び3ステップチェックリスト -->
+      <div class="steps-panel">
+        <h3>宿選びで失敗しない3ステップチェックリスト</h3>
+        <p class="steps-sub">ご回答内容と予算・エリア条件から優先度の高い順に抽出しました。確認できた項目をタップしてチェックできます。</p>
+        <div id="nextStepsList" class="checklist"></div>
+      </div>
+
+      <!-- Canvas 1200x630 PNG 保存 -->
+      <div class="share-box">
+        <h3>診断結果サマリー画像を保存（1200×630 PNG）</h3>
+        <p>おすすめ宿タイプ・総合マッチ度・5軸トラベル志向バランス・予算フィット目安を1枚の画像にまとめて端末へ保存できます（ブラウザ内完結）。</p>
+        <div class="share-actions">
+          <a id="downloadPngBtn" class="btn btn-dark" download="oyado-type-diagnosis-result.png" href="#">結果画像をPNG保存</a>
+          <button id="retryBtn" type="button" class="btn btn-secondary">条件を変えて再診断する</button>
+        </div>
+        <div id="canvasPreview" class="canvas-preview"></div>
+      </div>
+
+      <!-- 1ソース・2モード動的スロット（通常: Matched-Funnelお宿2サイト誘導 ／ ?mode=demo: demoFallbackNotice＋設定JSONプレビュー） -->
+      <div id="modeDynamicSlot"></div>
+
+      <!-- ② 必須免責：結果画面内 -->
+      <aside class="mandatory-disclaimer" role="note" aria-label="診断結果に関する免責事項">
+        <strong>【免責事項】</strong>
+        本診断の判定結果・想定予算レンジ・おすすめ宿タイプは、ご選択いただいた条件に基づく一般的な目安・参考情報です。掲載料金・空室・設備条件（客室サウナ温度・水風呂・部屋食対応・ベビー備品・貸切風呂等）は時期・曜日・宿泊プランにより変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。
+      </aside>
+    </section>
+
+    <!-- 静的GEO抽出ブロック（直接回答段落＋5行仕様表） -->
+    <section class="geo-summary-card" aria-labelledby="geoSummaryHeading">
+      <h2 id="geoSummaryHeading">このプライベート宿タイプ診断で分かること・判定仕様</h2>
+      <p class="geo-summary-lead">30秒 あなたにぴったりのプライベート宿タイプ診断（客室サウナ×家族旅行）は、同行者・重視したい体験・希望エリア・1泊予算目安・出発時期の全5問（約30秒）から、客室プライベートサウナ付き宿（4タイプ）と家族・子連れ向け温泉旅館（2タイプ）の計6タイプより最適な滞在スタイルを判定し、総合マッチ度・5軸トラベル志向レーダー・予算相場比較を登録不要・ブラウザ完結で可視化する無料Webツールです。</p>
+      <div class="geo-table-wrap">
+        <table class="geo-spec-table">
+          <tbody>
+            <tr><th scope="row">主な対象者</th><td>客室サウナ付き宿を探しているカップル・ひとり旅・友人グループ、および赤ちゃん・子ども・三世代の家族温泉旅行を検討中の方</td></tr>
+            <tr><th scope="row">設問数・所要時間</th><td>全5問（同行者・重視体験・希望エリア・1泊予算目安・出発時期）／約30秒・登録不要・個人情報入力なし</td></tr>
+            <tr><th scope="row">判定する6タイプ</th><td>ふたりサウナステイ型／ひとりご褒美ととのい型／貸切サウナヴィラ型／温泉×サウナ欲張り型／赤ちゃん安心旅館型／二間・三世代旅館型</td></tr>
+            <tr><th scope="row">主な出力機能</th><td>総合マッチ度スコア（0〜100点）、5軸トラベル志向レーダーSVG、希望予算vs相場レンジ比較SVGバー、失敗しない3ステップ、1200×630 PNG保存</td></tr>
+            <tr><th scope="row">免責・最新確認</th><td>料金・空室・設備仕様（サウナ温度・水風呂・部屋食・貸切風呂・ベビー備品等）は時期により変動するため、予約前に必ず各施設・予約サイトの公式情報をご確認ください</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 可視FAQ 5問（JSON-LD FAQPage と100%一致） -->
+    <section class="faq-card" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">よくある質問（FAQ）</h2>
+      <div id="faqList">
+        <details class="faq-item" open>
+          <summary>このプライベート宿タイプ診断は本当に無料・登録不要で使えますか？</summary>
+          <p>はい、完全無料・登録不要で何度でもご利用いただけます。氏名やメールアドレスの入力は一切不要で、回答内容の判定・レーダーチャート描画・1200×630 PNG結果画像の生成まですべてお使いのブラウザ内だけで完結します。</p>
+        </details>
+        <details class="faq-item">
+          <summary>6つの宿タイプと総合マッチ度スコアはどのように判定していますか？</summary>
+          <p>同行者スタイル・重視したい体験・希望エリア・1泊あたりの予算目安・出発時期の5つの回答から、プライベート感・サウナ/温浴重視・ファミリー安心度・ラグジュアリー度・アクセス気軽さの5軸を数値化し、客室サウナ系4タイプ・家族温泉旅館系2タイプの計6タイプから最適な宿スタイルを判定しています。</p>
+        </details>
+        <details class="faq-item">
+          <summary>客室サウナ付き宿と家族向け温泉旅館、どちらの候補も探せますか？</summary>
+          <p>はい。カップル・ひとり旅・友人グループや客室サウナ重視の方にはプライベートサウナ宿の特集へ、赤ちゃん連れ・子ども〜三世代の家族旅行の方には部屋食・二間客室・ベビー備品対応の家族温泉旅館特集へと、条件に合わせて最適な比較ページをご案内します。</p>
+        </details>
+        <details class="faq-item">
+          <summary>表示される1泊あたりの予算レンジは、実際の宿泊料金と一致しますか？</summary>
+          <p>いいえ。表示される金額レンジは1室または大人2名利用を想定した一般的な相場目安です。実際の宿泊料金・空室・設備条件（サウナ温度・水風呂・部屋食・貸切風呂等）は日程・曜日・プランにより大きく変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>診断結果のサマリー画像をスマートフォンやPCに保存できますか？</summary>
+          <p>はい。結果画面の「結果画像をPNG保存」ボタンを押すと、宿タイプ名・総合マッチ度スコア・5軸トラベル志向バランス・予算フィット目安を1枚にまとめた1200×630pxのPNG画像をブラウザ内で自動生成し、そのまま端末へ保存できます。</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ③ 必須免責：フッター -->
+  <footer class="wrap site-footer">
+    <aside class="mandatory-disclaimer" role="note" aria-label="フッター免責事項">
+      <strong>【ご利用上の注意】</strong>
+      本診断の判定結果・想定予算レンジ・おすすめ宿タイプは、ご選択いただいた条件に基づく一般的な目安・参考情報です。掲載料金・空室・設備条件（客室サウナ温度・水風呂・部屋食対応・ベビー備品・貸切風呂等）は時期・曜日・宿泊プランにより変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。
+    </aside>
+  </footer>
+
+  <script>
+window.APP_FORCE_DEMO = true;
+window.INLINE_CONFIG = {"appId":"tool6-oyado-match","toolId":"oyado_private_stay_match_diagnosis","version":"1.0.0","updatedAt":"2026-12-16","title":"30秒 あなたにぴったりのプライベート宿タイプ診断（客室サウナ×家族旅行）","shortTitle":"プライベート宿タイプ30秒診断（客室サウナ×家族旅行）","subtitle":"全5問・30秒・登録不要。同行者・重視したい体験・希望エリア・1泊予算・出発時期から、あなたに最適なプライベート宿タイプ（6分類）・総合マッチ度・5軸トラベル志向レーダー・予算フィット比較をブラウザ内で即時判定します。","primaryCtaText":"30秒で自分にぴったりの宿タイプを診断する →","estimatedTime":"全5問・約30秒","privacyNote":"登録不要・個人情報入力なし・ブラウザ内完結","modeConfig":{"demoQueryParam":"mode","demoQueryValue":"demo","hideExternalCtaInDemoMode":true,"demoFallbackNotice":{"badge":"デモモード表示中","headline":"診断結果に応じた宿泊プラン・空室検索のご案内エリア（サンプル枠）","body":"※デモモード：本番導入時は、診断結果の宿タイプ（客室サウナ・一棟貸しヴィラ・赤ちゃん歓迎旅館・三世代二間客室など）と希望エリア・予算帯に合わせて、貴社公式サイトの客室一覧・空室検索ページ・特集ページ・公式LINEなどへ自動で誘導を出し分けられます。","ctaLabel":"貴社公式プラン一覧・空室検索・公式LINEへ（デモボタン）","ctaDisabled":true}},"disclaimer":{"mandatory":"本診断の判定結果・想定予算レンジ・おすすめ宿タイプは、ご選択いただいた条件に基づく一般的な目安・参考情報です。掲載料金・空室・設備条件（客室サウナ温度・水風呂・部屋食対応・ベビー備品・貸切風呂等）は時期・曜日・宿泊プランにより変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。","assumptionNote":"1泊あたりの相場レンジは1室または大人2名利用を想定した一般的な目安帯です。ハイシーズン・連休・食事グレード・人数追加により変動します。"},"questions":[{"id":"companion","step":1,"title":"今回の旅行はどなたと行く予定ですか？（同行者・旅のスタイル）","help":"同行者構成に合わせて、客室プライベートサウナ中心か、部屋食・二間・ベビー安心設計の家族宿中心かを判定します。","type":"cards","options":[{"value":"couple","label":"カップル・夫婦2人旅","desc":"ふたりの時間を大切に、客室サウナや露天風呂でプライベートな非日常を満喫"},{"value":"baby_family","label":"赤ちゃん・乳幼児連れファミリー","desc":"部屋食・客室風呂・ベビー備品など、周囲に気兼ねせず安心して泊まれる宿を優先"},{"value":"multi_family","label":"子ども〜三世代の家族旅行","desc":"二間続きの和室や離れ・貸切風呂など、世代を問わずゆったりくつろげる空間"},{"value":"friends_group","label":"友人3〜5人グループ・女子旅","desc":"一棟貸しヴィラや広めのサウナ付き客室で、時間を気にせず語らえる滞在"},{"value":"solo_reward","label":"ひとりご褒美旅","desc":"自分のペースで何度もととのい、温泉や読書に没頭できるおこもりステイ"}]},{"id":"experience","step":2,"title":"今回の宿でいちばん重視したい体験はどれですか？","help":"5軸トラベル志向（プライベート感・サウナ/温浴・ファミリー安心・ラグジュアリー・アクセス）の重みづけに反映します。","type":"cards","options":[{"value":"private_sauna","label":"客室プライベートサウナ＆水風呂でととのう","desc":"セルフロウリュ・水風呂・外気浴を、滞在中いつでも好きなタイミングで満喫"},{"value":"private_onsen","label":"客室露天風呂・貸切風呂でのんびり","desc":"名湯や半露天風呂を自分たちだけの空間でゆったり楽しむ温泉重視ステイ"},{"value":"spacious_villa","label":"広い二間客室・一棟貸しヴィラで気兼ねなく","desc":"足音や会話を気にせず過ごせる独立空間・離れ・プライベートヴィラを重視"},{"value":"balance_value","label":"食事・温泉・コスパのバランス重視","desc":"部屋食や地元料理、温泉の質、アクセスと価格帯のトータル満足度を重視"}]},{"id":"area","step":3,"title":"希望エリアはどこですか？","help":"選択したエリアに合わせて、該当地域の特集ページや移動・季節のチェックポイントを最適化します。","type":"cards","options":[{"value":"hakone_izu_atami","label":"箱根・伊豆・熱海［関東近郊］","desc":"首都圏からアクセス良好。客室サウナ・部屋食ファミリー旅館の選択肢が豊富"},{"value":"nasu_karuizawa","label":"那須・軽井沢・甲信越","desc":"高原の自然外気浴・一棟貸しヴィラ・子連れに優しいリゾート宿が充実"},{"value":"kansai_tokai","label":"関西・東海［京都・城崎・有馬等］","desc":"有馬・城崎・淡路・伊勢など、名湯とプライベート空間を両立できる人気圏"},{"value":"nationwide_resort","label":"北海道・東北・九州・沖縄［全国］","desc":"雪見サウナ・九州の名湯離れ・海絶景リゾートまで全国からベスト候補を探索"}]},{"id":"budget","step":4,"title":"1泊あたりの予算目安（1室または大人2名目安）はどのくらいですか？","help":"希望予算帯と各宿タイプの一般的な相場レンジを比較し、予算フィット度とコスパ重視の選び方を可視化します。","type":"cards","options":[{"value":"under_40k","label":"3万円未満〜4万円台","desc":"コスパ良く客室サウナや家族向け温泉宿を探したい標準エントリー帯"},{"value":"50k_70k","label":"5万円〜7万円台","desc":"食事・温泉・客室設備のバランスが最も充実する王道プライス帯"},{"value":"80k_110k","label":"8万円〜11万円台","desc":"記念日やご褒美旅行に、ワンランク上の専用サウナ・露天・部屋食を満喫"},{"value":"over_120k","label":"12万円以上のラグジュアリー","desc":"1日1組限定ヴィラやスイート客室で極上のプライベート滞在を実現"}]},{"id":"timing","step":5,"title":"出発時期やこだわり条件に近いものを選んでください","help":"季節・移動手段・検討フェーズに合わせて、宿選びで失敗しない3ステップと最適な特集ページをご案内します。","type":"cards","options":[{"value":"winter_snow","label":"冬の雪見・温泉シーズン","desc":"澄んだ冷気の外気浴や雪見露天、冬の味覚をじっくり味わいたい"},{"value":"weekend_refresh","label":"週末・連休の近場リフレッシュ","desc":"1泊2日で移動負担を抑え、チェックインから満喫できる宿を選びたい"},{"value":"train_access","label":"車なし・電車アクセス重視","desc":"新幹線・特急と送迎バスや徒歩で無理なく行ける駅近・送迎付き宿を優先"},{"value":"comparing_first","label":"まだ決まっていない・まず候補を比較したい","desc":"条件に合う定番エリアと人気宿のタイプを広く見比べてから決めたい"}]}],"analyticsEvents":{"simulatorStart":"oyado_sim_start","stepComplete":"oyado_sim_step_complete","resultViewed":"oyado_sim_result_view","primaryCtaClick":"oyado_sim_cta_primary_click","secondaryCtaClick":"oyado_sim_cta_secondary_click","resultImageSaved":"oyado_sim_result_image_save"},"faqs":[{"q":"このプライベート宿タイプ診断は本当に無料・登録不要で使えますか？","a":"はい、完全無料・登録不要で何度でもご利用いただけます。氏名やメールアドレスの入力は一切不要で、回答内容の判定・レーダーチャート描画・1200×630 PNG結果画像の生成まですべてお使いのブラウザ内だけで完結します。"},{"q":"6つの宿タイプと総合マッチ度スコアはどのように判定していますか？","a":"同行者スタイル・重視したい体験・希望エリア・1泊あたりの予算目安・出発時期の5つの回答から、プライベート感・サウナ/温浴重視・ファミリー安心度・ラグジュアリー度・アクセス気軽さの5軸を数値化し、客室サウナ系4タイプ・家族温泉旅館系2タイプの計6タイプから最適な宿スタイルを判定しています。"},{"q":"客室サウナ付き宿と家族向け温泉旅館、どちらの候補も探せますか？","a":"はい。カップル・ひとり旅・友人グループや客室サウナ重視の方にはプライベートサウナ宿の特集へ、赤ちゃん連れ・子ども〜三世代の家族旅行の方には部屋食・二間客室・ベビー備品対応の家族温泉旅館特集へと、条件に合わせて最適な比較ページをご案内します。"},{"q":"表示される1泊あたりの予算レンジは、実際の宿泊料金と一致しますか？","a":"いいえ。表示される金額レンジは1室または大人2名利用を想定した一般的な相場目安です。実際の宿泊料金・空室・設備条件（サウナ温度・水風呂・部屋食・貸切風呂等）は日程・曜日・プランにより大きく変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。"},{"q":"診断結果のサマリー画像をスマートフォンやPCに保存できますか？","a":"はい。結果画面の「結果画像をPNG保存」ボタンを押すと、宿タイプ名・総合マッチ度スコア・5軸トラベル志向バランス・予算フィット目安を1枚にまとめた1200×630pxのPNG画像をブラウザ内で自動生成し、そのまま端末へ保存できます。"}]};
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.OyadoMatchCalc = factory();
+  }
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var VALID_COMPANIONS = {
+    couple: true,
+    baby_family: true,
+    multi_family: true,
+    friends_group: true,
+    solo_reward: true
+  };
+
+  var VALID_EXPERIENCES = {
+    private_sauna: true,
+    private_onsen: true,
+    spacious_villa: true,
+    balance_value: true
+  };
+
+  var VALID_AREAS = {
+    hakone_izu_atami: true,
+    nasu_karuizawa: true,
+    kansai_tokai: true,
+    nationwide_resort: true
+  };
+
+  var VALID_BUDGETS = {
+    under_40k: true,
+    "50k_70k": true,
+    "80k_110k": true,
+    over_120k: true
+  };
+
+  var VALID_TIMINGS = {
+    winter_snow: true,
+    weekend_refresh: true,
+    train_access: true,
+    comparing_first: true
+  };
+
+  var LABELS = {
+    companion: {
+      couple: "カップル・夫婦2人旅",
+      baby_family: "赤ちゃん・乳幼児連れファミリー",
+      multi_family: "子ども〜三世代の家族旅行",
+      friends_group: "友人3〜5人グループ・女子旅",
+      solo_reward: "ひとりご褒美旅"
+    },
+    experience: {
+      private_sauna: "客室プライベートサウナ＆水風呂",
+      private_onsen: "客室露天風呂・貸切風呂",
+      spacious_villa: "広い二間客室・一棟貸しヴィラ",
+      balance_value: "食事・温泉・コスパのバランス"
+    },
+    area: {
+      hakone_izu_atami: "箱根・伊豆・熱海［関東近郊］",
+      nasu_karuizawa: "那須・軽井沢・甲信越",
+      kansai_tokai: "関西・東海［京都・城崎・有馬等］",
+      nationwide_resort: "北海道・東北・九州・沖縄［全国］"
+    },
+    budget: {
+      under_40k: "3万円未満〜4万円台",
+      "50k_70k": "5万円〜7万円台",
+      "80k_110k": "8万円〜11万円台",
+      over_120k: "12万円以上のラグジュアリー"
+    },
+    timing: {
+      winter_snow: "冬の雪見・温泉シーズン",
+      weekend_refresh: "週末・連休の近場リフレッシュ",
+      train_access: "車なし・電車アクセス重視",
+      comparing_first: "まず候補を比較検討"
+    }
+  };
+
+  // 希望予算帯（万円/泊：下限・中央・上限）
+  var BUDGET_BANDS = {
+    under_40k: { min: 2.5, mid: 3.8, max: 4.9, label: "〜4.9万円/泊" },
+    "50k_70k": { min: 5.0, mid: 6.4, max: 7.9, label: "5〜7.9万円/泊" },
+    "80k_110k": { min: 8.0, mid: 9.8, max: 11.9, label: "8〜11.9万円/泊" },
+    over_120k: { min: 12.0, mid: 14.5, max: 18.0, label: "12万円〜/泊" }
+  };
+
+  // 全6宿タイプ定義
+  var STAY_TYPES = {
+    SAUNA_COUPLE_RETREAT: {
+      id: "SAUNA_COUPLE_RETREAT",
+      code: "TYPE 01",
+      name: "極上おこもり・ふたりサウナステイ型",
+      shortName: "ふたりサウナステイ",
+      mediaBrand: "saunaoyado",
+      mediaLabel: "サウなお宿ルート",
+      categoryLabel: "客室サウナ×カップル・夫婦向け",
+      priceRange: { min: 5.5, max: 11.5 },
+      tagline: "セルフロウリュ・水風呂・外気浴をふたり占めする、大人のおこもりプライベート滞在。",
+      highlights: ["客室サウナ＆水風呂付き", "2人きりの外気浴テラス", "記念日・非日常ステイ"],
+      idealFor: "周囲を気にせず好きなタイミングでサウナと温泉を往復したいカップル・夫婦"
+    },
+    SAUNA_SOLO_TOTONOU: {
+      id: "SAUNA_SOLO_TOTONOU",
+      code: "TYPE 02",
+      name: "ひとり没入・ご褒美ととのい宿型",
+      shortName: "ひとりご褒美ととのい",
+      mediaBrand: "saunaoyado",
+      mediaLabel: "サウなお宿ルート",
+      categoryLabel: "1名利用OK×客室サウナ向け",
+      priceRange: { min: 3.5, max: 8.5 },
+      tagline: "誰にも気兼ねせず、自分のペースで何度でもととのえる静かなリセット旅。",
+      highlights: ["1名宿泊プラン対応", "24時間マイペース温冷交代浴", "読書・ワーケーション適性"],
+      idealFor: "日々の疲れを静かな個室サウナと温泉で一気に整えたいひとり旅派"
+    },
+    SAUNA_GROUP_VILLA: {
+      id: "SAUNA_GROUP_VILLA",
+      code: "TYPE 03",
+      name: "一棟貸し・仲間と貸切サウナヴィラ型",
+      shortName: "貸切サウナヴィラ",
+      mediaBrand: "saunaoyado",
+      mediaLabel: "サウなお宿ルート",
+      categoryLabel: "一棟貸しヴィラ×3〜5名グループ向け",
+      priceRange: { min: 5.0, max: 12.5 },
+      tagline: "1棟まるごと貸切で語らいながら、プライベートサウナ＆外気浴を満喫する自由滞在。",
+      highlights: ["一棟貸し・広々リビング", "割勘で高コスパ化しやすい", "バレル/薪サウナ・BBQ相性◎"],
+      idealFor: "友人グループや女子旅で、時間も会話も気にせず盛り上がりたい方"
+    },
+    SAUNA_ONSEN_BALANCE: {
+      id: "SAUNA_ONSEN_BALANCE",
+      code: "TYPE 04",
+      name: "温泉×客室サウナ・欲張りリフレッシュ型",
+      shortName: "温泉×サウナ欲張り",
+      mediaBrand: "saunaoyado",
+      mediaLabel: "サウなお宿ルート",
+      categoryLabel: "客室露天温泉×サウナ両立向け",
+      priceRange: { min: 4.0, max: 9.5 },
+      tagline: "名湯の客室露天風呂とプライベートサウナ、旬の食事までバランス良く満たす王道ステイ。",
+      highlights: ["天然温泉露天＋サウナ両立", "食事と価格帯のバランス◎", "週末1泊2日で高い満足度"],
+      idealFor: "サウナだけでなく温泉の質・食事・コスパまで抜かりなく楽しみたい方"
+    },
+    FAMILY_BABY_ANSHIN: {
+      id: "FAMILY_BABY_ANSHIN",
+      code: "TYPE 05",
+      name: "赤ちゃん安心・部屋食＆客室露天デビュー型",
+      shortName: "赤ちゃん安心旅館",
+      mediaBrand: "kazokuoyado",
+      mediaLabel: "かぞくお宿ルート",
+      categoryLabel: "ウェルカムベビー×部屋食・貸切風呂向け",
+      priceRange: { min: 4.0, max: 9.0 },
+      tagline: "夜泣きや食事中の心配を減らす部屋食・客室風呂・ベビー備品充実の安心温泉デビュー。",
+      highlights: ["朝夕部屋食・個室食で気兼ねゼロ", "客室露天・貸切風呂で湯温安心", "ベビー備品・おむつケア充実"],
+      idealFor: "赤ちゃん・乳幼児連れで、親もホッと一息つける安心設計の温泉旅館を探している家族"
+    },
+    FAMILY_FUTAMA_GENERATION: {
+      id: "FAMILY_FUTAMA_GENERATION",
+      code: "TYPE 06",
+      name: "二間・離れでゆったり三世代ファミリー旅館型",
+      shortName: "二間・三世代旅館",
+      mediaBrand: "kazokuoyado",
+      mediaLabel: "かぞくお宿ルート",
+      categoryLabel: "二間続き客室・離れ×家族・三世代向け",
+      priceRange: { min: 5.0, max: 11.5 },
+      tagline: "子どもが寝たあとも大人がくつろげる二間客室・離れと、世代みんなが喜ぶ温泉＆料理。",
+      highlights: ["二間客室・離れで就寝リズム両立", "三世代で囲める個室食・部屋食", "エレベーター・段差配慮も選定軸"],
+      idealFor: "小学生連れや祖父母との三世代旅行で、広さと快適さを両立したいファミリー"
+    }
+  };
+
+  function clamp(num, min, max) {
+    var n = Number(num);
+    if (!isFinite(n)) return min;
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function sanitizeInput(raw) {
+    var src = raw && typeof raw === "object" ? raw : {};
+    return {
+      companion: VALID_COMPANIONS[src.companion] ? src.companion : "couple",
+      experience: VALID_EXPERIENCES[src.experience] ? src.experience : "private_sauna",
+      area: VALID_AREAS[src.area] ? src.area : "hakone_izu_atami",
+      budget: VALID_BUDGETS[src.budget] ? src.budget : "50k_70k",
+      timing: VALID_TIMINGS[src.timing] ? src.timing : "weekend_refresh"
+    };
+  }
+
+  function determineStayTypeId(input) {
+    if (input.companion === "baby_family") {
+      return "FAMILY_BABY_ANSHIN";
+    }
+    if (input.companion === "multi_family") {
+      return "FAMILY_FUTAMA_GENERATION";
+    }
+    if (input.companion === "solo_reward") {
+      return "SAUNA_SOLO_TOTONOU";
+    }
+    if (input.companion === "friends_group") {
+      return "SAUNA_GROUP_VILLA";
+    }
+    // couple
+    if (input.experience === "private_sauna" || input.experience === "spacious_villa") {
+      return "SAUNA_COUPLE_RETREAT";
+    }
+    return "SAUNA_ONSEN_BALANCE";
+  }
+
+  function computeAxes(input) {
+    // 5軸トラベル志向（各 25〜100点・整数）
+    var privacy = 68;
+    var saunaOnsen = 66;
+    var familySafety = 50;
+    var luxury = 56;
+    var accessEase = 64;
+
+    // Q1 同行者
+    if (input.companion === "couple") {
+      privacy += 18;
+      saunaOnsen += 10;
+      luxury += 12;
+      familySafety -= 4;
+    } else if (input.companion === "baby_family") {
+      privacy += 14;
+      familySafety += 38;
+      accessEase += 12;
+      saunaOnsen += 2;
+    } else if (input.companion === "multi_family") {
+      privacy += 12;
+      familySafety += 34;
+      luxury += 8;
+      accessEase += 8;
+    } else if (input.companion === "friends_group") {
+      privacy += 14;
+      saunaOnsen += 12;
+      familySafety += 6;
+      luxury += 4;
+    } else if (input.companion === "solo_reward") {
+      privacy += 22;
+      saunaOnsen += 16;
+      accessEase += 10;
+      familySafety -= 12;
+    }
+
+    // Q2 重視したい体験
+    if (input.experience === "private_sauna") {
+      saunaOnsen += 26;
+      privacy += 12;
+      luxury += 8;
+    } else if (input.experience === "private_onsen") {
+      saunaOnsen += 20;
+      privacy += 10;
+      familySafety += 8;
+    } else if (input.experience === "spacious_villa") {
+      privacy += 18;
+      familySafety += 14;
+      luxury += 12;
+    } else if (input.experience === "balance_value") {
+      saunaOnsen += 10;
+      familySafety += 10;
+      accessEase += 14;
+      luxury -= 6;
+    }
+
+    // Q3 エリア
+    if (input.area === "hakone_izu_atami") {
+      accessEase += 18;
+      saunaOnsen += 6;
+    } else if (input.area === "nasu_karuizawa") {
+      privacy += 8;
+      familySafety += 6;
+      accessEase += 6;
+    } else if (input.area === "kansai_tokai") {
+      saunaOnsen += 6;
+      accessEase += 10;
+    } else if (input.area === "nationwide_resort") {
+      luxury += 10;
+      privacy += 6;
+      accessEase -= 12;
+    }
+
+    // Q4 予算帯
+    if (input.budget === "under_40k") {
+      luxury -= 16;
+      accessEase += 10;
+    } else if (input.budget === "50k_70k") {
+      luxury += 4;
+      accessEase += 4;
+    } else if (input.budget === "80k_110k") {
+      luxury += 18;
+      privacy += 6;
+    } else if (input.budget === "over_120k") {
+      luxury += 30;
+      privacy += 10;
+      saunaOnsen += 6;
+    }
+
+    // Q5 出発時期・こだわり
+    if (input.timing === "winter_snow") {
+      saunaOnsen += 10;
+      luxury += 6;
+    } else if (input.timing === "weekend_refresh") {
+      accessEase += 14;
+    } else if (input.timing === "train_access") {
+      accessEase += 20;
+    } else if (input.timing === "comparing_first") {
+      familySafety += 4;
+      accessEase += 4;
+    }
+
+    return [
+      { key: "privacy", label: "プライベート感", score: Math.round(clamp(privacy, 25, 100)) },
+      { key: "saunaOnsen", label: "サウナ/温浴重視", score: Math.round(clamp(saunaOnsen, 25, 100)) },
+      { key: "familySafety", label: "ファミリー安心度", score: Math.round(clamp(familySafety, 25, 100)) },
+      { key: "luxury", label: "ラグジュアリー度", score: Math.round(clamp(luxury, 25, 100)) },
+      { key: "accessEase", label: "アクセス気軽さ", score: Math.round(clamp(accessEase, 25, 100)) }
+    ];
+  }
+
+  function evaluateBudgetFit(userBand, typeRange) {
+    var overlapStart = Math.max(userBand.min, typeRange.min);
+    var overlapEnd = Math.min(userBand.max, typeRange.max);
+    var hasOverlap = overlapEnd >= overlapStart;
+
+    if (userBand.mid >= typeRange.min && userBand.mid <= typeRange.max) {
+      return {
+        status: "just_fit",
+        label: "ジャストフィット",
+        scoreBonus: 12,
+        note: "ご希望予算帯とこの宿タイプの王道相場がぴったり重なっています。設備・立地・食事の選択肢が最も豊富です。"
+      };
+    }
+    if (userBand.min > typeRange.max) {
+      return {
+        status: "comfortable",
+        label: "余裕あり・上位客室狙い可",
+        scoreBonus: 9,
+        note: "ご希望予算に十分なゆとりがあるため、最上級スイートや1日1組限定離れ・特別会席プランまで視野に入ります。"
+      };
+    }
+    if (hasOverlap) {
+      return {
+        status: "good_fit",
+        label: "条件調整で好適",
+        scoreBonus: 7,
+        note: "相場レンジと重なりがあります。平日・日曜宿泊や素泊まり/朝食付きプランを活用すると理想の宿が見つかりやすいです。"
+      };
+    }
+    return {
+      status: "stretch",
+      label: "早割・平日活用がおすすめ",
+      scoreBonus: 2,
+      note: "希望予算より相場がやや高めです。平日利用・早期割引・エリアを少し広げて比較すると満足度と予算を両立しやすくなります。"
+    };
+  }
+
+  function buildBudgetComparisons(primaryTypeId, userBand) {
+    // 主タイプ＋対比用2タイプの計3本を比較バーに出力
+    var candidateOrder = {
+      SAUNA_COUPLE_RETREAT: ["SAUNA_COUPLE_RETREAT", "SAUNA_ONSEN_BALANCE", "SAUNA_GROUP_VILLA"],
+      SAUNA_SOLO_TOTONOU: ["SAUNA_SOLO_TOTONOU", "SAUNA_ONSEN_BALANCE", "SAUNA_COUPLE_RETREAT"],
+      SAUNA_GROUP_VILLA: ["SAUNA_GROUP_VILLA", "SAUNA_COUPLE_RETREAT", "SAUNA_ONSEN_BALANCE"],
+      SAUNA_ONSEN_BALANCE: ["SAUNA_ONSEN_BALANCE", "SAUNA_COUPLE_RETREAT", "FAMILY_BABY_ANSHIN"],
+      FAMILY_BABY_ANSHIN: ["FAMILY_BABY_ANSHIN", "FAMILY_FUTAMA_GENERATION", "SAUNA_ONSEN_BALANCE"],
+      FAMILY_FUTAMA_GENERATION: ["FAMILY_FUTAMA_GENERATION", "FAMILY_BABY_ANSHIN", "SAUNA_GROUP_VILLA"]
+    };
+    var ids = candidateOrder[primaryTypeId] || ["SAUNA_COUPLE_RETREAT", "SAUNA_ONSEN_BALANCE", "FAMILY_BABY_ANSHIN"];
+    return ids.map(function (id, idx) {
+      var st = STAY_TYPES[id];
+      var fit = evaluateBudgetFit(userBand, st.priceRange);
+      return {
+        id: st.id,
+        name: st.shortName,
+        fullName: st.name,
+        isPrimary: idx === 0,
+        min: st.priceRange.min,
+        max: st.priceRange.max,
+        fitLabel: fit.label,
+        fitStatus: fit.status
+      };
+    });
+  }
+
+  function buildNextSteps(input, stayType, budgetFit) {
+    var steps = [];
+    var isFamily = stayType.mediaBrand === "kazokuoyado";
+
+    // Step 1: 設備・条件の優先軸決め
+    if (isFamily) {
+      if (input.companion === "baby_family") {
+        steps.push({
+          priority: "最優先",
+          title: "「部屋食／個室食」と「ベビー貸出備品」の必須条件を3つに絞る",
+          detail: "赤ちゃん連れは移動と食事の負担軽減が満足度を左右します。朝夕部屋食・客室風呂/貸切風呂・おむつゴミ箱や調乳ポットの有無を最優先で確認しましょう。"
+        });
+      } else {
+        steps.push({
+          priority: "最優先",
+          title: "二間客室・離れの間取りと「段差・エレベーター配慮」を確認する",
+          detail: "三世代・子ども連れでは寝る時間帯の違いが起きやすいため、襖や扉で仕切れる二間構成や和洋室ベッドの有無を先に揃えると快適です。"
+        });
+      }
+    } else if (input.experience === "private_sauna") {
+      steps.push({
+        priority: "最優先",
+        title: "客室サウナの「温度・セルフロウリュ・水風呂（チラー）」仕様を確認する",
+        detail: "同じ客室サウナ付き宿でも、水風呂の温度管理や外気浴椅子の有無でととのい体験が大きく変わります。写真と設備スペック表を見比べましょう。"
+      });
+    } else if (input.companion === "friends_group") {
+      steps.push({
+        priority: "最優先",
+        title: "定員・寝室構成と「1棟料金 vs 人数課金」の総額を並べて比較する",
+        detail: "3〜5名の一棟貸しヴィラは人数で割ると高コスパになる反面、食事・BBQオプションや水着着用ルールが異なるため事前確認が安心です。"
+      });
+    } else {
+      steps.push({
+        priority: "最優先",
+        title: "客室露天の泉質（天然温泉か沸かし湯か）と食事形式を比較する",
+        detail: "温泉とサウナ・食事のバランスを最大化するため、源泉かけ流し・半露天の開放感・夕食グレードを候補3軒で横並び確認しましょう。"
+      });
+    }
+
+    // Step 2: 予算・日程の最適化
+    if (budgetFit.status === "stretch") {
+      steps.push({
+        priority: "重要",
+        title: "平日・日曜泊や「朝食付き／素泊まり」プランで予算内に最適化する",
+        detail: "人気宿は土曜・祝前日と平日で1.3〜1.6倍ほど料金差が出ることがあります。日程を1日ずらすだけでワンランク上の客室に手が届きます。"
+      });
+    } else if (input.timing === "winter_snow") {
+      steps.push({
+        priority: "重要",
+        title: "冬期（雪見シーズン）の道路状況・スタッドレス要否と早めの空室確保",
+        detail: "冬の温泉地・高原エリアは人気客室から早期満室になります。車移動なら冬用タイヤ、電車なら送迎バス予約締切を合わせて確認しましょう。"
+      });
+    } else if (input.timing === "train_access") {
+      steps.push({
+        priority: "重要",
+        title: "最寄駅からの送迎バス時刻（事前予約制）とチェックイン動線を確認する",
+        detail: "車なし旅では「送迎の有無と最終便時刻」が快適さを決めます。新幹線・特急の到着時刻から逆算して15時前後に到着できる宿が理想です。"
+      });
+    } else {
+      steps.push({
+        priority: "重要",
+        title: "候補を3軒に絞り、最新カレンダーで「税込総額・入湯税・キャンセル規定」を比較",
+        detail: "希望エリアの特集ページから雰囲気の異なる3軒をピックアップし、宿泊日の最新料金とキャンセル料発生日を並べて確認すると失敗しません。"
+      });
+    }
+
+    // Step 3: 予約直前の最終確認
+    if (isFamily) {
+      steps.push({
+        priority: "仕上げ",
+        title: "子どもの年齢区分（添い寝・食事有無）とアレルギー・離乳食対応を事前連絡",
+        detail: "予約時の備考欄または電話で子どもの月齢・年齢と必要な貸出備品を伝えておくと、当日のチェックインから食事までスムーズに迎えられます。"
+      });
+    } else {
+      steps.push({
+        priority: "仕上げ",
+        title: "サウナ利用可能時間・チェックアウト時刻・レイトアウト可否を確認して予約",
+        detail: "朝ウナや朝風呂までゆっくり楽しむには、チェックアウト11時以降の宿や朝のサウナ稼働時間帯を事前確認しておくのが満足度アップのコツです。"
+      });
+    }
+
+    return steps;
+  }
+
+  function evaluate(rawInput) {
+    var input = sanitizeInput(rawInput);
+    var stayTypeId = determineStayTypeId(input);
+    var stayType = STAY_TYPES[stayTypeId];
+    var axes = computeAxes(input);
+    var userBudgetBand = BUDGET_BANDS[input.budget];
+    var budgetFit = evaluateBudgetFit(userBudgetBand, stayType.priceRange);
+
+    // 総合マッチ度スコア（68〜98点の範囲で納得感と差別化を両立）
+    var axisAvg = axes.reduce(function (sum, a) { return sum + a.score; }, 0) / axes.length;
+    var synergyBonus = 0;
+    if (stayType.mediaBrand === "saunaoyado" && input.experience === "private_sauna") synergyBonus += 8;
+    if (stayType.mediaBrand === "kazokuoyado" && (input.experience === "spacious_villa" || input.experience === "private_onsen" || input.experience === "balance_value")) synergyBonus += 7;
+    if (input.area === "hakone_izu_atami" || input.area === "nasu_karuizawa") synergyBonus += 3;
+    if (input.timing === "winter_snow" && (input.experience === "private_sauna" || input.experience === "private_onsen")) synergyBonus += 4;
+    if (input.timing === "train_access" && (input.area === "hakone_izu_atami" || input.area === "kansai_tokai")) synergyBonus += 4;
+
+    var matchScore = Math.round(clamp(54 + axisAvg * 0.36 + budgetFit.scoreBonus + synergyBonus, 68, 98));
+    var matchGrade = matchScore >= 90 ? "S" : matchScore >= 82 ? "A" : "B";
+    var matchGradeLabel = matchGrade === "S"
+      ? "ベストマッチ（即候補リスト化推奨）"
+      : matchGrade === "A"
+        ? "高フィット（条件に合う名宿が豊富）"
+        : "好相性（日程・条件調整でさらに最適化）";
+
+    // 最強軸
+    var sortedAxes = axes.slice().sort(function (a, b) { return b.score - a.score; });
+    var strongestAxis = sortedAxes[0];
+
+    var budgetComparisons = buildBudgetComparisons(stayTypeId, userBudgetBand);
+    var nextSteps = buildNextSteps(input, stayType, budgetFit);
+
+    return {
+      input: input,
+      inputLabels: {
+        companion: LABELS.companion[input.companion],
+        experience: LABELS.experience[input.experience],
+        area: LABELS.area[input.area],
+        budget: LABELS.budget[input.budget],
+        timing: LABELS.timing[input.timing]
+      },
+      stayType: stayType,
+      routeId: stayTypeId,
+      mediaBrand: stayType.mediaBrand,
+      matchScore: matchScore,
+      matchGrade: matchGrade,
+      matchGradeLabel: matchGradeLabel,
+      strongestAxis: strongestAxis,
+      axes: axes,
+      userBudgetBand: userBudgetBand,
+      budgetFit: budgetFit,
+      budgetComparisons: budgetComparisons,
+      nextSteps: nextSteps
+    };
+  }
+
+  return {
+    STAY_TYPES: STAY_TYPES,
+    BUDGET_BANDS: BUDGET_BANDS,
+    LABELS: LABELS,
+    sanitizeInput: sanitizeInput,
+    determineStayTypeId: determineStayTypeId,
+    evaluateBudgetFit: evaluateBudgetFit,
+    evaluate: evaluate
+  };
+});
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var FALLBACK_CONFIG = window.INLINE_CONFIG;
+
+  var state = {
+    config: FALLBACK_CONFIG,
+    isDemo: false,
+    stepIndex: 0,
+    answers: {
+      companion: "couple",
+      experience: "private_sauna",
+      area: "hakone_izu_atami",
+      budget: "50k_70k",
+      timing: "weekend_refresh"
+    },
+    lastResult: null,
+    configPanelOpen: false
+  };
+
+  function detectDemoMode() {
+    if (window.APP_FORCE_DEMO === true) return true;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      return params.get("mode") === "demo";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function trackEvent(eventKey, payload) {
+    try {
+      var evName = (state.config.analyticsEvents && state.config.analyticsEvents[eventKey]) || eventKey;
+      var data = Object.assign({ event: evName, appId: state.config.appId, demo: state.isDemo }, payload || {});
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push(data);
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", evName, payload || {});
+      }
+    } catch (e) {
+      // ignore analytics failure
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function sanitizeConfigForDemo(cfg) {
+    return {
+      appId: cfg.appId,
+      toolId: cfg.toolId,
+      version: cfg.version,
+      updatedAt: cfg.updatedAt,
+      title: cfg.title,
+      shortTitle: cfg.shortTitle,
+      estimatedTime: cfg.estimatedTime,
+      privacyNote: cfg.privacyNote,
+      modeConfig: cfg.modeConfig,
+      questions: (cfg.questions || []).map(function (q) {
+        return { id: q.id, step: q.step, title: q.title, optionCount: (q.options || []).length };
+      }),
+      analyticsEvents: cfg.analyticsEvents
+    };
+  }
+
+  function applyDemoModeChrome() {
+    if (!state.isDemo) return;
+    var badgeSlot = document.getElementById("headerBadgeSlot");
+    if (badgeSlot) {
+      badgeSlot.innerHTML = '<span class="badge-demo" data-testid="demo-header-badge">デモモード表示中（外部誘導なし）</span>';
+    }
+    // パンくず・他ツール回遊等の .live-only DOM を完全除去
+    var liveNodes = document.querySelectorAll(".live-only, [data-live-only='true']");
+    for (var i = 0; i < liveNodes.length; i += 1) {
+      if (liveNodes[i] && liveNodes[i].parentNode) {
+        liveNodes[i].parentNode.removeChild(liveNodes[i]);
+      }
+    }
+  }
+
+  function renderQuestion() {
+    var questions = state.config.questions || [];
+    var q = questions[state.stepIndex];
+    if (!q) return;
+
+    var total = questions.length;
+    var pct = Math.round(((state.stepIndex + 1) / total) * 100);
+
+    var stepText = document.getElementById("progressStepText");
+    var pctText = document.getElementById("progressPercentText");
+    var barTrack = document.getElementById("progressBarTrack");
+    var barFill = document.getElementById("progressBarFill");
+    var heading = document.getElementById("questionHeading");
+    var help = document.getElementById("questionHelp");
+    var body = document.getElementById("questionBody");
+    var backBtn = document.getElementById("backBtn");
+    var nextBtn = document.getElementById("nextBtn");
+
+    if (stepText) stepText.textContent = "質問 " + (state.stepIndex + 1) + " / " + total;
+    if (pctText) pctText.textContent = pct + "%";
+    if (barTrack) barTrack.setAttribute("aria-valuenow", String(pct));
+    if (barFill) barFill.style.width = pct + "%";
+    if (heading) heading.textContent = "Q" + (state.stepIndex + 1) + ". " + q.title;
+    if (help) help.textContent = q.help || "";
+
+    if (body) {
+      var selectedVal = state.answers[q.id];
+      var html = '<div class="option-grid">';
+      for (var i = 0; i < q.options.length; i += 1) {
+        var opt = q.options[i];
+        var isSel = selectedVal === opt.value;
+        html +=
+          '<button type="button" class="option-btn' + (isSel ? " selected" : "") + '"' +
+          ' data-qid="' + escapeHtml(q.id) + '" data-val="' + escapeHtml(opt.value) + '"' +
+          ' aria-pressed="' + (isSel ? "true" : "false") + '">' +
+          '<span class="option-radio" aria-hidden="true"></span>' +
+          '<span class="option-content">' +
+          '<span class="option-label">' + escapeHtml(opt.label) + "</span>" +
+          '<span class="option-desc">' + escapeHtml(opt.desc || "") + "</span>" +
+          "</span></button>";
+      }
+      html += "</div>";
+      body.innerHTML = html;
+
+      var btns = body.querySelectorAll(".option-btn");
+      for (var j = 0; j < btns.length; j += 1) {
+        btns[j].addEventListener("click", function (ev) {
+          var btn = ev.currentTarget;
+          var qid = btn.getAttribute("data-qid");
+          var val = btn.getAttribute("data-val");
+          state.answers[qid] = val;
+          renderQuestion();
+        });
+      }
+    }
+
+    if (backBtn) {
+      if (state.stepIndex === 0) {
+        backBtn.classList.add("hidden");
+      } else {
+        backBtn.classList.remove("hidden");
+      }
+    }
+
+    if (nextBtn) {
+      nextBtn.textContent = state.stepIndex === total - 1 ? "診断結果を見る →" : "次の質問へ →";
+    }
+  }
+
+  function renderRadarSvg(axes) {
+    var w = 420;
+    var h = 296;
+    var cx = 210;
+    var cy = 154;
+    var r = 78;
+
+    function polar(idx, ratio) {
+      var angle = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
+      return {
+        x: cx + r * ratio * Math.cos(angle),
+        y: cy + r * ratio * Math.sin(angle)
+      };
+    }
+
+    var grids = [1.0, 0.75, 0.5, 0.25].map(function (scale) {
+      var pts = [];
+      for (var i = 0; i < 5; i += 1) {
+        var p = polar(i, scale);
+        pts.push(p.x.toFixed(1) + "," + p.y.toFixed(1));
+      }
+      return '<polygon points="' + pts.join(" ") + '" fill="none" stroke="#d5cfc2" stroke-width="1"/>';
+    }).join("");
+
+    var spokes = "";
+    for (var s = 0; s < 5; s += 1) {
+      var pe = polar(s, 1.0);
+      spokes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + pe.x.toFixed(1) + '" y2="' + pe.y.toFixed(1) + '" stroke="#dfd8ca" stroke-width="1"/>';
+    }
+
+    var dataPts = [];
+    var dots = "";
+    var labels = "";
+    var labelOffsets = [
+      { dx: 0, dy: -22, anchor: "middle" },
+      { dx: 14, dy: -4, anchor: "start" },
+      { dx: 12, dy: 18, anchor: "start" },
+      { dx: -12, dy: 18, anchor: "end" },
+      { dx: -14, dy: -4, anchor: "end" }
+    ];
+
+    for (var i = 0; i < axes.length; i += 1) {
+      var ax = axes[i];
+      var ratio = Math.max(0.1, Math.min(1, ax.score / 100));
+      var pt = polar(i, ratio);
+      dataPts.push(pt.x.toFixed(1) + "," + pt.y.toFixed(1));
+      dots += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.8"/>';
+
+      var lp = polar(i, 1.04);
+      var off = labelOffsets[i];
+      var lx = lp.x + off.dx;
+      var ly = lp.y + off.dy;
+      labels +=
+        '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + off.anchor + '" font-size="11.5" font-weight="700" fill="#1c262b">' +
+        escapeHtml(ax.label) + "</text>" +
+        '<text x="' + lx.toFixed(1) + '" y="' + (ly + 14).toFixed(1) + '" text-anchor="' + off.anchor + '" font-size="11" font-weight="800" fill="#1b5e54">' +
+        ax.score + "点</text>";
+    }
+
+    return (
+      '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="5軸トラベル志向レーダーチャート">' +
+      '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="12" fill="#fbfaf7"/>' +
+      grids + spokes +
+      '<polygon points="' + dataPts.join(" ") + '" fill="rgba(27, 94, 84, 0.24)" stroke="#1b5e54" stroke-width="2.5"/>' +
+      dots + labels +
+      "</svg>"
+    );
+  }
+
+  function renderBudgetComparisonSvg(result) {
+    var w = 420;
+    var h = 276;
+    var left = 18;
+    var right = 402;
+    var chartW = right - left;
+    var maxMan = 18;
+
+    function xPos(man) {
+      var ratio = Math.max(0, Math.min(1, man / maxMan));
+      return left + chartW * ratio;
+    }
+
+    var band = result.userBudgetBand;
+    var bx1 = xPos(band.min);
+    var bx2 = xPos(band.max);
+
+    var gridHtml = "";
+    var ticks = [0, 3, 6, 9, 12, 15, 18];
+    for (var t = 0; t < ticks.length; t += 1) {
+      var tx = xPos(ticks[t]);
+      gridHtml +=
+        '<line x1="' + tx.toFixed(1) + '" y1="42" x2="' + tx.toFixed(1) + '" y2="232" stroke="#e5dfd3" stroke-dasharray="3 3" stroke-width="1"/>' +
+        '<text x="' + tx.toFixed(1) + '" y="248" text-anchor="middle" font-size="10.5" fill="#4b5563">' + ticks[t] + "万</text>";
+    }
+
+    var labelX = Math.max(left + 76, Math.min(right - 76, (bx1 + bx2) / 2));
+    var highlightBand =
+      '<rect x="' + bx1.toFixed(1) + '" y="42" width="' + Math.max(10, bx2 - bx1).toFixed(1) + '" height="190" fill="rgba(245, 158, 11, 0.16)" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      '<text x="' + labelX.toFixed(1) + '" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">希望予算帯（' + escapeHtml(band.label) + "）</text>";
+
+    var rowsHtml = "";
+    var y = 66;
+    for (var i = 0; i < result.budgetComparisons.length; i += 1) {
+      var item = result.budgetComparisons[i];
+      var rx1 = xPos(item.min);
+      var rx2 = xPos(item.max);
+      var rw = Math.max(18, rx2 - rx1);
+      var fill = item.isPrimary ? "#1b5e54" : "#64748b";
+      var badgeBg = item.isPrimary ? "#ecf7f4" : "#f3f4f6";
+      var badgeInk = item.isPrimary ? "#1b5e54" : "#374151";
+
+      rowsHtml +=
+        '<text x="' + left + '" y="' + y + '" font-size="11.5" font-weight="800" fill="#1c262b">' +
+        (item.isPrimary ? "★ " : "") + escapeHtml(item.name) + "</text>" +
+        '<text x="' + right + '" y="' + y + '" text-anchor="end" font-size="10.5" font-weight="700" fill="' + badgeInk + '">' +
+        item.min.toFixed(1) + "〜" + item.max.toFixed(1) + "万円｜" + escapeHtml(item.fitLabel) + "</text>" +
+        '<rect x="' + left + '" y="' + (y + 8) + '" width="' + chartW + '" height="18" rx="9" fill="' + badgeBg + '"/>' +
+        '<rect x="' + rx1.toFixed(1) + '" y="' + (y + 8) + '" width="' + rw.toFixed(1) + '" height="18" rx="9" fill="' + fill + '"/>';
+      y += 58;
+    }
+
+    return (
+      '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="希望予算帯とおすすめ宿カテゴリ相場レンジ比較グラフ">' +
+      '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="12" fill="#fbfaf7"/>' +
+      '<text x="' + left + '" y="20" font-size="10.5" font-weight="700" fill="#4b5563">1泊あたり相場レンジ目安（万円／1室・大人2名想定）</text>' +
+      gridHtml + highlightBand + rowsHtml +
+      '<text x="' + right + '" y="266" text-anchor="end" font-size="9.5" fill="#6b7280">※一般的な目安帯。実料金は日程・プランにより変動します</text>' +
+      "</svg>"
+    );
+  }
+
+  function renderResultCanvas(result) {
+    var previewEl = document.getElementById("canvasPreview");
+    var downloadBtn = document.getElementById("downloadPngBtn");
+    if (!previewEl) return;
+
+    var canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+
+    // 背景グラデーション
+    var grad = ctx.createLinearGradient(0, 0, 1200, 630);
+    grad.addColorStop(0, "#162228");
+    grad.addColorStop(0.55, "#1d3c3d");
+    grad.addColorStop(1, "#1b5e54");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1200, 630);
+
+    // 左アクセントバー
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, 0, 14, 630);
+
+    // 上部バッジ
+    ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    ctx.fillRect(54, 42, 540, 42);
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(54, 42, 540, 42);
+    ctx.fillStyle = "#fef3c7";
+    ctx.font = "bold 20px 'Hiragino Sans', sans-serif";
+    ctx.fillText("30秒 プライベート宿タイプ診断 結果サマリー", 74, 70);
+
+    // 宿タイプ名
+    ctx.fillStyle = "#99f6e4";
+    ctx.font = "bold 22px 'Hiragino Sans', sans-serif";
+    ctx.fillText(result.stayType.code + " ｜ " + result.stayType.categoryLabel, 54, 128);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 40px 'Hiragino Sans', sans-serif";
+    ctx.fillText(result.stayType.name, 54, 184, 720);
+
+    // タグライン
+    ctx.fillStyle = "#e2f1ee";
+    ctx.font = "600 20px 'Hiragino Sans', sans-serif";
+    ctx.fillText(result.stayType.tagline, 54, 224, 720);
+
+    // スコア円
+    ctx.beginPath();
+    ctx.arc(1055, 145, 76, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#f59e0b";
+    ctx.stroke();
+
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "bold 18px 'Hiragino Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("MATCH " + result.matchGrade, 1055, 118);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 56px 'Hiragino Sans', sans-serif";
+    ctx.fillText(String(result.matchScore), 1055, 174);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "600 16px 'Hiragino Sans', sans-serif";
+    ctx.fillText("/ 100点", 1055, 200);
+    ctx.textAlign = "left";
+
+    // 左下情報パネル
+    ctx.fillStyle = "rgba(15, 23, 42, 0.45)";
+    ctx.fillRect(54, 260, 680, 272);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(54, 260, 680, 272);
+
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "bold 20px 'Hiragino Sans', sans-serif";
+    ctx.fillText("診断条件＆予算フィット", 76, 298);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "600 19px 'Hiragino Sans', sans-serif";
+    var lines = [
+      "・同行者：" + result.inputLabels.companion,
+      "・重視体験：" + result.inputLabels.experience,
+      "・希望エリア：" + result.inputLabels.area,
+      "・希望予算：" + result.inputLabels.budget + "（判定：" + result.budgetFit.label + "）",
+      "・宿タイプ相場目安：1泊 " + result.stayType.priceRange.min.toFixed(1) + "〜" + result.stayType.priceRange.max.toFixed(1) + "万円",
+      "・こだわり：" + result.inputLabels.timing
+    ];
+    for (var l = 0; l < lines.length; l += 1) {
+      ctx.fillText(lines[l], 76, 336 + l * 32, 636);
+    }
+
+    // 右下 5軸スコアバー
+    ctx.fillStyle = "rgba(15, 23, 42, 0.45)";
+    ctx.fillRect(760, 260, 386, 272);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+    ctx.strokeRect(760, 260, 386, 272);
+
+    ctx.fillStyle = "#99f6e4";
+    ctx.font = "bold 20px 'Hiragino Sans', sans-serif";
+    ctx.fillText("5軸トラベル志向スコア", 782, 298);
+
+    for (var a = 0; a < result.axes.length; a += 1) {
+      var ax = result.axes[a];
+      var ay = 336 + a * 38;
+      ctx.fillStyle = "#f1f5f9";
+      ctx.font = "600 16px 'Hiragino Sans', sans-serif";
+      ctx.fillText(ax.label, 782, ay);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+      ctx.fillRect(928, ay - 14, 160, 16);
+      ctx.fillStyle = a === 0 ? "#f59e0b" : "#5eead4";
+      ctx.fillRect(928, ay - 14, Math.round(160 * (ax.score / 100)), 16);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 16px 'Hiragino Sans', sans-serif";
+      ctx.fillText(ax.score + "点", 1096, ay);
+    }
+
+    // フッター免責要約
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "500 14px 'Hiragino Sans', sans-serif";
+    ctx.fillText("※掲載料金・空室・設備条件は時期により変動するため、予約前に必ず各宿泊施設・予約サイトの公式情報をご確認ください。", 54, 588);
+
+    try {
+      var dataUrl = canvas.toDataURL("image/png");
+      previewEl.innerHTML = '<img src="' + dataUrl + '" alt="プライベート宿タイプ診断 結果サマリー画像">';
+      if (downloadBtn) {
+        downloadBtn.href = dataUrl;
+      }
+    } catch (e) {
+      previewEl.innerHTML = "";
+    }
+  }
+
+  function resolveMatchedRoute(result) {
+    var routes = state.config.routes || [];
+    var route = null;
+    for (var i = 0; i < routes.length; i += 1) {
+      if (routes[i].routeId === result.routeId) {
+        route = routes[i];
+        break;
+      }
+    }
+    if (!route) route = routes[0];
+    if (!route) return null;
+
+    var areaOv = route.areaOverrides && route.areaOverrides[result.input.area];
+    var timingSec = route.timingSecondary && route.timingSecondary[result.input.timing];
+
+    var primary = {
+      badge: route.primary.badge,
+      title: (areaOv && areaOv.title) || route.primary.title,
+      desc: (areaOv && areaOv.desc) || route.primary.desc,
+      url: (areaOv && areaOv.url) || route.primary.url,
+      ctaLabel: (areaOv && areaOv.ctaLabel) || route.primary.ctaLabel,
+      microCopy: route.primary.microCopy
+    };
+
+    var secondary = {
+      title: (timingSec && timingSec.title) || route.secondary.title,
+      url: (timingSec && timingSec.url) || route.secondary.url,
+      ctaLabel: (timingSec && timingSec.ctaLabel) || route.secondary.ctaLabel
+    };
+
+    return {
+      routeId: route.routeId,
+      mediaBrand: route.mediaBrand,
+      mediaName: route.mediaName,
+      primary: primary,
+      secondary: secondary,
+      preCheckItems: route.preCheckItems || []
+    };
+  }
+
+  function renderModeDynamicSlot(result) {
+    var slot = document.getElementById("modeDynamicSlot");
+    if (!slot) return;
+
+    if (state.isDemo) {
+      var notice = (state.config.modeConfig && state.config.modeConfig.demoFallbackNotice) || {
+        badge: "デモモード表示中",
+        headline: "診断結果に応じた宿泊プラン・空室検索のご案内エリア（サンプル枠）",
+        body: "※デモモード：本番導入時は診断結果に合わせて貴社公式サイトや予約ページ・公式LINEへ自動で誘導を出し分けられます。",
+        ctaLabel: "貴社公式プラン一覧・空室検索へ（デモボタン）",
+        ctaDisabled: true
+      };
+      var cleanJsonText = JSON.stringify(sanitizeConfigForDemo(state.config), null, 2);
+
+      slot.innerHTML =
+        '<section class="demo-slot-box" data-testid="demo-fallback-slot" aria-label="デモモード案内枠">' +
+        '<span class="demo-slot-badge">' + escapeHtml(notice.badge) + "</span>" +
+        "<h3>" + escapeHtml(notice.headline) + "</h3>" +
+        "<p>" + escapeHtml(notice.body) + "</p>" +
+        '<button type="button" class="demo-disabled-btn" disabled>' + escapeHtml(notice.ctaLabel) + "</button>" +
+        '<div class="demo-config-panel">' +
+        '<div class="demo-config-head">' +
+        "<strong>設定分離プレビュー（サニタイズ済み config.json）</strong>" +
+        '<div class="demo-config-actions">' +
+        '<button type="button" id="toggleConfigBtn" class="btn-mini">設定JSONを表示</button>' +
+        '<button type="button" id="copyConfigBtn" class="btn-mini">JSONをコピー</button>' +
+        "</div></div>" +
+        '<pre id="demoConfigPre" class="demo-config-pre hidden">' + escapeHtml(cleanJsonText) + "</pre>" +
+        "</div></section>";
+
+      var toggleBtn = document.getElementById("toggleConfigBtn");
+      var copyBtn = document.getElementById("copyConfigBtn");
+      var preEl = document.getElementById("demoConfigPre");
+      if (toggleBtn && preEl) {
+        toggleBtn.addEventListener("click", function () {
+          state.configPanelOpen = !state.configPanelOpen;
+          preEl.classList.toggle("hidden", !state.configPanelOpen);
+          toggleBtn.textContent = state.configPanelOpen ? "設定JSONを閉じる" : "設定JSONを表示";
+        });
+      }
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cleanJsonText).then(function () {
+              copyBtn.textContent = "コピーしました";
+              setTimeout(function () { copyBtn.textContent = "JSONをコピー"; }, 1800);
+            }).catch(function () {});
+          }
+        });
+      }
+      return;
+    }
+
+    // 通常モード（Matched-Funnel お宿2サイト誘導）
+    var matched = resolveMatchedRoute(result);
+    if (!matched) {
+      slot.innerHTML = "";
+      return;
+    }
+    var ux = state.config.commonUxHints || {};
+    var preItemsHtml = matched.preCheckItems.map(function (it) {
+      return "<li>" + escapeHtml(it) + "</li>";
+    }).join("");
+
+    slot.innerHTML =
+      '<section class="funnel-box" data-testid="matched-funnel-box" data-route-id="' + escapeHtml(matched.routeId) + '" data-media="' + escapeHtml(matched.mediaBrand) + '" aria-label="おすすめの宿比較特集ガイド">' +
+      '<div class="funnel-head">' +
+      '<span class="pr-tag">' + escapeHtml(ux.prBadge || "") + "</span>" +
+      '<span class="funnel-media-badge">' + escapeHtml(matched.primary.badge) + "</span>" +
+      "</div>" +
+      '<p class="pr-notice">' + escapeHtml(ux.prNotice || "") + "</p>" +
+      '<h3 class="funnel-title">' + escapeHtml(matched.primary.title) + "</h3>" +
+      '<p class="funnel-desc">' + escapeHtml(matched.primary.desc) + "</p>" +
+      '<a id="primaryFunnelCta" class="funnel-primary-cta" href="' + escapeHtml(matched.primary.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(matched.primary.ctaLabel) + "</a>" +
+      '<p class="funnel-micro">' + escapeHtml(matched.primary.microCopy || "") + "</p>" +
+      '<div class="precheck-box">' +
+      "<strong>予約前にチェックしておきたい3つのポイント</strong>" +
+      "<ul>" + preItemsHtml + "</ul>" +
+      "</div>" +
+      '<a id="secondaryFunnelCta" class="funnel-secondary-cta" href="' + escapeHtml(matched.secondary.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(matched.secondary.ctaLabel) + "</a>" +
+      '<p class="browser-tip">' + escapeHtml(ux.standardBrowserTip || "") + "</p>" +
+      "</section>";
+
+    var pBtn = document.getElementById("primaryFunnelCta");
+    var sBtn = document.getElementById("secondaryFunnelCta");
+    if (pBtn) {
+      pBtn.addEventListener("click", function () {
+        trackEvent("primaryCtaClick", { routeId: matched.routeId, mediaBrand: matched.mediaBrand });
+      });
+    }
+    if (sBtn) {
+      sBtn.addEventListener("click", function () {
+        trackEvent("secondaryCtaClick", { routeId: matched.routeId, mediaBrand: matched.mediaBrand });
+      });
+    }
+  }
+
+  function renderResult() {
+    var result = window.OyadoMatchCalc.evaluate(state.answers);
+    state.lastResult = result;
+
+    var wizardSection = document.getElementById("wizardSection");
+    var resultSection = document.getElementById("resultSection");
+    if (wizardSection) wizardSection.classList.add("hidden");
+    if (resultSection) resultSection.classList.remove("hidden");
+
+    var typeCodeBadge = document.getElementById("typeCodeBadge");
+    var resultHeading = document.getElementById("resultHeading");
+    var typeTagline = document.getElementById("typeTagline");
+    var highlightChips = document.getElementById("highlightChips");
+    var dialGrade = document.getElementById("dialGrade");
+    var dialScore = document.getElementById("dialScore");
+
+    if (typeCodeBadge) typeCodeBadge.textContent = result.stayType.code + " ｜ " + result.matchGradeLabel;
+    if (resultHeading) resultHeading.textContent = result.stayType.name;
+    if (typeTagline) typeTagline.textContent = result.stayType.tagline;
+    if (dialGrade) dialGrade.textContent = "MATCH " + result.matchGrade;
+    if (dialScore) dialScore.textContent = String(result.matchScore);
+
+    if (highlightChips) {
+      highlightChips.innerHTML = result.stayType.highlights.map(function (h) {
+        return '<span class="highlight-chip">✓ ' + escapeHtml(h) + "</span>";
+      }).join("");
+    }
+
+    var kpiPriceRange = document.getElementById("kpiPriceRange");
+    var kpiCategorySub = document.getElementById("kpiCategorySub");
+    var kpiBudgetFit = document.getElementById("kpiBudgetFit");
+    var kpiBudgetSub = document.getElementById("kpiBudgetSub");
+    var kpiStrongAxis = document.getElementById("kpiStrongAxis");
+    var kpiStrongAxisSub = document.getElementById("kpiStrongAxisSub");
+
+    if (kpiPriceRange) {
+      kpiPriceRange.textContent = result.stayType.priceRange.min.toFixed(1) + "〜" + result.stayType.priceRange.max.toFixed(1) + "万円/泊";
+    }
+    if (kpiCategorySub) kpiCategorySub.textContent = result.stayType.categoryLabel;
+    if (kpiBudgetFit) kpiBudgetFit.textContent = result.budgetFit.label;
+    if (kpiBudgetSub) kpiBudgetSub.textContent = "希望予算：" + result.userBudgetBand.label;
+    if (kpiStrongAxis) kpiStrongAxis.textContent = result.strongestAxis.label;
+    if (kpiStrongAxisSub) kpiStrongAxisSub.textContent = "スコア " + result.strongestAxis.score + " / 100点";
+
+    var condList = document.getElementById("conditionsList");
+    if (condList) {
+      var condPairs = [
+        ["同行者", result.inputLabels.companion],
+        ["重視体験", result.inputLabels.experience],
+        ["エリア", result.inputLabels.area],
+        ["1泊予算", result.inputLabels.budget],
+        ["時期・条件", result.inputLabels.timing]
+      ];
+      condList.innerHTML = condPairs.map(function (p) {
+        return '<span class="cond-pill"><strong>' + escapeHtml(p[0]) + "</strong>" + escapeHtml(p[1]) + "</span>";
+      }).join("");
+    }
+
+    var radarHolder = document.getElementById("radarSvgHolder");
+    if (radarHolder) radarHolder.innerHTML = renderRadarSvg(result.axes);
+
+    var budgetHolder = document.getElementById("budgetSvgHolder");
+    if (budgetHolder) budgetHolder.innerHTML = renderBudgetComparisonSvg(result);
+
+    var budgetNote = document.getElementById("budgetChartNote");
+    if (budgetNote) budgetNote.textContent = result.budgetFit.note;
+
+    // 失敗しない3ステップチェックリスト
+    var stepsEl = document.getElementById("nextStepsList");
+    if (stepsEl) {
+      stepsEl.innerHTML = result.nextSteps.map(function (st, idx) {
+        var cid = "stepCheck_" + idx;
+        return (
+          '<label class="check-item" for="' + cid + '">' +
+          '<input type="checkbox" id="' + cid + '">' +
+          '<span class="check-body">' +
+          '<span class="check-head">' +
+          '<span class="priority-pill">' + escapeHtml(st.priority) + "</span>" +
+          '<span class="check-title">' + escapeHtml(st.title) + "</span>" +
+          "</span>" +
+          '<span class="check-detail">' + escapeHtml(st.detail) + "</span>" +
+          "</span></label>"
+        );
+      }).join("");
+
+      var boxes = stepsEl.querySelectorAll("input[type='checkbox']");
+      for (var b = 0; b < boxes.length; b += 1) {
+        boxes[b].addEventListener("change", function (ev) {
+          var lbl = ev.target.closest(".check-item");
+          if (lbl) lbl.classList.toggle("checked", ev.target.checked);
+        });
+      }
+    }
+
+    renderResultCanvas(result);
+    renderModeDynamicSlot(result);
+    trackEvent("resultViewed", { routeId: result.routeId, matchScore: result.matchScore });
+
+    if (resultSection && typeof resultSection.scrollIntoView === "function") {
+      try {
+        resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (e) {}
+    }
+  }
+
+  function bindEvents() {
+    var startBtn = document.getElementById("startBtn");
+    var backBtn = document.getElementById("backBtn");
+    var nextBtn = document.getElementById("nextBtn");
+    var retryBtn = document.getElementById("retryBtn");
+    var downloadBtn = document.getElementById("downloadPngBtn");
+
+    if (startBtn) {
+      startBtn.addEventListener("click", function () {
+        trackEvent("simulatorStart", {});
+        var wiz = document.getElementById("wizardSection");
+        var res = document.getElementById("resultSection");
+        if (res) res.classList.add("hidden");
+        if (wiz) {
+          wiz.classList.remove("hidden");
+          if (typeof wiz.scrollIntoView === "function") {
+            try { wiz.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+          }
+        }
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        if (state.stepIndex > 0) {
+          state.stepIndex -= 1;
+          renderQuestion();
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        var total = (state.config.questions || []).length;
+        trackEvent("stepComplete", { step: state.stepIndex + 1 });
+        if (state.stepIndex < total - 1) {
+          state.stepIndex += 1;
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      });
+    }
+
+    if (retryBtn) {
+      retryBtn.addEventListener("click", function () {
+        state.stepIndex = 0;
+        var res = document.getElementById("resultSection");
+        var wiz = document.getElementById("wizardSection");
+        if (res) res.classList.add("hidden");
+        if (wiz) {
+          wiz.classList.remove("hidden");
+          renderQuestion();
+          if (typeof wiz.scrollIntoView === "function") {
+            try { wiz.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+          }
+        }
+      });
+    }
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", function () {
+        trackEvent("resultImageSaved", { routeId: state.lastResult ? state.lastResult.routeId : "" });
+      });
+    }
+  }
+
+  function loadConfigAndInit() {
+    state.isDemo = detectDemoMode();
+    applyDemoModeChrome();
+
+    function finishInit(cfg) {
+      if (cfg && typeof cfg === "object") {
+        state.config = cfg;
+      }
+      bindEvents();
+      renderQuestion();
+    }
+
+    if (window.INLINE_CONFIG && typeof window.INLINE_CONFIG === "object") {
+      finishInit(window.INLINE_CONFIG);
+      return;
+    }
+
+    if (typeof window.fetch === "function" && window.location && window.location.protocol !== "file:") {
+      window.fetch("./config.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : FALLBACK_CONFIG; })
+        .then(function (json) { finishInit(json); })
+        .catch(function () { finishInit(FALLBACK_CONFIG); });
+    } else {
+      finishInit(FALLBACK_CONFIG);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadConfigAndInit);
+  } else {
+    loadConfigAndInit();
+  }
+})();
+
+</script>
+</body>
+</html>
