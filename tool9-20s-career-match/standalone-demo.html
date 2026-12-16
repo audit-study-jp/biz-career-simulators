@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>20代・第二新卒＆未経験キャリア適職・年収アップ30秒診断シミュレーター｜無料Web診断</title>
+  <meta name="description" content="登録不要・6問30秒で、20代・第二新卒・既卒・フリーター・未経験若手向けの適職タイプ・想定初年度＆3年後年収レンジ・5軸適性レーダー・書類通過率を上げる優先準備3ステップをブラウザ完結で診断。1200×630 PNG結果カード＆自己分析メモ出力対応。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="無料Web診断・計算シミュレーター集">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="20代・第二新卒＆未経験キャリア適職・年収アップ30秒診断シミュレーター">
+  <meta property="og:description" content="6問・30秒・登録不要。20代・第二新卒・未経験の適職タイプ、初年度＆3年後想定年収レンジ、5軸適性レーダー、優先準備3ステップを即時可視化。">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="20代・第二新卒＆未経験キャリア適職・年収アップ30秒診断シミュレーター">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="20代・第二新卒＆未経験キャリア適職・年収アップ30秒診断シミュレーター">
+  <meta name="twitter:description" content="6問・30秒・登録不要。適職タイプ・初年度＆3年後ポテンシャル年収・5軸適性・優先準備3ステップをブラウザ完結で試算。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23059669'/%3E%3Cstop offset='1' stop-color='%234338ca'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3E20s%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f4f8f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #d8e4e8;
+  --emerald: #059669;
+  --emerald-dark: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #a7f3d0;
+  --indigo: #4338ca;
+  --indigo-dark: #312e81;
+  --indigo-soft: #eef2ff;
+  --indigo-border: #c7d2fe;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --radius: 16px;
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  min-height: 60px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--emerald), var(--indigo));
+  color: #ffffff;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.badge-free {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--emerald-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge-demo {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--indigo-soft);
+  border: 1px solid var(--indigo-border);
+  color: var(--indigo-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  margin: 14px 0 0;
+}
+
+.breadcrumb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.breadcrumb-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumb-list li + li::before {
+  content: "›";
+  color: #94a3b8;
+}
+
+.breadcrumb-list a {
+  color: var(--indigo);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.breadcrumb-list a:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+  padding: 20px 0 18px;
+}
+
+.hero-box {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 44%, #312e81 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 32px 28px;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.hero-chip.accent {
+  background: rgba(16, 185, 129, 0.28);
+  border-color: rgba(167, 243, 208, 0.55);
+  color: #ecfdf5;
+}
+
+.hero-box h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.42rem, 3.1vw, 2.08rem);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+
+.hero-box p {
+  margin: 0 0 22px;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  max-width: 780px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-cta {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  background: #10b981;
+  color: #022c22;
+  font-weight: 800;
+  font-size: 0.96rem;
+  min-height: 50px;
+  padding: 12px 22px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.34);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.hero-cta:hover {
+  background: #34d399;
+  transform: translateY(-1px);
+}
+
+.hero-sub-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-height: 50px;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.hero-sub-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Mandatory Disclaimer */
+.mandatory-disclaimer {
+  margin-top: 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--indigo);
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.62;
+}
+
+.mandatory-disclaimer strong {
+  color: var(--ink);
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+/* Input header & tabs */
+.input-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.input-mode-tabs {
+  display: inline-flex;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.mode-tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  min-height: 38px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mode-tab-btn.active {
+  background: var(--indigo);
+  color: #ffffff;
+}
+
+.live-preview-badge {
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--emerald-dark);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+/* Progress bar */
+.progress-wrap {
+  margin-bottom: 18px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--indigo);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald), var(--indigo));
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.q-title {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.q-help {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.option-card {
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  min-height: 76px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.option-card:hover {
+  border-color: var(--emerald);
+  background: #f8fffc;
+}
+
+.option-card.selected {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+.option-label {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.option-desc {
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.wizard-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Bulk mode */
+.bulk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bulk-field {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bulk-field label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.bulk-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.bulk-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.93rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--emerald-dark);
+}
+
+.btn-indigo {
+  background: var(--indigo);
+  color: #ffffff;
+}
+
+.btn-indigo:hover {
+  background: var(--indigo-dark);
+}
+
+.btn-back, .btn-secondary {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-back:hover, .btn-secondary:hover {
+  background: var(--surface-alt);
+}
+
+/* Result Hero */
+.result-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 48%, #312e81 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 24px 22px;
+  margin-bottom: 20px;
+}
+
+.result-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.result-hero-copy {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(167, 243, 208, 0.55);
+  color: #ecfdf5;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.result-headline {
+  margin: 0 0 8px;
+  font-size: clamp(1.32rem, 2.7vw, 1.82rem);
+  line-height: 1.32;
+}
+
+.result-summary {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 0.91rem;
+}
+
+.grade-box {
+  flex: 0 0 210px;
+  background: rgba(15, 23, 42, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.grade-box-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.grade-box-value {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #6ee7b7;
+  line-height: 1.15;
+}
+
+.grade-box-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 14px;
+}
+
+.kpi-label {
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.kpi-val {
+  font-size: 1.24rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.kpi-val.emerald {
+  color: var(--emerald-dark);
+}
+
+.kpi-val.indigo {
+  color: var(--indigo);
+}
+
+.kpi-sub {
+  margin-top: 5px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Conditions & Fit Jobs */
+.conditions-strip {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+}
+
+.conditions-strip-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.conditions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cond-chip {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fit-jobs-box {
+  background: var(--indigo-soft);
+  border: 1px solid var(--indigo-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.fit-jobs-box h3 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  color: var(--indigo-dark);
+}
+
+.fit-jobs-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.fit-job-pill {
+  background: #ffffff;
+  border: 1px solid var(--indigo-border);
+  color: var(--indigo-dark);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.fit-jobs-comment {
+  margin: 0;
+  font-size: 0.87rem;
+  color: #334155;
+}
+
+/* Charts */
+.charts-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.chart-panel {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.chart-panel h3 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.svg-holder {
+  width: 100%;
+  overflow: hidden;
+}
+
+.svg-holder svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-note {
+  margin: 8px 0 0;
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+
+/* Roadmap & Checklist */
+.section-sub-heading {
+  margin: 0 0 12px;
+  font-size: 1.04rem;
+  color: var(--ink);
+}
+
+.roadmap-panel, .checklist-panel {
+  margin-bottom: 22px;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.roadmap-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--emerald);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roadmap-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.roadmap-step-tag {
+  background: var(--emerald-soft);
+  color: var(--emerald-dark);
+  border: 1px solid var(--emerald-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.roadmap-period {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.roadmap-card h4 {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.roadmap-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.checklist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.checklist-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.87rem;
+}
+
+.checklist-item input[type="checkbox"] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--emerald);
+  flex-shrink: 0;
+}
+
+/* Share Box */
+.share-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+.share-box h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.share-box > p {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.copy-status {
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: var(--emerald-dark);
+}
+
+.prep-memo-preview {
+  width: 100%;
+  min-height: 140px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.canvas-preview {
+  margin-top: 12px;
+}
+
+.canvas-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+/* Live CTA Route Box */
+.cta-route-box {
+  background: linear-gradient(135deg, #ecfdf5 0%, #eef2ff 100%);
+  border: 2px solid var(--emerald-border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.cta-route-kicker {
+  display: inline-block;
+  background: var(--emerald);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.cta-route-box h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.cta-route-summary {
+  margin: 0 0 14px;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.cta-primary-card {
+  background: #ffffff;
+  border: 1px solid var(--emerald-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.cta-article-title {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.cta-primary-btn {
+  width: 100%;
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+.cta-primary-btn:hover {
+  background: var(--emerald-dark);
+}
+
+.cta-micro {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.cta-secondary-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cta-secondary-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--indigo-dark);
+}
+
+.cta-secondary-link:hover {
+  border-color: var(--indigo);
+  background: #f8faff;
+}
+
+.ux-hints {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: grid;
+  gap: 4px;
+}
+
+/* Demo Mode Box */
+.demo-mode-box {
+  background: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 100%);
+  border: 2px solid var(--indigo-border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.demo-mode-badge {
+  display: inline-block;
+  background: var(--indigo);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.demo-mode-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  color: var(--indigo-dark);
+}
+
+.demo-mode-box > p {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.demo-benefits {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid var(--indigo-border);
+  border-radius: 12px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #1e293b;
+}
+
+.demo-benefits li::before {
+  content: "✓";
+  color: var(--emerald);
+  font-weight: 900;
+  margin-right: 8px;
+}
+
+.demo-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.demo-cta-disabled {
+  background: #cbd5e1;
+  color: #334155;
+  cursor: not-allowed;
+}
+
+.config-preview-pre {
+  margin: 12px 0 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 360px;
+}
+
+/* GEO summary & FAQ */
+.geo-summary-card, .faq-card, .cross-tool-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.geo-summary-card h2, .faq-card h2, .cross-tool-head h2 {
+  margin: 0 0 10px;
+  font-size: 1.14rem;
+}
+
+.geo-summary-lead, .cross-tool-lead {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.geo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.geo-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.geo-spec-table th, .geo-spec-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.geo-spec-table tr:last-child th, .geo-spec-table tr:last-child td {
+  border-bottom: none;
+}
+
+.geo-spec-table th {
+  width: 24%;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  margin-bottom: 10px;
+}
+
+.faq-item:last-child {
+  margin-bottom: 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--ink);
+  list-style: none;
+}
+
+.faq-item summary::before {
+  content: "Q. ";
+  color: var(--emerald-dark);
+  font-weight: 900;
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+  line-height: 1.66;
+}
+
+/* Cross tool nav */
+.cross-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cross-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.cross-tool-card:hover {
+  border-color: var(--emerald);
+  transform: translateY(-2px);
+}
+
+.cross-tool-kicker {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--emerald-dark);
+}
+
+.cross-tool-title {
+  font-size: 0.93rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.cross-tool-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cross-tool-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--indigo);
+}
+
+.cross-tool-footer {
+  text-align: center;
+}
+
+.cross-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.cross-portal-btn:hover {
+  background: #1e293b;
+}
+
+/* Footer */
+.site-footer {
+  padding-bottom: 42px;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .charts-two-col,
+  .roadmap-grid,
+  .cross-tool-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .wrap {
+    padding: 0 14px;
+  }
+  .hero-box {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+  .card, .geo-summary-card, .faq-card, .cross-tool-section {
+    padding: 18px 16px;
+  }
+  .option-grid, .bulk-grid {
+    grid-template-columns: 1fr;
+  }
+  .grade-box {
+    flex: 1 1 100%;
+  }
+  .hero-cta, .hero-sub-btn, .btn {
+    width: 100%;
+  }
+  .geo-spec-table th {
+    white-space: normal;
+    width: 34%;
+  }
+}
+
+@media print {
+  .site-header, .breadcrumb, .hero-actions, #inputSection, .share-actions, .cross-tool-section {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #cbd5e1;
+  }
+}
+
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "20代・第二新卒＆未経験キャリア適職・年収アップ30秒診断シミュレーター（オフライン採用・集客デモ版）",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "description": "登録不要・6問30秒で、20代・第二新卒・既卒・フリーター・未経験若手向けの適職タイプ・想定初年度＆3年後年収レンジ・5軸適性・優先準備3ステップをブラウザ完結で可視化。"
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">20s</span>
+        <span id="headerTitle">20代・第二新卒＆未経験 適職・年収アップ30秒診断</span>
+      </div>
+      <div id="headerBadgeSlot">
+        <span class="badge-free">無料・登録不要・ブラウザ完結</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ヒーロー -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-box">
+        <div class="hero-meta">
+          <span class="hero-chip">全6問・約30秒</span>
+          <span class="hero-chip">登録不要・外部送信ゼロ</span>
+          <span class="hero-chip accent">適職タイプ＆3年後年収ポテンシャル可視化</span>
+        </div>
+        <h1 id="heroHeading">20代・第二新卒＆未経験キャリア適職・年収アップ30秒診断シミュレーター</h1>
+        <p id="heroSubtitle">第二新卒・既卒・フリーター・未経験からのキャリアチェンジに対応。現在の状況・得意な動き方・優先軸など6問に答えるだけで、あなたに合う適職タイプ・想定初年度＆3年後年収レンジ・5軸適性レーダー・書類通過率を上げる優先準備3ステップをその場で診断します。</p>
+        <div class="hero-actions">
+          <button id="startBtn" type="button" class="hero-cta">30秒で適職タイプ＆年収アップを診断する →</button>
+          <button id="jumpBulkBtn" type="button" class="hero-sub-btn">全6問を一覧で調整する</button>
+        </div>
+      </div>
+
+      <!-- ① 必須免責：FV下部 -->
+      <aside class="mandatory-disclaimer" data-disclaimer="hero" role="note" aria-label="ご利用前の確認事項">
+        <strong>【ご利用前の確認】</strong>
+        本ツールの診断結果は、ご入力いただいた条件と一般的な若手・中途採用市場の傾向に基づく概算シミュレーションです。特定の企業への採用・内定や提示年収を保証するものではありません。各相談窓口の対象年齢・対応エリア・最新条件は案内先の解説記事および各公式サイトにてご確認ください。
+      </aside>
+    </section>
+
+    <!-- 設問入力セクション（ステップ ⇔ 一括切替対応） -->
+    <section id="inputSection" class="card" aria-labelledby="questionHeading">
+      <div class="input-header-bar">
+        <div class="input-mode-tabs" role="tablist" aria-label="入力モード切替">
+          <button id="tabStepMode" type="button" class="mode-tab-btn active" role="tab" aria-selected="true">1問ずつ回答（30秒）</button>
+          <button id="tabBulkMode" type="button" class="mode-tab-btn" role="tab" aria-selected="false">全6問を一覧で調整</button>
+        </div>
+        <div id="livePreviewBadge" class="live-preview-badge num">想定3年後ポテンシャル目安：450〜600万円</div>
+      </div>
+
+      <!-- ステップモード -->
+      <div id="stepModePanel">
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="progressStepText">質問 1 / 6</span>
+            <span id="progressPercentText" class="num">17%</span>
+          </div>
+          <div id="progressBarTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17">
+            <div id="progressBarFill" class="progress-bar" style="width: 17%"></div>
+          </div>
+        </div>
+
+        <h2 id="questionHeading" class="q-title">読み込み中...</h2>
+        <p id="questionHelp" class="q-help"></p>
+        <div id="questionBody" class="option-grid" role="group" aria-labelledby="questionHeading"></div>
+
+        <div class="wizard-actions">
+          <button id="backBtn" type="button" class="btn btn-back hidden">← 前の質問へ</button>
+          <button id="nextBtn" type="button" class="btn btn-primary">次の質問へ →</button>
+        </div>
+      </div>
+
+      <!-- 全6問一括モード -->
+      <div id="bulkModePanel" class="hidden">
+        <div id="bulkFormGrid" class="bulk-grid"></div>
+        <div class="bulk-actions">
+          <button id="bulkCalcBtn" type="button" class="btn btn-primary">この条件で適職・年収アップを診断する →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 診断結果セクション -->
+    <section id="resultSection" class="card hidden" aria-live="polite" aria-labelledby="resultHeading">
+      <div class="result-hero">
+        <div class="result-hero-top">
+          <div class="result-hero-copy">
+            <span id="resultRouteBadge" class="rank-badge">ROUTE R2 ｜ IT・DXスキル習得＆市場価値拡張</span>
+            <h2 id="resultHeading" class="result-headline">20代IT・DXポテンシャル型</h2>
+            <p id="resultSummaryText" class="result-summary"></p>
+          </div>
+          <div class="grade-box" aria-label="キャリア伸長ポテンシャル評価">
+            <span class="grade-box-label">伸長ポテンシャル評価</span>
+            <span id="heroRankVal" class="grade-box-value num">RANK S</span>
+            <span id="heroScoreSub" class="grade-box-sub num">総合スコア 86 / 100</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI 4カード -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">現在の年収目安</div>
+          <div id="kpiCurrentIncome" class="kpi-val num">300万円</div>
+          <div id="kpiStatusLabel" class="kpi-sub">第二新卒・社会人1〜3年目</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">想定初年度年収レンジ</div>
+          <div id="kpiFirstRange" class="kpi-val emerald num">380〜490万円</div>
+          <div id="kpiFirstUp" class="kpi-sub num">現在比 +130万円目安（中央値）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">3年後ポテンシャル年収</div>
+          <div id="kpiThreeRange" class="kpi-val indigo num">500〜670万円</div>
+          <div id="kpiThreeUp" class="kpi-sub num">現在比 +280万円目安（中央値）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">最優先アクション評価</div>
+          <div id="kpiRankLabel" class="kpi-val num">伸びしろ大</div>
+          <div id="kpiAreaLabel" class="kpi-sub">首都圏モデル試算</div>
+        </div>
+      </div>
+
+      <!-- 回答条件サマリー -->
+      <div class="conditions-strip">
+        <div class="conditions-strip-title">今回の診断条件</div>
+        <div id="conditionsList" class="conditions-list"></div>
+      </div>
+
+      <!-- 相性の高い職種候補＆強み解説 -->
+      <div class="fit-jobs-box">
+        <h3>相性の高いおすすめ職種・ポジション候補</h3>
+        <div id="fitJobsPills" class="fit-jobs-pills"></div>
+        <p id="strengthCommentText" class="fit-jobs-comment"></p>
+      </div>
+
+      <!-- 2大SVGグラフ -->
+      <div class="charts-two-col">
+        <div class="chart-panel">
+          <h3>5軸キャリア適性レーダーチャート</h3>
+          <div id="radarSvgHolder" class="svg-holder" aria-label="5軸キャリア適性レーダーチャート"></div>
+          <p id="radarNote" class="chart-note"></p>
+        </div>
+        <div class="chart-panel">
+          <h3>現在 → 初年度 → 3年後 年収ステップ比較</h3>
+          <div id="salarySvgHolder" class="svg-holder" aria-label="現在年収から初年度・3年後ポテンシャル年収へのステップバーチャート"></div>
+          <p id="salaryNote" class="chart-note"></p>
+        </div>
+      </div>
+
+      <!-- 書類通過率を上げる優先準備3ステップ -->
+      <div class="roadmap-panel">
+        <h3 class="section-sub-heading">書類通過率を上げる優先準備ロードマップ（3ステップ）</h3>
+        <div id="roadmapGrid" class="roadmap-grid"></div>
+      </div>
+
+      <!-- 面談前チェックリスト3点 -->
+      <div class="checklist-panel">
+        <h3 class="section-sub-heading">無料相談・面談前チェックリスト3点</h3>
+        <ul id="preChecklist" class="checklist-list"></ul>
+      </div>
+
+      <!-- 結果保存・自己分析メモ出力 -->
+      <div class="share-box">
+        <h3>診断結果カード保存 ＆ 自己分析・面談準備メモ出力（ブラウザ完結）</h3>
+        <p>スマホやPCに保存して見返せる 1200×630 PNG 診断カードと、自己分析ノート・面談前メモへそのまま貼れる整形済みテキストをワンクリックで出力できます。</p>
+        <div class="share-actions">
+          <a id="downloadPngBtn" class="btn btn-indigo" download="20s-career-match-result.png" href="#">診断結果カードをPNG保存（1200×630）</a>
+          <button id="copyMemoBtn" type="button" class="btn btn-primary">自己分析・面談準備メモをコピー</button>
+          <button id="retryBtn" type="button" class="btn btn-secondary">条件を変えて再診断する</button>
+          <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <textarea id="prepMemoArea" class="prep-memo-preview" readonly aria-label="自己分析・面談準備メモテキストプレビュー"></textarea>
+        <div id="canvasPreview" class="canvas-preview"></div>
+      </div>
+
+      <!-- 1ソース・2モード動的スロット（通常: 実在noteルートR1〜R6 ／ デモ: B2B採用サイト導入案内＆サニタイズ済みconfig.jsonプレビュー） -->
+      <div id="modeDynamicSlot"></div>
+
+      <!-- ② 必須免責：結果直下 -->
+      <aside class="mandatory-disclaimer" data-disclaimer="result" role="note" aria-label="診断結果に関する免責事項">
+        <strong>【免責事項】</strong>
+        上記は入力条件と一般的な20代・未経験採用市場のレンジ傾向に基づく参考シミュレーションです。実際の提示年収や書類通過率は、経験業務・応募企業の評価基準・面接準備状況により前後します。採用・年収を保証するものではなく、意思決定前の棚卸し・情報整理の目安としてご活用ください。
+      </aside>
+    </section>
+
+    <!-- 静的GEO抽出ブロック -->
+    <section class="geo-summary-card" aria-labelledby="geoSummaryHeading">
+      <h2 id="geoSummaryHeading">20代・第二新卒＆未経験キャリア適職・年収アップ診断の仕様・活用ポイント</h2>
+      <p class="geo-summary-lead">本シミュレーターは、フリーター・既卒・第二新卒・20代社会人・キャリア模索中の方に向けて、現在の状況・現在年収目安・得意な動き方・最優先軸・希望エリア・準備状況の6問から、6つの適職タイプ・5軸キャリア適性・想定初年度＆3年後ポテンシャル年収レンジ・書類通過率を上げる優先準備3ステップを登録不要・30秒・ブラウザ完結で可視化する無料Webツールです。</p>
+      <div class="geo-table-wrap">
+        <table class="geo-spec-table">
+          <tbody>
+            <tr><th scope="row">主な対象者</th><td>フリーター・既卒・正社員未経験、第二新卒（社会人1〜3年目）、20代中盤〜後半でキャリアアップや未経験職種への転身を検討している方</td></tr>
+            <tr><th scope="row">設問数・所要時間</th><td>全6問（現在の状況・現在年収目安・得意な動き方・最優先軸・希望エリア・準備状況）／約30秒・1問ステップと一括調整の両モード対応</td></tr>
+            <tr><th scope="row">診断できる6タイプ</th><td>未経験スタートアップ正社員型／20代IT・DXポテンシャル型／20代法人営業・キャリアアップ型／ものづくり・技術系成長型／ワークライフ安定事務・運用型／現職比較・棚卸し優先型</td></tr>
+            <tr><th scope="row">出力・可視化機能</th><td>5軸適性レーダーSVG、現在→初年度→3年後年収ステップバーSVG、優先準備3ステップ、面談前チェックリスト3点、1200×630 PNG結果カード＆自己分析メモ出力</td></tr>
+            <tr><th scope="row">プライバシー・免責</th><td>完全クライアントサイド計算（外部送信・個人情報収集ゼロ）。一般的な採用市場傾向による概算シミュレーションであり、採用・年収を保証するものではありません</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 可視FAQ 5問（JSON-LD FAQPage と100%完全一致） -->
+    <section class="faq-card" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">よくある質問（FAQ）</h2>
+      <div id="faqList">
+        <details class="faq-item" open>
+          <summary>この20代・第二新卒＆未経験キャリア適職診断は無料・登録不要で使えますか？個人情報は送信されますか？</summary>
+          <p>はい、完全無料・登録不要で何度でもご利用いただけます。氏名・メールアドレス・電話番号などの入力は一切不要で、適職判定・想定年収シミュレーション・SVGグラフ描画・1200×630 PNGカード生成まですべてお使いのブラウザ内だけで完結し、外部サーバーへの送信は行いません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>フリーター・既卒や正社員未経験でも診断できますか？</summary>
+          <p>はい、フリーター・既卒・正社員未経験の方にも完全対応しています。アルバイト・派遣・学生時代の動き方や重視したい働き方から、研修が充実した未経験スタートアップ正社員型やIT・営業・ものづくりなどの適職方向性と初年度・3年後の想定年収レンジを可視化できます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>想定初年度年収レンジと3年後ポテンシャル年収はどのように算出していますか？</summary>
+          <p>現在のキャリア状況・現在年収目安・得意な動き方・最優先軸・希望勤務エリアの6設問を組み合わせ、一般的な20代・若手採用市場の年収帯傾向とスキル定着後の伸び幅モデルから概算レンジを算出しています。特定の企業の提示年収や採用結果を保証するものではなく、応募先の相場確認や棚卸しの目安としてご活用ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>診断結果を自己分析や転職面談の準備メモとして保存できますか？</summary>
+          <p>はい。結果画面の「診断結果カードをPNG保存（1200×630）」ボタンで要点サマリー画像をスマホやPCへ保存できるほか、「自己分析・面談準備メモをコピー」ボタンで適職タイプ・想定年収レンジ・5軸スコア・優先3ステップ・面談前チェックリスト3点を整形済みテキストとしてそのままメモアプリへ貼り付けできます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>今すぐ転職・就職する予定がなくても利用して問題ありませんか？</summary>
+          <p>もちろんです。設問6で「情報収集中・まず相性を知りたい」を選べば、焦って応募せず現職との条件比較や強みの棚卸しから進めるロードマップが表示されます。まずは自分の現在地と3年後の選択肢を把握する用途で気軽にお試しください。</p>
+        </details>
+      </div>
+    </section>
+
+    </main>
+
+  <!-- ③ 必須免責：フッター -->
+  <footer class="wrap site-footer">
+    <aside class="mandatory-disclaimer" data-disclaimer="footer" role="note" aria-label="フッター免責事項">
+      <strong>【ご利用上の注意】</strong>
+      本シミュレーターはブラウザ内のみで計算・SVGグラフ描画・PNG画像生成を完結し、入力データを外部サーバーへ送信・保存することはありません。掲載の適職タイプ・想定年収レンジ・準備ステップは一般的な市場傾向に基づく概算であり、採用や年収を保証するものではありません。
+    </aside>
+  </footer>
+
+  <script>
+window.__STANDALONE_DEMO__ = true;
+window.__INLINE_CONFIG__ = {"meta":{"toolId":"tool9-20s-career-match","version":"1.0.0","title":"20代・第二新卒＆未経験キャリア適職・年収アップ30秒診断シミュレーター","shortTitle":"20代・第二新卒＆未経験 適職・年収アップ30秒診断","tagline":"登録不要・6問30秒で、20代・第二新卒・既卒・フリーター・未経験若手向けの適職タイプ・想定初年度＆3年後年収レンジ・5軸適性・優先準備3ステップをブラウザ完結で可視化。","updatedAt":"2026-12-16","mode":"standalone-offline-demo"},"disclaimers":{"hero":"本ツールの診断結果は、ご入力いただいた条件と一般的な若手・中途採用市場の傾向に基づく概算シミュレーションです。特定の企業への採用・内定や提示年収を保証するものではありません。各相談窓口の対象年齢・対応エリア・最新条件は案内先の解説記事および各公式サイトにてご確認ください。","result":"上記は入力条件と一般的な20代・未経験採用市場のレンジ傾向に基づく参考シミュレーションです。実際の提示年収や書類通過率は、経験業務・応募企業の評価基準・面接準備状況により前後します。採用・年収を保証するものではなく、意思決定前の棚卸し・情報整理の目安としてご活用ください。","footer":"本シミュレーターはブラウザ内のみで計算・SVGグラフ描画・PNG画像生成を完結し、入力データを外部サーバーへ送信・保存することはありません。掲載の適職タイプ・想定年収レンジ・準備ステップは一般的な市場傾向に基づく概算であり、採用や年収を保証するものではありません。"},"defaults":{"status":"second_newgrad","currentIncome":"300","strength":"logic_it","priority":"skill_it","area":"tokyo_metro","readiness":"need_prep"},"questions":[{"id":"status","step":1,"title":"現在の状況にいちばん近いものは？","help":"現在のキャリア段階に合わせて、未経験ポテンシャル枠・第二新卒枠・経験者枠の評価軸を切り替えます。","options":[{"value":"freeter_grad","label":"フリーター・既卒・正社員未経験","desc":"アルバイト・派遣・契約社員・既卒などから正社員を目指す段階"},{"value":"second_newgrad","label":"第二新卒・社会人1〜3年目","desc":"基礎的なビジネスマナーがあり、ポテンシャル採用が最も狙いやすい層"},{"value":"career_20s","label":"20代中盤〜後半・社会人4年目〜","desc":"実務の積み上げや強みの掛け合わせで年収アップを狙える段階"},{"value":"other_age","label":"30代以上・その他","desc":"現職との条件比較や経験の棚卸しを優先して次の一手を考える段階"}]},{"id":"currentIncome","step":2,"title":"現在の年収目安（額面）はどれくらいですか？","help":"賞与・残業代を含めたおおよその年間総支給額を選んでください。現在比の伸び幅を試算します。","options":[{"value":"200","label":"〜250万円（目安200万円）","desc":"アルバイト・契約社員・新卒初年度などベースを底上げしたい水準"},{"value":"300","label":"250〜350万円（目安300万円）","desc":"20代前半〜中盤の標準水準。職種選びで年収差がつきやすい帯"},{"value":"400","label":"350〜450万円（目安400万円）","desc":"20代中盤〜後半の平均〜やや上位水準。伸びる業界への移行が効果的"},{"value":"500","label":"450万円以上（目安500万円）","desc":"すでに一定の市場評価あり。専門性や評価制度の明確さがカギ"}]},{"id":"strength","step":3,"title":"得意・好きな動き方はどれに近いですか？","help":"実務経験がなくても、アルバイト・学生時代・普段の作業で苦になりにくい動き方で選んでください。","options":[{"value":"people_sales","label":"人と話す・提案・交渉","desc":"相手の課題を聞いて提案する、関係づくりや目標達成で力を発揮する"},{"value":"logic_it","label":"仕組み化・IT・データ・コツコツ検証","desc":"手順を整理する、PC・ツール活用、原因調査や改善を粘り強く進める"},{"value":"maker_ops","label":"ものづくり・改善・現場推進","desc":"製品や設備・工程と向き合いながら品質や効率を高め、現場を前に進める"},{"value":"unsure","label":"まだ模索中・強みを整理したい","desc":"どの職種が自分に合うか分からないので、客観的な棚卸しから始めたい"}]},{"id":"priority","step":4,"title":"転職・就職で最優先したい軸はどれですか？","help":"すべてを一度に満たすより、いちばん外せない軸を1つ決めると求人選びと面接対策がぶれません。","options":[{"value":"stable_seishain","label":"まず未経験から安心の正社員化・研修充実","desc":"入社後研修・フォロー体制が整った環境で着実に土台をつくりたい"},{"value":"income_up","label":"年収アップ・評価の明確さ","desc":"成果やスキルが給与に反映されやすい成長業界・職種を選びたい"},{"value":"work_life","label":"土日休み・残業少なめ・ワークライフバランス","desc":"長く続けられる勤務リズムや安定した事業会社・社内運用を重視"},{"value":"skill_it","label":"手に職・IT/DXスキル習得","desc":"将来の選択肢を広げるIT・データ・DX系の実務スキルを身につけたい"}]},{"id":"area","step":5,"title":"希望する勤務エリアはどれですか？","help":"エリアごとの求人倍率・給与水準・リモート求人の広がりを試算レンジへ反映します。","options":[{"value":"tokyo_metro","label":"首都圏（東京・神奈川・埼玉・千葉）","desc":"未経験ポテンシャル枠からIT・SaaS・成長企業まで求人数が最も豊富"},{"value":"kansai_tokai","label":"関西・東海・主要都市（大阪・名古屋・福岡等）","desc":"メーカー・法人営業・事業会社ITなど主要エリアの求人が充実"},{"value":"regional_remote","label":"地方エリア・フルリモート希望","desc":"居住地を軸にした地元優良企業や、実績づくり後のリモート移行を視野"}]},{"id":"readiness","step":6,"title":"現在の準備状況・動き出しの温度感は？","help":"今の温度感に合わせて、書類通過率を上げる優先準備3ステップの順番を最適化します。","options":[{"value":"just_looking","label":"情報収集中・まず相性を知りたい","desc":"今すぐ応募する予定はないが、自分の現在地と選択肢を把握しておきたい"},{"value":"need_prep","label":"自己分析・書類・面接対策から相談したい","desc":"強みの言語化や職務経歴書の書き方・面接練習から伴走してほしい"},{"value":"ready_now","label":"1〜3ヶ月以内に動き出したい","desc":"条件に合う求人があれば応募・面談へ進み、早期に次の一歩を決めたい"}]}],"modelParams":{"statusBase":{"freeter_grad":{"label":"フリーター・既卒・正社員未経験","baseFirstMin":270,"baseFirstMax":340,"growth3yMin":70,"growth3yMax":120,"growthPotentialBase":80,"stabilityBase":72},"second_newgrad":{"label":"第二新卒・社会人1〜3年目","baseFirstMin":330,"baseFirstMax":420,"growth3yMin":90,"growth3yMax":150,"growthPotentialBase":86,"stabilityBase":68},"career_20s":{"label":"20代中盤〜後半・社会人4年目〜","baseFirstMin":390,"baseFirstMax":500,"growth3yMin":95,"growth3yMax":165,"growthPotentialBase":82,"stabilityBase":70},"other_age":{"label":"30代以上・その他","baseFirstMin":400,"baseFirstMax":510,"growth3yMin":65,"growth3yMax":120,"growthPotentialBase":70,"stabilityBase":76}},"areaMultiplier":{"tokyo_metro":{"label":"首都圏","mult":1.07,"growthBonus":15},"kansai_tokai":{"label":"関西・東海・主要都市","mult":1.01,"growthBonus":5},"regional_remote":{"label":"地方・フルリモート希望","mult":0.94,"growthBonus":0}},"strengthAdjust":{"people_sales":{"label":"人と話す・提案・交渉","firstBonus":20,"growth3yBonus":30},"logic_it":{"label":"仕組み化・IT・データ・コツコツ検証","firstBonus":25,"growth3yBonus":45},"maker_ops":{"label":"ものづくり・改善・現場推進","firstBonus":15,"growth3yBonus":25},"unsure":{"label":"まだ模索中・強みを整理したい","firstBonus":0,"growth3yBonus":10}},"priorityAdjust":{"stable_seishain":{"label":"未経験から安心の正社員化・研修充実","firstBonus":0,"growth3yBonus":10},"income_up":{"label":"年収アップ・評価の明確さ","firstBonus":30,"growth3yBonus":40},"work_life":{"label":"土日休み・残業少なめ・WLB重視","firstBonus":5,"growth3yBonus":15},"skill_it":{"label":"手に職・IT/DXスキル習得","firstBonus":20,"growth3yBonus":45}},"readinessAdjust":{"just_looking":{"label":"情報収集中・まず相性を知りたい","score":52},"need_prep":{"label":"自己分析・書類・面接対策から相談したい","score":74},"ready_now":{"label":"1〜3ヶ月以内に動き出したい","score":92}}},"careerTypes":{"R1":{"typeId":"R1","badge":"ROUTE R1 ｜ 未経験・若手ポテンシャル重視","name":"未経験スタートアップ正社員型","tagline":"研修・伴走フォローが手厚い就職支援を味方に、書類選考の壁を越えて正社員の土台をつくるタイプ","fitJobs":["法人向けサポート・カスタマーサクセス","研修付きITサポート・運用保守","若手育成枠の総合職・ルート営業"],"strengthComment":"経歴の長さよりも「素直さ・吸収力・継続姿勢」が評価されるポテンシャル枠との相性が高い状態です。独学で応募数を増やすより、書類添削や面接練習を1対1で伴走してもらえる環境を使うことで通過率が大きく変わります。","roadmap":[{"step":"STEP 1","period":"1〜2週目","title":"「やりたいこと」より「避けたい条件」3つを明文化","detail":"勤務地・休日・最低限ほしい月収の3条件を先に決め、ブラック求人を除外する基準をつくります。"},{"step":"STEP 2","period":"2〜4週目","title":"アルバイト・学生時代の行動を「数字＋工夫」で3つ整理","detail":"シフト調整・売上改善・新人指導など身近な経験を「課題→工夫→結果」の3行に直すと書類通過率が安定します。"},{"step":"STEP 3","period":"1〜2ヶ月目","title":"研修充実・書類選考負担の少ない若手窓口で模擬面接","detail":"いきなり本命を受けず、プロの模擬面接と求人比較で相性を確かめてから応募先を2〜3社に絞ります。"}]},"R2":{"typeId":"R2","badge":"ROUTE R2 ｜ IT・DXスキル習得＆市場価値拡張","name":"20代IT・DXポテンシャル型","tagline":"仕組み化・論理思考を武器に、IT・Web・DX領域で3年後の市場価値を大きく伸ばせるタイプ","fitJobs":["Web・アプリ開発エンジニア（育成枠含む）","ITコンサル・DX推進・業務改善","クラウド・インフラ運用設計エンジニア"],"strengthComment":"20代のうちにIT・データ・業務自動化の基礎実務を積むと、3年目以降の年収カーブが大きく立ち上がります。未経験・微経験の段階では「開発工程のどこに関われるか」「先輩のコードレビューや研修があるか」の見極めが最重要です。","roadmap":[{"step":"STEP 1","period":"1〜2週目","title":"志望領域（開発／インフラ／DX推進）の現在地を棚卸し","detail":"普段使っているツールや学習履歴を一覧化し、実務で活かせる論理的思考のエピソードを2本用意します。"},{"step":"STEP 2","period":"2〜4週目","title":"「開発環境・教育体制・3年後のキャリア」を聞く質問表作成","detail":"名ばかりのIT職（単純事務のみ等）を避けるため、面談で配属実績や技術スタックを必ず確認します。"},{"step":"STEP 3","period":"1〜2ヶ月目","title":"技術が通じる専門相談で事業会社・育成枠の相場を比較","detail":"求人票の上限年収ではなく「自分の現在地で届くレンジ」と「3年後に伸びる環境」を並べて判断します。"}]},"R3":{"typeId":"R3","badge":"ROUTE R3 ｜ 法人営業・成長業界キャリアアップ","name":"20代法人営業・キャリアアップ型","tagline":"対人折衝・提案力を「伸びる業界（SaaS・IT・無形商材）」へ掛け合わせ、評価と年収を一段上げるタイプ","fitJobs":["SaaS・IT法人営業（インサイド／フィールド）","人材・広告など無形商材の課題解決営業","プリセールス・事業開発（BizDev）"],"strengthComment":"同じ営業・接客の行動量でも、業界の粗利率と評価制度によって20代後半の年収差は100万円以上開きます。接客・販売や現職の営業経験を「課題ヒアリング→提案→成果」の構造で翻訳できると、成長企業の書類通過率が急上昇します。","roadmap":[{"step":"STEP 1","period":"1〜2週目","title":"これまでの対人実績を「対象・数値・工夫」の3要素で棚卸し","detail":"達成率やリピート率、紹介件数など定量データと、再現できる行動プロセスを職務経歴書に明記します。"},{"step":"STEP 2","period":"2〜3週目","title":"「固定給比率・インセンティブ設計・教育体制」の基準を整理","detail":"年収アップ狙いでも、再現性のある営業マニュアルとオンボーディングがある企業を選ぶと早期戦力化できます。"},{"step":"STEP 3","period":"1〜2ヶ月目","title":"営業特化の専門相談で成長業界の相場と企業別対策を実施","detail":"企業ごとの面接評価ポイントを押さえ、現職維持と成長業界移行の3年後レンジを比較したうえで意思決定します。"}]},"R4":{"typeId":"R4","badge":"ROUTE R4 ｜ ものづくり・製造・技術推進","name":"ものづくり・技術系成長型","tagline":"現場改善・品質管理・設計・生産技術など、日本の基幹産業で専門性を積み上げて安定成長するタイプ","fitJobs":["生産技術・製造プロセス改善","品質保証・品質管理（QA/QC）","機械・電気設計／メーカー社内DX・設備保全"],"strengthComment":"製造業・メーカー領域は専門人材の需要が底堅く、現場での改善経験や工具・図面・工程管理の知見が高く評価されます。20代であれば異業種からのポテンシャル採用や、メーカーIT・スマート工場領域への越境も狙いやすいのが強みです。","roadmap":[{"step":"STEP 1","period":"1〜2週目","title":"関わった工程・製品・改善テーマを2行サマリーで可視化","detail":"不良率低減・作業時間短縮・安全対策など、現場で手を動かして解決した具体例を時系列で整理します。"},{"step":"STEP 2","period":"2〜4週目","title":"希望勤務地と「夜勤・転勤・残業上限」の条件を明確化","detail":"メーカー求人は工場拠点・勤務シフトの条件差が大きいため、入社前に外せないラインを必ず線引きします。"},{"step":"STEP 3","period":"1〜2ヶ月目","title":"製造・メーカー特化の相談窓口で専門評価と年収相場を確認","detail":"自分の現場経験がどのメーカー・工程で最も高く評価されるか、非公開求人を含めて比較検討します。"}]},"R5":{"typeId":"R5","badge":"ROUTE R5 ｜ ワークライフバランス・事業会社運用","name":"ワークライフ安定事務・運用型","tagline":"土日休み・残業抑制と再現性ある業務スキルを両立し、長く安心して働ける環境を築くタイプ","fitJobs":["事業会社の社内SE・ヘルプデスク・情シス運用","業務企画・営業事務・バックオフィスDX","Webサービス・SaaSの運用サポート"],"strengthComment":"「休みの確保」と「将来の市場価値」を両立するには、単なるルーチン事務よりも、社内ITツールや業務フロー改善に関わる運用・企画ポジションが狙い目です。チーム体制や残業実態を事前確認することで、入社後ギャップを最小化できます。","roadmap":[{"step":"STEP 1","period":"1〜2週目","title":"「残業時間・年間休日・リモート可否」の許容ラインを数値化","detail":"月残業20h以内・年間休日120日以上など、抽象的な「働きやすさ」を具体的なチェック基準へ落とし込みます。"},{"step":"STEP 2","period":"2〜4週目","title":"事務・調整・ツール活用の「業務効率化実績」を2件整理","detail":"Excel関数・マニュアル整備・スケジュール調整など、周囲の負荷を減らした経験は事業会社で高く評価されます。"},{"step":"STEP 3","period":"1〜2ヶ月目","title":"チーム体制と業務比率を面談で事前確認してから応募選定","detail":"一人情シスや属人化部署を避けるため、配属先の人数・引き継ぎ体制・評価基準を必ず確認して比較します。"}]},"R6":{"typeId":"R6","badge":"ROUTE R6 ｜ 現職比較・市場価値の棚卸し優先","name":"現職比較・棚卸し優先型","tagline":"焦って応募せず、お金・時間・経験の3軸で現職と社外評価を数字で並べて最善手を選ぶタイプ","fitJobs":["現職での役割拡張・社内異動も含めた比較検討","隣接業界の企画・コンサル・専門職","強みの掛け合わせが活きる横断ポジション"],"strengthComment":"「動くべきか、現職に残るべきか」で迷っている段階では、いきなり求人へ応募するより、現在地と社外相場の差を数字で見える化するのが最短です。30分程度の棚卸しを先に行うことで、不要な妥協や転職後悔を確実に防げます。","roadmap":[{"step":"STEP 1","period":"今週中（30分）","title":"現職の「実質時給・成長機会・ストレス要因」を1枚に書き出す","detail":"額面年収だけでなく残業・通勤時間・昇給カーブを並べることで、残る価値と変える価値がクリアになります。"},{"step":"STEP 2","period":"2〜3週目","title":"強みが通用する隣接領域の年収レンジと必要条件をリサーチ","detail":"今の職種の延長線上と、少し軸をずらした隣接領域を同じ物差しで比較し、選択肢を2〜3ルートへ絞ります。"},{"step":"STEP 3","period":"1ヶ月目〜","title":"情報収集前提の無料面談で「今の市場価値」だけを冷静に確認","detail":"今すぐ転職しない前提を伝えたうえで客観評価を受け、「動く時期」と「現職で積むべき実績」を確定します。"}]}},"demoMode":{"badge":"B2B 採用・集客デモモード（外部誘導なし）","headline":"この適職・年収診断を貴社の採用サイト・集客LPへ自社ブランドで導入できます","body":"本画面は人材紹介会社・採用企業・キャリアスクール様向けのクリーン技術デモモードです。外部記事リンク・広告表記・他サイト誘導をすべて非表示にしています。本番導入時は config.json の差し替えのみで、貴社の設問・年収レンジ係数・診断タイプ・自社面談予約フォームや公式LINE誘導へ自由にカスタマイズ可能です。","benefits":["登録不要・30秒完結で20代・第二新卒求職者の離脱を防止し、高意図な面談予約へ接続","設問・選択肢・年収試算係数・診断タイプ・誘導先URLを config.json で完全分離管理","外部サーバー送信ゼロの静的HTML/CSS/JS完結（GitHub Pages・自社サーバーへ即日組込・維持費最小）"],"ctaLabel":"貴社の面談予約・エントリーフォームへ接続（デモボタン）","configPreviewTitle":"設定分離プレビュー（サニタイズ済み config.json）"}};
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.CareerMatchCalc = factory();
+  }
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var VALID_STATUS = ["freeter_grad", "second_newgrad", "career_20s", "other_age"];
+  var VALID_INCOME = ["200", "300", "400", "500"];
+  var VALID_STRENGTH = ["people_sales", "logic_it", "maker_ops", "unsure"];
+  var VALID_PRIORITY = ["stable_seishain", "income_up", "work_life", "skill_it"];
+  var VALID_AREA = ["tokyo_metro", "kansai_tokai", "regional_remote"];
+  var VALID_READINESS = ["just_looking", "need_prep", "ready_now"];
+
+  function clamp(num, min, max) {
+    return Math.max(min, Math.min(max, num));
+  }
+
+  function round10(num) {
+    return Math.round(num / 10) * 10;
+  }
+
+  function normalizeInput(raw) {
+    var src = raw || {};
+    var status = VALID_STATUS.indexOf(src.status) >= 0 ? src.status : "second_newgrad";
+    var incStr = String(src.currentIncome != null ? src.currentIncome : "300");
+    var currentIncomeKey = VALID_INCOME.indexOf(incStr) >= 0 ? incStr : "300";
+    var strength = VALID_STRENGTH.indexOf(src.strength) >= 0 ? src.strength : "logic_it";
+    var priority = VALID_PRIORITY.indexOf(src.priority) >= 0 ? src.priority : "skill_it";
+    var area = VALID_AREA.indexOf(src.area) >= 0 ? src.area : "tokyo_metro";
+    var readiness = VALID_READINESS.indexOf(src.readiness) >= 0 ? src.readiness : "need_prep";
+
+    return {
+      status: status,
+      currentIncomeKey: currentIncomeKey,
+      currentIncome: Number(currentIncomeKey),
+      strength: strength,
+      priority: priority,
+      area: area,
+      readiness: readiness
+    };
+  }
+
+  /**
+   * 6タイプ（R1〜R6）ルート判定
+   * - R1: 未経験スタートアップ正社員型（freeter_grad中心＋第二新卒×安心正社員優先）
+   * - R2: 20代IT・DXポテンシャル型
+   * - R3: 20代法人営業・キャリアアップ型
+   * - R4: ものづくり・技術系成長型
+   * - R5: ワークライフ安定事務・運用型
+   * - R6: 現職比較・棚卸し優先型（30代以上、または模索中×情報収集段階）
+   */
+  function resolveRouteId(input) {
+    if (input.status === "other_age") {
+      return "R6";
+    }
+    if (input.status === "freeter_grad") {
+      if (input.strength === "logic_it" && input.priority === "skill_it" && input.readiness === "ready_now") {
+        return "R2";
+      }
+      return "R1";
+    }
+    if (input.strength === "unsure" && input.readiness === "just_looking" && input.priority !== "stable_seishain") {
+      return "R6";
+    }
+    if (input.priority === "stable_seishain" && (input.status === "second_newgrad" || input.strength === "unsure")) {
+      return "R1";
+    }
+    if (input.priority === "work_life" && input.strength !== "maker_ops") {
+      return "R5";
+    }
+    if (input.strength === "maker_ops") {
+      return "R4";
+    }
+    if (input.strength === "logic_it" || input.priority === "skill_it") {
+      return "R2";
+    }
+    if (input.strength === "people_sales" || input.priority === "income_up") {
+      return "R3";
+    }
+    if (input.priority === "stable_seishain") {
+      return "R1";
+    }
+    if (input.priority === "work_life") {
+      return "R5";
+    }
+    return "R6";
+  }
+
+  /**
+   * 5軸適性スコア（各0〜100の整数）
+   * 1) communication（コミュニケーション）
+   * 2) logicIt（論理・IT適性）
+   * 3) growthPotential（成長ポテンシャル）
+   * 4) stabilityFocus（安定志向）
+   * 5) actionReadiness（行動準備度）
+   */
+  function computeAxes(input, modelParams) {
+    var st = modelParams.statusBase[input.status];
+    var rd = modelParams.readinessAdjust[input.readiness];
+
+    var communication = 60;
+    var logicIt = 58;
+    var growthPotential = st.growthPotentialBase;
+    var stabilityFocus = st.stabilityBase;
+    var actionReadiness = rd.score;
+
+    if (input.strength === "people_sales") {
+      communication += 26;
+      logicIt += 4;
+      growthPotential += 6;
+    } else if (input.strength === "logic_it") {
+      communication += 6;
+      logicIt += 30;
+      growthPotential += 8;
+    } else if (input.strength === "maker_ops") {
+      communication += 10;
+      logicIt += 16;
+      growthPotential += 5;
+      stabilityFocus += 8;
+    } else {
+      communication += 4;
+      logicIt += 4;
+      stabilityFocus += 6;
+    }
+
+    if (input.priority === "stable_seishain") {
+      stabilityFocus += 18;
+      growthPotential += 2;
+    } else if (input.priority === "income_up") {
+      communication += 8;
+      growthPotential += 10;
+      stabilityFocus -= 6;
+    } else if (input.priority === "work_life") {
+      stabilityFocus += 20;
+      logicIt += 6;
+    } else if (input.priority === "skill_it") {
+      logicIt += 14;
+      growthPotential += 10;
+    }
+
+    if (input.area === "tokyo_metro") {
+      growthPotential += 5;
+      actionReadiness += 4;
+    } else if (input.area === "kansai_tokai") {
+      growthPotential += 2;
+      actionReadiness += 2;
+    } else {
+      stabilityFocus += 4;
+    }
+
+    if (input.currentIncome >= 400) {
+      communication += 4;
+      logicIt += 4;
+    }
+
+    var axes = [
+      { key: "communication", label: "コミュニケーション", score: clamp(Math.round(communication), 35, 98) },
+      { key: "logicIt", label: "論理・IT適性", score: clamp(Math.round(logicIt), 35, 98) },
+      { key: "growthPotential", label: "成長ポテンシャル", score: clamp(Math.round(growthPotential), 35, 98) },
+      { key: "stabilityFocus", label: "安定志向", score: clamp(Math.round(stabilityFocus), 35, 98) },
+      { key: "actionReadiness", label: "行動準備度", score: clamp(Math.round(actionReadiness), 35, 98) }
+    ];
+
+    return axes;
+  }
+
+  function computeSalaryProjection(input, routeId, modelParams) {
+    var st = modelParams.statusBase[input.status];
+    var ar = modelParams.areaMultiplier[input.area];
+    var strAdj = modelParams.strengthAdjust[input.strength];
+    var priAdj = modelParams.priorityAdjust[input.priority];
+
+    var rawFirstMin = (st.baseFirstMin + strAdj.firstBonus + priAdj.firstBonus) * ar.mult;
+    var rawFirstMax = (st.baseFirstMax + strAdj.firstBonus * 1.2 + priAdj.firstBonus * 1.25) * ar.mult;
+
+    // 現在年収アンカーを誠実に反映（高年収者が不当に下がりすぎない／未経験者が過大にならない）
+    var current = input.currentIncome;
+    var blendedMin = rawFirstMin;
+    var blendedMax = rawFirstMax;
+
+    if (current >= 400) {
+      blendedMin = Math.max(rawFirstMin, current * 0.98);
+      blendedMax = Math.max(rawFirstMax, current + 80);
+    } else if (current === 300) {
+      blendedMin = Math.max(rawFirstMin, 290);
+      blendedMax = Math.max(rawFirstMax, 370);
+    } else {
+      // 200万円帯（フリーター・既卒等）：正社員化による着実な底上げレンジ
+      blendedMin = Math.max(260, rawFirstMin);
+      blendedMax = Math.max(blendedMin + 60, rawFirstMax);
+    }
+
+    // ルート固有の市場レンジ微調整
+    if (routeId === "R2" || routeId === "R3") {
+      blendedMax += 20;
+    } else if (routeId === "R1" && input.status === "freeter_grad") {
+      blendedMin = Math.min(blendedMin, Math.max(260, current + 70));
+    }
+
+    var firstYearMin = round10(blendedMin);
+    var firstYearMax = round10(blendedMax);
+
+    // レンジ逆転防止・最低幅50万円確保
+    if (firstYearMax < firstYearMin + 50) {
+      firstYearMax = firstYearMin + 60;
+    }
+    var firstYearMid = round10((firstYearMin + firstYearMax) / 2);
+    // 中央値は現在年収以上を保証（誠実な維持〜上昇レンジ）
+    if (firstYearMid < current) {
+      var shift = round10(current - firstYearMid + 10);
+      firstYearMin += shift;
+      firstYearMax += shift;
+      firstYearMid = round10((firstYearMin + firstYearMax) / 2);
+    }
+
+    // 3年後ポテンシャル年収レンジ
+    var raw3yAddMin = (st.growth3yMin + strAdj.growth3yBonus * 0.55 + priAdj.growth3yBonus * 0.5 + ar.growthBonus) * ar.mult;
+    var raw3yAddMax = (st.growth3yMax + strAdj.growth3yBonus * 0.9 + priAdj.growth3yBonus * 0.85 + ar.growthBonus * 1.4) * ar.mult;
+
+    var threeYearMin = round10(firstYearMin + Math.max(40, raw3yAddMin));
+    var threeYearMax = round10(firstYearMax + Math.max(70, raw3yAddMax));
+
+    if (threeYearMin < firstYearMin + 40) {
+      threeYearMin = firstYearMin + 40;
+    }
+    if (threeYearMax < threeYearMin + 70) {
+      threeYearMax = threeYearMin + 80;
+    }
+    if (threeYearMax < firstYearMax + 60) {
+      threeYearMax = firstYearMax + 60;
+    }
+
+    var threeYearMid = round10((threeYearMin + threeYearMax) / 2);
+
+    var firstYearUpMin = Math.max(0, firstYearMin - current);
+    var firstYearUpMid = Math.max(0, firstYearMid - current);
+    var firstYearUpMax = Math.max(10, firstYearMax - current);
+
+    var threeYearUpMin = Math.max(20, threeYearMin - current);
+    var threeYearUpMid = Math.max(firstYearUpMid + 30, threeYearMid - current);
+    var threeYearUpMax = Math.max(threeYearUpMid + 30, threeYearMax - current);
+
+    return {
+      currentIncome: current,
+      firstYearMin: firstYearMin,
+      firstYearMid: firstYearMid,
+      firstYearMax: firstYearMax,
+      threeYearMin: threeYearMin,
+      threeYearMid: threeYearMid,
+      threeYearMax: threeYearMax,
+      firstYearUpMin: firstYearUpMin,
+      firstYearUpMid: firstYearUpMid,
+      firstYearUpMax: firstYearUpMax,
+      threeYearUpMin: threeYearUpMin,
+      threeYearUpMid: threeYearUpMid,
+      threeYearUpMax: threeYearUpMax
+    };
+  }
+
+  function buildPreChecklist(input, routePreChecks) {
+    var base = Array.isArray(routePreChecks) && routePreChecks.length >= 3
+      ? routePreChecks.slice(0, 3)
+      : [
+          "希望エリア・対象年齢など最新条件を事前に確認すること",
+          "これまでの経験や工夫を3行のエピソードメモに整理しておくこと",
+          "今すぐ転職しない選択肢も含めて、相性と条件をフラットに比較すること"
+        ];
+    return base;
+  }
+
+  function buildPrepMemo(result) {
+    var lines = [
+      "【20代・第二新卒＆未経験 キャリア適職・年収アップ30秒診断 自己分析メモ】",
+      "■ 診断タイプ：" + result.careerType.name + "（" + result.routeId + " / 伸長ポテンシャルランク " + result.rank + "・スコア " + result.overallScore + "/100）",
+      "■ 入力条件：",
+      "  - 現在の状況：" + result.labels.status,
+      "  - 現在の年収目安：約" + result.salary.currentIncome + "万円",
+      "  - 得意・好きな動き方：" + result.labels.strength,
+      "  - 最優先したい軸：" + result.labels.priority,
+      "  - 希望勤務エリア：" + result.labels.area,
+      "  - 準備状況：" + result.labels.readiness,
+      "",
+      "■ 想定年収シミュレーション（概算目安）：",
+      "  - 転職・就職 初年度レンジ：" + result.salary.firstYearMin + "〜" + result.salary.firstYearMax + "万円（中央値 " + result.salary.firstYearMid + "万円 ／ 現在比 +" + result.salary.firstYearUpMid + "万円目安）",
+      "  - 3年後ポテンシャルレンジ：" + result.salary.threeYearMin + "〜" + result.salary.threeYearMax + "万円（中央値 " + result.salary.threeYearMid + "万円 ／ 現在比 +" + result.salary.threeYearUpMid + "万円目安）",
+      "",
+      "■ 5軸適性スコア：",
+      result.axes.map(function (a) { return "  - " + a.label + "：" + a.score + "/100"; }).join("\n"),
+      "",
+      "■ 相性の高い職種候補：",
+      "  - " + result.careerType.fitJobs.join(" ／ "),
+      "",
+      "■ 書類通過率を上げる優先準備3ステップ："
+    ];
+
+    result.roadmap.forEach(function (item) {
+      lines.push("  " + item.step + "（" + item.period + "）" + item.title + "：" + item.detail);
+    });
+
+    lines.push("");
+    lines.push("■ 面談前チェックリスト3点：");
+    result.preChecklist.forEach(function (chk, idx) {
+      lines.push("  [ ] " + (idx + 1) + ". " + chk);
+    });
+    lines.push("");
+    lines.push("※一般的な市場傾向に基づく概算シミュレーションであり、採用・年収を保証するものではありません。");
+
+    return lines.join("\n");
+  }
+
+  function evaluate(rawInput, config) {
+    if (!config || !config.modelParams || !config.careerTypes) {
+      throw new Error("config.json is required with modelParams and careerTypes");
+    }
+
+    var input = normalizeInput(rawInput);
+    var routeId = resolveRouteId(input);
+    var careerType = config.careerTypes[routeId] || config.careerTypes.R6;
+    var route = (config.routes && config.routes[routeId]) ? config.routes[routeId] : null;
+    var axes = computeAxes(input, config.modelParams);
+    var salary = computeSalaryProjection(input, routeId, config.modelParams);
+
+    var avgAxis = axes.reduce(function (sum, a) { return sum + a.score; }, 0) / axes.length;
+    var upBoost = clamp(Math.round(salary.threeYearUpMid / 18), 0, 12);
+    var overallScore = clamp(Math.round(avgAxis * 0.88 + upBoost), 45, 98);
+    var rank = overallScore >= 84 ? "S" : (overallScore >= 74 ? "A" : "B");
+    var rankLabel = rank === "S"
+      ? "伸びしろ大・積極アクション期"
+      : (rank === "A" ? "好条件を狙えるバランス期" : "棚卸し＆土台固め優先期");
+
+    var labels = {
+      status: config.modelParams.statusBase[input.status].label,
+      currentIncome: "約" + input.currentIncome + "万円",
+      strength: config.modelParams.strengthAdjust[input.strength].label,
+      priority: config.modelParams.priorityAdjust[input.priority].label,
+      area: config.modelParams.areaMultiplier[input.area].label,
+      readiness: config.modelParams.readinessAdjust[input.readiness].label
+    };
+
+    var preChecklist = buildPreChecklist(input, route ? route.preCheckItems : null);
+
+    var result = {
+      input: input,
+      labels: labels,
+      routeId: routeId,
+      careerType: careerType,
+      route: route,
+      axes: axes,
+      overallScore: overallScore,
+      rank: rank,
+      rankLabel: rankLabel,
+      salary: salary,
+      roadmap: careerType.roadmap,
+      preChecklist: preChecklist
+    };
+
+    result.prepMemo = buildPrepMemo(result);
+    return result;
+  }
+
+  return {
+    VALID_STATUS: VALID_STATUS,
+    VALID_INCOME: VALID_INCOME,
+    VALID_STRENGTH: VALID_STRENGTH,
+    VALID_PRIORITY: VALID_PRIORITY,
+    VALID_AREA: VALID_AREA,
+    VALID_READINESS: VALID_READINESS,
+    normalizeInput: normalizeInput,
+    resolveRouteId: resolveRouteId,
+    evaluate: evaluate
+  };
+});
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var Calc = window.CareerMatchCalc;
+
+  function detectDemoMode() {
+    if (window.__STANDALONE_DEMO__ === true) return true;
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      return params.get("mode") === "demo";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function sanitizeConfigForPreview(cfg) {
+    return {
+      meta: {
+        toolId: cfg.meta.toolId,
+        version: cfg.meta.version,
+        title: cfg.meta.title,
+        shortTitle: cfg.meta.shortTitle,
+        updatedAt: cfg.meta.updatedAt,
+        mode: "demo-sanitized"
+      },
+      defaults: cfg.defaults,
+      questionsCount: cfg.questions.length,
+      questions: cfg.questions.map(function (q) {
+        return {
+          id: q.id,
+          step: q.step,
+          title: q.title,
+          options: q.options.map(function (o) {
+            return { value: o.value, label: o.label };
+          })
+        };
+      }),
+      modelParams: cfg.modelParams,
+      careerTypesCount: Object.keys(cfg.careerTypes || {}).length,
+      demoMode: cfg.demoMode
+    };
+  }
+
+  /**
+   * 純粋SVG ①：5軸キャリア適性レーダーチャート
+   */
+  function buildRadarSvg(axes) {
+    var w = 440;
+    var h = 320;
+    var cx = 220;
+    var cy = 166;
+    var maxR = 104;
+    var n = axes.length;
+    var angles = [];
+    for (var i = 0; i < n; i++) {
+      angles.push(-Math.PI / 2 + (i * 2 * Math.PI) / n);
+    }
+
+    function pt(angle, ratio) {
+      var r = maxR * ratio;
+      return {
+        x: +(cx + r * Math.cos(angle)).toFixed(1),
+        y: +(cy + r * Math.sin(angle)).toFixed(1)
+      };
+    }
+
+    var svg = [];
+    svg.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="5軸キャリア適性レーダーチャート">');
+    svg.push('<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="12" fill="#ffffff"/>');
+
+    // 同心五角形グリッド（20, 40, 60, 80, 100）
+    [0.2, 0.4, 0.6, 0.8, 1.0].forEach(function (ratio, idx) {
+      var polyPts = angles.map(function (a) {
+        var p = pt(a, ratio);
+        return p.x + "," + p.y;
+      }).join(" ");
+      svg.push('<polygon points="' + polyPts + '" fill="' + (idx % 2 === 0 ? "#f8fafc" : "none") + '" stroke="#cbd5e1" stroke-width="' + (ratio === 1 ? "1.4" : "1") + '"/>');
+    });
+
+    // 放射軸ライン
+    angles.forEach(function (a) {
+      var p = pt(a, 1);
+      svg.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x + '" y2="' + p.y + '" stroke="#cbd5e1" stroke-width="1"/>');
+    });
+
+    // スコアポリゴン
+    var dataPts = axes.map(function (ax, idx) {
+      var p = pt(angles[idx], ax.score / 100);
+      return p.x + "," + p.y;
+    }).join(" ");
+    svg.push('<polygon points="' + dataPts + '" fill="rgba(16,185,129,0.24)" stroke="#059669" stroke-width="2.8"/>');
+
+    // 頂点ドット＆ラベル
+    axes.forEach(function (ax, idx) {
+      var p = pt(angles[idx], ax.score / 100);
+      svg.push('<circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="#4338ca" stroke="#ffffff" stroke-width="1.8"/>');
+
+      var lp = pt(angles[idx], 1.24);
+      var anchor = "middle";
+      if (Math.cos(angles[idx]) > 0.25) anchor = "start";
+      else if (Math.cos(angles[idx]) < -0.25) anchor = "end";
+      var labelY = lp.y;
+      if (idx === 0) labelY = lp.y - 6;
+      if (idx === 2 || idx === 3) labelY = lp.y + 8;
+
+      var labelX = lp.x;
+      if (anchor === "start") labelX = Math.min(lp.x, w - 96);
+      if (anchor === "end") labelX = Math.max(lp.x, 96);
+
+      svg.push('<text x="' + labelX.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="' + anchor + '" font-size="12" font-weight="700" fill="#0f172a">' + escapeHtml(ax.label) + '</text>');
+      svg.push('<text x="' + labelX.toFixed(1) + '" y="' + (labelY + 15).toFixed(1) + '" text-anchor="' + anchor + '" font-size="12" font-weight="800" fill="#059669">' + ax.score + '点</text>');
+    });
+
+    svg.push('</svg>');
+    return svg.join("");
+  }
+
+  /**
+   * 純粋SVG ②：現在年収 → 初年度レンジ → 3年後ポテンシャル年収ステップバーチャート
+   */
+  function buildSalaryStepSvg(salary) {
+    var w = 440;
+    var h = 320;
+    var left = 56;
+    var right = 414;
+    var top = 40;
+    var bottom = 252;
+    var chartH = bottom - top;
+
+    var maxScale = Math.max(700, Math.ceil((salary.threeYearMax + 70) / 100) * 100);
+
+    function yOf(val) {
+      return +(bottom - (val / maxScale) * chartH).toFixed(1);
+    }
+
+    var svg = [];
+    svg.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="現在年収から初年度および3年後ポテンシャル年収へのステップバーチャート">');
+    svg.push('<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="12" fill="#ffffff"/>');
+
+    // 横グリッド線
+    var gridSteps = 4;
+    for (var i = 0; i <= gridSteps; i++) {
+      var val = Math.round((maxScale / gridSteps) * i);
+      var gy = yOf(val);
+      svg.push('<line x1="' + left + '" y1="' + gy + '" x2="' + right + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>');
+      svg.push('<text x="' + (left - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">' + val + '万</text>');
+    }
+
+    // 現在年収ベースライン（破線）
+    var curY = yOf(salary.currentIncome);
+    svg.push('<line x1="' + left + '" y1="' + curY + '" x2="' + right + '" y2="' + curY + '" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>');
+
+    var cols = [
+      {
+        cx: 118,
+        title: "現在年収目安",
+        min: salary.currentIncome,
+        mid: salary.currentIncome,
+        max: salary.currentIncome,
+        barColor: "#64748b",
+        rangeFill: "#cbd5e1",
+        sub: "基準値",
+        isSingle: true
+      },
+      {
+        cx: 236,
+        title: "転職・就職 初年度",
+        min: salary.firstYearMin,
+        mid: salary.firstYearMid,
+        max: salary.firstYearMax,
+        barColor: "#059669",
+        rangeFill: "rgba(16,185,129,0.28)",
+        sub: "+" + salary.firstYearUpMid + "万円目安",
+        isSingle: false
+      },
+      {
+        cx: 354,
+        title: "3年後ポテンシャル",
+        min: salary.threeYearMin,
+        mid: salary.threeYearMid,
+        max: salary.threeYearMax,
+        barColor: "#4338ca",
+        rangeFill: "rgba(67,56,202,0.24)",
+        sub: "+" + salary.threeYearUpMid + "万円目安",
+        isSingle: false
+      }
+    ];
+
+    var barW = 58;
+    cols.forEach(function (col) {
+      var x = col.cx - barW / 2;
+      if (col.isSingle) {
+        var yMid = yOf(col.mid);
+        svg.push('<rect x="' + x + '" y="' + yMid + '" width="' + barW + '" height="' + (bottom - yMid).toFixed(1) + '" rx="8" fill="' + col.barColor + '"/>');
+        svg.push('<text x="' + col.cx + '" y="' + (yMid - 8) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">' + col.mid + '万円</text>');
+      } else {
+        var yMin = yOf(col.min);
+        var yMax = yOf(col.max);
+        var yM = yOf(col.mid);
+        // ベース柱（下限まで）
+        svg.push('<rect x="' + x + '" y="' + yMin + '" width="' + barW + '" height="' + (bottom - yMin).toFixed(1) + '" rx="6" fill="' + col.barColor + '" opacity="0.88"/>');
+        // レンジ帯（下限〜上限）
+        svg.push('<rect x="' + (x - 4) + '" y="' + yMax + '" width="' + (barW + 8) + '" height="' + Math.max(8, yMin - yMax).toFixed(1) + '" rx="8" fill="' + col.rangeFill + '" stroke="' + col.barColor + '" stroke-width="2"/>');
+        // 中央値ライン＆ドット
+        svg.push('<line x1="' + (x - 4) + '" y1="' + yM + '" x2="' + (x + barW + 4) + '" y2="' + yM + '" stroke="' + col.barColor + '" stroke-width="2.5"/>');
+        svg.push('<circle cx="' + col.cx + '" cy="' + yM + '" r="4.5" fill="#ffffff" stroke="' + col.barColor + '" stroke-width="2.5"/>');
+        // レンジラベル
+        svg.push('<text x="' + col.cx + '" y="' + Math.max(18, yMax - 9) + '" text-anchor="middle" font-size="12" font-weight="800" fill="' + col.barColor + '">' + col.min + '〜' + col.max + '万</text>');
+      }
+
+      svg.push('<text x="' + col.cx + '" y="' + (bottom + 20) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">' + col.title + '</text>');
+      svg.push('<text x="' + col.cx + '" y="' + (bottom + 36) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + col.barColor + '">' + col.sub + '</text>');
+    });
+
+    // 中央値ステップ連結ライン
+    var p0 = { x: cols[0].cx, y: yOf(cols[0].mid) };
+    var p1 = { x: cols[1].cx, y: yOf(cols[1].mid) };
+    var p2 = { x: cols[2].cx, y: yOf(cols[2].mid) };
+    svg.push('<polyline points="' + p0.x + ',' + p0.y + ' ' + p1.x + ',' + p1.y + ' ' + p2.x + ',' + p2.y + '" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4,3"/>');
+
+    // 下部凡例
+    svg.push('<text x="' + left + '" y="308" font-size="10.5" fill="#64748b">※帯グラフ＝想定下限〜上限レンジ／白丸点線＝中央値ステップ目安（単位：万円）</text>');
+    svg.push('</svg>');
+    return svg.join("");
+  }
+
+  /**
+   * 1200x630 Canvas PNG 診断結果カード生成
+   */
+  function drawResultCardPng(result) {
+    var canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return "";
+
+    var grad = ctx.createLinearGradient(0, 0, 1200, 630);
+    grad.addColorStop(0, "#064e3b");
+    grad.addColorStop(0.5, "#0f766e");
+    grad.addColorStop(1, "#312e81");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1200, 630);
+
+    // 左アクセントバー
+    ctx.fillStyle = "#34d399";
+    ctx.fillRect(0, 0, 16, 630);
+
+    // 上部バッジ＆タイトル
+    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    ctx.fillRect(54, 42, 470, 38);
+    ctx.fillStyle = "#ecfdf5";
+    ctx.font = "bold 18px sans-serif";
+    ctx.fillText("20代・第二新卒＆未経験 適職・年収アップ30秒診断", 70, 67);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 40px sans-serif";
+    ctx.fillText(result.careerType.name, 54, 134);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "20px sans-serif";
+    ctx.fillText(result.labels.status + " ／ " + result.labels.area + " ／ RANK " + result.rank + "（" + result.overallScore + "/100）", 54, 174);
+
+    // 左カード3枚（年収ステップ）
+    var cards = [
+      { x: 54, label: "現在年収目安", val: result.salary.currentIncome + "万円", sub: "スタート基準", accent: "#94a3b8" },
+      { x: 294, label: "想定初年度レンジ", val: result.salary.firstYearMin + "〜" + result.salary.firstYearMax + "万", sub: "現在比 +" + result.salary.firstYearUpMid + "万目安", accent: "#34d399" },
+      { x: 534, label: "3年後ポテンシャル", val: result.salary.threeYearMin + "〜" + result.salary.threeYearMax + "万", sub: "現在比 +" + result.salary.threeYearUpMid + "万目安", accent: "#a5b4fc" }
+    ];
+    cards.forEach(function (c) {
+      ctx.fillStyle = "rgba(15,23,42,0.52)";
+      ctx.fillRect(c.x, 206, 224, 134);
+      ctx.strokeStyle = c.accent;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(c.x, 206, 224, 134);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 15px sans-serif";
+      ctx.fillText(c.label, c.x + 16, 238);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 27px sans-serif";
+      ctx.fillText(c.val, c.x + 16, 286);
+      ctx.fillStyle = c.accent;
+      ctx.font = "bold 15px sans-serif";
+      ctx.fillText(c.sub, c.x + 16, 320);
+    });
+
+    // 左下：優先準備3ステップ
+    ctx.fillStyle = "rgba(255,255,255,0.1)";
+    ctx.fillRect(54, 362, 704, 204);
+    ctx.fillStyle = "#6ee7b7";
+    ctx.font = "bold 18px sans-serif";
+    ctx.fillText("書類通過率を上げる優先準備3ステップ", 74, 396);
+    result.roadmap.forEach(function (rm, i) {
+      var y = 434 + i * 44;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 17px sans-serif";
+      var txt = rm.step + "（" + rm.period + "）" + rm.title;
+      ctx.fillText(txt.length > 36 ? txt.slice(0, 35) + "…" : txt, 74, y);
+    });
+
+    // 右側：5軸スコアパネル
+    ctx.fillStyle = "rgba(15,23,42,0.55)";
+    ctx.fillRect(786, 42, 360, 524);
+    ctx.strokeStyle = "rgba(255,255,255,0.28)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(786, 42, 360, 524);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText("5軸キャリア適性スコア", 812, 86);
+
+    result.axes.forEach(function (ax, idx) {
+      var y = 136 + idx * 78;
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText(ax.label, 812, y);
+      ctx.fillStyle = "#6ee7b7";
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText(ax.score + " / 100", 1044, y);
+
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.fillRect(812, y + 12, 308, 16);
+      ctx.fillStyle = idx % 2 === 0 ? "#10b981" : "#818cf8";
+      ctx.fillRect(812, y + 12, Math.round((308 * ax.score) / 100), 16);
+    });
+
+    // フッター免責
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "14px sans-serif";
+    ctx.fillText("※一般的な市場傾向に基づく概算シミュレーションです（採用・年収を保証するものではありません／ブラウザ内完結）", 54, 602);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  function initApp(config) {
+    var isDemo = detectDemoMode();
+    var state = {
+      stepIndex: 0,
+      inputMode: "step",
+      answers: Object.assign({}, config.defaults),
+      lastResult: null
+    };
+
+    // デモモード時は LIVE-ONLY DOM（パンくず・他ツール回遊）をDOMレベルで物理除去
+    if (isDemo) {
+      var liveEls = document.querySelectorAll('[data-live-only="true"], .live-only');
+      for (var i = 0; i < liveEls.length; i++) {
+        liveEls[i].remove();
+      }
+      var badgeSlot = document.getElementById("headerBadgeSlot");
+      if (badgeSlot) {
+        badgeSlot.innerHTML = '<span class="badge-demo">B2B 採用・集客デモ（外部誘導なし）</span>';
+      }
+    }
+
+    var els = {
+      startBtn: document.getElementById("startBtn"),
+      jumpBulkBtn: document.getElementById("jumpBulkBtn"),
+      inputSection: document.getElementById("inputSection"),
+      tabStepMode: document.getElementById("tabStepMode"),
+      tabBulkMode: document.getElementById("tabBulkMode"),
+      stepModePanel: document.getElementById("stepModePanel"),
+      bulkModePanel: document.getElementById("bulkModePanel"),
+      livePreviewBadge: document.getElementById("livePreviewBadge"),
+      progressStepText: document.getElementById("progressStepText"),
+      progressPercentText: document.getElementById("progressPercentText"),
+      progressBarTrack: document.getElementById("progressBarTrack"),
+      progressBarFill: document.getElementById("progressBarFill"),
+      questionHeading: document.getElementById("questionHeading"),
+      questionHelp: document.getElementById("questionHelp"),
+      questionBody: document.getElementById("questionBody"),
+      backBtn: document.getElementById("backBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      bulkFormGrid: document.getElementById("bulkFormGrid"),
+      bulkCalcBtn: document.getElementById("bulkCalcBtn"),
+      resultSection: document.getElementById("resultSection"),
+      resultRouteBadge: document.getElementById("resultRouteBadge"),
+      resultHeading: document.getElementById("resultHeading"),
+      resultSummaryText: document.getElementById("resultSummaryText"),
+      heroRankVal: document.getElementById("heroRankVal"),
+      heroScoreSub: document.getElementById("heroScoreSub"),
+      kpiCurrentIncome: document.getElementById("kpiCurrentIncome"),
+      kpiStatusLabel: document.getElementById("kpiStatusLabel"),
+      kpiFirstRange: document.getElementById("kpiFirstRange"),
+      kpiFirstUp: document.getElementById("kpiFirstUp"),
+      kpiThreeRange: document.getElementById("kpiThreeRange"),
+      kpiThreeUp: document.getElementById("kpiThreeUp"),
+      kpiRankLabel: document.getElementById("kpiRankLabel"),
+      kpiAreaLabel: document.getElementById("kpiAreaLabel"),
+      conditionsList: document.getElementById("conditionsList"),
+      fitJobsPills: document.getElementById("fitJobsPills"),
+      strengthCommentText: document.getElementById("strengthCommentText"),
+      radarSvgHolder: document.getElementById("radarSvgHolder"),
+      radarNote: document.getElementById("radarNote"),
+      salarySvgHolder: document.getElementById("salarySvgHolder"),
+      salaryNote: document.getElementById("salaryNote"),
+      roadmapGrid: document.getElementById("roadmapGrid"),
+      preChecklist: document.getElementById("preChecklist"),
+      downloadPngBtn: document.getElementById("downloadPngBtn"),
+      copyMemoBtn: document.getElementById("copyMemoBtn"),
+      retryBtn: document.getElementById("retryBtn"),
+      copyStatus: document.getElementById("copyStatus"),
+      prepMemoArea: document.getElementById("prepMemoArea"),
+      canvasPreview: document.getElementById("canvasPreview"),
+      modeDynamicSlot: document.getElementById("modeDynamicSlot")
+    };
+
+    function updateLivePreviewBadge() {
+      var preview = Calc.evaluate(state.answers, config);
+      if (els.livePreviewBadge) {
+        els.livePreviewBadge.textContent =
+          "想定3年後ポテンシャル目安：" +
+          preview.salary.threeYearMin +
+          "〜" +
+          preview.salary.threeYearMax +
+          "万円";
+      }
+    }
+
+    function switchInputMode(mode) {
+      state.inputMode = mode;
+      if (mode === "bulk") {
+        els.tabStepMode.classList.remove("active");
+        els.tabStepMode.setAttribute("aria-selected", "false");
+        els.tabBulkMode.classList.add("active");
+        els.tabBulkMode.setAttribute("aria-selected", "true");
+        els.stepModePanel.classList.add("hidden");
+        els.bulkModePanel.classList.remove("hidden");
+        renderBulkForm();
+      } else {
+        els.tabBulkMode.classList.remove("active");
+        els.tabBulkMode.setAttribute("aria-selected", "false");
+        els.tabStepMode.classList.add("active");
+        els.tabStepMode.setAttribute("aria-selected", "true");
+        els.bulkModePanel.classList.add("hidden");
+        els.stepModePanel.classList.remove("hidden");
+        renderStep();
+      }
+    }
+
+    function renderStep() {
+      var total = config.questions.length;
+      var q = config.questions[state.stepIndex];
+      var pct = Math.round(((state.stepIndex + 1) / total) * 100);
+
+      els.progressStepText.textContent = "質問 " + (state.stepIndex + 1) + " / " + total;
+      els.progressPercentText.textContent = pct + "%";
+      els.progressBarTrack.setAttribute("aria-valuenow", String(pct));
+      els.progressBarFill.style.width = pct + "%";
+      els.questionHeading.textContent = "Q" + q.step + ". " + q.title;
+      els.questionHelp.textContent = q.help;
+
+      var selectedVal = state.answers[q.id];
+      var html = q.options.map(function (opt) {
+        var isSel = opt.value === selectedVal;
+        return (
+          '<button type="button" class="option-card' + (isSel ? " selected" : "") + '"' +
+          ' data-qid="' + escapeHtml(q.id) + '" data-value="' + escapeHtml(opt.value) + '"' +
+          ' aria-pressed="' + (isSel ? "true" : "false") + '">' +
+          '<span class="option-label">' + escapeHtml(opt.label) + '</span>' +
+          '<span class="option-desc">' + escapeHtml(opt.desc) + '</span>' +
+          '</button>'
+        );
+      }).join("");
+
+      els.questionBody.innerHTML = html;
+
+      var optionBtns = els.questionBody.querySelectorAll(".option-card");
+      for (var i = 0; i < optionBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            var qid = btn.getAttribute("data-qid");
+            var val = btn.getAttribute("data-value");
+            state.answers[qid] = val;
+            updateLivePreviewBadge();
+            if (state.stepIndex < total - 1) {
+              state.stepIndex += 1;
+              renderStep();
+            } else {
+              renderStep();
+              runDiagnosis(true);
+            }
+          });
+        })(optionBtns[i]);
+      }
+
+      if (state.stepIndex === 0) {
+        els.backBtn.classList.add("hidden");
+      } else {
+        els.backBtn.classList.remove("hidden");
+      }
+      els.nextBtn.textContent = state.stepIndex === total - 1 ? "診断結果を見る →" : "次の質問へ →";
+      updateLivePreviewBadge();
+    }
+
+    function renderBulkForm() {
+      var html = config.questions.map(function (q) {
+        var optsHtml = q.options.map(function (opt) {
+          var sel = state.answers[q.id] === opt.value ? " selected" : "";
+          return '<option value="' + escapeHtml(opt.value) + '"' + sel + '>' + escapeHtml(opt.label) + '</option>';
+        }).join("");
+        return (
+          '<div class="bulk-field">' +
+          '<label for="bulk-' + escapeHtml(q.id) + '">Q' + q.step + '. ' + escapeHtml(q.title) + '</label>' +
+          '<select id="bulk-' + escapeHtml(q.id) + '" class="bulk-select" data-qid="' + escapeHtml(q.id) + '">' +
+          optsHtml +
+          '</select>' +
+          '</div>'
+        );
+      }).join("");
+
+      els.bulkFormGrid.innerHTML = html;
+      var selects = els.bulkFormGrid.querySelectorAll("select");
+      for (var i = 0; i < selects.length; i++) {
+        (function (sel) {
+          sel.addEventListener("change", function () {
+            var qid = sel.getAttribute("data-qid");
+            state.answers[qid] = sel.value;
+            updateLivePreviewBadge();
+          });
+        })(selects[i]);
+      }
+    }
+
+    function renderModeDynamicSlot(result) {
+      if (isDemo) {
+        var dm = config.demoMode;
+        var cleanJsonStr = JSON.stringify(sanitizeConfigForPreview(config), null, 2);
+        var benefitsHtml = dm.benefits.map(function (b) {
+          return "<li>" + escapeHtml(b) + "</li>";
+        }).join("");
+
+        els.modeDynamicSlot.innerHTML =
+          '<section class="demo-mode-box" data-testid="demo-mode-box" aria-label="B2B採用・集客デモ案内">' +
+          '<span class="demo-mode-badge">' + escapeHtml(dm.badge) + '</span>' +
+          '<h3>' + escapeHtml(dm.headline) + '</h3>' +
+          '<p>' + escapeHtml(dm.body) + '</p>' +
+          '<ul class="demo-benefits">' + benefitsHtml + '</ul>' +
+          '<div class="demo-actions-row">' +
+          '<button type="button" class="btn demo-cta-disabled" disabled>' + escapeHtml(dm.ctaLabel) + '</button>' +
+          '<button id="toggleConfigPreviewBtn" type="button" class="btn btn-secondary" aria-expanded="false">' + escapeHtml(dm.configPreviewTitle) + ' を開く</button>' +
+          '</div>' +
+          '<pre id="configPreviewPre" class="config-preview-pre hidden">' + escapeHtml(cleanJsonStr) + '</pre>' +
+          '</section>';
+
+        var toggleBtn = document.getElementById("toggleConfigPreviewBtn");
+        var preEl = document.getElementById("configPreviewPre");
+        if (toggleBtn && preEl) {
+          toggleBtn.addEventListener("click", function () {
+            var isHidden = preEl.classList.contains("hidden");
+            if (isHidden) {
+              preEl.classList.remove("hidden");
+              toggleBtn.setAttribute("aria-expanded", "true");
+              toggleBtn.textContent = dm.configPreviewTitle + " を閉じる";
+            } else {
+              preEl.classList.add("hidden");
+              toggleBtn.setAttribute("aria-expanded", "false");
+              toggleBtn.textContent = dm.configPreviewTitle + " を開く";
+            }
+          });
+        }
+        return;
+      }
+
+      // 通常モード：実在公開 note 比較記事（R1〜R6）＋ITP計測保護の標準ブラウザ案内＋PR表記
+      var rt = result.route;
+      if (!rt) {
+        els.modeDynamicSlot.innerHTML = "";
+        return;
+      }
+
+      var secondaryHtml = (rt.secondary || []).map(function (item) {
+        return (
+          '<a class="cta-secondary-link" href="' + escapeHtml(item.noteUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span>' + escapeHtml(item.ctaLabel) + '</span>' +
+          '<span aria-hidden="true">↗</span>' +
+          '</a>'
+        );
+      }).join("");
+
+      var hints = config.commonUxHints || {};
+      els.modeDynamicSlot.innerHTML =
+        '<section class="cta-route-box" data-testid="live-cta-box" data-route-id="' + escapeHtml(rt.routeId) + '" aria-label="診断タイプ別おすすめ比較ガイド">' +
+        '<span class="cta-route-kicker">' + escapeHtml(rt.primary.badge || "診断結果に合う比較ガイド") + '</span>' +
+        '<h3>' + escapeHtml(rt.headline) + '</h3>' +
+        '<p class="cta-route-summary">' + escapeHtml(rt.summary) + '</p>' +
+        '<div class="cta-primary-card">' +
+        '<p class="cta-article-title">' + escapeHtml(rt.primary.title) + '</p>' +
+        '<a class="btn cta-primary-btn" href="' + escapeHtml(rt.primary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(rt.primary.ctaLabel) + '</a>' +
+        '<p class="cta-micro">' + escapeHtml(rt.primary.microCopy || "") + '</p>' +
+        '</div>' +
+        (secondaryHtml ? '<div class="cta-secondary-list">' + secondaryHtml + '</div>' : "") +
+        '<div class="ux-hints" data-testid="live-ux-hints">' +
+        '<div>' + escapeHtml(hints.standardBrowserTip || "") + '</div>' +
+        '<div>' + escapeHtml(hints.prDisclosure || "") + '</div>' +
+        '</div>' +
+        '</section>';
+    }
+
+    function runDiagnosis(shouldScroll) {
+      var result = Calc.evaluate(state.answers, config);
+      state.lastResult = result;
+
+      els.resultRouteBadge.textContent = result.careerType.badge;
+      els.resultHeading.textContent = result.careerType.name;
+      els.resultSummaryText.textContent = result.careerType.tagline;
+      els.heroRankVal.textContent = "RANK " + result.rank;
+      els.heroScoreSub.textContent = "総合スコア " + result.overallScore + " / 100";
+
+      els.kpiCurrentIncome.textContent = result.salary.currentIncome + "万円";
+      els.kpiStatusLabel.textContent = result.labels.status;
+      els.kpiFirstRange.textContent = result.salary.firstYearMin + "〜" + result.salary.firstYearMax + "万円";
+      els.kpiFirstUp.textContent = "現在比 +" + result.salary.firstYearUpMid + "万円目安（中央値 " + result.salary.firstYearMid + "万円）";
+      els.kpiThreeRange.textContent = result.salary.threeYearMin + "〜" + result.salary.threeYearMax + "万円";
+      els.kpiThreeUp.textContent = "現在比 +" + result.salary.threeYearUpMid + "万円目安（中央値 " + result.salary.threeYearMid + "万円）";
+      els.kpiRankLabel.textContent = result.rankLabel;
+      els.kpiAreaLabel.textContent = result.labels.area + "・" + result.labels.priority;
+
+      els.conditionsList.innerHTML = [
+        "状況：" + result.labels.status,
+        "現在年収：" + result.labels.currentIncome,
+        "強み：" + result.labels.strength,
+        "優先軸：" + result.labels.priority,
+        "エリア：" + result.labels.area,
+        "準備状況：" + result.labels.readiness
+      ].map(function (c) {
+        return '<span class="cond-chip">' + escapeHtml(c) + '</span>';
+      }).join("");
+
+      els.fitJobsPills.innerHTML = result.careerType.fitJobs.map(function (job) {
+        return '<span class="fit-job-pill">' + escapeHtml(job) + '</span>';
+      }).join("");
+      els.strengthCommentText.textContent = result.careerType.strengthComment;
+
+      // SVG 2本描画
+      els.radarSvgHolder.innerHTML = buildRadarSvg(result.axes);
+      var topAxis = result.axes.slice().sort(function (a, b) { return b.score - a.score; })[0];
+      els.radarNote.textContent = "最も高い軸は「" + topAxis.label + "（" + topAxis.score + "点）」。強みの軸から面接エピソードを組み立てると通過率が安定します。";
+
+      els.salarySvgHolder.innerHTML = buildSalaryStepSvg(result.salary);
+      els.salaryNote.textContent = "初年度レンジ中央値 " + result.salary.firstYearMid + "万円 → 3年後中央値 " + result.salary.threeYearMid + "万円（現在比 +" + result.salary.threeYearUpMid + "万円目安）。";
+
+      // 優先準備3ステップ
+      els.roadmapGrid.innerHTML = result.roadmap.map(function (rm) {
+        return (
+          '<article class="roadmap-card">' +
+          '<div class="roadmap-meta">' +
+          '<span class="roadmap-step-tag">' + escapeHtml(rm.step) + '</span>' +
+          '<span class="roadmap-period">' + escapeHtml(rm.period) + '</span>' +
+          '</div>' +
+          '<h4>' + escapeHtml(rm.title) + '</h4>' +
+          '<p>' + escapeHtml(rm.detail) + '</p>' +
+          '</article>'
+        );
+      }).join("");
+
+      // 面談前チェックリスト3点
+      els.preChecklist.innerHTML = result.preChecklist.map(function (item, idx) {
+        var cid = "prechk-" + idx;
+        return (
+          '<li class="checklist-item">' +
+          '<input type="checkbox" id="' + cid + '">' +
+          '<label for="' + cid + '">' + escapeHtml(item) + '</label>' +
+          '</li>'
+        );
+      }).join("");
+
+      // 自己分析メモ＆Canvas PNG生成
+      els.prepMemoArea.value = result.prepMemo;
+      els.copyStatus.textContent = "";
+
+      var pngDataUrl = drawResultCardPng(result);
+      if (pngDataUrl) {
+        els.downloadPngBtn.setAttribute("href", pngDataUrl);
+        els.canvasPreview.innerHTML =
+          '<img src="' + pngDataUrl + '" alt="20代・第二新卒＆未経験キャリア適職診断結果カード（1200×630 PNG）">';
+      }
+
+      // モード別スロット描画
+      renderModeDynamicSlot(result);
+
+      els.resultSection.classList.remove("hidden");
+      if (shouldScroll && typeof els.resultSection.scrollIntoView === "function") {
+        els.resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // イベント配線
+    if (els.startBtn) {
+      els.startBtn.addEventListener("click", function () {
+        state.stepIndex = 0;
+        switchInputMode("step");
+        if (typeof els.inputSection.scrollIntoView === "function") {
+          els.inputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    if (els.jumpBulkBtn) {
+      els.jumpBulkBtn.addEventListener("click", function () {
+        switchInputMode("bulk");
+        if (typeof els.inputSection.scrollIntoView === "function") {
+          els.inputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    if (els.tabStepMode) {
+      els.tabStepMode.addEventListener("click", function () {
+        switchInputMode("step");
+      });
+    }
+    if (els.tabBulkMode) {
+      els.tabBulkMode.addEventListener("click", function () {
+        switchInputMode("bulk");
+      });
+    }
+
+    if (els.backBtn) {
+      els.backBtn.addEventListener("click", function () {
+        if (state.stepIndex > 0) {
+          state.stepIndex -= 1;
+          renderStep();
+        }
+      });
+    }
+
+    if (els.nextBtn) {
+      els.nextBtn.addEventListener("click", function () {
+        if (state.stepIndex < config.questions.length - 1) {
+          state.stepIndex += 1;
+          renderStep();
+        } else {
+          runDiagnosis(true);
+        }
+      });
+    }
+
+    if (els.bulkCalcBtn) {
+      els.bulkCalcBtn.addEventListener("click", function () {
+        runDiagnosis(true);
+      });
+    }
+
+    if (els.retryBtn) {
+      els.retryBtn.addEventListener("click", function () {
+        state.stepIndex = 0;
+        switchInputMode("step");
+        if (typeof els.inputSection.scrollIntoView === "function") {
+          els.inputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    if (els.copyMemoBtn) {
+      els.copyMemoBtn.addEventListener("click", function () {
+        var text = els.prepMemoArea.value || "";
+        var done = function () {
+          els.copyStatus.textContent = "✓ 自己分析・面談準備メモをコピーしました";
+        };
+        if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(done, function () {
+            els.prepMemoArea.select();
+            done();
+          });
+        } else {
+          els.prepMemoArea.select();
+          try {
+            if (typeof document.execCommand === "function") document.execCommand("copy");
+          } catch (e) {}
+          done();
+        }
+      });
+    }
+
+    // 初期描画（ステップ1表示＋デモ・テスト用API公開）
+    renderStep();
+    renderBulkForm();
+
+    window.__CAREER_APP_API__ = {
+      isDemo: isDemo,
+      getState: function () { return state; },
+      setAnswersAndRun: function (partial) {
+        state.answers = Object.assign({}, state.answers, partial);
+        renderBulkForm();
+        runDiagnosis(false);
+        return state.lastResult;
+      }
+    };
+  }
+
+  function bootstrap() {
+    if (window.__INLINE_CONFIG__) {
+      initApp(window.__INLINE_CONFIG__);
+      return;
+    }
+    fetch("./config.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("config.json load failed: " + res.status);
+        return res.json();
+      })
+      .then(function (cfg) {
+        initApp(cfg);
+      })
+      .catch(function (err) {
+        var h = document.getElementById("questionHeading");
+        if (h) h.textContent = "設定の読み込みに失敗しました。ページを再読み込みしてください。";
+        if (typeof console !== "undefined" && console.error) console.error(err);
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootstrap);
+  } else {
+    bootstrap();
+  }
+})();
+
+</script>
+</body>
+</html>
