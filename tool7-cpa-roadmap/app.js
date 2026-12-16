@@ -1,6 +1,25 @@
 (function () {
   "use strict";
 
+  var _autoAdvanceTimer = null;
+  function _cancelAutoAdvance() {
+    if (_autoAdvanceTimer) {
+      clearTimeout(_autoAdvanceTimer);
+      _autoAdvanceTimer = null;
+    }
+  }
+  function _scheduleAutoAdvance() {
+    _cancelAutoAdvance();
+    _autoAdvanceTimer = setTimeout(function () {
+      _autoAdvanceTimer = null;
+      var nb = document.getElementById("nextBtn");
+      if (nb && !nb.disabled) {
+        nb.click();
+      }
+    }, 180);
+  }
+
+
   var FALLBACK_CONFIG = {
     appId: "tool7-cpa-roadmap",
     toolId: "cpa_ronbun_roadmap_simulator",
@@ -398,6 +417,7 @@
           for (var n = 0; n < optBtns.length; n += 1) {
             optBtns[n].classList.toggle("selected", optBtns[n] === btn);
           }
+          _scheduleAutoAdvance();
         });
       })(optBtns[m]);
     }
@@ -878,6 +898,7 @@
 
     if (backBtn) {
       backBtn.addEventListener("click", function () {
+        _cancelAutoAdvance();
         if (currentStep > 0) {
           currentStep -= 1;
           renderQuestion();

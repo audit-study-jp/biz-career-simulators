@@ -1262,3 +1262,11 @@ a {
     width: 34%;
   }
 }
+
+/* P1 Mobile UX: ensure 44px touch target on demo utility buttons */
+.btn-mini {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

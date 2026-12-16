@@ -1,6 +1,25 @@
 (function () {
   "use strict";
 
+  var _autoAdvanceTimer = null;
+  function _cancelAutoAdvance() {
+    if (_autoAdvanceTimer) {
+      clearTimeout(_autoAdvanceTimer);
+      _autoAdvanceTimer = null;
+    }
+  }
+  function _scheduleAutoAdvance() {
+    _cancelAutoAdvance();
+    _autoAdvanceTimer = setTimeout(function () {
+      _autoAdvanceTimer = null;
+      var nb = document.getElementById("nextBtn");
+      if (nb && !nb.disabled) {
+        nb.click();
+      }
+    }, 180);
+  }
+
+
   var FALLBACK_CONFIG = {
     appId: "tool6-oyado-match",
     toolId: "oyado_private_stay_match_diagnosis",
@@ -415,6 +434,7 @@
           var val = btn.getAttribute("data-val");
           state.answers[qid] = val;
           renderQuestion();
+          _scheduleAutoAdvance();
         });
       }
     }
@@ -963,6 +983,7 @@
 
     if (backBtn) {
       backBtn.addEventListener("click", function () {
+        _cancelAutoAdvance();
         if (state.stepIndex > 0) {
           state.stepIndex -= 1;
           renderQuestion();

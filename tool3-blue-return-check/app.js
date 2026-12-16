@@ -1,6 +1,25 @@
 (function () {
   "use strict";
 
+  var _autoAdvanceTimer = null;
+  function _cancelAutoAdvance() {
+    if (_autoAdvanceTimer) {
+      clearTimeout(_autoAdvanceTimer);
+      _autoAdvanceTimer = null;
+    }
+  }
+  function _scheduleAutoAdvance() {
+    _cancelAutoAdvance();
+    _autoAdvanceTimer = setTimeout(function () {
+      _autoAdvanceTimer = null;
+      var nb = document.getElementById("nextBtn");
+      if (nb && !nb.disabled) {
+        nb.click();
+      }
+    }, 180);
+  }
+
+
   var FALLBACK_CONFIG = {
     appId: "tool3-blue-return-check",
     version: "1.0.0",
@@ -248,6 +267,7 @@
         siblings.forEach(function (s) {
           s.setAttribute("aria-pressed", s.getAttribute("data-value") === opt.value ? "true" : "false");
         });
+        _scheduleAutoAdvance();
       });
 
       container.appendChild(btn);
@@ -691,6 +711,7 @@
     });
 
     el("backBtn").addEventListener("click", function () {
+      _cancelAutoAdvance();
       if (state.stepIndex > 0) {
         state.stepIndex -= 1;
         renderQuestion();

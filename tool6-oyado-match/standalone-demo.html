@@ -1281,6 +1281,15 @@ a {
   }
 }
 
+
+/* P1 Mobile UX: ensure 44px touch target on demo utility buttons */
+.btn-mini {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 </style>
   <script type="application/ld+json">
   {
@@ -2096,6 +2105,25 @@ window.INLINE_CONFIG = {"appId":"tool6-oyado-match","toolId":"oyado_private_stay
 (function () {
   "use strict";
 
+  var _autoAdvanceTimer = null;
+  function _cancelAutoAdvance() {
+    if (_autoAdvanceTimer) {
+      clearTimeout(_autoAdvanceTimer);
+      _autoAdvanceTimer = null;
+    }
+  }
+  function _scheduleAutoAdvance() {
+    _cancelAutoAdvance();
+    _autoAdvanceTimer = setTimeout(function () {
+      _autoAdvanceTimer = null;
+      var nb = document.getElementById("nextBtn");
+      if (nb && !nb.disabled) {
+        nb.click();
+      }
+    }, 180);
+  }
+
+
   var FALLBACK_CONFIG = window.INLINE_CONFIG;
 
   var state = {
@@ -2232,6 +2260,7 @@ window.INLINE_CONFIG = {"appId":"tool6-oyado-match","toolId":"oyado_private_stay
           var val = btn.getAttribute("data-val");
           state.answers[qid] = val;
           renderQuestion();
+          _scheduleAutoAdvance();
         });
       }
     }
@@ -2780,6 +2809,7 @@ window.INLINE_CONFIG = {"appId":"tool6-oyado-match","toolId":"oyado_private_stay
 
     if (backBtn) {
       backBtn.addEventListener("click", function () {
+        _cancelAutoAdvance();
         if (state.stepIndex > 0) {
           state.stepIndex -= 1;
           renderQuestion();

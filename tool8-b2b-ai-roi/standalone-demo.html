@@ -1329,7 +1329,27 @@ button {
   }
 }
 
-  </style>
+  
+/* P1 Mobile UX: prevent iOS Safari auto-zoom (<16px) & ensure 44px touch targets */
+@media (max-width: 768px) {
+  select,
+  input[type="text"],
+  input[type="number"],
+  textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+
+  .mode-tab-btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
