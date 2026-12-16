@@ -214,6 +214,132 @@
         ]
       }
     ],
+    subjectBacklinks: {
+          "audit_law": {
+                "heading": "選択した重点科目（監査論・企業法）の¥0無料見本＆解説ガイド",
+                "boothSamples": [
+                      {
+                            "subject": "企業法",
+                            "badge": "¥0・72頁",
+                            "label": "企業法 無料見本（72頁・論証集抜粋＆過去問マップ）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9406202"
+                      },
+                      {
+                            "subject": "監査論",
+                            "badge": "¥0・76頁",
+                            "label": "監査論 無料見本（76頁・リスクアプローチ＆論証集抜粋）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9406328"
+                      }
+                ],
+                "seoNotes": [
+                      {
+                            "badge": "解説note",
+                            "label": "企業法×監査論｜配付法令・基準集を引けるのに点が伸びない答案を直す設計図 →",
+                            "url": "https://note.com/mirai_study/n/na69984a6373c"
+                      }
+                ]
+          },
+          "accounting": {
+                "heading": "選択した重点科目（財務会計論・管理会計論）の¥0無料見本＆解説ガイド",
+                "boothSamples": [
+                      {
+                            "subject": "財務会計論",
+                            "badge": "¥0・63頁",
+                            "label": "財務会計論 無料見本（63頁・収益認識＆論証集抜粋）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9406401"
+                      },
+                      {
+                            "subject": "管理会計論",
+                            "badge": "¥0・72頁",
+                            "label": "管理会計論 無料見本（72頁・部門別計算＆論証集抜粋）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9406388"
+                      }
+                ],
+                "seoNotes": [
+                      {
+                            "badge": "解説note",
+                            "label": "会計学300点（財務・管理）｜短答の計算力を記述点に変える学習戦略 →",
+                            "url": "https://note.com/mirai_study/n/n0a28da6e5c7d"
+                      }
+                ]
+          },
+          "tax": {
+                "heading": "選択した重点科目（租税法）＋関連科目の¥0無料見本＆解説ガイド",
+                "boothSamples": [
+                      {
+                            "subject": "租税法",
+                            "badge": "¥0・106頁",
+                            "label": "租税法 無料見本（106頁・本文＋論証集＋過去問マップ）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9296399"
+                      },
+                      {
+                            "subject": "財務会計論",
+                            "badge": "¥0・63頁",
+                            "label": "財務会計論 無料見本（63頁・会計と税務の接続整理）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9406401"
+                      }
+                ],
+                "seoNotes": [
+                      {
+                            "badge": "解説note",
+                            "label": "会計学300点（財務・管理）｜計算力を記述点に変える学習戦略 →",
+                            "url": "https://note.com/mirai_study/n/n0a28da6e5c7d"
+                      },
+                      {
+                            "badge": "解説note",
+                            "label": "企業法×監査論｜論証とあてはめの設計図（理論科目共通の型） →",
+                            "url": "https://note.com/mirai_study/n/na69984a6373c"
+                      }
+                ]
+          },
+          "elective_balance": {
+                "heading": "全科目バランス型向け：主要5科目 ¥0無料見本（計389頁）＆解説ガイド",
+                "boothSamples": [
+                      {
+                            "subject": "租税法",
+                            "badge": "¥0・106頁",
+                            "label": "租税法 無料見本（106頁）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9296399"
+                      },
+                      {
+                            "subject": "財務会計論",
+                            "badge": "¥0・63頁",
+                            "label": "財務会計論 無料見本（63頁）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9406401"
+                      },
+                      {
+                            "subject": "管理会計論",
+                            "badge": "¥0・72頁",
+                            "label": "管理会計論 無料見本（72頁）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9406388"
+                      },
+                      {
+                            "subject": "監査論",
+                            "badge": "¥0・76頁",
+                            "label": "監査論 無料見本（76頁）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9406328"
+                      },
+                      {
+                            "subject": "企業法",
+                            "badge": "¥0・72頁",
+                            "label": "企業法 無料見本（72頁）をBOOTHで見る →",
+                            "url": "https://miraistudy.booth.pm/items/9406202"
+                      }
+                ],
+                "seoNotes": [
+                      {
+                            "badge": "解説note",
+                            "label": "企業法×監査論｜論証とあてはめの設計図を読む →",
+                            "url": "https://note.com/mirai_study/n/na69984a6373c"
+                      },
+                      {
+                            "badge": "解説note",
+                            "label": "会計学300点（財務・管理）｜計算力を記述点に変える学習戦略を読む →",
+                            "url": "https://note.com/mirai_study/n/n0a28da6e5c7d"
+                      }
+                ]
+          }
+    },
     analyticsEvents: {
       start: "cpa_sim_start",
       step: "cpa_sim_step",
@@ -720,9 +846,44 @@
       ? '<p class="dynamic-price-note" data-testid="dynamic-price-note">' + escapeHtml(dynamicPriceText) + "</p>"
       : "";
 
+    var decorateHref = function (rawUrl) {
+      if (window.SimTelemetry && typeof window.SimTelemetry.decorateUrl === "function") {
+        return window.SimTelemetry.decorateUrl(rawUrl);
+      }
+      return rawUrl;
+    };
+
     var noteBtnHtml = route.noteGuide && route.noteGuide.url
-      ? '<a id="tertiaryCtaLink" class="btn btn-live-tertiary" href="' + escapeHtml(route.noteGuide.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.noteGuide.ctaLabel) + "</a>"
+      ? '<a id="tertiaryCtaLink" class="btn btn-live-tertiary" href="' + escapeHtml(decorateHref(route.noteGuide.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.noteGuide.ctaLabel) + "</a>"
       : "";
+
+    var focusKey = (result && result.input && result.input.focusSubject) || "elective_balance";
+    var sbMap = (config && config.subjectBacklinks) || FALLBACK_CONFIG.subjectBacklinks || {};
+    var sbEntry = sbMap[focusKey] || sbMap.elective_balance || null;
+    var subjectBacklinksHtml = "";
+    if (sbEntry) {
+      var sampleLinksHtml = (sbEntry.boothSamples || []).map(function (item, idx) {
+        return (
+          '<a class="btn btn-subject-sample" data-testid="subject-booth-link" data-subject="' + escapeHtml(item.subject || "") + '" href="' + escapeHtml(decorateHref(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="subject-link-badge">' + escapeHtml(item.badge || "¥0") + '</span>' +
+            '<span class="subject-link-text">' + escapeHtml(item.label) + '</span>' +
+          '</a>'
+        );
+      }).join("");
+      var seoLinksHtml = (sbEntry.seoNotes || []).map(function (item) {
+        return (
+          '<a class="btn btn-subject-note" data-testid="subject-note-link" href="' + escapeHtml(decorateHref(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="subject-link-badge subject-link-badge-note">' + escapeHtml(item.badge || "解説note") + '</span>' +
+            '<span class="subject-link-text">' + escapeHtml(item.label) + '</span>' +
+          '</a>'
+        );
+      }).join("");
+      subjectBacklinksHtml =
+        '<div class="subject-backlinks-box" data-testid="subject-backlinks" data-focus-subject="' + escapeHtml(focusKey) + '">' +
+          '<p class="subject-backlinks-title">' + escapeHtml(sbEntry.heading || "重点科目別の¥0無料見本＆解説ガイド") + '</p>' +
+          '<div class="subject-backlinks-list">' + sampleLinksHtml + seoLinksHtml + '</div>' +
+        '</div>';
+    }
 
     slot.innerHTML =
       '<section class="live-rec-box" data-testid="live-recommendations" data-route-id="' + escapeHtml(route.routeId) + '" aria-label="診断タイプ別のおすすめ次アクション">' +
@@ -736,11 +897,12 @@
         '<p class="live-rec-desc">' + escapeHtml(route.primary.desc || "") + '</p>' +
         priceNoteHtml +
         '<div class="cta-stack">' +
-          '<a id="primaryCtaLink" class="btn btn-live-primary" href="' + escapeHtml(route.primary.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.primary.ctaLabel) + '</a>' +
-          '<a id="secondaryCtaLink" class="btn btn-live-secondary" href="' + escapeHtml(route.secondary.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.secondary.ctaLabel) + '</a>' +
+          '<a id="primaryCtaLink" class="btn btn-live-primary" href="' + escapeHtml(decorateHref(route.primary.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.primary.ctaLabel) + '</a>' +
+          '<a id="secondaryCtaLink" class="btn btn-live-secondary" href="' + escapeHtml(decorateHref(route.secondary.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.secondary.ctaLabel) + '</a>' +
           noteBtnHtml +
         '</div>' +
         '<p class="micro-copy">' + escapeHtml(route.primary.microCopy || "") + '</p>' +
+        subjectBacklinksHtml +
         '<div class="precheck-box">' +
           '<p class="precheck-title">利用・申込み前の確認チェック（3点）</p>' +
           '<ul class="precheck-list">' + preItemsHtml + '</ul>' +

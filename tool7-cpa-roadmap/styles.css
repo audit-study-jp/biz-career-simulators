@@ -1307,3 +1307,86 @@ a {
     margin-left: 0;
   }
 }
+
+/* Focus-subject BOOTH free sample & SEO note backlinks block */
+.subject-backlinks-box {
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.subject-backlinks-title {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.subject-backlinks-list {
+  display: grid;
+  gap: 8px;
+}
+
+.btn-subject-sample,
+.btn-subject-note {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  border-radius: 10px;
+  box-sizing: border-box;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.btn-subject-sample {
+  background: #ffffff;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-subject-sample:hover {
+  background: var(--primary-soft);
+}
+
+.btn-subject-note {
+  background: #ffffff;
+  color: var(--ink-mid);
+  border: 1px solid var(--border);
+}
+
+.btn-subject-note:hover {
+  background: var(--surface-alt);
+}
+
+.subject-link-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.subject-link-badge-note {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.subject-link-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}

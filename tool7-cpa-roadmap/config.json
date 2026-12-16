@@ -76,7 +76,12 @@
       "stepValue": 1,
       "defaultValue": 35,
       "unit": "時間/週",
-      "presets": [20, 30, 45, 55]
+      "presets": [
+        20,
+        30,
+        45,
+        55
+      ]
     },
     {
       "id": "focusSubject",
@@ -284,5 +289,131 @@
       "q": "診断結果の6科目配分やロードマップを画像として保存できますか？",
       "a": "はい。結果画面の「結果画像をPNG保存」ボタンを押すと、学習タイプ・総合合格準備度スコア・6科目週間配分・5軸論文力バランスを1枚にまとめた1200×630pxのPNG画像をブラウザ内で自動生成し、そのままスマートフォンやPCへ保存できます。"
     }
-  ]
+  ],
+  "subjectBacklinks": {
+    "audit_law": {
+      "heading": "選択した重点科目（監査論・企業法）の¥0無料見本＆解説ガイド",
+      "boothSamples": [
+        {
+          "subject": "企業法",
+          "badge": "¥0・72頁",
+          "label": "企業法 無料見本（72頁・論証集抜粋＆過去問マップ）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9406202"
+        },
+        {
+          "subject": "監査論",
+          "badge": "¥0・76頁",
+          "label": "監査論 無料見本（76頁・リスクアプローチ＆論証集抜粋）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9406328"
+        }
+      ],
+      "seoNotes": [
+        {
+          "badge": "解説note",
+          "label": "企業法×監査論｜配付法令・基準集を引けるのに点が伸びない答案を直す設計図 →",
+          "url": "https://note.com/mirai_study/n/na69984a6373c"
+        }
+      ]
+    },
+    "accounting": {
+      "heading": "選択した重点科目（財務会計論・管理会計論）の¥0無料見本＆解説ガイド",
+      "boothSamples": [
+        {
+          "subject": "財務会計論",
+          "badge": "¥0・63頁",
+          "label": "財務会計論 無料見本（63頁・収益認識＆論証集抜粋）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9406401"
+        },
+        {
+          "subject": "管理会計論",
+          "badge": "¥0・72頁",
+          "label": "管理会計論 無料見本（72頁・部門別計算＆論証集抜粋）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9406388"
+        }
+      ],
+      "seoNotes": [
+        {
+          "badge": "解説note",
+          "label": "会計学300点（財務・管理）｜短答の計算力を記述点に変える学習戦略 →",
+          "url": "https://note.com/mirai_study/n/n0a28da6e5c7d"
+        }
+      ]
+    },
+    "tax": {
+      "heading": "選択した重点科目（租税法）＋関連科目の¥0無料見本＆解説ガイド",
+      "boothSamples": [
+        {
+          "subject": "租税法",
+          "badge": "¥0・106頁",
+          "label": "租税法 無料見本（106頁・本文＋論証集＋過去問マップ）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9296399"
+        },
+        {
+          "subject": "財務会計論",
+          "badge": "¥0・63頁",
+          "label": "財務会計論 無料見本（63頁・会計と税務の接続整理）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9406401"
+        }
+      ],
+      "seoNotes": [
+        {
+          "badge": "解説note",
+          "label": "会計学300点（財務・管理）｜計算力を記述点に変える学習戦略 →",
+          "url": "https://note.com/mirai_study/n/n0a28da6e5c7d"
+        },
+        {
+          "badge": "解説note",
+          "label": "企業法×監査論｜論証とあてはめの設計図（理論科目共通の型） →",
+          "url": "https://note.com/mirai_study/n/na69984a6373c"
+        }
+      ]
+    },
+    "elective_balance": {
+      "heading": "全科目バランス型向け：主要5科目 ¥0無料見本（計389頁）＆解説ガイド",
+      "boothSamples": [
+        {
+          "subject": "租税法",
+          "badge": "¥0・106頁",
+          "label": "租税法 無料見本（106頁）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9296399"
+        },
+        {
+          "subject": "財務会計論",
+          "badge": "¥0・63頁",
+          "label": "財務会計論 無料見本（63頁）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9406401"
+        },
+        {
+          "subject": "管理会計論",
+          "badge": "¥0・72頁",
+          "label": "管理会計論 無料見本（72頁）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9406388"
+        },
+        {
+          "subject": "監査論",
+          "badge": "¥0・76頁",
+          "label": "監査論 無料見本（76頁）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9406328"
+        },
+        {
+          "subject": "企業法",
+          "badge": "¥0・72頁",
+          "label": "企業法 無料見本（72頁）をBOOTHで見る →",
+          "url": "https://miraistudy.booth.pm/items/9406202"
+        }
+      ],
+      "seoNotes": [
+        {
+          "badge": "解説note",
+          "label": "企業法×監査論｜論証とあてはめの設計図を読む →",
+          "url": "https://note.com/mirai_study/n/na69984a6373c"
+        },
+        {
+          "badge": "解説note",
+          "label": "会計学300点（財務・管理）｜計算力を記述点に変える学習戦略を読む →",
+          "url": "https://note.com/mirai_study/n/n0a28da6e5c7d"
+        }
+      ]
+    }
+  }
 }
