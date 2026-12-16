@@ -1,4 +1,4 @@
-/* Common ref parameter propagation & lightweight telemetry helper (no external dependency) */
+/* Common ref propagation & PII-free CTA/conversion telemetry helper across all 12 tools + portal */
 (function (w, d) {
   "use strict";
 
@@ -7,21 +7,39 @@
   if (isDemo) {
     w.SimTelemetry = {
       isDemo: true,
+      getToolId: function () { return "demo"; },
       getRef: function () { return ""; },
+      getQueue: function () { return []; },
       track: function () {},
-      decorateUrl: function (href) { return href; }
+      decorateUrl: function (href) { return href; },
+      decorateLinks: function () {}
     };
     return;
   }
 
-  var SAFE_REF_RE = /^[a-zA-Z0-9_.-]{1,64}$/;
-  function sanitizeRef(val) {
+  var SAFE_TOKEN_RE = /^[a-zA-Z0-9_.-]{1,64}$/;
+  var GA4_ID_RE = /^G-[A-Z0-9]{6,16}$/;
+
+  function sanitizeToken(val) {
     if (typeof val !== "string") return "";
     var trimmed = val.trim();
-    return SAFE_REF_RE.test(trimmed) ? trimmed : "";
+    return SAFE_TOKEN_RE.test(trimmed) ? trimmed : "";
   }
 
-  var urlRef = sanitizeRef(params.get("ref") || params.get("utm_source") || "");
+  function detectToolId() {
+    var p = w.location.pathname || "/";
+    var m = p.match(/\/(tool\d+-[a-z0-9-]+)\//i);
+    return m ? m[1].toLowerCase() : "portal";
+  }
+
+  var TOOL_ID = detectToolId();
+  var IS_PORTAL = TOOL_ID === "portal";
+  var CONFIG_URL = IS_PORTAL ? "./assets/js/analytics-config.json" : "../assets/js/analytics-config.json";
+
+  var urlRef = sanitizeToken(params.get("ref") || params.get("utm_source") || "");
+  var urlUtmMedium = sanitizeToken(params.get("utm_medium") || "");
+  var urlUtmCampaign = sanitizeToken(params.get("utm_campaign") || "");
+
   if (urlRef) {
     try {
       w.sessionStorage.setItem("sim_entry_ref", urlRef);
@@ -31,22 +49,22 @@
   function getRef() {
     if (urlRef) return urlRef;
     try {
-      return sanitizeRef(w.sessionStorage.getItem("sim_entry_ref") || "");
+      return sanitizeToken(w.sessionStorage.getItem("sim_entry_ref") || "");
     } catch (_) {
       return "";
     }
   }
 
   var ALLOWED_EXTERNAL_HOSTS = {
-    "note.com": true,
-    "miraistudy.booth.pm": true,
-    "booth.pm": true,
-    "saunaoyado.com": true,
-    "www.saunaoyado.com": true,
-    "kazokuoyado.com": true,
-    "www.kazokuoyado.com": true,
-    "mirai-beta-859917997044.asia-northeast1.run.app": true,
-    "coconala.com": true
+    "note.com": "note",
+    "miraistudy.booth.pm": "booth",
+    "booth.pm": "booth",
+    "saunaoyado.com": "oyado",
+    "www.saunaoyado.com": "oyado",
+    "kazokuoyado.com": "oyado",
+    "www.kazokuoyado.com": "oyado",
+    "mirai-beta-859917997044.asia-northeast1.run.app": "mirai",
+    "coconala.com": "coconala"
   };
 
   function isTargetLink(anchor) {
@@ -101,29 +119,166 @@
     }
   }
 
-  function track(eventName, payload) {
-    var data = Object.assign({
-      event: eventName,
-      entry_ref: getRef() || "direct",
-      page_path: w.location.pathname
-    }, payload || {});
+  function parseCtaMeta(anchor, urlObj) {
+    var host = urlObj.hostname;
+    var path = urlObj.pathname || "/";
+    var ctaType = ALLOWED_EXTERNAL_HOSTS[host] || "other";
+    var meta = {
+      cta_type: ctaType,
+      cta_host: host,
+      cta_path: path.slice(0, 80),
+      cta_slot: sanitizeToken(anchor.getAttribute("data-testid") || anchor.id || "") || "cta"
+    };
+
+    if (ctaType === "note") {
+      var nm = path.match(/^\/([a-zA-Z0-9_-]+)\/n\/(n[0-9a-f]{8,16})/);
+      if (nm) {
+        meta.note_creator = nm[1];
+        meta.note_key = nm[2];
+      }
+    } else if (ctaType === "booth") {
+      var bm = path.match(/\/items\/(\d+)/);
+      if (bm) {
+        meta.booth_item_id = bm[1];
+      }
+    } else if (ctaType === "coconala") {
+      var cm = path.match(/\/services\/(\d+)/);
+      if (cm) {
+        meta.coconala_service_id = cm[1];
+      }
+    }
+    return meta;
+  }
+
+  var eventQueue = [];
+  var ga4Ready = false;
+  var beaconEndpoint = "";
+
+  function sendBeaconPayload(data) {
+    if (!beaconEndpoint) return;
+    try {
+      var body = JSON.stringify(data);
+      if (w.navigator && typeof w.navigator.sendBeacon === "function") {
+        var blob = new Blob([body], { type: "application/json" });
+        w.navigator.sendBeacon(beaconEndpoint, blob);
+      }
+    } catch (_) {}
+  }
+
+  function emitToDestinations(eventName, data) {
     if (Array.isArray(w.dataLayer)) {
       w.dataLayer.push(data);
     }
     if (typeof w.gtag === "function") {
       w.gtag("event", eventName, data);
     }
+    sendBeaconPayload(data);
+  }
+
+  function track(eventName, payload) {
+    var data = Object.assign({
+      event: eventName,
+      tool_id: TOOL_ID,
+      entry_ref: getRef() || "direct",
+      page_path: w.location.pathname,
+      viewport_type: w.innerWidth <= 768 ? "mobile" : "desktop"
+    }, payload || {});
+
+    if (urlUtmMedium && !data.utm_medium) data.utm_medium = urlUtmMedium;
+    if (urlUtmCampaign && !data.utm_campaign) data.utm_campaign = urlUtmCampaign;
+
+    eventQueue.push(data);
+    if (eventQueue.length > 50) eventQueue.shift();
+    emitToDestinations(eventName, data);
+  }
+
+  function bootstrapGa4(measurementId) {
+    if (ga4Ready || !GA4_ID_RE.test(measurementId)) return;
+    ga4Ready = true;
+    w.dataLayer = w.dataLayer || [];
+    if (typeof w.gtag !== "function") {
+      w.gtag = function () { w.dataLayer.push(arguments); };
+    }
+    w.gtag("js", new Date());
+    w.gtag("config", measurementId, {
+      anonymize_ip: true,
+      send_page_view: false
+    });
+
+    var script = d.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+    (d.head || d.documentElement).appendChild(script);
+
+    // Flush queued events captured before GA4 script initialized
+    for (var i = 0; i < eventQueue.length; i += 1) {
+      w.gtag("event", eventQueue[i].event, eventQueue[i]);
+    }
+  }
+
+  function loadAnalyticsConfig() {
+    var inlineCfg = w.SIM_ANALYTICS_CONFIG;
+    if (inlineCfg && typeof inlineCfg === "object") {
+      applyConfig(inlineCfg);
+      return;
+    }
+    if (typeof w.fetch !== "function") return;
+    w.fetch(CONFIG_URL, { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) { if (cfg) applyConfig(cfg); })
+      .catch(function () {});
+  }
+
+  function applyConfig(cfg) {
+    if (!cfg || typeof cfg !== "object") return;
+    if (typeof cfg.beaconEndpoint === "string" && cfg.beaconEndpoint.indexOf("https://") === 0) {
+      beaconEndpoint = cfg.beaconEndpoint.trim();
+    }
+    if (typeof cfg.ga4MeasurementId === "string" && GA4_ID_RE.test(cfg.ga4MeasurementId.trim())) {
+      bootstrapGa4(cfg.ga4MeasurementId.trim());
+    }
+  }
+
+  var resultTracked = false;
+  function checkResultVisible() {
+    if (IS_PORTAL || resultTracked) return;
+    var res = d.querySelector("#resultSection, #result-section, #resultArea, .result-section");
+    if (!res || res.hidden || res.classList.contains("hidden")) return;
+    try {
+      var st = w.getComputedStyle(res);
+      if (st.display === "none" || st.visibility === "hidden") return;
+      var rect = res.getBoundingClientRect();
+      if (rect.height < 120) return;
+    } catch (_) {
+      return;
+    }
+    resultTracked = true;
+    var routeEl = res.querySelector("[data-route-id]");
+    var routeId = routeEl ? sanitizeToken(routeEl.getAttribute("data-route-id") || "") : "";
+    track("sim_result_view", {
+      route_id: routeId || "default"
+    });
   }
 
   function init() {
+    loadAnalyticsConfig();
     decorateLinks(d);
+    checkResultVisible();
+
     if (typeof MutationObserver === "function" && d.body) {
       var mo = new MutationObserver(function (mutations) {
+        var shouldCheckResult = false;
         for (var i = 0; i < mutations.length; i += 1) {
-          var added = mutations[i].addedNodes;
+          var m = mutations[i];
+          if (m.type === "attributes") {
+            shouldCheckResult = true;
+            continue;
+          }
+          var added = m.addedNodes;
           for (var j = 0; j < added.length; j += 1) {
             var node = added[j];
             if (node && node.nodeType === 1) {
+              shouldCheckResult = true;
               if (node.tagName === "A") {
                 decorateLinks(node.parentElement || d);
               } else if (node.querySelector && node.querySelector("a[href]")) {
@@ -132,8 +287,9 @@
             }
           }
         }
+        if (shouldCheckResult) checkResultVisible();
       });
-      mo.observe(d.body, { childList: true, subtree: true });
+      mo.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
     }
 
     d.addEventListener("click", function (ev) {
@@ -143,20 +299,19 @@
       try {
         var u = new URL(a.href);
         if (u.origin !== w.location.origin) {
-          track("sim_cta_click", {
-            cta_host: u.hostname,
-            cta_path: u.pathname.slice(0, 80)
-          });
+          track("sim_cta_click", parseCtaMeta(a, u));
         }
       } catch (_) {}
     });
 
-    track("sim_page_ready", { has_ref: Boolean(getRef()) });
+    track("sim_page_view", { has_ref: Boolean(getRef()) });
   }
 
   w.SimTelemetry = {
     isDemo: false,
+    getToolId: function () { return TOOL_ID; },
     getRef: getRef,
+    getQueue: function () { return eventQueue.slice(); },
     track: track,
     decorateUrl: decorateUrl,
     decorateLinks: decorateLinks
