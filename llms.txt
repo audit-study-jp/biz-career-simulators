@@ -1,13 +1,13 @@
 # 無料Web診断・計算シミュレーター ポータル
 
-> 登録不要・30秒で実課題を概算試算できる、データベース不要・静的HTML/CSS/JavaScript完結の無料Webシミュレーター群です。
+> 登録不要・30秒で実課題を概算試算できる、データベース不要・静的HTML/CSS/JavaScript完結の無料Webシミュレーター群（全5ツール）です。
 
 ## 本番公開URL
 
-- ポータル: https://audit-study-jp.github.io/biz-career-simulators/
-- ポータル（技術デモモード）: https://audit-study-jp.github.io/biz-career-simulators/?mode=demo
+- ポータル通常版: https://audit-study-jp.github.io/biz-career-simulators/
+- ポータル技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/?mode=demo
 
-## 収録ツール
+## 収録ツール（全5ツール）
 
 - [ITエンジニア・コンサル市場価値＆手取り年収シミュレーター](https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/): 職種経験タイプ・実務年数・年齢帯・現在年収・希望勤務エリア・キャリア志向の6問から、市場価値レンジ・現在と想定の手取り年収比較・5軸スキル適性を概算可視化します。
   - クリーン技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/tool1-it-salary/?mode=demo
@@ -18,15 +18,18 @@
 - [副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断](https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/): 働き方・承認申請書・記帳方法・口座分離・提出方法の5問から、青色申告特別控除（10万・55万・65万円）に向けた準備度スコア・5軸レーダー・次にやるべき3ステップを概算可視化します。
   - クリーン技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/?mode=demo
   - 単体HTMLポータブル版: https://audit-study-jp.github.io/biz-career-simulators/tool3-blue-return-check/standalone-demo.html
-- [家計・固定費＆老後資金30秒診断シミュレーター](https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/): 年代・世帯構成・月間手取り収入・固定費比率・積立状況の5問から、年間の固定費見直し余地（4大項目内訳）・65歳時点の概算資産推移（現状 vs 改善後）・家計5軸バランスレーダー・次にやるべき3ステップを概算可視化します。
+- [家計・固定費＆老後資金30秒診断シミュレーター](https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/): 年代・世帯構成・月間手取り収入・固定費比率・積立状況の5問から、固定費4大項目の見直し余地・65歳時点の概算資産推移（現状 vs 改善後）・5軸レーダー・優先3ステップを概算可視化します。
   - クリーン技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/?mode=demo
   - 単体HTMLポータブル版: https://audit-study-jp.github.io/biz-career-simulators/tool4-fp-household/standalone-demo.html
+- [医師・ハイクラス転職 非常勤/常勤＆手取り年収30秒診断シミュレーター](https://audit-study-jp.github.io/biz-career-simulators/tool5-doctor-highclass/): 職種区分・現在年収（700万〜3,500万円）・当直/稼働負荷・希望エリア・優先軸の5問から、2026年一般公開基準の概算手取り年収（給与所得控除上限・社保上限頭打ち・基礎控除縮小反映）・3シナリオ比較（現状 vs 常勤見直し vs 週4日＋定期非常勤/専門顧問併用）・実効手取り時給・5軸レーダーを概算可視化します。
+  - クリーン技術デモ版: https://audit-study-jp.github.io/biz-career-simulators/tool5-doctor-highclass/?mode=demo
+  - 単体HTMLポータブル版: https://audit-study-jp.github.io/biz-career-simulators/tool5-doctor-highclass/standalone-demo.html
 
 ## 技術仕様と表示モード
 
-- 1ソース・2モード切り替え: `?mode=demo` クエリを付与すると、外部誘導カードやPR表記をDOMレベルで非表示にしたクリーン技術デモモードとして動作し、`config.json` 設定プレビューパネルが利用可能になります。
+- 1ソース・2モード切り替え: `?mode=demo` クエリを付与すると、外部誘導カードや広告表記をDOMレベルで非表示にしたクリーン技術デモモードとして動作し、`config.json` 設定プレビューパネルが利用可能になります。
 - 単体HTMLポータブル版: 各ツールディレクトリ内の `standalone-demo.html` は外部通信なしで1ファイル完結動作します。
 
 ## 免責事項
 
-各ツールは2026年時点の一般公開されている基準および統計モデルに基づく一般的な概算シミュレーションであり、個別の年収保証・税務判断・申告支援・保険募集・金融商品取引の勧誘・投資助言・法律相談を行うものではありません。
+各ツールは2026年時点の一般公開されている基準に基づく一般的な概算シミュレーションであり、個別の年収保証・内定保証・職業紹介・保険募集・金融商品勧誘・投資助言・個別税務相談・社会保険労務士業務・法的助言を行うものではありません。実際の契約・勤務条件・確定申告・社会保険・資産運用等は必ず各専門家および各公的機関の最新情報をご確認ください。
