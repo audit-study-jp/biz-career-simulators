@@ -38,12 +38,36 @@
       "help": "もっとも近いご経歴の区分を1つ選択してください。",
       "type": "cards",
       "options": [
-        { "value": "it_engineer", "label": "IT・Webエンジニア実務経験あり", "desc": "Web・アプリ開発、インフラ・SRE・クラウド、データ・AI開発など" },
-        { "value": "maker_engineer", "label": "製造業・メーカー系エンジニア（設計・生技・品管・保全・研開・メーカーIT）", "desc": "機械・電気電子・制御・生産技術・品質管理・研究開発・メーカー社内ITなど" },
-        { "value": "hybrid_it_sales", "label": "ITエンジニアと営業・プリセールスの両方の経験あり", "desc": "技術理解と顧客折衝の2軸を持つハイブリッド経歴" },
-        { "value": "sales", "label": "営業・法人営業・事業開発の経験あり", "desc": "SaaS・IT営業、法人新規開拓、アカウント営業、事業開発など" },
-        { "value": "consulting_biz", "label": "コンサル・企画・会計・管理部門などの経験あり", "desc": "DX推進、IT/業務コンサル、PM、経営企画、会計・管理部門など" },
-        { "value": "inexperienced_young", "label": "実務未経験・フリーター・既卒・第二新卒", "desc": "これから正社員キャリアやIT・専門職への第一歩を目指す方" }
+        {
+          "value": "it_engineer",
+          "label": "IT・Webエンジニア実務経験あり",
+          "desc": "Web・アプリ開発、インフラ・SRE・クラウド、データ・AI開発など"
+        },
+        {
+          "value": "maker_engineer",
+          "label": "製造業・メーカー系エンジニア（設計・生技・品管・保全・研開・メーカーIT）",
+          "desc": "機械・電気電子・制御・生産技術・品質管理・研究開発・メーカー社内ITなど"
+        },
+        {
+          "value": "hybrid_it_sales",
+          "label": "ITエンジニアと営業・プリセールスの両方の経験あり",
+          "desc": "技術理解と顧客折衝の2軸を持つハイブリッド経歴"
+        },
+        {
+          "value": "sales",
+          "label": "営業・法人営業・事業開発の経験あり",
+          "desc": "SaaS・IT営業、法人新規開拓、アカウント営業、事業開発など"
+        },
+        {
+          "value": "consulting_biz",
+          "label": "コンサル・企画・会計・管理部門などの経験あり",
+          "desc": "DX推進、IT/業務コンサル、PM、経営企画、会計・管理部門など"
+        },
+        {
+          "value": "inexperienced_young",
+          "label": "実務未経験・フリーター・既卒・第二新卒",
+          "desc": "これから正社員キャリアやIT・専門職への第一歩を目指す方"
+        }
       ]
     },
     {
@@ -53,10 +77,26 @@
       "help": "市場価値レンジとスキル評価スコアの算出に使用します。",
       "type": "cards",
       "options": [
-        { "value": "0_2", "label": "未経験〜2年", "desc": "基礎習得・定常業務を独力で進め始めた段階" },
-        { "value": "3_5", "label": "3〜5年", "desc": "主要業務の自走・設計〜推進・小規模リード経験あり" },
-        { "value": "6_9", "label": "6〜9年", "desc": "上流設計・チームリード・事業課題の推進を担う段階" },
-        { "value": "10_plus", "label": "10年以上", "desc": "大規模案件統括・専門領域の牽引・組織マネジメント" }
+        {
+          "value": "0_2",
+          "label": "未経験〜2年",
+          "desc": "基礎習得・定常業務を独力で進め始めた段階"
+        },
+        {
+          "value": "3_5",
+          "label": "3〜5年",
+          "desc": "主要業務の自走・設計〜推進・小規模リード経験あり"
+        },
+        {
+          "value": "6_9",
+          "label": "6〜9年",
+          "desc": "上流設計・チームリード・事業課題の推進を担う段階"
+        },
+        {
+          "value": "10_plus",
+          "label": "10年以上",
+          "desc": "大規模案件統括・専門領域の牽引・組織マネジメント"
+        }
       ]
     },
     {
@@ -66,11 +106,31 @@
       "help": "年代別の市場相場と条件に合うガイドの出し分けに使用します。",
       "type": "cards",
       "options": [
-        { "value": "under_29", "label": "〜29歳", "desc": "ポテンシャル・第二新卒・若手成長レンジ" },
-        { "value": "30_39", "label": "30〜39歳", "desc": "即戦力・リード・ハイクラス拡張レンジ" },
-        { "value": "40_44", "label": "40〜44歳", "desc": "専門特化・マネジメント・上流推進レンジ" },
-        { "value": "45_49", "label": "45〜49歳", "desc": "事業推進・シニア専門職・統括レンジ" },
-        { "value": "50_plus", "label": "50歳〜", "desc": "ベテラン専門職・現職比較・顧問/統括レンジ" }
+        {
+          "value": "under_29",
+          "label": "〜29歳",
+          "desc": "ポテンシャル・第二新卒・若手成長レンジ"
+        },
+        {
+          "value": "30_39",
+          "label": "30〜39歳",
+          "desc": "即戦力・リード・ハイクラス拡張レンジ"
+        },
+        {
+          "value": "40_44",
+          "label": "40〜44歳",
+          "desc": "専門特化・マネジメント・上流推進レンジ"
+        },
+        {
+          "value": "45_49",
+          "label": "45〜49歳",
+          "desc": "事業推進・シニア専門職・統括レンジ"
+        },
+        {
+          "value": "50_plus",
+          "label": "50歳〜",
+          "desc": "ベテラン専門職・現職比較・顧問/統括レンジ"
+        }
       ]
     },
     {
@@ -84,7 +144,13 @@
       "stepValue": 10,
       "defaultValue": 550,
       "unit": "万円",
-      "presets": [350, 550, 700, 900, 1200]
+      "presets": [
+        350,
+        550,
+        700,
+        900,
+        1200
+      ]
     },
     {
       "id": "targetArea",
@@ -93,10 +159,26 @@
       "help": "エリアごとの求人相場係数と対応エリアの照合に使用します。",
       "type": "cards",
       "options": [
-        { "value": "tokyo_osaka", "label": "東京・大阪エリア", "desc": "東京・首都圏または大阪中心部の求人を幅広く検討" },
-        { "value": "kansai", "label": "関西圏（大阪・京都・兵庫）", "desc": "関西エリアを拠点としたキャリア展開を重視" },
-        { "value": "major_metro", "label": "首都圏・東海・福岡・札幌など主要都市", "desc": "名古屋・福岡・札幌を含む主要都市圏の拠点求人" },
-        { "value": "regional_remote", "label": "地方エリア・フルリモート中心", "desc": "全国フルリモート前提、または地方エリアでの勤務" }
+        {
+          "value": "tokyo_osaka",
+          "label": "東京・大阪エリア",
+          "desc": "東京・首都圏または大阪中心部の求人を幅広く検討"
+        },
+        {
+          "value": "kansai",
+          "label": "関西圏（大阪・京都・兵庫）",
+          "desc": "関西エリアを拠点としたキャリア展開を重視"
+        },
+        {
+          "value": "major_metro",
+          "label": "首都圏・東海・福岡・札幌など主要都市",
+          "desc": "名古屋・福岡・札幌を含む主要都市圏の拠点求人"
+        },
+        {
+          "value": "regional_remote",
+          "label": "地方エリア・フルリモート中心",
+          "desc": "全国フルリモート前提、または地方エリアでの勤務"
+        }
       ]
     },
     {
@@ -106,11 +188,31 @@
       "help": "ここまでの入力とあわせて、市場価値レンジ・5軸レーダー・次の一歩を算出します。",
       "type": "cards",
       "options": [
-        { "value": "income_up", "label": "年収アップ・好条件転職", "desc": "現在のスキル評価を高め、額面・手取りの引き上げを狙う" },
-        { "value": "inhouse_se", "label": "社内SE・情シス・ワークライフバランス重視", "desc": "客先常駐を卒業し、事業会社の社内SEや安定した働き方を重視" },
-        { "value": "consulting_dx", "label": "コンサル・DX企画・ハイクラス転身", "desc": "上流工程・経営課題解決・DX領域でキャリアレンジを引き上げる" },
-        { "value": "sales_upgrade", "label": "営業ハイクラス・伸びる業界への転向", "desc": "SaaS・IT・大手法人営業など伸びる領域で報酬レンジを伸ばす" },
-        { "value": "freelance", "label": "フリーランス独立・案件ベース稼働", "desc": "案件ベースの手取り・柔軟性と正社員維持を比較検証したい" }
+        {
+          "value": "income_up",
+          "label": "年収アップ・好条件転職",
+          "desc": "現在のスキル評価を高め、額面・手取りの引き上げを狙う"
+        },
+        {
+          "value": "inhouse_se",
+          "label": "社内SE・情シス・ワークライフバランス重視",
+          "desc": "客先常駐を卒業し、事業会社の社内SEや安定した働き方を重視"
+        },
+        {
+          "value": "consulting_dx",
+          "label": "コンサル・DX企画・ハイクラス転身",
+          "desc": "上流工程・経営課題解決・DX領域でキャリアレンジを引き上げる"
+        },
+        {
+          "value": "sales_upgrade",
+          "label": "営業ハイクラス・伸びる業界への転向",
+          "desc": "SaaS・IT・大手法人営業など伸びる領域で報酬レンジを伸ばす"
+        },
+        {
+          "value": "freelance",
+          "label": "フリーランス独立・案件ベース稼働",
+          "desc": "案件ベースの手取り・柔軟性と正社員維持を比較検証したい"
+        }
       ]
     }
   ],
@@ -120,10 +222,22 @@
       "priority": 10,
       "status": "live",
       "match": {
-        "experience": ["it_engineer"],
-        "ageBand": ["under_29", "30_39", "40_44", "45_49", "50_plus"],
-        "targetArea": ["tokyo_osaka"],
-        "workStyleGoal": ["income_up"]
+        "experience": [
+          "it_engineer"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39",
+          "40_44",
+          "45_49",
+          "50_plus"
+        ],
+        "targetArea": [
+          "tokyo_osaka"
+        ],
+        "workStyleGoal": [
+          "income_up"
+        ]
       },
       "resultTagline": "エンジニア実務経験×東京・大阪圏で年収と働き方の両立を狙えるタイプ",
       "primary": {
@@ -148,10 +262,25 @@
       "priority": 20,
       "status": "live",
       "match": {
-        "experience": ["hybrid_it_sales"],
-        "ageBand": ["under_29", "30_39", "40_44", "45_49"],
-        "targetArea": ["tokyo_osaka", "kansai", "major_metro"],
-        "workStyleGoal": ["income_up", "sales_upgrade", "consulting_dx"]
+        "experience": [
+          "hybrid_it_sales"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39",
+          "40_44",
+          "45_49"
+        ],
+        "targetArea": [
+          "tokyo_osaka",
+          "kansai",
+          "major_metro"
+        ],
+        "workStyleGoal": [
+          "income_up",
+          "sales_upgrade",
+          "consulting_dx"
+        ]
       },
       "resultTagline": "技術理解と顧客折衝の2軸を武器にできる希少ハイブリッドタイプ",
       "primary": {
@@ -176,10 +305,26 @@
       "priority": 25,
       "status": "live",
       "match": {
-        "experience": ["maker_engineer"],
-        "ageBand": ["under_29", "30_39", "40_44", "45_49"],
-        "targetArea": ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
-        "workStyleGoal": ["income_up", "inhouse_se", "consulting_dx"]
+        "experience": [
+          "maker_engineer"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39",
+          "40_44",
+          "45_49"
+        ],
+        "targetArea": [
+          "tokyo_osaka",
+          "kansai",
+          "major_metro",
+          "regional_remote"
+        ],
+        "workStyleGoal": [
+          "income_up",
+          "inhouse_se",
+          "consulting_dx"
+        ]
       },
       "resultTagline": "製造業・メーカーの現場経験が専門評価で大きく伸びやすいタイプ",
       "primary": {
@@ -204,10 +349,25 @@
       "priority": 30,
       "status": "live",
       "match": {
-        "experience": ["it_engineer", "maker_engineer", "hybrid_it_sales", "sales", "consulting_biz"],
-        "ageBand": ["under_29", "30_39", "40_44"],
-        "targetArea": ["kansai"],
-        "workStyleGoal": ["consulting_dx", "income_up"]
+        "experience": [
+          "it_engineer",
+          "maker_engineer",
+          "hybrid_it_sales",
+          "sales",
+          "consulting_biz"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39",
+          "40_44"
+        ],
+        "targetArea": [
+          "kansai"
+        ],
+        "workStyleGoal": [
+          "consulting_dx",
+          "income_up"
+        ]
       },
       "resultTagline": "関西圏を拠点にコンサル・DX領域へキャリアを広げやすいタイプ",
       "primary": {
@@ -220,7 +380,10 @@
         "title": "ハイクラス転職で「今の業界の次」を探すなら｜6領域を横断比較できる無料面談ガイド",
         "noteUrl": "https://note.com/eng_tenshoku/n/n9bc095917aa6",
         "ctaLabel": "他業界も含めて複数領域の年収上限を並べて比較する →",
-        "visibleAgeBands": ["under_29", "30_39"]
+        "visibleAgeBands": [
+          "under_29",
+          "30_39"
+        ]
       },
       "preCheckItems": [
         "大阪など関西圏での勤務形態（現地常駐・ハイブリッド等）の希望を整理すること",
@@ -233,10 +396,24 @@
       "priority": 35,
       "status": "live",
       "match": {
-        "experience": ["sales"],
-        "ageBand": ["under_29", "30_39", "40_44"],
-        "targetArea": ["tokyo_osaka", "kansai", "major_metro"],
-        "workStyleGoal": ["sales_upgrade", "income_up", "consulting_dx"]
+        "experience": [
+          "sales"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39",
+          "40_44"
+        ],
+        "targetArea": [
+          "tokyo_osaka",
+          "kansai",
+          "major_metro"
+        ],
+        "workStyleGoal": [
+          "sales_upgrade",
+          "income_up",
+          "consulting_dx"
+        ]
       },
       "resultTagline": "営業実績を伸びる業界へ翻訳して年収レンジを一段上げられるタイプ",
       "primary": {
@@ -249,7 +426,10 @@
         "title": "ハイクラス転職で「今の業界の次」を探すなら｜6領域を横断比較できる無料面談ガイド",
         "noteUrl": "https://note.com/eng_tenshoku/n/n9bc095917aa6",
         "ctaLabel": "コンサルや企画など隣接領域も横断比較してみる →",
-        "visibleAgeBands": ["under_29", "30_39"]
+        "visibleAgeBands": [
+          "under_29",
+          "30_39"
+        ]
       },
       "preCheckItems": [
         "直近の営業実績（商材・新規/既存・達成率など）を簡潔に整理しておくこと",
@@ -262,10 +442,26 @@
       "priority": 40,
       "status": "live",
       "match": {
-        "experience": ["it_engineer", "hybrid_it_sales"],
-        "ageBand": ["under_29", "30_39", "40_44", "45_49", "50_plus"],
-        "targetArea": ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
-        "workStyleGoal": ["inhouse_se"]
+        "experience": [
+          "it_engineer",
+          "hybrid_it_sales"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39",
+          "40_44",
+          "45_49",
+          "50_plus"
+        ],
+        "targetArea": [
+          "tokyo_osaka",
+          "kansai",
+          "major_metro",
+          "regional_remote"
+        ],
+        "workStyleGoal": [
+          "inhouse_se"
+        ]
       },
       "resultTagline": "客先常駐を卒業し、事業会社の社内SE・情シスで働き方を整えるタイプ",
       "primary": {
@@ -290,10 +486,27 @@
       "priority": 45,
       "status": "live",
       "match": {
-        "experience": ["it_engineer", "maker_engineer", "hybrid_it_sales"],
-        "ageBand": ["under_29", "30_39", "40_44", "45_49", "50_plus"],
-        "targetArea": ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
-        "workStyleGoal": ["freelance"]
+        "experience": [
+          "it_engineer",
+          "maker_engineer",
+          "hybrid_it_sales"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39",
+          "40_44",
+          "45_49",
+          "50_plus"
+        ],
+        "targetArea": [
+          "tokyo_osaka",
+          "kansai",
+          "major_metro",
+          "regional_remote"
+        ],
+        "workStyleGoal": [
+          "freelance"
+        ]
       },
       "resultTagline": "エンジニア経験を活かして案件ベースの手取り・柔軟性を検証するタイプ",
       "primary": {
@@ -318,10 +531,27 @@
       "priority": 50,
       "status": "live",
       "match": {
-        "experience": ["consulting_biz", "sales", "it_engineer", "maker_engineer"],
-        "ageBand": ["under_29", "30_39"],
-        "targetArea": ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
-        "workStyleGoal": ["consulting_dx", "income_up", "sales_upgrade"]
+        "experience": [
+          "consulting_biz",
+          "sales",
+          "it_engineer",
+          "maker_engineer"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39"
+        ],
+        "targetArea": [
+          "tokyo_osaka",
+          "kansai",
+          "major_metro",
+          "regional_remote"
+        ],
+        "workStyleGoal": [
+          "consulting_dx",
+          "income_up",
+          "sales_upgrade"
+        ]
       },
       "resultTagline": "今の業界の延長と隣接ハイクラス領域を同じ物差しで比べられるタイプ",
       "primary": {
@@ -346,10 +576,25 @@
       "priority": 60,
       "status": "live",
       "match": {
-        "experience": ["it_engineer"],
-        "ageBand": ["under_29", "30_39", "40_44", "45_49", "50_plus"],
-        "targetArea": ["kansai", "major_metro", "regional_remote"],
-        "workStyleGoal": ["income_up", "consulting_dx"]
+        "experience": [
+          "it_engineer"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39",
+          "40_44",
+          "45_49",
+          "50_plus"
+        ],
+        "targetArea": [
+          "kansai",
+          "major_metro",
+          "regional_remote"
+        ],
+        "workStyleGoal": [
+          "income_up",
+          "consulting_dx"
+        ]
       },
       "resultTagline": "現役エンジニア目線で技術スタックとリモート対応の事業会社を絞るタイプ",
       "primary": {
@@ -375,10 +620,26 @@
       "priority": 70,
       "status": "live",
       "match": {
-        "experience": ["inexperienced_young"],
-        "ageBand": ["under_29", "30_39"],
-        "targetArea": ["tokyo_osaka", "kansai", "major_metro", "regional_remote"],
-        "workStyleGoal": ["income_up", "inhouse_se", "sales_upgrade", "consulting_dx", "freelance"]
+        "experience": [
+          "inexperienced_young"
+        ],
+        "ageBand": [
+          "under_29",
+          "30_39"
+        ],
+        "targetArea": [
+          "tokyo_osaka",
+          "kansai",
+          "major_metro",
+          "regional_remote"
+        ],
+        "workStyleGoal": [
+          "income_up",
+          "inhouse_se",
+          "sales_upgrade",
+          "consulting_dx",
+          "freelance"
+        ]
       },
       "resultTagline": "正社員未経験・若手から無料研修と1対1相談で着実に正社員を目指すタイプ",
       "primary": {
@@ -444,6 +705,14 @@
     {
       "q": "現在年収が市場価値の中央値より高い場合はどう表示されますか？",
       "a": "現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。"
+    },
+    {
+      "q": "ITエンジニア以外のコンサル・営業・メーカー系・未経験でも診断できますか？",
+      "a": "はい。ITエンジニア、製造業・メーカー系、IT＋営業ハイブリッド、営業、コンサル・企画・管理、未経験・若手第二新卒の全6区分に対応しており、職種と年齢帯に応じた市場価値レンジと手取り目安を算出します。"
+    },
+    {
+      "q": "試算された市場価値レンジや手取り額は実際の転職で保証されますか？",
+      "a": "いいえ。一般公開統計と入力条件に基づく概算の目安であり、特定企業の内定や提示年収を保証するものではありません。実際の手取りは扶養控除・iDeCo・ふるさと納税等によっても変動します。"
     }
   ]
 }

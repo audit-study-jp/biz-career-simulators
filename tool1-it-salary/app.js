@@ -206,16 +206,24 @@
     },
     faqs: [
       {
-        q: "手取り年収はどのような基準で計算していますか？",
-        a: "2026年時点の一般公開されている給与所得控除、基礎控除、累進所得税率（復興特別所得税含む）、住民税（所得割10%＋均等割5,000円）、社会保険料（協会けんぽ・厚生年金・雇用保険の標準モデル・上限反映）を用いて単身者標準モデルで概算しています。"
+        "q": "手取り年収はどのような基準で計算していますか？",
+        "a": "2026年時点の一般公開されている給与所得控除、基礎控除、累進所得税率（復興特別所得税含む）、住民税（所得割10%＋均等割5,000円）、社会保険料（協会けんぽ・厚生年金・雇用保険の標準モデル・上限反映）を用いて単身者標準モデルで概算しています。"
       },
       {
-        q: "入力した年収や職種データは外部に送信されますか？",
-        a: "いいえ。すべての計算とグラフ・画像生成はお使いのブラウザ内だけで完結し、氏名やメールアドレス等の個人情報は一切入力不要です。"
+        "q": "入力した年収や職種データは外部に送信されますか？",
+        "a": "いいえ。すべての計算とグラフ・画像生成はお使いのブラウザ内だけで完結し、氏名やメールアドレス等の個人情報は一切入力不要です。"
       },
       {
-        q: "現在年収が市場価値の中央値より高い場合はどう表示されますか？",
-        a: "現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。"
+        "q": "現在年収が市場価値の中央値より高い場合はどう表示されますか？",
+        "a": "現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。"
+      },
+      {
+        "q": "ITエンジニア以外のコンサル・営業・メーカー系・未経験でも診断できますか？",
+        "a": "はい。ITエンジニア、製造業・メーカー系、IT＋営業ハイブリッド、営業、コンサル・企画・管理、未経験・若手第二新卒の全6区分に対応しており、職種と年齢帯に応じた市場価値レンジと手取り目安を算出します。"
+      },
+      {
+        "q": "試算された市場価値レンジや手取り額は実際の転職で保証されますか？",
+        "a": "いいえ。一般公開統計と入力条件に基づく概算の目安であり、特定企業の内定や提示年収を保証するものではありません。実際の手取りは扶養控除・iDeCo・ふるさと納税等によっても変動します。"
       }
     ]
   };
@@ -325,9 +333,14 @@
 
   function renderFaqs() {
     var faqList = el("faqList");
-    if (!faqList || !state.config.faqs) return;
-    faqList.innerHTML = state.config.faqs.map(function (item) {
-      return '<details class="faq-item"><summary>' + escapeHtml(item.q) + '</summary><p>' + escapeHtml(item.a) + '</p></details>';
+    if (!faqList || !state.config || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item, idx) {
+      return (
+        '<details class="faq-item"' + (idx === 0 ? " open" : "") + ">" +
+          "<summary>" + escapeHtml(item.q) + "</summary>" +
+          "<p>" + escapeHtml(item.a) + "</p>" +
+        "</details>"
+      );
     }).join("");
   }
 
@@ -808,7 +821,22 @@
     });
   }
 
+  function stripLiveOnlyForDemo() {
+    if (!isDemoMode) return;
+    var selectors = ['[data-live-only="true"]', '.live-only', '.breadcrumb', '.cross-tool-section'];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = document.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] && typeof nodes[i].remove === "function") {
+          nodes[i].remove();
+        }
+      }
+    }
+  }
+
+  stripLiveOnlyForDemo();
   loadConfig().then(function (cfg) {
+    stripLiveOnlyForDemo();
     state.config = cfg;
     renderHeaderBadges();
     el("heroTitle").textContent = cfg.title;

@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断｜無料・登録不要</title>
-  <meta name="description" content="5つの質問・30秒で副業・フリーランスの青色申告（10万・55万・65万円）と会計ソフト準備度を無料セルフチェック。5軸レーダーチャート・控除ステップアップ図・次にやるべき3ステップとPNG結果画像を即時生成します。">
+  <meta name="robots" content="noindex, nofollow">
+  <title>青色申告 30秒 診断｜副業・フリーランス65万円控除＆会計ソフト準備セルフチェック</title>
+  <meta name="description" content="登録不要・5問30秒で副業・フリーランスの青色申告特別控除（10万円・55万円・65万円）と会計ソフト・e-Tax準備度を無料診断。5軸レーダーチャート、控除ステップアップ比較図、次にやるべき3ステップチェックリストをブラウザ内で即時生成します。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断">
-  <meta property="og:description" content="5問・30秒で青色申告特別控除（10万・55万・65万円）に向けた準備度スコア・5軸レーダー・次にやるべき3ステップをブラウザ内で無料可視化。">
+  <meta property="og:site_name" content="無料Web診断・計算シミュレーター集">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="青色申告 30秒 診断｜65万円控除＆会計ソフト準備セルフチェック">
+  <meta property="og:description" content="5問30秒・登録不要で青色申告特別控除（10万・55万・65万円）に向けた準備度スコアと優先3ステップを即時可視化。">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="青色申告 30秒 診断｜65万円控除＆会計ソフト準備セルフチェック">
+  <meta name="twitter:description" content="5問30秒・登録不要で青色申告特別控除（10万・55万・65万円）に向けた準備度スコアと優先3ステップを即時可視化。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3E%E9%9D%92%3C/text%3E%3C/svg%3E">
   <style>
 :root {
@@ -879,52 +884,309 @@ html, body {
   }
 }
 
+/* === SEO / GEO / パンくず・相互回遊コンポーネント === */
+.breadcrumb {
+  margin: 14px 0 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.breadcrumb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li + li::before {
+  content: "›";
+  color: var(--muted);
+  opacity: 0.7;
+}
+.breadcrumb-list a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+.breadcrumb-list a:hover {
+  text-decoration: underline;
+}
+.geo-summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.geo-summary-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.geo-summary-lead {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.geo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.geo-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  background: var(--surface);
+}
+.geo-spec-table th,
+.geo-spec-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.geo-spec-table tr:last-child th,
+.geo-spec-table tr:last-child td {
+  border-bottom: none;
+}
+.geo-spec-table th {
+  width: 28%;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.geo-spec-table td {
+  color: var(--muted);
+}
+.cross-tool-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.cross-tool-head h2 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.cross-tool-lead {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.cross-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.cross-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+.cross-tool-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+.cross-tool-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.cross-tool-title {
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cross-tool-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.cross-tool-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.cross-tool-footer {
+  margin-top: 16px;
+  text-align: center;
+}
+.cross-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cross-portal-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.faq-item summary::before {
+  content: "Q. ";
+  color: var(--primary);
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .cross-tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .geo-summary-card,
+  .cross-tool-section {
+    padding: 18px 16px;
+  }
+  .geo-spec-table th {
+    width: auto;
+    white-space: normal;
+  }
+}
+
+.demo-fallback-box {
+  background: var(--demo-bg);
+  border: 1px solid var(--demo-border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.demo-fallback-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--demo-ink);
+  background: #ffffff;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+}
+.demo-fallback-box h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.demo-fallback-box p {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.btn-demo-disabled {
+  background: #cbd5e1;
+  color: #475569;
+  border: 1px solid #94a3b8;
+  cursor: not-allowed;
+}
+
 </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断",
-    "description": "2026年時点の一般公開されている青色申告特別控除（10万円・55万円・65万円）および帳簿管理の一般的な制度基準に基づく、登録不要・30秒完結の準備度セルフチェックツール。",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "inLanguage": "ja",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "JPY"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "この診断結果だけで青色申告特別控除（65万円など）の適用が確定しますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "いいえ。本ツールは2026年時点の一般的な公開制度基準をもとにした準備度セルフチェック（概算）です。実際の控除適用には法定要件を満たす必要があり、個別の税務判断は税理士または所轄税務署へご確認ください。"
+        "@type": "WebApplication",
+        "name": "副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "JavaScript対応モダンブラウザ",
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-16",
+        "description": "登録不要・5問30秒で副業・フリーランスの青色申告特別控除（10万円・55万円・65万円）と会計ソフト・e-Tax準備度を無料診断。5軸レーダーチャート、控除ステップアップ比較図、次にやるべき3ステップチェックリストをブラウザ内で即時生成します。",
+        "featureList": [
+          "働き方・承認申請書・記帳方法・事業口座分離・提出方法の全5問診断",
+          "青色申告特別控除（10万円・55万円・65万円）の現在区分とステップアップ比較SVG",
+          "申請準備・記帳自動化・口座分離・e-Tax対応・節税活用度の5軸レーダーSVG",
+          "回答連動の優先3ステップチェックリストと1200×630 PNG結果カード生成"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
         }
       },
       {
-        "@type": "Question",
-        "name": "青色申告の55万円控除と65万円控除の違いは何ですか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "一般的な公開基準では、複式簿記による記帳と期限内申告などの要件を満たすと55万円控除となり、さらにe-Taxによる電子申告または優良電子帳簿保存の要件を満たすことで65万円控除の対象となります。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "入力した回答データは外部サーバーへ送信・保存されますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "いいえ。回答内容・スコア計算・PNG結果画像の生成はすべてブラウザ内で完結しており、外部送信や個人情報収集は一切行いません。"
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "この診断結果だけで青色申告特別控除（65万円など）の適用が確定しますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。本ツールは2026年時点の一般的な公開制度基準をもとにした準備度セルフチェック（概算）です。実際の控除適用には、期限内の承認申請書提出・正規の簿記の原則による記帳・期限内申告・e-Tax提出などの法定要件を満たす必要があり、個別判断は税理士または所轄税務署へご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "副業で年間所得がまだ少ない場合でも青色申告の準備をする意味はありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "事業所得として継続的に取り組む場合、口座分離や記帳習慣を早い段階から作っておくと確定申告期の負担が大きく軽減されます。なお、副業収入が事業所得に該当するか雑所得に該当するかは実態によって異なるため、国税庁の公開基準や専門家へご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "55万円控除と65万円控除の主な違いは何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一般的な公開基準では、複式簿記による記帳・貸借対照表と損益計算書の添付・期限内申告などの要件を満たすと55万円控除となり、さらにe-Taxによる電子申告または優良電子帳簿保存の要件を満たすことで65万円控除の対象となります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "青色申告承認申請書の提出期限はいつですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一般的な公開基準では、青色申告を受けたい年の3月15日まで（その年の1月16日以降に新規開業した場合は開業日から2か月以内）に所轄税務署へ提出する必要があります。土日祝による期限移動や個別要件は国税庁公式サイト・税務署でご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "入力した回答データは外部サーバーへ送信・保存されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。回答内容・スコア計算・5軸レーダー描画・PNG結果画像の生成はすべてお使いのブラウザ内だけで完結しており、外部送信や個人情報収集は一切行いません。"
+            }
+          }
+        ]
       }
     ]
   }
@@ -1068,10 +1330,48 @@ html, body {
     </section>
 
     <!-- FAQ -->
+    <section class="geo-summary-card" aria-labelledby="geoSummaryHeading">
+      <h2 id="geoSummaryHeading">このセルフチェックで分かること・診断前提（2026年一般公開基準）</h2>
+      <p class="geo-summary-lead">副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断は、所得規模・青色申告承認申請書・記帳方法・口座分離・提出方法の5問（約30秒）から、青色申告特別控除（10万円・55万円・65万円）に向けた準備度スコア（100点満点）と不足ステップを登録不要・ブラウザ完結で可視化する無料ツールです。確定申告前の準備漏れ防止に役立ちます。</p>
+      <div class="geo-table-wrap">
+        <table class="geo-spec-table">
+          <tbody>
+            <tr><th scope="row">主な対象者</th><td>副業の確定申告やフリーランス開業に伴い、青色申告65万円控除・複式簿記・e-Tax・会計ソフト導入の準備度を確認したい方</td></tr>
+            <tr><th scope="row">設問数・所要時間</th><td>全5問（選択式・1問1画面ステッパー）／約30秒・登録不要</td></tr>
+            <tr><th scope="row">主な算出指標</th><td>準備度総合スコア（S/A/B/Cランク）、想定控除区分（10万/55万/65万円目安）、5軸レーダー、次にやるべき3ステップ</td></tr>
+            <tr><th scope="row">2026年算出前提</th><td>国税庁一般公開基準の青色申告特別控除要件（承認申請書・複式簿記・期限内申告・e-Taxまたは優良電子帳簿保存）</td></tr>
+            <tr><th scope="row">法令・プライバシー</th><td>全計算はブラウザ内完結で外部送信なし。個別税務判断・申告書作成支援ではなく、最終確認は税理士・税務署へご相談ください</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="faq-card" aria-labelledby="faqHeading">
       <h2 id="faqHeading">よくある質問（FAQ）</h2>
-      <div id="faqList"></div>
+      <div id="faqList">
+        <details class="faq-item" open>
+          <summary>この診断結果だけで青色申告特別控除（65万円など）の適用が確定しますか？</summary>
+          <p>いいえ。本ツールは2026年時点の一般的な公開制度基準をもとにした準備度セルフチェック（概算）です。実際の控除適用には、期限内の承認申請書提出・正規の簿記の原則による記帳・期限内申告・e-Tax提出などの法定要件を満たす必要があり、個別判断は税理士または所轄税務署へご確認ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>副業で年間所得がまだ少ない場合でも青色申告の準備をする意味はありますか？</summary>
+          <p>事業所得として継続的に取り組む場合、口座分離や記帳習慣を早い段階から作っておくと確定申告期の負担が大きく軽減されます。なお、副業収入が事業所得に該当するか雑所得に該当するかは実態によって異なるため、国税庁の公開基準や専門家へご確認ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>55万円控除と65万円控除の主な違いは何ですか？</summary>
+          <p>一般的な公開基準では、複式簿記による記帳・貸借対照表と損益計算書の添付・期限内申告などの要件を満たすと55万円控除となり、さらにe-Taxによる電子申告または優良電子帳簿保存の要件を満たすことで65万円控除の対象となります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>青色申告承認申請書の提出期限はいつですか？</summary>
+          <p>一般的な公開基準では、青色申告を受けたい年の3月15日まで（その年の1月16日以降に新規開業した場合は開業日から2か月以内）に所轄税務署へ提出する必要があります。土日祝による期限移動や個別要件は国税庁公式サイト・税務署でご確認ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>入力した回答データは外部サーバーへ送信・保存されますか？</summary>
+          <p>いいえ。回答内容・スコア計算・5軸レーダー描画・PNG結果画像の生成はすべてお使いのブラウザ内だけで完結しており、外部送信や個人情報収集は一切行いません。</p>
+        </details>
+      </div>
     </section>
+
   </main>
 
   <!-- ③ 必須免責：フッター -->
@@ -1084,7 +1384,7 @@ html, body {
 
   <script>
 window.APP_FORCE_DEMO = true;
-window.INLINE_CONFIG = {"appId":"tool3-blue-return-check","version":"1.0.0","title":"副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断","shortTitle":"青色申告＆会計準備30秒セルフチェック","subtitle":"5つの質問に答えるだけで、青色申告特別控除（10万・55万・65万円）に向けた準備度スコア・5軸レーダー・次にやるべき3ステップをブラウザ内で即時可視化します。","primaryCtaText":"30秒で自分の準備度をチェックする →","estimatedTime":"全5問・約30秒","privacyNote":"登録不要・個人情報入力なし・すべてブラウザ内で完結","disclaimer":{"mandatory":"本ツールは2026年時点の一般公開されている青色申告特別控除（10万円・55万円・65万円）および帳簿管理の一般的な制度基準に基づく準備度セルフチェック（概算）です。個別の税務判断・確定申告書の作成支援・控除適用の可否判定を行うものではありません。具体的な税務判断は税理士または所轄税務署へご確認ください。","basis":"控除区分（白色0万円／青色10万円／55万円／65万円［e-Tax電子申告または優良電子帳簿保存］）は2026年時点の国税庁公開制度基準の概要をもとに整理しています。実際の適用要件・申請期限・雑所得と事業所得の区分等は個別の事業実態により異なります。"},"questions":[{"id":"incomeBand","step":1,"title":"現在の働き方・事業所得の規模目安は？","help":"売上から経費を引いた年間所得（見込み）に近いものをお選びください。","options":[{"value":"side_small","label":"副業（年間所得 20万〜100万円目安）","desc":"会社員などの本業と並行して副業収入がある段階"},{"value":"side_mid","label":"副業・兼業（年間所得 100万〜300万円目安）","desc":"副業・兼業の規模が広がり、帳簿管理や節税を意識し始めた段階"},{"value":"freelance_mid","label":"専業フリーランス（年間所得 300万〜700万円目安）","desc":"個人事業がメインで、青色申告65万円控除や業務効率化が重要な段階"},{"value":"freelance_high","label":"高所得フリーランス（年間所得 700万円以上）","desc":"税負担が大きく、税理士への相談や法人化検討も視野に入る段階"}]},{"id":"blueStatus","step":2,"title":"青色申告承認申請書の提出状況は？","help":"青色申告特別控除の適用には、期限内の「所得税の青色申告承認申請書」提出が前提となります。","options":[{"value":"submitted","label":"すでに提出済み","desc":"税務署へ開業届・青色申告承認申請書を提出済み（控えあり）"},{"value":"planning","label":"これから開業届と合わせて提出予定","desc":"今年分・来年分に向けて申請準備を進めている"},{"value":"white","label":"まだ出していない・白色申告","desc":"現在は白色申告、またはこれまで申請手続きをしていない"},{"value":"unknown","label":"よくわからない","desc":"提出した記憶がない、または自分が対象か確認できていない"}]},{"id":"bookkeeping","step":3,"title":"日々の記帳・レシート管理の方法は？","help":"青色申告55万・65万円控除には原則として複式簿記による記帳と貸借対照表・損益計算書の添付が必要です。","options":[{"value":"cloud","label":"クラウド会計ソフトで自動連携中","desc":"銀行口座・クレカ連携やレシート読取で複式簿記を自動作成している"},{"value":"sheet","label":"Excel・スプレッドシートで管理","desc":"自作シートやテンプレートで売上・経費を手入力管理している"},{"value":"paper","label":"紙ノートやレシートを溜めている","desc":"領収書を封筒にまとめている・手書きノート中心"},{"value":"none","label":"まだ何も始めていない","desc":"これから記帳の仕組みを整えたい状態"}]},{"id":"accountSeparation","step":4,"title":"事業用口座・クレジットカードの分離状況は？","help":"生活費と事業資金を分けておくと、仕訳の手間と入力ミスを大幅に減らせます。","options":[{"value":"full","label":"事業専用口座・クレカを完全分離","desc":"売上入金も経費決済も専用口座・専用カードに統一している"},{"value":"partial","label":"一部だけ分けている","desc":"口座だけ分けたが、カード決済や現金払いは混在している"},{"value":"mixed","label":"プライベートと混在している","desc":"普段使いの生活口座・個人カードのまま出し入れしている"}]},{"id":"filingMethod","step":5,"title":"確定申告の提出方法・e-Tax準備は？","help":"青色申告65万円控除の一般要件には、e-Taxによる電子申告（または優良電子帳簿保存）が含まれます。","options":[{"value":"etax_mynumber","label":"マイナンバーカード＋e-Tax電子申告で提出予定","desc":"電子証明書・ICカードリーダーまたはスマホ読取の準備ができている"},{"value":"cloud_etax","label":"会計ソフト経由で電子申告したい","desc":"クラウド会計ソフトの電子申告機能を使ってオンライン提出したい"},{"value":"paper","label":"紙で郵送・窓口提出予定","desc":"印刷した申告書を税務署へ郵送または持参する予定"},{"value":"tax_accountant","label":"税理士へ相談・依頼を検討中","desc":"確定申告や節税・法人化判断を含めて税理士に相談したい"}]}],"faqs":[{"q":"この診断結果だけで青色申告特別控除（65万円など）の適用が確定しますか？","a":"いいえ。本ツールは2026年時点の一般的な公開制度基準をもとにした準備度セルフチェック（概算）です。実際の控除適用には、期限内の承認申請書提出・正規の簿記の原則による記帳・期限内申告・e-Tax提出などの法定要件を満たす必要があり、個別判断は税理士または所轄税務署へご確認ください。"},{"q":"副業で年間所得がまだ少ない場合でも青色申告の準備をする意味はありますか？","a":"事業所得として継続的に取り組む場合、口座分離や記帳習慣を早い段階から作っておくと確定申告期の負担が大きく軽減されます。なお、副業収入が事業所得に該当するか雑所得に該当するかは実態によって異なるため、国税庁の公開基準や専門家へご確認ください。"},{"q":"青色申告の55万円控除と65万円控除の違いは何ですか？","a":"一般的な公開基準では、複式簿記による記帳と期限内申告などの要件を満たすと55万円控除となり、さらにe-Taxによる電子申告または優良電子帳簿保存の要件を満たすことで65万円控除の対象となります。"},{"q":"入力した回答データは外部サーバーへ送信・保存されますか？","a":"いいえ。回答内容や診断結果、PNG画像の生成はすべてお使いのブラウザ内（クライアントサイド）で完結しており、外部サーバーへの送信や個人情報収集は一切行っていません。"}]};
+window.INLINE_CONFIG = {"appId":"tool3-blue-return-check","version":"1.0.0","title":"副業・フリーランスの青色申告＆会計ソフト準備30秒セルフチェック診断","shortTitle":"青色申告＆会計準備30秒セルフチェック","subtitle":"5つの質問に答えるだけで、青色申告特別控除（10万・55万・65万円）に向けた準備度スコア・5軸レーダー・次にやるべき3ステップをブラウザ内で即時可視化します。","primaryCtaText":"30秒で自分の準備度をチェックする →","estimatedTime":"全5問・約30秒","privacyNote":"登録不要・個人情報入力なし・すべてブラウザ内で完結","disclaimer":{"mandatory":"本ツールは2026年時点の一般公開されている青色申告特別控除（10万円・55万円・65万円）および帳簿管理の一般的な制度基準に基づく準備度セルフチェック（概算）です。個別の税務判断・確定申告書の作成支援・控除適用の可否判定を行うものではありません。具体的な税務判断は税理士または所轄税務署へご確認ください。","basis":"控除区分（白色0万円／青色10万円／55万円／65万円［e-Tax電子申告または優良電子帳簿保存］）は2026年時点の国税庁公開制度基準の概要をもとに整理しています。実際の適用要件・申請期限・雑所得と事業所得の区分等は個別の事業実態により異なります。"},"questions":[{"id":"incomeBand","step":1,"title":"現在の働き方・事業所得の規模目安は？","help":"売上から経費を引いた年間所得（見込み）に近いものをお選びください。","options":[{"value":"side_small","label":"副業（年間所得 20万〜100万円目安）","desc":"会社員などの本業と並行して副業収入がある段階"},{"value":"side_mid","label":"副業・兼業（年間所得 100万〜300万円目安）","desc":"副業・兼業の規模が広がり、帳簿管理や節税を意識し始めた段階"},{"value":"freelance_mid","label":"専業フリーランス（年間所得 300万〜700万円目安）","desc":"個人事業がメインで、青色申告65万円控除や業務効率化が重要な段階"},{"value":"freelance_high","label":"高所得フリーランス（年間所得 700万円以上）","desc":"税負担が大きく、税理士への相談や法人化検討も視野に入る段階"}]},{"id":"blueStatus","step":2,"title":"青色申告承認申請書の提出状況は？","help":"青色申告特別控除の適用には、期限内の「所得税の青色申告承認申請書」提出が前提となります。","options":[{"value":"submitted","label":"すでに提出済み","desc":"税務署へ開業届・青色申告承認申請書を提出済み（控えあり）"},{"value":"planning","label":"これから開業届と合わせて提出予定","desc":"今年分・来年分に向けて申請準備を進めている"},{"value":"white","label":"まだ出していない・白色申告","desc":"現在は白色申告、またはこれまで申請手続きをしていない"},{"value":"unknown","label":"よくわからない","desc":"提出した記憶がない、または自分が対象か確認できていない"}]},{"id":"bookkeeping","step":3,"title":"日々の記帳・レシート管理の方法は？","help":"青色申告55万・65万円控除には原則として複式簿記による記帳と貸借対照表・損益計算書の添付が必要です。","options":[{"value":"cloud","label":"クラウド会計ソフトで自動連携中","desc":"銀行口座・クレカ連携やレシート読取で複式簿記を自動作成している"},{"value":"sheet","label":"Excel・スプレッドシートで管理","desc":"自作シートやテンプレートで売上・経費を手入力管理している"},{"value":"paper","label":"紙ノートやレシートを溜めている","desc":"領収書を封筒にまとめている・手書きノート中心"},{"value":"none","label":"まだ何も始めていない","desc":"これから記帳の仕組みを整えたい状態"}]},{"id":"accountSeparation","step":4,"title":"事業用口座・クレジットカードの分離状況は？","help":"生活費と事業資金を分けておくと、仕訳の手間と入力ミスを大幅に減らせます。","options":[{"value":"full","label":"事業専用口座・クレカを完全分離","desc":"売上入金も経費決済も専用口座・専用カードに統一している"},{"value":"partial","label":"一部だけ分けている","desc":"口座だけ分けたが、カード決済や現金払いは混在している"},{"value":"mixed","label":"プライベートと混在している","desc":"普段使いの生活口座・個人カードのまま出し入れしている"}]},{"id":"filingMethod","step":5,"title":"確定申告の提出方法・e-Tax準備は？","help":"青色申告65万円控除の一般要件には、e-Taxによる電子申告（または優良電子帳簿保存）が含まれます。","options":[{"value":"etax_mynumber","label":"マイナンバーカード＋e-Tax電子申告で提出予定","desc":"電子証明書・ICカードリーダーまたはスマホ読取の準備ができている"},{"value":"cloud_etax","label":"会計ソフト経由で電子申告したい","desc":"クラウド会計ソフトの電子申告機能を使ってオンライン提出したい"},{"value":"paper","label":"紙で郵送・窓口提出予定","desc":"印刷した申告書を税務署へ郵送または持参する予定"},{"value":"tax_accountant","label":"税理士へ相談・依頼を検討中","desc":"確定申告や節税・法人化判断を含めて税理士に相談したい"}]}],"faqs":[{"q":"この診断結果だけで青色申告特別控除（65万円など）の適用が確定しますか？","a":"いいえ。本ツールは2026年時点の一般的な公開制度基準をもとにした準備度セルフチェック（概算）です。実際の控除適用には、期限内の承認申請書提出・正規の簿記の原則による記帳・期限内申告・e-Tax提出などの法定要件を満たす必要があり、個別判断は税理士または所轄税務署へご確認ください。"},{"q":"副業で年間所得がまだ少ない場合でも青色申告の準備をする意味はありますか？","a":"事業所得として継続的に取り組む場合、口座分離や記帳習慣を早い段階から作っておくと確定申告期の負担が大きく軽減されます。なお、副業収入が事業所得に該当するか雑所得に該当するかは実態によって異なるため、国税庁の公開基準や専門家へご確認ください。"},{"q":"55万円控除と65万円控除の主な違いは何ですか？","a":"一般的な公開基準では、複式簿記による記帳・貸借対照表と損益計算書の添付・期限内申告などの要件を満たすと55万円控除となり、さらにe-Taxによる電子申告または優良電子帳簿保存の要件を満たすことで65万円控除の対象となります。"},{"q":"青色申告承認申請書の提出期限はいつですか？","a":"一般的な公開基準では、青色申告を受けたい年の3月15日まで（その年の1月16日以降に新規開業した場合は開業日から2か月以内）に所轄税務署へ提出する必要があります。土日祝による期限移動や個別要件は国税庁公式サイト・税務署でご確認ください。"},{"q":"入力した回答データは外部サーバーへ送信・保存されますか？","a":"いいえ。回答内容・スコア計算・5軸レーダー描画・PNG結果画像の生成はすべてお使いのブラウザ内だけで完結しており、外部送信や個人情報収集は一切行いません。"}]};
 </script>
 <script>
 (function (root, factory) {
@@ -1518,13 +1818,13 @@ window.INLINE_CONFIG = {"appId":"tool3-blue-return-check","version":"1.0.0","tit
   }
 
   function renderFaqs() {
-    var list = el("faqList");
-    var faqs = (state.config && state.config.faqs) || [];
-    list.innerHTML = faqs.map(function (item, idx) {
+    var faqList = el("faqList");
+    if (!faqList || !state.config || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item, idx) {
       return (
         '<details class="faq-item"' + (idx === 0 ? " open" : "") + ">" +
-          "<summary>Q. " + escapeHtml(item.q) + "</summary>" +
-          "<p>A. " + escapeHtml(item.a) + "</p>" +
+          "<summary>" + escapeHtml(item.q) + "</summary>" +
+          "<p>" + escapeHtml(item.a) + "</p>" +
         "</details>"
       );
     }).join("");
@@ -1830,7 +2130,7 @@ window.INLINE_CONFIG = {"appId":"tool3-blue-return-check","version":"1.0.0","tit
     h3.textContent = "あなたの準備段階に合うおすすめ解説ガイド";
     var pr = document.createElement("span");
     pr.className = "pr-tag";
-    pr.textContent = "PR";
+    pr.textContent = recCfg.prBadge || "";
     head.appendChild(h3);
     head.appendChild(pr);
     sec.appendChild(head);
@@ -1893,6 +2193,16 @@ window.INLINE_CONFIG = {"appId":"tool3-blue-return-check","version":"1.0.0","tit
       questions: state.config.questions
     };
     var jsonText = JSON.stringify(sanitized, null, 2);
+
+    var noticeBox = document.createElement("section");
+    noticeBox.className = "demo-fallback-box";
+    noticeBox.setAttribute("data-testid", "demo-fallback-notice");
+    noticeBox.innerHTML =
+      '<span class="demo-fallback-badge">デモモード表示中</span>' +
+      '<h3>診断結果に応じた個別のご案内エリア（サンプル枠）</h3>' +
+      '<p>※デモモード：本番導入時は、診断スコア・控除区分に合わせて貴社フォーム、相談予約ページ、公式LINE、サービス案内ページなどへ自動で誘導を出し分けられます。</p>' +
+      '<button type="button" class="btn btn-demo-disabled" data-testid="demo-disabled-cta" disabled aria-disabled="true">貴社のお問い合わせ・予約ページへ（デモボタン）</button>';
+    slot.appendChild(noticeBox);
 
     var panel = document.createElement("div");
     panel.className = "demo-panel";
@@ -2031,8 +2341,23 @@ window.INLINE_CONFIG = {"appId":"tool3-blue-return-check","version":"1.0.0","tit
     });
   }
 
+  function stripLiveOnlyForDemo() {
+    if (!state.demo) return;
+    var selectors = ['[data-live-only="true"]', '.live-only', '.breadcrumb', '.cross-tool-section'];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = document.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] && typeof nodes[i].remove === "function") {
+          nodes[i].remove();
+        }
+      }
+    }
+  }
+
   function init() {
+    stripLiveOnlyForDemo();
     loadConfig().then(function (cfg) {
+      stripLiveOnlyForDemo();
       state.config = cfg;
       el("headerTitle").textContent = cfg.shortTitle || cfg.title;
       el("heroHeading").textContent = cfg.title;

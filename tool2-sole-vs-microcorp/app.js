@@ -133,16 +133,24 @@
     },
     faqs: [
       {
-        q: "役員報酬を月額4.5万円にしても社会保険料がゼロにならないのはなぜですか？",
-        a: "協会けんぽ・厚生年金には最低の標準報酬月額等級（健康保険5.8万円、厚生年金8.8万円）が定められているため、報酬がそれ未満でも最低等級ベースの保険料が発生します。本ツールではこの最低等級を反映して試算しています。"
+        "q": "役員報酬を月額4.5万円にしても社会保険料がゼロにならないのはなぜですか？",
+        "a": "協会けんぽ・厚生年金には最低の標準報酬月額等級（健康保険5.8万円、厚生年金8.8万円）が定められているため、報酬がそれ未満でも最低等級ベースの保険料が発生します。本ツールではこの最低等級を反映して試算しています。"
       },
       {
-        q: "法人維持コスト（年20〜30万円目安）には何が含まれますか？",
-        a: "法人住民税の均等割（年7万円目安）は税金枠に別途計上したうえで、税理士への法人決算申告料・顧問料・法人向け会計ソフト利用料などの一般的な年間事務維持コストを中央値25万円（目安20〜30万円）として損益分岐判定に織り込んでいます。"
+        "q": "法人維持コスト（年20〜30万円目安）には何が含まれますか？",
+        "a": "法人住民税の均等割（年7万円目安）は税金枠に別途計上したうえで、税理士への法人決算申告料・顧問料・法人向け会計ソフト利用料などの一般的な年間事務維持コストを中央値25万円（目安20〜30万円）として損益分岐判定に織り込んでいます。"
       },
       {
-        q: "マイクロ法人を作れば誰でも必ずお得になりますか？",
-        a: "いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。"
+        "q": "マイクロ法人を作れば誰でも必ずお得になりますか？",
+        "a": "いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。"
+      },
+      {
+        "q": "将来の年金額や配偶者の扶養（第3号被保険者）への影響は反映されますか？",
+        "a": "世帯構成の選択に応じて国民年金の人数差や扶養前提の社会保険料差を概算モデルへ織り込んでいます。なお、厚生年金は最低等級ベースでの加入となるため将来の老齢厚生年金額は標準報酬月額に応じて変動します。詳細は年金事務所・社労士へご確認ください。"
+      },
+      {
+        "q": "入力した事業所得や家族構成などのデータは外部に送信されますか？",
+        "a": "いいえ。すべての計算、SVG比較グラフ描画、PNG結果画像の生成はお使いのブラウザ内のみで完結し、個人情報の入力や外部サーバーへのデータ送信は一切行いません。"
       }
     ]
   };
@@ -254,9 +262,14 @@
 
   function renderFaqs() {
     var faqList = el("faqList");
-    if (!faqList || !state.config.faqs) return;
-    faqList.innerHTML = state.config.faqs.map(function (item) {
-      return '<details class="faq-item"><summary>' + escapeHtml(item.q) + '</summary><p>' + escapeHtml(item.a) + '</p></details>';
+    if (!faqList || !state.config || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item, idx) {
+      return (
+        '<details class="faq-item"' + (idx === 0 ? " open" : "") + ">" +
+          "<summary>" + escapeHtml(item.q) + "</summary>" +
+          "<p>" + escapeHtml(item.a) + "</p>" +
+        "</details>"
+      );
     }).join("");
   }
 
@@ -707,7 +720,22 @@
     });
   }
 
+  function stripLiveOnlyForDemo() {
+    if (!isDemoMode) return;
+    var selectors = ['[data-live-only="true"]', '.live-only', '.breadcrumb', '.cross-tool-section'];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = document.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] && typeof nodes[i].remove === "function") {
+          nodes[i].remove();
+        }
+      }
+    }
+  }
+
+  stripLiveOnlyForDemo();
   loadConfig().then(function (cfg) {
+    stripLiveOnlyForDemo();
     state.config = cfg;
     renderHeaderBadges();
     el("heroTitle").textContent = cfg.title;

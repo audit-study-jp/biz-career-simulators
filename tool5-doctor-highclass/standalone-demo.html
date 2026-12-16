@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>医師・ハイクラス転職 非常勤/常勤＆手取り年収30秒診断シミュレーター｜無料・登録不要</title>
-  <meta name="description" content="全5問・30秒で2026年一般公開基準の概算手取り年収・3シナリオ比較（現状 vs 常勤見直し vs 週4日＋定期非常勤/専門顧問併用）・実効手取り時給・5軸レーダー・優先3ステップと1200×630 PNG結果画像をブラウザ内で無料診断できます。">
+  <meta name="robots" content="noindex, nofollow">
+  <title>医師 非常勤 手取り 計算＆常勤比較｜ハイクラス転職30秒診断シミュレーター（2026年基準）</title>
+  <meta name="description" content="登録不要・5問30秒で医師・ハイクラス（年収700万〜3,500万円）の手取り年収と3つの働き方（現状 vs 常勤見直し vs 週4日＋定期非常勤/専門顧問併用）の実効手取り時給を無料比較。2026年基準の社保上限・基礎控除縮小を反映した概算モデルです。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="医師・ハイクラス転職 非常勤/常勤＆手取り年収30秒診断シミュレーター">
-  <meta property="og:description" content="5問・30秒・登録不要。高所得帯の社保上限・基礎控除縮小を踏まえた手取り年収と3つの働き方・実効手取り時給をブラウザ内で即時可視化します。">
+  <meta property="og:site_name" content="無料Web診断・計算シミュレーター集">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="医師 非常勤 手取り 計算＆常勤比較｜ハイクラス転職30秒診断シミュレーター">
+  <meta property="og:description" content="年収700万〜3,500万円の社保上限・基礎控除縮小を反映し、現状・常勤見直し・週4＋非常勤併用の手取りと実効時給を30秒比較。">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="医師 非常勤 手取り 計算＆常勤比較｜ハイクラス転職30秒診断シミュレーター">
+  <meta name="twitter:description" content="年収700万〜3,500万円の社保上限・基礎控除縮小を反映し、現状・常勤見直し・週4＋非常勤併用の手取りと実効時給を30秒比較。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b132b'/%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='none' stroke='%230f766e' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3EDH%3C/text%3E%3C/svg%3E">
   <style>
 :root {
@@ -1362,60 +1367,274 @@ html, body {
   }
 }
 
+/* === SEO / GEO / パンくず・相互回遊コンポーネント === */
+.breadcrumb {
+  margin: 14px 0 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.breadcrumb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li + li::before {
+  content: "›";
+  color: var(--muted);
+  opacity: 0.7;
+}
+.breadcrumb-list a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+.breadcrumb-list a:hover {
+  text-decoration: underline;
+}
+.geo-summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.geo-summary-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.geo-summary-lead {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.geo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.geo-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  background: var(--surface);
+}
+.geo-spec-table th,
+.geo-spec-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.geo-spec-table tr:last-child th,
+.geo-spec-table tr:last-child td {
+  border-bottom: none;
+}
+.geo-spec-table th {
+  width: 28%;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.geo-spec-table td {
+  color: var(--muted);
+}
+.cross-tool-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.cross-tool-head h2 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.cross-tool-lead {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.cross-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.cross-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+.cross-tool-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+.cross-tool-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.cross-tool-title {
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cross-tool-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.cross-tool-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.cross-tool-footer {
+  margin-top: 16px;
+  text-align: center;
+}
+.cross-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cross-portal-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.faq-item summary::before {
+  content: "Q. ";
+  color: var(--primary);
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .cross-tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .geo-summary-card,
+  .cross-tool-section {
+    padding: 18px 16px;
+  }
+  .geo-spec-table th {
+    width: auto;
+    white-space: normal;
+  }
+}
+
 </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "医師・ハイクラス転職 非常勤/常勤＆手取り年収30秒診断シミュレーター",
-    "description": "2026年時点の一般公開されている税社保基準および標準勤務モデルに基づき、全5問・30秒で概算手取り年収・3シナリオ比較・実効手取り時給・5軸バランスをブラウザ内で試算する無料Webツール。",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "All",
-    "inLanguage": "ja",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "JPY"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "2026年税社保モデルでは高年収帯の社会保険料や基礎控除はどう扱われていますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "給与所得控除は年収850万円超で上限195万円、健康保険（標準報酬月額上限139万円相当）・厚生年金（同65万円相当）の上限頭打ちを反映し、さらに合計所得2,400万円超の基礎控除段階縮小（48万→32万→16万→0円、住民税43万→29万→15万→0円）も組み込んだ一般公開基準の概算です。"
+        "@type": "WebApplication",
+        "name": "医師・ハイクラス転職 非常勤/常勤＆手取り年収30秒診断シミュレーター",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "JavaScript対応モダンブラウザ",
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "description": "登録不要・5問30秒で医師・ハイクラス（年収700万〜3,500万円）の手取り年収と3つの働き方（現状 vs 常勤見直し vs 週4日＋定期非常勤/専門顧問併用）の実効手取り時給を無料比較。2026年基準の社保上限・基礎控除縮小を反映した概算モデルです。",
+        "featureList": [
+          "職種区分・現在年収（700万〜3,500万円）・当直/稼働負荷・エリア・優先軸の全5問診断",
+          "2026年基準の給与所得控除上限（195万円）・社保上限頭打ち・基礎控除段階縮小を反映",
+          "3シナリオ比較（現状 vs 常勤見直し vs 週4日＋定期非常勤/専門顧問併用）と実効手取り時給SVG",
+          "5軸キャリアバランスレーダーSVG・優先3ステップ・1200×630 PNG結果カード生成"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
         }
       },
       {
-        "@type": "Question",
-        "name": "週4日時短常勤＋定期非常勤併用や副業併用の場合、確定申告は必要ですか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "医師が複数医療機関から給与を受け取る場合（2か所以上給与）や、給与年収が2,000万円を超える場合、またハイクラス総合職で給与以外の副業・顧問所得が年間20万円を超える場合は原則として確定申告が必要です。詳細は必ず税理士または所轄税務署等の公的機関へご確認ください。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "入力した年収や勤務形態のデータが外部に送信・保存されることはありますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "いいえ。すべての計算、比較グラフ・レーダーSVG描画、1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "試算されたシナリオB・Cの年収や実効手取り時給は転職先で保証されますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "いいえ。標準的な市場・勤務モデルに基づく概算シミュレーションであり、特定の医療機関・企業からの内定や提示年収を保証するものではありません。実際の条件は診療科・専門実績・医療機関規模・地域・個別交渉により異なります。"
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2026年税社保モデルでは高年収帯の社会保険料や基礎控除はどう扱われていますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "給与所得控除は年収850万円超で上限195万円、健康保険（標準報酬月額上限139万円相当）・厚生年金（同65万円相当）の上限頭打ちを反映し、さらに合計所得2,400万円超の基礎控除段階縮小（48万→32万→16万→0円、住民税43万→29万→15万→0円）も組み込んだ一般公開基準の概算です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "週4日時短常勤＋定期非常勤併用や副業併用の場合、確定申告は必要ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "医師が複数医療機関から給与を受け取る場合（2か所以上給与）や、給与年収が2,000万円を超える場合、またハイクラス総合職で給与以外の副業・顧問所得が年間20万円を超える場合は原則として確定申告が必要です。詳細は必ず税理士または所轄税務署等の公的機関へご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "実効手取り時給はどのように算出していますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "各シナリオの概算手取り年収を、当直・時間外を含む年間の想定総稼働時間で割って1時間あたりの実効手取り単価を算出しています。額面年収だけでなく時間負荷と累進税率を踏まえた効率比較の目安としてご活用ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "入力した年収や勤務形態のデータが外部に送信・保存されることはありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。すべての計算、比較グラフ・レーダーSVG描画、1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "試算されたシナリオB・Cの年収や実効手取り時給は転職先で保証されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。標準的な市場・勤務モデルに基づく概算シミュレーションであり、特定の医療機関・企業からの内定や提示年収を保証するものではありません。実際の条件は診療科・専門実績・医療機関規模・地域・個別交渉により異なります。"
+            }
+          }
+        ]
       }
     ]
   }
@@ -1574,10 +1793,48 @@ html, body {
     </section>
 
     <!-- FAQ -->
+    <section class="geo-summary-card" aria-labelledby="geoSummaryHeading">
+      <h2 id="geoSummaryHeading">このシミュレーターで分かること・2026年税社保算出前提</h2>
+      <p class="geo-summary-lead">医師・ハイクラス転職 非常勤/常勤＆手取り年収30秒診断シミュレーターは、職種区分・現在年収（700万〜3,500万円）・当直/稼働負荷・希望エリア・優先軸の5問（約30秒）から、2026年一般公開基準の概算手取り年収と3つの働き方（現状・常勤見直し・週4日＋定期非常勤/専門顧問併用）の実効手取り時給を登録不要・ブラウザ完結で比較する無料ツールです。</p>
+      <div class="geo-table-wrap">
+        <table class="geo-spec-table">
+          <tbody>
+            <tr><th scope="row">主な対象者</th><td>常勤医師・非常勤併用を検討中の医師・年収1,000万〜3,500万円帯のハイクラス専門職/管理職の方</td></tr>
+            <tr><th scope="row">設問数・所要時間</th><td>全5問（職種区分・現在年収スライダー700万〜3,500万円・稼働負荷・エリア・優先軸）／約30秒・登録不要</td></tr>
+            <tr><th scope="row">主な算出指標</th><td>現状の概算手取り年収・限界税率目安、3シナリオの手取り＆実効手取り時給比較SVG、5軸キャリアバランスレーダー</td></tr>
+            <tr><th scope="row">2026年算出前提</th><td>給与所得控除上限195万円・健保/厚年標準報酬月額上限（139万/65万円相当）・所得2,400万円超の基礎控除段階縮小を反映</td></tr>
+            <tr><th scope="row">法令・プライバシー</th><td>計算はすべてブラウザ内完結で外部送信なし。個別職業紹介・税務相談・社労士業務には該当せず、最終確認は専門家へご相談ください</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="faq-card" aria-labelledby="faqHeading">
       <h2 id="faqHeading">よくある質問（FAQ）</h2>
-      <div id="faqList"></div>
+      <div id="faqList">
+        <details class="faq-item" open>
+          <summary>2026年税社保モデルでは高年収帯の社会保険料や基礎控除はどう扱われていますか？</summary>
+          <p>給与所得控除は年収850万円超で上限195万円、健康保険（標準報酬月額上限139万円相当）・厚生年金（同65万円相当）の上限頭打ちを反映し、さらに合計所得2,400万円超の基礎控除段階縮小（48万→32万→16万→0円、住民税43万→29万→15万→0円）も組み込んだ一般公開基準の概算です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>週4日時短常勤＋定期非常勤併用や副業併用の場合、確定申告は必要ですか？</summary>
+          <p>医師が複数医療機関から給与を受け取る場合（2か所以上給与）や、給与年収が2,000万円を超える場合、またハイクラス総合職で給与以外の副業・顧問所得が年間20万円を超える場合は原則として確定申告が必要です。詳細は必ず税理士または所轄税務署等の公的機関へご確認ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>実効手取り時給はどのように算出していますか？</summary>
+          <p>各シナリオの概算手取り年収を、当直・時間外を含む年間の想定総稼働時間で割って1時間あたりの実効手取り単価を算出しています。額面年収だけでなく時間負荷と累進税率を踏まえた効率比較の目安としてご活用ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>入力した年収や勤務形態のデータが外部に送信・保存されることはありますか？</summary>
+          <p>いいえ。すべての計算、比較グラフ・レーダーSVG描画、1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>試算されたシナリオB・Cの年収や実効手取り時給は転職先で保証されますか？</summary>
+          <p>いいえ。標準的な市場・勤務モデルに基づく概算シミュレーションであり、特定の医療機関・企業からの内定や提示年収を保証するものではありません。実際の条件は診療科・専門実績・医療機関規模・地域・個別交渉により異なります。</p>
+        </details>
+      </div>
     </section>
+
   </main>
 
   <!-- ③ 必須コンプライアンス免責：フッター -->
@@ -1590,7 +1847,7 @@ html, body {
 
   <script>
 window.APP_FORCE_DEMO = true;
-window.INLINE_CONFIG = {"appId":"tool5-doctor-highclass","toolId":"doctor_highclass_net_income_simulator","version":"1.0.0","updatedAt":"2026-12-16","title":"医師・ハイクラス転職 非常勤/常勤＆手取り年収30秒診断シミュレーター","shortTitle":"医師・ハイクラス 非常勤/常勤＆手取り年収診断","subtitle":"全5問・30秒・登録不要。職種区分・現在年収・当直/稼働負荷・希望エリア・優先軸から、2026年一般公開基準の概算手取り年収・3シナリオ比較（現状 vs 常勤見直し vs 週4日＋非常勤/顧問併用）・実効手取り時給と5軸バランスをブラウザ内で即時可視化します。","primaryCtaText":"30秒で自分の手取り年収と3つの働き方を比較する →","estimatedTime":"全5問・約30秒","privacyNote":"登録不要・個人情報入力なし・ブラウザ内完結計算","modeConfig":{"demoQueryParam":"mode","demoQueryValue":"demo","hideExternalCtaInDemoMode":true,"demoFallbackNotice":{"badge":"デモモード表示中","headline":"診断結果に応じた個別のご案内エリア（サンプル枠）","body":"※デモモード：本番導入時は、診断結果のタイプ（常勤医師・非常勤併用・関西ハイクラス・総合ハイクラス等）に合わせて、貴社フォーム・キャリア面談予約ページ・公式LINEなどへ自動で誘導を出し分けられます。","ctaLabel":"貴社フォーム・予約ページ・公式LINEへ（デモボタン）","ctaDisabled":true}},"disclaimer":{"mandatory":"本シミュレーターの診断・試算結果は、2026年時点の一般公開されている所得税率・住民税率・社会保険料率および標準的な給与・勤務モデルに基づく概算シミュレーションです。特定の医療機関・企業への内定や提示年収・報酬を保証するものではなく、職業安定法上の個別職業紹介・スカウト、税理士法上の個別税務相談、社会保険労務士業務、または法的助言を行うものではありません。実際の勤務条件・非常勤兼業規定・確定申告（2か所以上給与の合算申告等）・社会保険の適用可否は、必ず医療機関・勤務先・専門エージェント・税理士・社会保険労務士等の専門家および各公的機関の最新情報をご確認ください。","assumptionNote":"給与所得控除上限（195万円）・健康保険/厚生年金の標準報酬月額上限（139万円/65万円相当）・合計所得2,400万円超の基礎控除段階縮小を反映した一般公開モデル概算です。実際の税額は各種所得控除・扶養構成・複数給与合算等により異なります。"},"questions":[{"id":"roleType","step":1,"title":"現在の職種・働き方に最も近いものを選んでください","help":"医師（常勤／非常勤・併用）かハイクラス総合職かに応じて、3シナリオ比較と確定申告・兼業チェック内容を最適化します。","type":"cards","options":[{"value":"fulltime_doctor","label":"常勤勤務医（病院・クリニック・部長/医長職含む）","desc":"常勤条件の見直しと、週4日時短常勤＋定期非常勤併用の手取り・実効時給を比較"},{"value":"hybrid_doctor","label":"常勤＋非常勤/スポット併用・定期非常勤メインの医師","desc":"定期非常勤・スポット外勤の最適化と、常勤専念切替時の手取り・稼働負荷を比較"},{"value":"highclass_exec","label":"ハイクラス総合職・管理職・専門職","desc":"ハイクラス常勤の条件見直しと、専門顧問・副業併用モデルの手取り・実効時給を比較"}]},{"id":"currentIncome","step":2,"title":"現在の税込年収（額面）の目安はどのくらいですか？","help":"スライダーまたはプリセットボタンで、当直手当・非常勤収入・賞与を含めた年間総額に近い金額をお選びください（700万〜3,500万円）。","type":"slider","min":700,"max":3500,"stepValue":50,"defaultValue":1400,"unit":"万円","presets":[900,1200,1600,2000,2800]},{"id":"dutyWorkload","step":3,"title":"現在の週あたり勤務・当直負荷に近いものを選んでください","help":"年間稼働時間（48週換算）から「実効手取り時給（円/時間）」とQOL・稼働余力スコアを算出します。","type":"cards","options":[{"value":"light_qol","label":"週4日相当・当直なし（目安 34h/週）","desc":"年間約1,632h｜QOL重視のワークスタイル。時間単価や専門性とのバランスを確認"},{"value":"standard_full","label":"週4.5〜5日・当直月1〜2回（目安 45h/週）","desc":"年間約2,160h｜標準的な常勤ペース。条件見直しや非常勤併用の伸びしろを比較"},{"value":"heavy_duty","label":"週5日＋当直/オンコール月3〜4回（目安 56h/週）","desc":"年間約2,688h｜高負荷ペース。当直削減や週4日＋非常勤での実効時給改善余地が大"},{"value":"spot_parallel","label":"定期非常勤・外勤/スポット月4〜8回併用（目安 42h/週）","desc":"年間約2,016h｜柔軟な併用スタイル。手取り効率・2か所給与確定申告と常勤差を比較"}]},{"id":"targetArea","step":4,"title":"今後の希望勤務エリア・対応範囲を選んでください","help":"エリアごとの医師非常勤/常勤相場やハイクラス求人の厚み（関西圏・首都圏・地方プレミアム等）を反映します。","type":"cards","options":[{"value":"tokyo_kanto","label":"首都圏（東京・神奈川・埼玉・千葉）","desc":"ハイクラス求人・専門クリニック・スポット非常勤の選択肢が最も厚いエリア"},{"value":"kansai","label":"関西圏（大阪・京都・兵庫等）","desc":"関西特化のハイクラス企業・中核病院・定期非常勤求人のバランスが良いエリア"},{"value":"major_metro","label":"主要都市圏（東海・福岡・札幌・仙台等）","desc":"都市機能と年収水準・生活コストのバランスを取りやすい主要広域エリア"},{"value":"regional_high","label":"地方エリア・地域中核病院・広域対応","desc":"医師の常勤・定期非常勤ともに高水準オファーが出やすい地域需要プレミアム枠"}]},{"id":"priorityAxis","step":5,"title":"次のキャリア選択で最も重視する軸はどれですか？","help":"重視する優先軸に応じて、常勤見直し・併用シナリオの設計と次に取るべき優先3ステップを最適化します。","type":"cards","options":[{"value":"income_up","label":"年収・手取り最大化を重視","desc":"限界税率と社保上限を踏まえ、手取り総額とオファー水準の引き上げを最優先"},{"value":"qol_no_night","label":"QOL・当直なし・週4日勤務を重視","desc":"家族時間・研究・休息を確保しつつ、実効手取り時給を高める働き方を最優先"},{"value":"specialty_step","label":"専門性・症例/マネジメント・在宅訪問診療等を重視","desc":"将来のキャリア資産につながる専門領域・役職・新領域へのステップアップを最優先"}]}],"analyticsEvents":{"simulatorStart":"dh_sim_start","stepComplete":"dh_sim_step_complete","resultViewed":"dh_sim_result_view","primaryCtaClick":"dh_sim_cta_primary_click","secondaryCtaClick":"dh_sim_cta_secondary_click","resultImageSaved":"dh_sim_result_image_save"},"faqs":[{"q":"2026年税社保モデルでは高年収帯の社会保険料や基礎控除はどう扱われていますか？","a":"給与所得控除は年収850万円超で上限195万円、健康保険（標準報酬月額上限139万円相当）・厚生年金（同65万円相当）の上限頭打ちを反映し、さらに合計所得2,400万円超の基礎控除段階縮小（48万→32万→16万→0円、住民税43万→29万→15万→0円）も組み込んだ一般公開基準の概算です。"},{"q":"週4日時短常勤＋定期非常勤併用や副業併用の場合、確定申告は必要ですか？","a":"医師が複数医療機関から給与を受け取る場合（2か所以上給与）や、給与年収が2,000万円を超える場合、またハイクラス総合職で給与以外の副業・顧問所得が年間20万円を超える場合は原則として確定申告が必要です。詳細は必ず税理士または所轄税務署等の公的機関へご確認ください。"},{"q":"入力した年収や勤務形態のデータが外部に送信・保存されることはありますか？","a":"いいえ。すべての計算、比較グラフ・レーダーSVG描画、1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"},{"q":"試算されたシナリオB・Cの年収や実効手取り時給は転職先で保証されますか？","a":"いいえ。標準的な市場・勤務モデルに基づく概算シミュレーションであり、特定の医療機関・企業からの内定や提示年収を保証するものではありません。実際の条件は診療科・専門実績・医療機関規模・地域・個別交渉により異なります。"}]};
+window.INLINE_CONFIG = {"appId":"tool5-doctor-highclass","toolId":"doctor_highclass_net_income_simulator","version":"1.0.0","updatedAt":"2026-12-16","title":"医師・ハイクラス転職 非常勤/常勤＆手取り年収30秒診断シミュレーター","shortTitle":"医師・ハイクラス 非常勤/常勤＆手取り年収診断","subtitle":"全5問・30秒・登録不要。職種区分・現在年収・当直/稼働負荷・希望エリア・優先軸から、2026年一般公開基準の概算手取り年収・3シナリオ比較（現状 vs 常勤見直し vs 週4日＋非常勤/顧問併用）・実効手取り時給と5軸バランスをブラウザ内で即時可視化します。","primaryCtaText":"30秒で自分の手取り年収と3つの働き方を比較する →","estimatedTime":"全5問・約30秒","privacyNote":"登録不要・個人情報入力なし・ブラウザ内完結計算","modeConfig":{"demoQueryParam":"mode","demoQueryValue":"demo","hideExternalCtaInDemoMode":true,"demoFallbackNotice":{"badge":"デモモード表示中","headline":"診断結果に応じた個別のご案内エリア（サンプル枠）","body":"※デモモード：本番導入時は、診断結果のタイプ（常勤医師・非常勤併用・関西ハイクラス・総合ハイクラス等）に合わせて、貴社フォーム・キャリア面談予約ページ・公式LINEなどへ自動で誘導を出し分けられます。","ctaLabel":"貴社フォーム・予約ページ・公式LINEへ（デモボタン）","ctaDisabled":true}},"disclaimer":{"mandatory":"本シミュレーターの診断・試算結果は、2026年時点の一般公開されている所得税率・住民税率・社会保険料率および標準的な給与・勤務モデルに基づく概算シミュレーションです。特定の医療機関・企業への内定や提示年収・報酬を保証するものではなく、職業安定法上の個別職業紹介・スカウト、税理士法上の個別税務相談、社会保険労務士業務、または法的助言を行うものではありません。実際の勤務条件・非常勤兼業規定・確定申告（2か所以上給与の合算申告等）・社会保険の適用可否は、必ず医療機関・勤務先・専門エージェント・税理士・社会保険労務士等の専門家および各公的機関の最新情報をご確認ください。","assumptionNote":"給与所得控除上限（195万円）・健康保険/厚生年金の標準報酬月額上限（139万円/65万円相当）・合計所得2,400万円超の基礎控除段階縮小を反映した一般公開モデル概算です。実際の税額は各種所得控除・扶養構成・複数給与合算等により異なります。"},"questions":[{"id":"roleType","step":1,"title":"現在の職種・働き方に最も近いものを選んでください","help":"医師（常勤／非常勤・併用）かハイクラス総合職かに応じて、3シナリオ比較と確定申告・兼業チェック内容を最適化します。","type":"cards","options":[{"value":"fulltime_doctor","label":"常勤勤務医（病院・クリニック・部長/医長職含む）","desc":"常勤条件の見直しと、週4日時短常勤＋定期非常勤併用の手取り・実効時給を比較"},{"value":"hybrid_doctor","label":"常勤＋非常勤/スポット併用・定期非常勤メインの医師","desc":"定期非常勤・スポット外勤の最適化と、常勤専念切替時の手取り・稼働負荷を比較"},{"value":"highclass_exec","label":"ハイクラス総合職・管理職・専門職","desc":"ハイクラス常勤の条件見直しと、専門顧問・副業併用モデルの手取り・実効時給を比較"}]},{"id":"currentIncome","step":2,"title":"現在の税込年収（額面）の目安はどのくらいですか？","help":"スライダーまたはプリセットボタンで、当直手当・非常勤収入・賞与を含めた年間総額に近い金額をお選びください（700万〜3,500万円）。","type":"slider","min":700,"max":3500,"stepValue":50,"defaultValue":1400,"unit":"万円","presets":[900,1200,1600,2000,2800]},{"id":"dutyWorkload","step":3,"title":"現在の週あたり勤務・当直負荷に近いものを選んでください","help":"年間稼働時間（48週換算）から「実効手取り時給（円/時間）」とQOL・稼働余力スコアを算出します。","type":"cards","options":[{"value":"light_qol","label":"週4日相当・当直なし（目安 34h/週）","desc":"年間約1,632h｜QOL重視のワークスタイル。時間単価や専門性とのバランスを確認"},{"value":"standard_full","label":"週4.5〜5日・当直月1〜2回（目安 45h/週）","desc":"年間約2,160h｜標準的な常勤ペース。条件見直しや非常勤併用の伸びしろを比較"},{"value":"heavy_duty","label":"週5日＋当直/オンコール月3〜4回（目安 56h/週）","desc":"年間約2,688h｜高負荷ペース。当直削減や週4日＋非常勤での実効時給改善余地が大"},{"value":"spot_parallel","label":"定期非常勤・外勤/スポット月4〜8回併用（目安 42h/週）","desc":"年間約2,016h｜柔軟な併用スタイル。手取り効率・2か所給与確定申告と常勤差を比較"}]},{"id":"targetArea","step":4,"title":"今後の希望勤務エリア・対応範囲を選んでください","help":"エリアごとの医師非常勤/常勤相場やハイクラス求人の厚み（関西圏・首都圏・地方プレミアム等）を反映します。","type":"cards","options":[{"value":"tokyo_kanto","label":"首都圏（東京・神奈川・埼玉・千葉）","desc":"ハイクラス求人・専門クリニック・スポット非常勤の選択肢が最も厚いエリア"},{"value":"kansai","label":"関西圏（大阪・京都・兵庫等）","desc":"関西特化のハイクラス企業・中核病院・定期非常勤求人のバランスが良いエリア"},{"value":"major_metro","label":"主要都市圏（東海・福岡・札幌・仙台等）","desc":"都市機能と年収水準・生活コストのバランスを取りやすい主要広域エリア"},{"value":"regional_high","label":"地方エリア・地域中核病院・広域対応","desc":"医師の常勤・定期非常勤ともに高水準オファーが出やすい地域需要プレミアム枠"}]},{"id":"priorityAxis","step":5,"title":"次のキャリア選択で最も重視する軸はどれですか？","help":"重視する優先軸に応じて、常勤見直し・併用シナリオの設計と次に取るべき優先3ステップを最適化します。","type":"cards","options":[{"value":"income_up","label":"年収・手取り最大化を重視","desc":"限界税率と社保上限を踏まえ、手取り総額とオファー水準の引き上げを最優先"},{"value":"qol_no_night","label":"QOL・当直なし・週4日勤務を重視","desc":"家族時間・研究・休息を確保しつつ、実効手取り時給を高める働き方を最優先"},{"value":"specialty_step","label":"専門性・症例/マネジメント・在宅訪問診療等を重視","desc":"将来のキャリア資産につながる専門領域・役職・新領域へのステップアップを最優先"}]}],"analyticsEvents":{"simulatorStart":"dh_sim_start","stepComplete":"dh_sim_step_complete","resultViewed":"dh_sim_result_view","primaryCtaClick":"dh_sim_cta_primary_click","secondaryCtaClick":"dh_sim_cta_secondary_click","resultImageSaved":"dh_sim_result_image_save"},"faqs":[{"q":"2026年税社保モデルでは高年収帯の社会保険料や基礎控除はどう扱われていますか？","a":"給与所得控除は年収850万円超で上限195万円、健康保険（標準報酬月額上限139万円相当）・厚生年金（同65万円相当）の上限頭打ちを反映し、さらに合計所得2,400万円超の基礎控除段階縮小（48万→32万→16万→0円、住民税43万→29万→15万→0円）も組み込んだ一般公開基準の概算です。"},{"q":"週4日時短常勤＋定期非常勤併用や副業併用の場合、確定申告は必要ですか？","a":"医師が複数医療機関から給与を受け取る場合（2か所以上給与）や、給与年収が2,000万円を超える場合、またハイクラス総合職で給与以外の副業・顧問所得が年間20万円を超える場合は原則として確定申告が必要です。詳細は必ず税理士または所轄税務署等の公的機関へご確認ください。"},{"q":"実効手取り時給はどのように算出していますか？","a":"各シナリオの概算手取り年収を、当直・時間外を含む年間の想定総稼働時間で割って1時間あたりの実効手取り単価を算出しています。額面年収だけでなく時間負荷と累進税率を踏まえた効率比較の目安としてご活用ください。"},{"q":"入力した年収や勤務形態のデータが外部に送信・保存されることはありますか？","a":"いいえ。すべての計算、比較グラフ・レーダーSVG描画、1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"},{"q":"試算されたシナリオB・Cの年収や実効手取り時給は転職先で保証されますか？","a":"いいえ。標準的な市場・勤務モデルに基づく概算シミュレーションであり、特定の医療機関・企業からの内定や提示年収を保証するものではありません。実際の条件は診療科・専門実績・医療機関規模・地域・個別交渉により異なります。"}]};
 </script>
 <script>
 (function (root, factory) {
@@ -2351,14 +2608,13 @@ window.INLINE_CONFIG = {"appId":"tool5-doctor-highclass","toolId":"doctor_highcl
   }
 
   function renderFaqs() {
-    var list = el("faqList");
-    if (!list) return;
-    var faqs = (state.config && state.config.faqs) || [];
-    list.innerHTML = faqs.map(function (item, idx) {
+    var faqList = el("faqList");
+    if (!faqList || !state.config || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item, idx) {
       return (
         '<details class="faq-item"' + (idx === 0 ? " open" : "") + ">" +
-          "<summary>Q. " + escapeHtml(item.q) + "</summary>" +
-          "<p>A. " + escapeHtml(item.a) + "</p>" +
+          "<summary>" + escapeHtml(item.q) + "</summary>" +
+          "<p>" + escapeHtml(item.a) + "</p>" +
         "</details>"
       );
     }).join("");
@@ -3101,8 +3357,23 @@ window.INLINE_CONFIG = {"appId":"tool5-doctor-highclass","toolId":"doctor_highcl
     });
   }
 
+  function stripLiveOnlyForDemo() {
+    if (!state.demo) return;
+    var selectors = ['[data-live-only="true"]', '.live-only', '.breadcrumb', '.cross-tool-section'];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = document.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] && typeof nodes[i].remove === "function") {
+          nodes[i].remove();
+        }
+      }
+    }
+  }
+
   function init() {
+    stripLiveOnlyForDemo();
     loadConfig().then(function (cfg) {
+      stripLiveOnlyForDemo();
       state.config = cfg;
       el("headerTitle").textContent = cfg.shortTitle || cfg.title;
       el("heroHeading").textContent = cfg.title;

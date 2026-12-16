@@ -1255,3 +1255,199 @@ html, body {
     flex: 1 1 130px;
   }
 }
+
+/* === SEO / GEO / パンくず・相互回遊コンポーネント === */
+.breadcrumb {
+  margin: 14px 0 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.breadcrumb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li + li::before {
+  content: "›";
+  color: var(--muted);
+  opacity: 0.7;
+}
+.breadcrumb-list a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+.breadcrumb-list a:hover {
+  text-decoration: underline;
+}
+.geo-summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.geo-summary-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.geo-summary-lead {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.geo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.geo-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  background: var(--surface);
+}
+.geo-spec-table th,
+.geo-spec-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.geo-spec-table tr:last-child th,
+.geo-spec-table tr:last-child td {
+  border-bottom: none;
+}
+.geo-spec-table th {
+  width: 28%;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.geo-spec-table td {
+  color: var(--muted);
+}
+.cross-tool-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.cross-tool-head h2 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.cross-tool-lead {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.cross-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.cross-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+.cross-tool-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+.cross-tool-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.cross-tool-title {
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cross-tool-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.cross-tool-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.cross-tool-footer {
+  margin-top: 16px;
+  text-align: center;
+}
+.cross-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cross-portal-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.faq-item summary::before {
+  content: "Q. ";
+  color: var(--primary);
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .cross-tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .geo-summary-card,
+  .cross-tool-section {
+    padding: 18px 16px;
+  }
+  .geo-spec-table th {
+    width: auto;
+    white-space: normal;
+  }
+}

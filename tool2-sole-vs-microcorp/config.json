@@ -42,7 +42,13 @@
       "stepValue": 50,
       "defaultValue": 700,
       "unit": "万円",
-      "presets": [350, 500, 700, 1000, 1500]
+      "presets": [
+        350,
+        500,
+        700,
+        1000,
+        1500
+      ]
     },
     {
       "id": "blueDeduction",
@@ -51,9 +57,21 @@
       "help": "確定申告時の控除額により、所得税・住民税・国民健康保険料の概算が変化します。",
       "type": "cards",
       "options": [
-        { "value": "65", "label": "青色申告 65万円（電子申告・複式簿記）", "desc": "e-Tax等で65万円特別控除を適用する標準パターン" },
-        { "value": "10", "label": "青色申告 10万円（簡易簿記等）", "desc": "簡易簿記または電子申告未対応の場合" },
-        { "value": "0", "label": "白色申告・控除なし（開業準備中含む）", "desc": "青色申告特別控除を適用していない・これから開業準備をする場合" }
+        {
+          "value": "65",
+          "label": "青色申告 65万円（電子申告・複式簿記）",
+          "desc": "e-Tax等で65万円特別控除を適用する標準パターン"
+        },
+        {
+          "value": "10",
+          "label": "青色申告 10万円（簡易簿記等）",
+          "desc": "簡易簿記または電子申告未対応の場合"
+        },
+        {
+          "value": "0",
+          "label": "白色申告・控除なし（開業準備中含む）",
+          "desc": "青色申告特別控除を適用していない・これから開業準備をする場合"
+        }
       ]
     },
     {
@@ -63,9 +81,21 @@
       "help": "配偶者控除・扶養控除および国民年金・国民健康保険の世帯負担モデルに反映します。",
       "type": "cards",
       "options": [
-        { "value": "single", "label": "単身（扶養なし）", "desc": "本人のみの標準モデルで試算" },
-        { "value": "spouse_1", "label": "配偶者あり（扶養1人目安）", "desc": "配偶者が国民年金・国保に加入している標準モデルと比較" },
-        { "value": "dependents_2plus", "label": "扶養2人以上（配偶者＋子など）", "desc": "配偶者＋扶養親族がいる世帯標準モデルと比較" }
+        {
+          "value": "single",
+          "label": "単身（扶養なし）",
+          "desc": "本人のみの標準モデルで試算"
+        },
+        {
+          "value": "spouse_1",
+          "label": "配偶者あり（扶養1人目安）",
+          "desc": "配偶者が国民年金・国保に加入している標準モデルと比較"
+        },
+        {
+          "value": "dependents_2plus",
+          "label": "扶養2人以上（配偶者＋子など）",
+          "desc": "配偶者＋扶養親族がいる世帯標準モデルと比較"
+        }
       ]
     },
     {
@@ -75,8 +105,16 @@
       "help": "40〜64歳は健康保険に介護保険料（第2号被保険者分）が加算されます。",
       "type": "cards",
       "options": [
-        { "value": "under40", "label": "40歳未満（介護保険料なし）", "desc": "医療分・後期高齢者支援金分のみで試算" },
-        { "value": "age40_64", "label": "40〜64歳（介護保険料あり）", "desc": "介護保険料を含めた標準料率で試算" }
+        {
+          "value": "under40",
+          "label": "40歳未満（介護保険料なし）",
+          "desc": "医療分・後期高齢者支援金分のみで試算"
+        },
+        {
+          "value": "age40_64",
+          "label": "40〜64歳（介護保険料あり）",
+          "desc": "介護保険料を含めた標準料率で試算"
+        }
       ]
     },
     {
@@ -90,7 +128,13 @@
       "stepValue": 0.5,
       "defaultValue": 7,
       "unit": "万円/月",
-      "presets": [4.5, 6, 7, 10, 15]
+      "presets": [
+        4.5,
+        6,
+        7,
+        10,
+        15
+      ]
     }
   ],
   "routes": [
@@ -99,7 +143,9 @@
       "priority": 10,
       "status": "live",
       "match": {
-        "resultPattern": ["microcorp_advantage"]
+        "resultPattern": [
+          "microcorp_advantage"
+        ]
       },
       "resultTagline": "マイクロ法人化の検討余地あり｜法人会計の仕組みと税理士への事前相談が近道",
       "primary": {
@@ -124,7 +170,9 @@
       "priority": 20,
       "status": "live",
       "match": {
-        "resultPattern": ["sole_proprietor_optimize"]
+        "resultPattern": [
+          "sole_proprietor_optimize"
+        ]
       },
       "resultTagline": "個人事業主のまま最適化が有力｜青色申告の自動化か税理士委託かを3基準で判断",
       "primary": {
@@ -149,7 +197,9 @@
       "priority": 30,
       "status": "live",
       "match": {
-        "resultPattern": ["pre_launch_opening"]
+        "resultPattern": [
+          "pre_launch_opening"
+        ]
       },
       "resultTagline": "開業準備・副業拡大フェーズ｜開業届と青色申告の準備順番からスタート",
       "primary": {
@@ -174,7 +224,9 @@
       "priority": 40,
       "status": "live",
       "match": {
-        "resultPattern": ["household_cashflow_fp_first"]
+        "resultPattern": [
+          "household_cashflow_fp_first"
+        ]
       },
       "resultTagline": "まずは家計全体のキャッシュフロー点検｜教育費・老後資金・新NISA/iDeCoをFPと整理",
       "primary": {
@@ -199,7 +251,9 @@
       "priority": 50,
       "status": "live",
       "match": {
-        "resultPattern": ["fixed_cost_insurance_review"]
+        "resultPattern": [
+          "fixed_cost_insurance_review"
+        ]
       },
       "resultTagline": "固定費・生命保険の点検から手取り余力を増やすタイプ",
       "primary": {
@@ -241,6 +295,14 @@
     {
       "q": "マイクロ法人を作れば誰でも必ずお得になりますか？",
       "a": "いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。"
+    },
+    {
+      "q": "将来の年金額や配偶者の扶養（第3号被保険者）への影響は反映されますか？",
+      "a": "世帯構成の選択に応じて国民年金の人数差や扶養前提の社会保険料差を概算モデルへ織り込んでいます。なお、厚生年金は最低等級ベースでの加入となるため将来の老齢厚生年金額は標準報酬月額に応じて変動します。詳細は年金事務所・社労士へご確認ください。"
+    },
+    {
+      "q": "入力した事業所得や家族構成などのデータは外部に送信されますか？",
+      "a": "いいえ。すべての計算、SVG比較グラフ描画、PNG結果画像の生成はお使いのブラウザ内のみで完結し、個人情報の入力や外部サーバーへのデータ送信は一切行いません。"
     }
   ]
 }

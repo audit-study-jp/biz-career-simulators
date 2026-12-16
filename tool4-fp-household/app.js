@@ -210,20 +210,24 @@
     },
     faqs: [
       {
-        q: "改善後コースの想定利回り（年3.5%）や65歳時点の金額は保証されますか？",
-        a: "いいえ。年3.5%は固定費見直し後の長期分散積立をイメージするための標準的な試算前提であり、将来の運用成果や受取額を保証するものではありません。実際の運用には価格変動や元本割れのリスクがあります。"
+        "q": "改善後コースの想定利回り（年3.5%）や65歳時点の金額は保証されますか？",
+        "a": "いいえ。年3.5%は固定費見直し後の長期分散積立をイメージするための標準的な試算前提であり、将来の運用成果や受取額を保証するものではありません。実際の運用には価格変動や元本割れのリスクがあります。"
       },
       {
-        q: "固定費見直し余地の4大内訳（保険40%・通信25%・光熱費25%・その他10%）の根拠は何ですか？",
-        a: "一般的な家計見直し事例で見直し余地が生まれやすい配分比をもとにした概算モデルです。住居費や車関連費の比率が高い世帯など、実際の見直し可能額は各ご家庭の契約内容によって異なります。"
+        "q": "固定費見直し余地の4大内訳（保険40%・通信25%・光熱費25%・その他10%）の根拠は何ですか？",
+        "a": "一般的な家計見直し事例で見直し余地が生まれやすい配分比をもとにした概算モデルです。住居費や車関連費の比率が高い世帯など、実際の見直し可能額は各ご家庭の契約内容によって異なります。"
       },
       {
-        q: "入力した年収・手取り・世帯構成などの回答データは外部に送信されますか？",
-        a: "いいえ。すべての計算・グラフ描画・1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"
+        "q": "単身世帯や50代など、年代・世帯構成が異なっても老後目標額は調整されますか？",
+        "a": "はい。選択した年代から65歳までの残存年数と世帯構成（単身・夫婦・子育て世帯等）に応じて、積立期間および老後目標ラインの目安を自動調整して65歳時点の推移を試算します。"
       },
       {
-        q: "この診断結果をもとにそのまま保険解約や金融商品の購入を判断してもよいですか？",
-        a: "いいえ。本ツールは家計の傾向と検討の優先順位を把握するための概算セルフ診断です。実際の契約・解約・資産運用・税務手続きは、必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。"
+        "q": "入力した年収・手取り・世帯構成などの回答データは外部に送信されますか？",
+        "a": "いいえ。すべての計算・グラフ描画・1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"
+      },
+      {
+        "q": "この診断結果をもとにそのまま保険解約や金融商品の購入を判断してもよいですか？",
+        "a": "いいえ。本ツールは家計の傾向と検討の優先順位を把握するための概算セルフ診断です。実際の契約・解約・資産運用・税務手続きは、必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。"
       }
     ]
   };
@@ -345,13 +349,13 @@
   }
 
   function renderFaqs() {
-    var list = el("faqList");
-    var faqs = (state.config && state.config.faqs) || [];
-    list.innerHTML = faqs.map(function (item, idx) {
+    var faqList = el("faqList");
+    if (!faqList || !state.config || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item, idx) {
       return (
         '<details class="faq-item"' + (idx === 0 ? " open" : "") + ">" +
-          "<summary>Q. " + escapeHtml(item.q) + "</summary>" +
-          "<p>A. " + escapeHtml(item.a) + "</p>" +
+          "<summary>" + escapeHtml(item.q) + "</summary>" +
+          "<p>" + escapeHtml(item.a) + "</p>" +
         "</details>"
       );
     }).join("");
@@ -1086,8 +1090,23 @@
     });
   }
 
+  function stripLiveOnlyForDemo() {
+    if (!state.demo) return;
+    var selectors = ['[data-live-only="true"]', '.live-only', '.breadcrumb', '.cross-tool-section'];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = document.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] && typeof nodes[i].remove === "function") {
+          nodes[i].remove();
+        }
+      }
+    }
+  }
+
   function init() {
+    stripLiveOnlyForDemo();
     loadConfig().then(function (cfg) {
+      stripLiveOnlyForDemo();
       state.config = cfg;
       el("headerTitle").textContent = cfg.shortTitle || cfg.title;
       el("heroHeading").textContent = cfg.title;

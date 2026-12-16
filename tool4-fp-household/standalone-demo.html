@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>家計・固定費＆老後資金30秒診断シミュレーター｜無料・登録不要</title>
-  <meta name="description" content="全5問・30秒で家計の固定費見直し余地（4大項目内訳）・65歳時点の概算資産推移（現状 vs 改善後）・5軸レーダーチャート・優先3ステップと1200×630 PNG結果画像をブラウザ内で無料診断できます。">
+  <meta name="robots" content="noindex, nofollow">
+  <title>家計・固定費見直し＆老後資金 30秒 診断シミュレーター｜固定費削減・65歳資産推移を無料試算</title>
+  <meta name="description" content="登録不要・5問30秒で家計の固定費見直し余地（保険・通信・光熱費・その他）と65歳時点の概算資産推移（現状 vs 改善後）を無料診断。5軸家計レーダーチャート・優先3ステップチェックリスト・1200×630 PNG結果画像をブラウザ完結で即時生成します。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="家計・固定費＆老後資金30秒診断シミュレーター">
-  <meta property="og:description" content="5問・30秒・登録不要。毎月の固定費見直し余地と65歳時点の資産推移・5軸バランスをブラウザ内で即時可視化します。">
+  <meta property="og:site_name" content="無料Web診断・計算シミュレーター集">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="家計・固定費見直し＆老後資金 30秒 診断シミュレーター｜登録不要・無料試算">
+  <meta property="og:description" content="保険・通信・光熱費などの固定費削減余地と65歳時点の資産推移2曲線（現状 vs 改善後）を5問30秒で無料可視化。">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="家計・固定費見直し＆老後資金 30秒 診断シミュレーター｜登録不要・無料試算">
+  <meta name="twitter:description" content="保険・通信・光熱費などの固定費削減余地と65歳時点の資産推移2曲線（現状 vs 改善後）を5問30秒で無料可視化。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='15' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3E%E5%AE%B6%3C/text%3E%3C/svg%3E">
   <style>
 :root {
@@ -1269,60 +1274,274 @@ html, body {
   }
 }
 
+/* === SEO / GEO / パンくず・相互回遊コンポーネント === */
+.breadcrumb {
+  margin: 14px 0 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.breadcrumb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li + li::before {
+  content: "›";
+  color: var(--muted);
+  opacity: 0.7;
+}
+.breadcrumb-list a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+.breadcrumb-list a:hover {
+  text-decoration: underline;
+}
+.geo-summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.geo-summary-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.geo-summary-lead {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.geo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.geo-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  background: var(--surface);
+}
+.geo-spec-table th,
+.geo-spec-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.geo-spec-table tr:last-child th,
+.geo-spec-table tr:last-child td {
+  border-bottom: none;
+}
+.geo-spec-table th {
+  width: 28%;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.geo-spec-table td {
+  color: var(--muted);
+}
+.cross-tool-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.cross-tool-head h2 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.cross-tool-lead {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.cross-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.cross-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+.cross-tool-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+.cross-tool-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.cross-tool-title {
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cross-tool-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.cross-tool-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.cross-tool-footer {
+  margin-top: 16px;
+  text-align: center;
+}
+.cross-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cross-portal-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.faq-item summary::before {
+  content: "Q. ";
+  color: var(--primary);
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .cross-tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .geo-summary-card,
+  .cross-tool-section {
+    padding: 18px 16px;
+  }
+  .geo-spec-table th {
+    width: auto;
+    white-space: normal;
+  }
+}
+
 </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "家計・固定費＆老後資金30秒診断シミュレーター",
-    "description": "一般公開されている統計モデルおよび標準前提に基づき、全5問・30秒で固定費見直し余地・65歳資産推移・5軸バランスをブラウザ内で概算診断する無料Webツール。",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "inLanguage": "ja",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "JPY"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "改善後コースの想定利回り（年3.5%）や65歳時点の金額は保証されますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "いいえ。年3.5%は固定費見直し後の長期分散積立をイメージするための標準的な試算前提であり、将来の運用成果や受取額を保証するものではありません。実際の運用には価格変動や元本割れのリスクがあります。"
+        "@type": "WebApplication",
+        "name": "家計・固定費＆老後資金30秒診断シミュレーター",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "JavaScript対応モダンブラウザ",
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-16",
+        "description": "登録不要・5問30秒で家計の固定費見直し余地（保険・通信・光熱費・その他）と65歳時点の概算資産推移（現状 vs 改善後）を無料診断。5軸家計レーダーチャート・優先3ステップチェックリスト・1200×630 PNG結果画像をブラウザ完結で即時生成します。",
+        "featureList": [
+          "年代・世帯構成・月間手取り収入・固定費比率・積立状況の全5問診断",
+          "固定費4大項目（保険40%・通信25%・光熱費25%・その他10%）の月額＆年間見直し目安",
+          "65歳時点の概算資産推移比較SVG（現状コース vs 改善後コース2曲線＋目標ライン）",
+          "家計5軸バランスレーダーSVG・優先3ステップ・1200×630 PNG結果保存"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
         }
       },
       {
-        "@type": "Question",
-        "name": "固定費見直し余地の4大内訳（保険40%・通信25%・光熱費25%・その他10%）の根拠は何ですか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "一般的な家計見直し事例で見直し余地が生まれやすい配分比をもとにした概算モデルです。住居費や車関連費の比率が高い世帯など、実際の見直し可能額は各ご家庭の契約内容によって異なります。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "入力した年収・手取り・世帯構成などの回答データは外部に送信されますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "いいえ。すべての計算・グラフ描画・1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "この診断結果をもとにそのまま保険解約や金融商品の購入を判断してもよいですか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "いいえ。本ツールは家計の傾向と検討の優先順位を把握するための概算セルフ診断です。実際の契約・解約・資産運用・税務手続きは、必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。"
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "改善後コースの想定利回り（年3.5%）や65歳時点の金額は保証されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。年3.5%は固定費見直し後の長期分散積立をイメージするための標準的な試算前提であり、将来の運用成果や受取額を保証するものではありません。実際の運用には価格変動や元本割れのリスクがあります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "固定費見直し余地の4大内訳（保険40%・通信25%・光熱費25%・その他10%）の根拠は何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一般的な家計見直し事例で見直し余地が生まれやすい配分比をもとにした概算モデルです。住居費や車関連費の比率が高い世帯など、実際の見直し可能額は各ご家庭の契約内容によって異なります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "単身世帯や50代など、年代・世帯構成が異なっても老後目標額は調整されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。選択した年代から65歳までの残存年数と世帯構成（単身・夫婦・子育て世帯等）に応じて、積立期間および老後目標ラインの目安を自動調整して65歳時点の推移を試算します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "入力した年収・手取り・世帯構成などの回答データは外部に送信されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。すべての計算・グラフ描画・1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "この診断結果をもとにそのまま保険解約や金融商品の購入を判断してもよいですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。本ツールは家計の傾向と検討の優先順位を把握するための概算セルフ診断です。実際の契約・解約・資産運用・税務手続きは、必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。"
+            }
+          }
+        ]
       }
     ]
   }
@@ -1476,10 +1695,48 @@ html, body {
     </section>
 
     <!-- FAQ -->
+    <section class="geo-summary-card" aria-labelledby="geoSummaryHeading">
+      <h2 id="geoSummaryHeading">このシミュレーターで分かること・試算前提（2026年一般公開モデル）</h2>
+      <p class="geo-summary-lead">家計・固定費＆老後資金30秒診断シミュレーターは、年代・世帯構成・月間手取り収入・固定費比率・積立状況の5問（約30秒）から、毎月の固定費削減余地（保険・通信・光熱費・その他）と65歳時点の概算資産推移を現状コースと改善後コースで比較できる無料Webツールです。登録不要・ブラウザ完結で家計改善の優先順位を整理できます。</p>
+      <div class="geo-table-wrap">
+        <table class="geo-spec-table">
+          <tbody>
+            <tr><th scope="row">主な対象者</th><td>毎月の固定費（保険・スマホ通信・光熱費）の見直し余地と65歳老後資金の不足・到達見込みを短時間で把握したい方</td></tr>
+            <tr><th scope="row">設問数・所要時間</th><td>全5問（年代・世帯構成・手取りスライダー・固定費比率・積立状況）／約30秒・登録不要</td></tr>
+            <tr><th scope="row">主な算出指標</th><td>家計総合スコア、年間固定費見直し余地（4大項目内訳）、65歳概算資産（現状 vs 改善後）、家計5軸レーダー</td></tr>
+            <tr><th scope="row">2026年算出前提</th><td>一般公開の標準固定費配分モデル（保険40/通信25/光熱25/他10%）および改善後長期分散積立の試算前提（年3.5%目安・非保証）</td></tr>
+            <tr><th scope="row">法令・プライバシー</th><td>入力データはブラウザ内完結で外部送信なし。保険募集・金融商品勧誘・投資助言には該当せず、契約は専門家へご確認ください</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="faq-card" aria-labelledby="faqHeading">
       <h2 id="faqHeading">よくある質問（FAQ）</h2>
-      <div id="faqList"></div>
+      <div id="faqList">
+        <details class="faq-item" open>
+          <summary>改善後コースの想定利回り（年3.5%）や65歳時点の金額は保証されますか？</summary>
+          <p>いいえ。年3.5%は固定費見直し後の長期分散積立をイメージするための標準的な試算前提であり、将来の運用成果や受取額を保証するものではありません。実際の運用には価格変動や元本割れのリスクがあります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>固定費見直し余地の4大内訳（保険40%・通信25%・光熱費25%・その他10%）の根拠は何ですか？</summary>
+          <p>一般的な家計見直し事例で見直し余地が生まれやすい配分比をもとにした概算モデルです。住居費や車関連費の比率が高い世帯など、実際の見直し可能額は各ご家庭の契約内容によって異なります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>単身世帯や50代など、年代・世帯構成が異なっても老後目標額は調整されますか？</summary>
+          <p>はい。選択した年代から65歳までの残存年数と世帯構成（単身・夫婦・子育て世帯等）に応じて、積立期間および老後目標ラインの目安を自動調整して65歳時点の推移を試算します。</p>
+        </details>
+        <details class="faq-item">
+          <summary>入力した年収・手取り・世帯構成などの回答データは外部に送信されますか？</summary>
+          <p>いいえ。すべての計算・グラフ描画・1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>この診断結果をもとにそのまま保険解約や金融商品の購入を判断してもよいですか？</summary>
+          <p>いいえ。本ツールは家計の傾向と検討の優先順位を把握するための概算セルフ診断です。実際の契約・解約・資産運用・税務手続きは、必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。</p>
+        </details>
+      </div>
     </section>
+
   </main>
 
   <!-- ③ 必須コンプライアンス免責：フッター -->
@@ -1492,7 +1749,7 @@ html, body {
 
   <script>
 window.APP_FORCE_DEMO = true;
-window.INLINE_CONFIG = {"appId":"tool4-fp-household","toolId":"fp_household_retirement_simulator","version":"1.0.0","updatedAt":"2026-12-15","title":"家計・固定費＆老後資金30秒診断シミュレーター","shortTitle":"家計・固定費＆老後資金30秒診断","subtitle":"全5問・30秒・登録不要。年代・世帯構成・手取り・固定費比率・積立状況から、年間の固定費見直し余地・65歳時点の概算資産推移・5軸バランスと次の一歩をブラウザ内で即時可視化します。","primaryCtaText":"30秒で自分の家計と65歳資金を診断する →","estimatedTime":"全5問・約30秒","privacyNote":"登録不要・個人情報入力なし・ブラウザ内完結計算","modeConfig":{"demoQueryParam":"mode","demoQueryValue":"demo","hideExternalCtaInDemoMode":true,"demoFallbackNotice":{"badge":"デモモード表示中","headline":"診断結果に応じた個別のご案内エリア（サンプル枠）","body":"※デモモード：本番導入時は、診断結果のタイプに合わせて導入先サイトのお問い合わせフォーム、FP無料相談予約ページ、公式LINE、解説記事などへ自動で誘導を出し分けられます。","ctaLabel":"導入先サイトの問い合わせ・予約ページへ（デモボタン）","ctaDisabled":true}},"disclaimer":{"mandatory":"本シミュレーターの診断・試算結果は、一般公開されている統計モデルおよび標準前提（想定利回り・平均固定費比率等）に基づく概算シミュレーションであり、個別の保険募集・金融商品取引の勧誘・投資助言・税務判断を行うものではありません。将来の運用成果や受取額を保証するものではなく、実際の契約・運用・税務手続きは必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。","assumptionNote":"改善後コースの想定年利3.5%および固定費見直し余地（4大項目目安）は元本・成果を保証しない試算前提です。実際の利回り・物価変動・税金・公的年金・退職金等は世帯条件により大きく異なります。"},"questions":[{"id":"ageBand","step":1,"title":"現在の年代を教えてください","help":"65歳までの残存期間と年代別の標準初期資産モデルをもとに資産推移を概算します。","type":"cards","options":[{"value":"under_29","label":"20代","desc":"65歳まで約38年｜時間を味方にした長期積立・固定費体質づくりに有利な時期"},{"value":"age_30s","label":"30代","desc":"65歳まで約30年｜結婚・住宅・教育と資産形成の土台を同時に整える時期"},{"value":"age_40s","label":"40代","desc":"65歳まで約20年｜固定費の肥大化を見直し、教育費と老後資金を両立する時期"},{"value":"age_50s","label":"50代","desc":"65歳まで約11年｜老後資金のラストスパートと保険・住宅支出の棚卸し期"},{"value":"age_60plus","label":"60歳〜","desc":"セカンドライフ移行期｜固定費圧縮と取り崩し・防衛資金のバランス点検期"}]},{"id":"householdType","step":2,"title":"現在の世帯構成に近いものを選んでください","help":"世帯タイプごとの一般的な65歳目標資産目安（1,500万〜3,000万円）と優先課題を反映します。","type":"cards","options":[{"value":"single","label":"単身世帯","desc":"65歳目標目安 1,500万円｜自分のペースで固定費と積立を最適化しやすい構成"},{"value":"couple","label":"夫婦2人世帯","desc":"65歳目標目安 2,200万円｜2人分の固定費・保障の重複整理と老後設計が鍵"},{"value":"family_young","label":"子どもあり・未就学〜小学生","desc":"65歳目標目安 2,800万円｜将来の教育費ピークに備えた早めの配分設計が重要"},{"value":"family_student","label":"子どもあり・中高大進学控え","desc":"65歳目標目安 3,000万円｜教育費と老後資金の優先順位・固定費見直しが急務"}]},{"id":"monthlyTakeHome","step":3,"title":"世帯の月間手取り収入の目安はどのくらいですか？","help":"スライダーまたはプリセットボタンで、ボーナスを除いた月々の手取り合計に近い金額をお選びください（15万〜120万円/月）。","type":"slider","min":15,"max":120,"stepValue":5,"defaultValue":40,"unit":"万円/月","presets":[25,35,45,60,80]},{"id":"fixedCostBand","step":4,"title":"手取りに対する毎月の固定費比率はどのくらいですか？","help":"住居費・保険料・通信費・光熱費・サブスク・車関連など、毎月ほぼ自動で出ていく支出の合計目安です。","type":"cards","options":[{"value":"lean","label":"手取り40%未満","desc":"かなりスリムな家計体質。毎月の貯蓄・投資へ回す余力を確保しやすい状態"},{"value":"standard","label":"手取り40〜55%前後","desc":"平均的な固定費水準。保険・通信・光熱費の点検でさらに余力を伸ばせる状態"},{"value":"heavy","label":"手取り55〜70%前後","desc":"固定費がやや重め。4大固定費の棚卸しで年間10万円以上の余地が出やすい水準"},{"value":"very_heavy","label":"手取り70%超","desc":"固定費が家計を圧迫しやすい水準。最優先で固定費を見直すと改善効果が大"}]},{"id":"investAndGoal","step":5,"title":"現在の月間積立・運用状況と一番気になるテーマは？","help":"預貯金・新NISA・iDeCoなど毎月将来向けに回せている金額と、今の関心に最も近いものを選んでください。","type":"cards","options":[{"value":"none_fix_first","label":"月0〜1万円｜固定費削減から余力を作りたい","desc":"今は積立余力が少ないため、まず毎月の固定費を見直して原資を作りたい"},{"value":"low_nisa_start","label":"月2〜4万円・預貯金中心｜新NISA・iDeCoや保険見直しが気になる","desc":"少しずつ貯め始めているが、預貯金中心なので効率的な備え方を知りたい"},{"value":"mid_edu_retire","label":"月5〜9万円｜教育費・住宅・老後資金の優先順位を整理したい","desc":"積立を継続中。ライフイベントごとの配分や老後への過不足を点検したい"},{"value":"high_optimize","label":"月10万円以上｜老後余裕度や税制優遇も最適化したい","desc":"高水準で積立中。税制優遇や家計全体のバランスをもう一段洗練させたい"}]}],"analyticsEvents":{"simulatorStart":"fp_sim_start","stepComplete":"fp_sim_step_complete","resultViewed":"fp_sim_result_view","primaryCtaClick":"fp_sim_cta_primary_click","secondaryCtaClick":"fp_sim_cta_secondary_click","resultImageSaved":"fp_sim_result_image_save"},"faqs":[{"q":"改善後コースの想定利回り（年3.5%）や65歳時点の金額は保証されますか？","a":"いいえ。年3.5%は固定費見直し後の長期分散積立をイメージするための標準的な試算前提であり、将来の運用成果や受取額を保証するものではありません。実際の運用には価格変動や元本割れのリスクがあります。"},{"q":"固定費見直し余地の4大内訳（保険40%・通信25%・光熱費25%・その他10%）の根拠は何ですか？","a":"一般的な家計見直し事例で見直し余地が生まれやすい配分比をもとにした概算モデルです。住居費や車関連費の比率が高い世帯など、実際の見直し可能額は各ご家庭の契約内容によって異なります。"},{"q":"入力した年収・手取り・世帯構成などの回答データは外部に送信されますか？","a":"いいえ。すべての計算・グラフ描画・1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"},{"q":"この診断結果をもとにそのまま保険解約や金融商品の購入を判断してもよいですか？","a":"いいえ。本ツールは家計の傾向と検討の優先順位を把握するための概算セルフ診断です。実際の契約・解約・資産運用・税務手続きは、必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。"}]};
+window.INLINE_CONFIG = {"appId":"tool4-fp-household","toolId":"fp_household_retirement_simulator","version":"1.0.0","updatedAt":"2026-12-15","title":"家計・固定費＆老後資金30秒診断シミュレーター","shortTitle":"家計・固定費＆老後資金30秒診断","subtitle":"全5問・30秒・登録不要。年代・世帯構成・手取り・固定費比率・積立状況から、年間の固定費見直し余地・65歳時点の概算資産推移・5軸バランスと次の一歩をブラウザ内で即時可視化します。","primaryCtaText":"30秒で自分の家計と65歳資金を診断する →","estimatedTime":"全5問・約30秒","privacyNote":"登録不要・個人情報入力なし・ブラウザ内完結計算","modeConfig":{"demoQueryParam":"mode","demoQueryValue":"demo","hideExternalCtaInDemoMode":true,"demoFallbackNotice":{"badge":"デモモード表示中","headline":"診断結果に応じた個別のご案内エリア（サンプル枠）","body":"※デモモード：本番導入時は、診断結果のタイプに合わせて導入先サイトのお問い合わせフォーム、FP無料相談予約ページ、公式LINE、解説記事などへ自動で誘導を出し分けられます。","ctaLabel":"導入先サイトの問い合わせ・予約ページへ（デモボタン）","ctaDisabled":true}},"disclaimer":{"mandatory":"本シミュレーターの診断・試算結果は、一般公開されている統計モデルおよび標準前提（想定利回り・平均固定費比率等）に基づく概算シミュレーションであり、個別の保険募集・金融商品取引の勧誘・投資助言・税務判断を行うものではありません。将来の運用成果や受取額を保証するものではなく、実際の契約・運用・税務手続きは必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。","assumptionNote":"改善後コースの想定年利3.5%および固定費見直し余地（4大項目目安）は元本・成果を保証しない試算前提です。実際の利回り・物価変動・税金・公的年金・退職金等は世帯条件により大きく異なります。"},"questions":[{"id":"ageBand","step":1,"title":"現在の年代を教えてください","help":"65歳までの残存期間と年代別の標準初期資産モデルをもとに資産推移を概算します。","type":"cards","options":[{"value":"under_29","label":"20代","desc":"65歳まで約38年｜時間を味方にした長期積立・固定費体質づくりに有利な時期"},{"value":"age_30s","label":"30代","desc":"65歳まで約30年｜結婚・住宅・教育と資産形成の土台を同時に整える時期"},{"value":"age_40s","label":"40代","desc":"65歳まで約20年｜固定費の肥大化を見直し、教育費と老後資金を両立する時期"},{"value":"age_50s","label":"50代","desc":"65歳まで約11年｜老後資金のラストスパートと保険・住宅支出の棚卸し期"},{"value":"age_60plus","label":"60歳〜","desc":"セカンドライフ移行期｜固定費圧縮と取り崩し・防衛資金のバランス点検期"}]},{"id":"householdType","step":2,"title":"現在の世帯構成に近いものを選んでください","help":"世帯タイプごとの一般的な65歳目標資産目安（1,500万〜3,000万円）と優先課題を反映します。","type":"cards","options":[{"value":"single","label":"単身世帯","desc":"65歳目標目安 1,500万円｜自分のペースで固定費と積立を最適化しやすい構成"},{"value":"couple","label":"夫婦2人世帯","desc":"65歳目標目安 2,200万円｜2人分の固定費・保障の重複整理と老後設計が鍵"},{"value":"family_young","label":"子どもあり・未就学〜小学生","desc":"65歳目標目安 2,800万円｜将来の教育費ピークに備えた早めの配分設計が重要"},{"value":"family_student","label":"子どもあり・中高大進学控え","desc":"65歳目標目安 3,000万円｜教育費と老後資金の優先順位・固定費見直しが急務"}]},{"id":"monthlyTakeHome","step":3,"title":"世帯の月間手取り収入の目安はどのくらいですか？","help":"スライダーまたはプリセットボタンで、ボーナスを除いた月々の手取り合計に近い金額をお選びください（15万〜120万円/月）。","type":"slider","min":15,"max":120,"stepValue":5,"defaultValue":40,"unit":"万円/月","presets":[25,35,45,60,80]},{"id":"fixedCostBand","step":4,"title":"手取りに対する毎月の固定費比率はどのくらいですか？","help":"住居費・保険料・通信費・光熱費・サブスク・車関連など、毎月ほぼ自動で出ていく支出の合計目安です。","type":"cards","options":[{"value":"lean","label":"手取り40%未満","desc":"かなりスリムな家計体質。毎月の貯蓄・投資へ回す余力を確保しやすい状態"},{"value":"standard","label":"手取り40〜55%前後","desc":"平均的な固定費水準。保険・通信・光熱費の点検でさらに余力を伸ばせる状態"},{"value":"heavy","label":"手取り55〜70%前後","desc":"固定費がやや重め。4大固定費の棚卸しで年間10万円以上の余地が出やすい水準"},{"value":"very_heavy","label":"手取り70%超","desc":"固定費が家計を圧迫しやすい水準。最優先で固定費を見直すと改善効果が大"}]},{"id":"investAndGoal","step":5,"title":"現在の月間積立・運用状況と一番気になるテーマは？","help":"預貯金・新NISA・iDeCoなど毎月将来向けに回せている金額と、今の関心に最も近いものを選んでください。","type":"cards","options":[{"value":"none_fix_first","label":"月0〜1万円｜固定費削減から余力を作りたい","desc":"今は積立余力が少ないため、まず毎月の固定費を見直して原資を作りたい"},{"value":"low_nisa_start","label":"月2〜4万円・預貯金中心｜新NISA・iDeCoや保険見直しが気になる","desc":"少しずつ貯め始めているが、預貯金中心なので効率的な備え方を知りたい"},{"value":"mid_edu_retire","label":"月5〜9万円｜教育費・住宅・老後資金の優先順位を整理したい","desc":"積立を継続中。ライフイベントごとの配分や老後への過不足を点検したい"},{"value":"high_optimize","label":"月10万円以上｜老後余裕度や税制優遇も最適化したい","desc":"高水準で積立中。税制優遇や家計全体のバランスをもう一段洗練させたい"}]}],"analyticsEvents":{"simulatorStart":"fp_sim_start","stepComplete":"fp_sim_step_complete","resultViewed":"fp_sim_result_view","primaryCtaClick":"fp_sim_cta_primary_click","secondaryCtaClick":"fp_sim_cta_secondary_click","resultImageSaved":"fp_sim_result_image_save"},"faqs":[{"q":"改善後コースの想定利回り（年3.5%）や65歳時点の金額は保証されますか？","a":"いいえ。年3.5%は固定費見直し後の長期分散積立をイメージするための標準的な試算前提であり、将来の運用成果や受取額を保証するものではありません。実際の運用には価格変動や元本割れのリスクがあります。"},{"q":"固定費見直し余地の4大内訳（保険40%・通信25%・光熱費25%・その他10%）の根拠は何ですか？","a":"一般的な家計見直し事例で見直し余地が生まれやすい配分比をもとにした概算モデルです。住居費や車関連費の比率が高い世帯など、実際の見直し可能額は各ご家庭の契約内容によって異なります。"},{"q":"単身世帯や50代など、年代・世帯構成が異なっても老後目標額は調整されますか？","a":"はい。選択した年代から65歳までの残存年数と世帯構成（単身・夫婦・子育て世帯等）に応じて、積立期間および老後目標ラインの目安を自動調整して65歳時点の推移を試算します。"},{"q":"入力した年収・手取り・世帯構成などの回答データは外部に送信されますか？","a":"いいえ。すべての計算・グラフ描画・1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"},{"q":"この診断結果をもとにそのまま保険解約や金融商品の購入を判断してもよいですか？","a":"いいえ。本ツールは家計の傾向と検討の優先順位を把握するための概算セルフ診断です。実際の契約・解約・資産運用・税務手続きは、必ず金融機関・保険会社・ファイナンシャルプランナー・税理士等の専門家および各公的機関の最新情報をご確認ください。"}]};
 </script>
 <script>
 (function (root, factory) {
@@ -2107,13 +2364,13 @@ window.INLINE_CONFIG = {"appId":"tool4-fp-household","toolId":"fp_household_reti
   }
 
   function renderFaqs() {
-    var list = el("faqList");
-    var faqs = (state.config && state.config.faqs) || [];
-    list.innerHTML = faqs.map(function (item, idx) {
+    var faqList = el("faqList");
+    if (!faqList || !state.config || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item, idx) {
       return (
         '<details class="faq-item"' + (idx === 0 ? " open" : "") + ">" +
-          "<summary>Q. " + escapeHtml(item.q) + "</summary>" +
-          "<p>A. " + escapeHtml(item.a) + "</p>" +
+          "<summary>" + escapeHtml(item.q) + "</summary>" +
+          "<p>" + escapeHtml(item.a) + "</p>" +
         "</details>"
       );
     }).join("");
@@ -2848,8 +3105,23 @@ window.INLINE_CONFIG = {"appId":"tool4-fp-household","toolId":"fp_household_reti
     });
   }
 
+  function stripLiveOnlyForDemo() {
+    if (!state.demo) return;
+    var selectors = ['[data-live-only="true"]', '.live-only', '.breadcrumb', '.cross-tool-section'];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = document.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] && typeof nodes[i].remove === "function") {
+          nodes[i].remove();
+        }
+      }
+    }
+  }
+
   function init() {
+    stripLiveOnlyForDemo();
     loadConfig().then(function (cfg) {
+      stripLiveOnlyForDemo();
       state.config = cfg;
       el("headerTitle").textContent = cfg.shortTitle || cfg.title;
       el("heroHeading").textContent = cfg.title;

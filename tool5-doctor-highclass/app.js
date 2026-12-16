@@ -263,20 +263,24 @@
     },
     faqs: [
       {
-        q: "2026年税社保モデルでは高年収帯の社会保険料や基礎控除はどう扱われていますか？",
-        a: "給与所得控除は年収850万円超で上限195万円、健康保険（標準報酬月額上限139万円相当）・厚生年金（同65万円相当）の上限頭打ちを反映し、さらに合計所得2,400万円超の基礎控除段階縮小（48万→32万→16万→0円、住民税43万→29万→15万→0円）も組み込んだ一般公開基準の概算です。"
+        "q": "2026年税社保モデルでは高年収帯の社会保険料や基礎控除はどう扱われていますか？",
+        "a": "給与所得控除は年収850万円超で上限195万円、健康保険（標準報酬月額上限139万円相当）・厚生年金（同65万円相当）の上限頭打ちを反映し、さらに合計所得2,400万円超の基礎控除段階縮小（48万→32万→16万→0円、住民税43万→29万→15万→0円）も組み込んだ一般公開基準の概算です。"
       },
       {
-        q: "週4日時短常勤＋定期非常勤併用や副業併用の場合、確定申告は必要ですか？",
-        a: "医師が複数医療機関から給与を受け取る場合（2か所以上給与）や、給与年収が2,000万円を超える場合、またハイクラス総合職で給与以外の副業・顧問所得が年間20万円を超える場合は原則として確定申告が必要です。詳細は必ず税理士または所轄税務署等の公的機関へご確認ください。"
+        "q": "週4日時短常勤＋定期非常勤併用や副業併用の場合、確定申告は必要ですか？",
+        "a": "医師が複数医療機関から給与を受け取る場合（2か所以上給与）や、給与年収が2,000万円を超える場合、またハイクラス総合職で給与以外の副業・顧問所得が年間20万円を超える場合は原則として確定申告が必要です。詳細は必ず税理士または所轄税務署等の公的機関へご確認ください。"
       },
       {
-        q: "入力した年収や勤務形態のデータが外部に送信・保存されることはありますか？",
-        a: "いいえ。すべての計算、比較グラフ・レーダーSVG描画、1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"
+        "q": "実効手取り時給はどのように算出していますか？",
+        "a": "各シナリオの概算手取り年収を、当直・時間外を含む年間の想定総稼働時間で割って1時間あたりの実効手取り単価を算出しています。額面年収だけでなく時間負荷と累進税率を踏まえた効率比較の目安としてご活用ください。"
       },
       {
-        q: "試算されたシナリオB・Cの年収や実効手取り時給は転職先で保証されますか？",
-        a: "いいえ。標準的な市場・勤務モデルに基づく概算シミュレーションであり、特定の医療機関・企業からの内定や提示年収を保証するものではありません。実際の条件は診療科・専門実績・医療機関規模・地域・個別交渉により異なります。"
+        "q": "入力した年収や勤務形態のデータが外部に送信・保存されることはありますか？",
+        "a": "いいえ。すべての計算、比較グラフ・レーダーSVG描画、1200×630 PNG結果画像の生成はお使いのブラウザ内のみで完結しており、入力内容の外部送信や個人情報の保存は一切行いません。"
+      },
+      {
+        "q": "試算されたシナリオB・Cの年収や実効手取り時給は転職先で保証されますか？",
+        "a": "いいえ。標準的な市場・勤務モデルに基づく概算シミュレーションであり、特定の医療機関・企業からの内定や提示年収を保証するものではありません。実際の条件は診療科・専門実績・医療機関規模・地域・個別交渉により異なります。"
       }
     ]
   };
@@ -412,14 +416,13 @@
   }
 
   function renderFaqs() {
-    var list = el("faqList");
-    if (!list) return;
-    var faqs = (state.config && state.config.faqs) || [];
-    list.innerHTML = faqs.map(function (item, idx) {
+    var faqList = el("faqList");
+    if (!faqList || !state.config || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item, idx) {
       return (
         '<details class="faq-item"' + (idx === 0 ? " open" : "") + ">" +
-          "<summary>Q. " + escapeHtml(item.q) + "</summary>" +
-          "<p>A. " + escapeHtml(item.a) + "</p>" +
+          "<summary>" + escapeHtml(item.q) + "</summary>" +
+          "<p>" + escapeHtml(item.a) + "</p>" +
         "</details>"
       );
     }).join("");
@@ -1162,8 +1165,23 @@
     });
   }
 
+  function stripLiveOnlyForDemo() {
+    if (!state.demo) return;
+    var selectors = ['[data-live-only="true"]', '.live-only', '.breadcrumb', '.cross-tool-section'];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = document.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] && typeof nodes[i].remove === "function") {
+          nodes[i].remove();
+        }
+      }
+    }
+  }
+
   function init() {
+    stripLiveOnlyForDemo();
     loadConfig().then(function (cfg) {
+      stripLiveOnlyForDemo();
       state.config = cfg;
       el("headerTitle").textContent = cfg.shortTitle || cfg.title;
       el("heroHeading").textContent = cfg.title;

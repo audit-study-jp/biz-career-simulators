@@ -3,14 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター｜無料・30秒完結</title>
-  <meta name="description" content="登録不要・30秒で概算比較。年間事業所得・青色控除・世帯構成・年齢・役員報酬から、個人事業主単独とマイクロ法人併用モデルの税金・社会保険料・法人維持費込み損益分岐をSVGグラフで可視化します。">
+  <title>個人事業主 vs マイクロ法人 社保・手取りシミュレーション｜役員報酬4.5万円・損益分岐を30秒比較</title>
+  <meta name="description" content="登録不要・5問30秒で個人事業主とマイクロ法人併用の社会保険料・税金・手取り年収を無料比較。役員報酬4.5万円の最低等級や法人住民税均等割・年間維持費目安（20〜30万円）まで織り込んだ誠実な損益分岐を2026年公的基準モデルで試算します。">
   <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="無料Web診断・計算シミュレーター集">
+  <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/">
-  <meta property="og:title" content="個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター">
-  <meta property="og:description" content="5問・30秒・登録不要。公的公開基準モデルで個人事業主とマイクロ法人併用の手取り差額・損益分岐を概算比較できます。">
+  <meta property="og:title" content="個人事業主 vs マイクロ法人 社保・手取りシミュレーション｜5問30秒・維持費込み比較">
+  <meta property="og:description" content="役員報酬4.5万円〜最低等級・法人均等割・維持費目安まで織り込み、個人事業主とマイクロ法人併用の手取り差額を30秒概算。">
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/og-tool2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター（役員報酬4.5万円〜・維持費込み損益分岐）">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="個人事業主 vs マイクロ法人 社保・手取りシミュレーション｜5問30秒・維持費込み比較">
+  <meta name="twitter:description" content="役員報酬4.5万円〜最低等級・法人均等割・維持費目安まで織り込み、個人事業主とマイクロ法人併用の手取り差額を30秒概算。">
+  <meta name="twitter:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/og-tool2.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">
@@ -19,20 +28,33 @@
     "@graph": [
       {
         "@type": "WebApplication",
+        "@id": "https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/#webapp",
         "name": "個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーター",
+        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/",
+        "image": "https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/og-tool2.png",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "All",
+        "browserRequirements": "JavaScript対応モダンブラウザ",
         "inLanguage": "ja",
-        "description": "2026年時点の一般公開されている税率・社会保険料率の標準モデルに基づき、個人事業主とマイクロ法人併用の手取り概算と維持費込み損益分岐を比較する無料Webツール。",
+        "isAccessibleForFree": true,
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-16",
+        "description": "登録不要・5問30秒で個人事業主とマイクロ法人併用の社会保険料・税金・手取り年収を無料比較。役員報酬4.5万円の最低等級や法人住民税均等割・年間維持費目安（20〜30万円）まで織り込んだ誠実な損益分岐を2026年公的基準モデルで試算します。",
+        "featureList": [
+          "年間事業所得・青色控除・世帯構成・年齢区分・役員報酬月額の全5問比較",
+          "協会けんぽ・厚生年金の最低標準報酬月額等級（5.8万円/8.8万円）を反映",
+          "法人住民税均等割（年7万円目安）と年間維持費（中央値25万円目安）込みの損益分岐判定",
+          "税金・社会保険料・維持費・最終手取りのSVG積み上げ比較と1200×630 PNG保存"
+        ],
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "JPY"
-        },
-        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/"
+        }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -57,6 +79,40 @@
               "@type": "Answer",
               "text": "いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。"
             }
+          },
+          {
+            "@type": "Question",
+            "name": "将来の年金額や配偶者の扶養（第3号被保険者）への影響は反映されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "世帯構成の選択に応じて国民年金の人数差や扶養前提の社会保険料差を概算モデルへ織り込んでいます。なお、厚生年金は最低等級ベースでの加入となるため将来の老齢厚生年金額は標準報酬月額に応じて変動します。詳細は年金事務所・社労士へご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "入力した事業所得や家族構成などのデータは外部に送信されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。すべての計算、SVG比較グラフ描画、PNG結果画像の生成はお使いのブラウザ内のみで完結し、個人情報の入力や外部サーバーへのデータ送信は一切行いません。"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "ホーム（全5ツール一覧）",
+            "item": "https://audit-study-jp.github.io/biz-career-simulators/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "ツール② 個人事業主 vs マイクロ法人",
+            "item": "https://audit-study-jp.github.io/biz-career-simulators/tool2-sole-vs-microcorp/"
           }
         ]
       }
@@ -76,6 +132,15 @@
   </header>
 
   <main class="wrap">
+    <!-- LIVE-ONLY:START -->
+    <nav class="breadcrumb live-only" data-live-only="true" data-testid="breadcrumb-nav" aria-label="パンくずリスト">
+      <ol class="breadcrumb-list">
+        <li><a href="../">全5ツール一覧ポータル</a></li>
+        <li aria-current="page">ツール② 個人事業主 vs マイクロ法人</li>
+      </ol>
+    </nav>
+    <!-- LIVE-ONLY:END -->
+
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-box">
         <div class="hero-meta">
@@ -179,10 +244,79 @@
       </div>
     </section>
 
+    <section class="geo-summary-card" aria-labelledby="geoSummaryHeading">
+      <h2 id="geoSummaryHeading">このシミュレーターで分かること・算出前提（2026年一般公開基準）</h2>
+      <p class="geo-summary-lead">個人事業主 vs マイクロ法人 社会保険・手取り概算比較シミュレーターは、年間事業所得・青色控除・世帯構成・年齢区分・役員報酬月額の5問（約30秒）から、個人事業主単独とマイクロ法人併用モデルの税金・社会保険料・最終手取り差額を登録不要で比較できる無料ツールです。法人住民税均等割や年間維持費（20〜30万円目安）まで織り込んだ損益分岐を確認できます。</p>
+      <div class="geo-table-wrap">
+        <table class="geo-spec-table">
+          <tbody>
+            <tr><th scope="row">主な対象者</th><td>マイクロ法人設立や二刀流（個人事業＋小規模法人）の社会保険料・手取り差額を客観比較したい個人事業主・フリーランス</td></tr>
+            <tr><th scope="row">設問数・所要時間</th><td>全5問（事業所得スライダー＋控除・世帯・年齢・役員報酬月額）／約30秒・登録不要</td></tr>
+            <tr><th scope="row">主な算出指標</th><td>維持費前/維持費込みの年間手取り差額、社会保険料（労使計）の概算差、損益分岐ゾーン判定、SVG積み上げ比較</td></tr>
+            <tr><th scope="row">2026年算出前提</th><td>国保/国民年金と協会けんぽ/厚生年金（最低等級5.8万/8.8万円反映）・法人均等割7万円目安・維持費中央値25万円目安</td></tr>
+            <tr><th scope="row">法令・プライバシー</th><td>入力データはブラウザ内完結で外部送信なし。個別税務相談・社労士業務ではなく、最終判断は専門家への確認が必要です</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="faq-card" aria-labelledby="faqHeading">
       <h2 id="faqHeading">よくある質問</h2>
-      <div id="faqList"></div>
+      <div id="faqList">
+        <details class="faq-item" open>
+          <summary>役員報酬を月額4.5万円にしても社会保険料がゼロにならないのはなぜですか？</summary>
+          <p>協会けんぽ・厚生年金には最低の標準報酬月額等級（健康保険5.8万円、厚生年金8.8万円）が定められているため、報酬がそれ未満でも最低等級ベースの保険料が発生します。本ツールではこの最低等級を反映して試算しています。</p>
+        </details>
+        <details class="faq-item">
+          <summary>法人維持コスト（年20〜30万円目安）には何が含まれますか？</summary>
+          <p>法人住民税の均等割（年7万円目安）は税金枠に別途計上したうえで、税理士への法人決算申告料・顧問料・法人向け会計ソフト利用料などの一般的な年間事務維持コストを中央値25万円（目安20〜30万円）として損益分岐判定に織り込んでいます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>マイクロ法人を作れば誰でも必ずお得になりますか？</summary>
+          <p>いいえ。事業所得が比較的低い場合や、法人・個人の事業区分が曖昧な場合は、法人住民税均等割や決算維持費の負担が上回り、個人事業主のまま青色申告65万円控除を活用するほうが有利なケースが多くあります。具体的な可否は必ず税理士へご相談ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>将来の年金額や配偶者の扶養（第3号被保険者）への影響は反映されますか？</summary>
+          <p>世帯構成の選択に応じて国民年金の人数差や扶養前提の社会保険料差を概算モデルへ織り込んでいます。なお、厚生年金は最低等級ベースでの加入となるため将来の老齢厚生年金額は標準報酬月額に応じて変動します。詳細は年金事務所・社労士へご確認ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>入力した事業所得や家族構成などのデータは外部に送信されますか？</summary>
+          <p>いいえ。すべての計算、SVG比較グラフ描画、PNG結果画像の生成はお使いのブラウザ内のみで完結し、個人情報の入力や外部サーバーへのデータ送信は一切行いません。</p>
+        </details>
+      </div>
     </section>
+
+    <!-- LIVE-ONLY:START -->
+    <section class="cross-tool-section live-only" data-live-only="true" data-testid="cross-tool-nav" aria-labelledby="crossToolHeading">
+      <div class="cross-tool-head">
+        <h2 id="crossToolHeading">あわせて使える関連シミュレーター（無料・30秒）</h2>
+        <p class="cross-tool-lead">目的やキャリア・家計のフェーズに合わせて、他の無料診断ツールも登録不要でお試しいただけます。</p>
+      </div>
+      <div class="cross-tool-grid">
+        <a class="cross-tool-card" href="../tool3-blue-return-check/">
+          <span class="cross-tool-kicker">まずは青色65万円控除を確認</span>
+          <strong class="cross-tool-title">青色申告＆会計ソフト準備30秒セルフチェック診断</strong>
+          <span class="cross-tool-desc">法人化の前に、個人事業主として青色申告65万円控除・複式簿記・e-Tax体制が整っているかを点検。</span>
+          <span class="cross-tool-cta">30秒で試算する →</span>
+        </a>
+        <a class="cross-tool-card" href="../tool4-fp-household/">
+          <span class="cross-tool-kicker">手取り変化を老後資金へ接続</span>
+          <strong class="cross-tool-title">家計・固定費＆老後資金30秒診断シミュレーター</strong>
+          <span class="cross-tool-desc">世帯手取りと固定費比率から、65歳時点の資産推移と4大固定費の見直し余地を30秒可視化。</span>
+          <span class="cross-tool-cta">30秒で試算する →</span>
+        </a>
+        <a class="cross-tool-card" href="../tool5-doctor-highclass/">
+          <span class="cross-tool-kicker">高年収帯の税社保構造を確認</span>
+          <strong class="cross-tool-title">医師・ハイクラス転職 非常勤/常勤＆手取り診断</strong>
+          <span class="cross-tool-desc">高所得帯における給与所得控除上限・社保上限・基礎控除縮小と働き方別の実効手取り時給を比較。</span>
+          <span class="cross-tool-cta">30秒で試算する →</span>
+        </a>
+      </div>
+      <div class="cross-tool-footer">
+        <a class="cross-portal-btn" href="../">全5ツール一覧ポータルへ戻る →</a>
+      </div>
+    </section>
+    <!-- LIVE-ONLY:END -->
   </main>
 
   <footer class="wrap site-footer">

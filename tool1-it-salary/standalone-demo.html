@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ITエンジニア・コンサル市場価値＆手取り年収シミュレーター｜無料・30秒完結</title>
-  <meta name="description" content="登録不要・30秒で試算。職種経験タイプ・実務年数・年齢帯・現在年収・希望エリア・キャリア志向の6問から、市場価値レンジと手取り年収の現在/想定比較をSVGグラフで可視化します。">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ITエンジニア・コンサル市場価値＆手取り年収シミュレーター｜転職・手取り計算を6問30秒で無料診断</title>
+  <meta name="description" content="登録不要・6問30秒でIT転職の市場価値レンジと現在/想定の手取り年収差額を無料計算。ITエンジニア・コンサル・営業・メーカー系など6職種に対応し、2026年税社保モデルの手取り内訳・5軸スキル適性レーダー・PNG結果画像をブラウザ完結で生成します。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ITエンジニア・コンサル市場価値＆手取り年収シミュレーター">
-  <meta property="og:description" content="6問・30秒・登録不要。あなたの市場価値レンジと手取り年収の増減目安をブラウザ完結で試算できます。">
+  <meta property="og:site_name" content="無料Web診断・計算シミュレーター集">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="ITエンジニア・コンサル市場価値＆手取り年収シミュレーター｜6問30秒・無料診断">
+  <meta property="og:description" content="IT転職・コンサルの市場価値レンジと手取り年収増減を6問30秒・登録不要で無料試算。2026年税社保モデル対応。">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ITエンジニア・コンサル市場価値＆手取り年収シミュレーター｜6問30秒・無料診断">
+  <meta name="twitter:description" content="IT転職・コンサルの市場価値レンジと手取り年収増減を6問30秒・登録不要で無料試算。2026年税社保モデル対応。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EIT%3C/text%3E%3C/svg%3E">
   <style>
 :root {
@@ -1013,6 +1018,202 @@ html, body {
   }
 }
 
+/* === SEO / GEO / パンくず・相互回遊コンポーネント === */
+.breadcrumb {
+  margin: 14px 0 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.breadcrumb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb-list li + li::before {
+  content: "›";
+  color: var(--muted);
+  opacity: 0.7;
+}
+.breadcrumb-list a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+.breadcrumb-list a:hover {
+  text-decoration: underline;
+}
+.geo-summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.geo-summary-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.geo-summary-lead {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.geo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.geo-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  background: var(--surface);
+}
+.geo-spec-table th,
+.geo-spec-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.geo-spec-table tr:last-child th,
+.geo-spec-table tr:last-child td {
+  border-bottom: none;
+}
+.geo-spec-table th {
+  width: 28%;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.geo-spec-table td {
+  color: var(--muted);
+}
+.cross-tool-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+}
+.cross-tool-head h2 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.cross-tool-lead {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.cross-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.cross-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+.cross-tool-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+.cross-tool-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.cross-tool-title {
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cross-tool-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.cross-tool-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.cross-tool-footer {
+  margin-top: 16px;
+  text-align: center;
+}
+.cross-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cross-portal-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.faq-item summary::before {
+  content: "Q. ";
+  color: var(--primary);
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .cross-tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .geo-summary-card,
+  .cross-tool-section {
+    padding: 18px 16px;
+  }
+  .geo-spec-table th {
+    width: auto;
+    white-space: normal;
+  }
+}
+
 </style>
   <script type="application/ld+json">
   {
@@ -1021,10 +1222,20 @@ html, body {
       {
         "@type": "WebApplication",
         "name": "ITエンジニア・コンサル市場価値＆手取り年収シミュレーター",
-        "applicationCategory": "FinanceApplication",
+        "applicationCategory": "BusinessApplication",
         "operatingSystem": "All",
+        "browserRequirements": "JavaScript対応モダンブラウザ",
         "inLanguage": "ja",
-        "description": "職種経験タイプ・実務年数・年齢帯・現在年収・希望エリア・キャリア志向の6問から、市場価値レンジと手取り年収比較を概算試算する無料Webツール。",
+        "isAccessibleForFree": true,
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-16",
+        "description": "登録不要・6問30秒でIT転職の市場価値レンジと現在/想定の手取り年収差額を無料計算。ITエンジニア・コンサル・営業・メーカー系など6職種に対応し、2026年税社保モデルの手取り内訳・5軸スキル適性レーダー・PNG結果画像をブラウザ完結で生成します。",
+        "featureList": [
+          "6職種カテゴリ・実務年数・年齢帯・現在年収・エリア・志向の全6問診断",
+          "2026年税社保モデルによる現在年収 vs 想定レンジの手取り年収比較SVG",
+          "5軸スキル・市場適性SVGレーダーチャートおよび税社保内訳テーブル",
+          "1200×630 結果サマリーPNG自動生成（ブラウザ内完結・個人情報非送信）"
+        ],
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -1056,6 +1267,22 @@ html, body {
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ITエンジニア以外のコンサル・営業・メーカー系・未経験でも診断できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。ITエンジニア、製造業・メーカー系、IT＋営業ハイブリッド、営業、コンサル・企画・管理、未経験・若手第二新卒の全6区分に対応しており、職種と年齢帯に応じた市場価値レンジと手取り目安を算出します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "試算された市場価値レンジや手取り額は実際の転職で保証されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。一般公開統計と入力条件に基づく概算の目安であり、特定企業の内定や提示年収を保証するものではありません。実際の手取りは扶養控除・iDeCo・ふるさと納税等によっても変動します。"
             }
           }
         ]
@@ -1182,10 +1409,48 @@ html, body {
       </div>
     </section>
 
+    <section class="geo-summary-card" aria-labelledby="geoSummaryHeading">
+      <h2 id="geoSummaryHeading">このシミュレーターで分かること・算出前提（2026年一般公開基準）</h2>
+      <p class="geo-summary-lead">ITエンジニア・コンサル市場価値＆手取り年収シミュレーターは、職種経験・実務年数・年齢帯・現在年収・希望エリア・キャリア志向の6問（約30秒）から、市場価値レンジと手取り年収の増減目安、5軸スキル適性を登録不要・ブラウザ内完結で概算する無料ツールです。IT転職やコンサル転職の初動で額面だけでなく手取りベースの変化を客観視できます。</p>
+      <div class="geo-table-wrap">
+        <table class="geo-spec-table">
+          <tbody>
+            <tr><th scope="row">主な対象者</th><td>ITエンジニア・コンサル・営業・メーカー系・未経験若手など、転職や年収交渉前に市場価値と手取りを確認したい方</td></tr>
+            <tr><th scope="row">設問数・所要時間</th><td>全6問（選択式＋現在年収スライダー250万〜1,500万円）／約30秒・登録不要</td></tr>
+            <tr><th scope="row">主な算出指標</th><td>市場価値レンジ（下限・中央・上限）、現在 vs 想定の手取り年収・差額、税社保内訳、5軸スキル適性レーダー</td></tr>
+            <tr><th scope="row">2026年算出前提</th><td>給与所得控除・基礎控除・累進所得税（復興特別所得税含む）・住民税（10%＋均等割5,000円）・社保標準モデル（上限反映）</td></tr>
+            <tr><th scope="row">個人情報・データ送信</th><td>氏名・メールアドレス入力不要。計算・SVG描画・PNG保存まで全てブラウザ内で完結し外部送信は一切行いません</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="faq-card" aria-labelledby="faqHeading">
       <h2 id="faqHeading">よくある質問</h2>
-      <div id="faqList"></div>
+      <div id="faqList">
+        <details class="faq-item" open>
+          <summary>手取り年収はどのような基準で計算していますか？</summary>
+          <p>2026年時点の一般公開されている給与所得控除、基礎控除、累進所得税率（復興特別所得税含む）、住民税（所得割10%＋均等割5,000円）、社会保険料（協会けんぽ・厚生年金・雇用保険の標準モデル・上限反映）を用いて単身者標準モデルで概算しています。</p>
+        </details>
+        <details class="faq-item">
+          <summary>入力した年収や職種データは外部に送信されますか？</summary>
+          <p>いいえ。すべての計算とグラフ・画像生成はお使いのブラウザ内だけで完結し、氏名やメールアドレス等の個人情報は一切入力不要です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>現在年収が市場価値の中央値より高い場合はどう表示されますか？</summary>
+          <p>現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。</p>
+        </details>
+        <details class="faq-item">
+          <summary>ITエンジニア以外のコンサル・営業・メーカー系・未経験でも診断できますか？</summary>
+          <p>はい。ITエンジニア、製造業・メーカー系、IT＋営業ハイブリッド、営業、コンサル・企画・管理、未経験・若手第二新卒の全6区分に対応しており、職種と年齢帯に応じた市場価値レンジと手取り目安を算出します。</p>
+        </details>
+        <details class="faq-item">
+          <summary>試算された市場価値レンジや手取り額は実際の転職で保証されますか？</summary>
+          <p>いいえ。一般公開統計と入力条件に基づく概算の目安であり、特定企業の内定や提示年収を保証するものではありません。実際の手取りは扶養控除・iDeCo・ふるさと納税等によっても変動します。</p>
+        </details>
+      </div>
     </section>
+
   </main>
 
   <footer class="wrap site-footer">
@@ -1197,7 +1462,7 @@ html, body {
 
   <script>
 window.APP_FORCE_DEMO = true;
-window.INLINE_CONFIG = {"appId":"tool1-it-salary","toolId":"career_salary_simulator","version":"1.1.0","updatedAt":"2026-12-15","title":"ITエンジニア・コンサル市場価値＆手取り年収シミュレーター","shortTitle":"IT市場価値＆手取り診断","subtitle":"6問・30秒・登録不要。職種経験・年数・年齢帯・現在年収・希望エリア・志向から、市場価値レンジと手取り増減を即試算します。","primaryCtaText":"自分の市場価値を診断する →","estimatedTime":"約30秒（全6問）","privacyNote":"登録不要・個人情報入力なし（ブラウザ内完結計算）","modeConfig":{"demoQueryParam":"mode","demoQueryValue":"demo","hideExternalCtaInDemoMode":true,"demoFallbackNotice":{"badge":"デモモード表示中","headline":"診断結果に応じた個別のご案内エリア（サンプル）","body":"※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。","ctaLabel":"貴社のお問い合わせ・予約ページへ（デモボタン）","ctaDisabled":true}},"disclaimer":{"short":"本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。","full":"本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。"},"questions":[{"id":"experience","step":1,"title":"現在の職種・実務経験タイプを選んでください","help":"もっとも近いご経歴の区分を1つ選択してください。","type":"cards","options":[{"value":"it_engineer","label":"IT・Webエンジニア実務経験あり","desc":"Web・アプリ開発、インフラ・SRE・クラウド、データ・AI開発など"},{"value":"maker_engineer","label":"製造業・メーカー系エンジニア（設計・生技・品管・保全・研開・メーカーIT）","desc":"機械・電気電子・制御・生産技術・品質管理・研究開発・メーカー社内ITなど"},{"value":"hybrid_it_sales","label":"ITエンジニアと営業・プリセールスの両方の経験あり","desc":"技術理解と顧客折衝の2軸を持つハイブリッド経歴"},{"value":"sales","label":"営業・法人営業・事業開発の経験あり","desc":"SaaS・IT営業、法人新規開拓、アカウント営業、事業開発など"},{"value":"consulting_biz","label":"コンサル・企画・会計・管理部門などの経験あり","desc":"DX推進、IT/業務コンサル、PM、経営企画、会計・管理部門など"},{"value":"inexperienced_young","label":"実務未経験・フリーター・既卒・第二新卒","desc":"これから正社員キャリアやIT・専門職への第一歩を目指す方"}]},{"id":"careerYears","step":2,"title":"関連業務の通算実務経験年数はどのくらいですか？","help":"市場価値レンジとスキル評価スコアの算出に使用します。","type":"cards","options":[{"value":"0_2","label":"未経験〜2年","desc":"基礎習得・定常業務を独力で進め始めた段階"},{"value":"3_5","label":"3〜5年","desc":"主要業務の自走・設計〜推進・小規模リード経験あり"},{"value":"6_9","label":"6〜9年","desc":"上流設計・チームリード・事業課題の推進を担う段階"},{"value":"10_plus","label":"10年以上","desc":"大規模案件統括・専門領域の牽引・組織マネジメント"}]},{"id":"ageBand","step":3,"title":"現在のご年齢帯を選んでください","help":"年代別の市場相場と条件に合うガイドの出し分けに使用します。","type":"cards","options":[{"value":"under_29","label":"〜29歳","desc":"ポテンシャル・第二新卒・若手成長レンジ"},{"value":"30_39","label":"30〜39歳","desc":"即戦力・リード・ハイクラス拡張レンジ"},{"value":"40_44","label":"40〜44歳","desc":"専門特化・マネジメント・上流推進レンジ"},{"value":"45_49","label":"45〜49歳","desc":"事業推進・シニア専門職・統括レンジ"},{"value":"50_plus","label":"50歳〜","desc":"ベテラン専門職・現職比較・顧問/統括レンジ"}]},{"id":"currentSalary","step":4,"title":"現在の額面年収（賞与込み目安）を教えてください","help":"スライダーまたはプリセットボタンで設定できます（250万〜1,500万円）。","type":"slider","min":250,"max":1500,"stepValue":10,"defaultValue":550,"unit":"万円","presets":[350,550,700,900,1200]},{"id":"targetArea","step":5,"title":"ご希望の勤務エリアを選んでください","help":"エリアごとの求人相場係数と対応エリアの照合に使用します。","type":"cards","options":[{"value":"tokyo_osaka","label":"東京・大阪エリア","desc":"東京・首都圏または大阪中心部の求人を幅広く検討"},{"value":"kansai","label":"関西圏（大阪・京都・兵庫）","desc":"関西エリアを拠点としたキャリア展開を重視"},{"value":"major_metro","label":"首都圏・東海・福岡・札幌など主要都市","desc":"名古屋・福岡・札幌を含む主要都市圏の拠点求人"},{"value":"regional_remote","label":"地方エリア・フルリモート中心","desc":"全国フルリモート前提、または地方エリアでの勤務"}]},{"id":"workStyleGoal","step":6,"title":"今後のキャリアで最も重視したい方向性は？","help":"ここまでの入力とあわせて、市場価値レンジ・5軸レーダー・次の一歩を算出します。","type":"cards","options":[{"value":"income_up","label":"年収アップ・好条件転職","desc":"現在のスキル評価を高め、額面・手取りの引き上げを狙う"},{"value":"inhouse_se","label":"社内SE・情シス・ワークライフバランス重視","desc":"客先常駐を卒業し、事業会社の社内SEや安定した働き方を重視"},{"value":"consulting_dx","label":"コンサル・DX企画・ハイクラス転身","desc":"上流工程・経営課題解決・DX領域でキャリアレンジを引き上げる"},{"value":"sales_upgrade","label":"営業ハイクラス・伸びる業界への転向","desc":"SaaS・IT・大手法人営業など伸びる領域で報酬レンジを伸ばす"},{"value":"freelance","label":"フリーランス独立・案件ベース稼働","desc":"案件ベースの手取り・柔軟性と正社員維持を比較検証したい"}]}],"analyticsEvents":{"simulatorStart":"sim_start","stepComplete":"sim_step_complete","resultViewed":"sim_result_view","primaryCtaClick":"sim_cta_primary_click","secondaryCtaClick":"sim_cta_secondary_click","resultImageSaved":"sim_result_image_save"},"faqs":[{"q":"手取り年収はどのような基準で計算していますか？","a":"2026年時点の一般公開されている給与所得控除、基礎控除、累進所得税率（復興特別所得税含む）、住民税（所得割10%＋均等割5,000円）、社会保険料（協会けんぽ・厚生年金・雇用保険の標準モデル・上限反映）を用いて単身者標準モデルで概算しています。"},{"q":"入力した年収や職種データは外部に送信されますか？","a":"いいえ。すべての計算とグラフ・画像生成はお使いのブラウザ内だけで完結し、氏名やメールアドレス等の個人情報は一切入力不要です。"},{"q":"現在年収が市場価値の中央値より高い場合はどう表示されますか？","a":"現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。"}]};
+window.INLINE_CONFIG = {"appId":"tool1-it-salary","toolId":"career_salary_simulator","version":"1.1.0","updatedAt":"2026-12-15","title":"ITエンジニア・コンサル市場価値＆手取り年収シミュレーター","shortTitle":"IT市場価値＆手取り診断","subtitle":"6問・30秒・登録不要。職種経験・年数・年齢帯・現在年収・希望エリア・志向から、市場価値レンジと手取り増減を即試算します。","primaryCtaText":"自分の市場価値を診断する →","estimatedTime":"約30秒（全6問）","privacyNote":"登録不要・個人情報入力なし（ブラウザ内完結計算）","modeConfig":{"demoQueryParam":"mode","demoQueryValue":"demo","hideExternalCtaInDemoMode":true,"demoFallbackNotice":{"badge":"デモモード表示中","headline":"診断結果に応じた個別のご案内エリア（サンプル）","body":"※デモモード：本番導入時は、診断結果のタイプに合わせて貴社のお問い合わせフォーム、予約ページ、公式LINE、サービス案内記事などへ自動で誘導を出し分けられます。","ctaLabel":"貴社のお問い合わせ・予約ページへ（デモボタン）","ctaDisabled":true}},"disclaimer":{"short":"本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。","full":"本シミュレーターの試算結果は、一般的な公開統計および入力条件にもとづく概算の目安であり、特定の企業への内定や提示年収を保証するものではありません。各サービスの対象条件・対応エリア等の最新情報は、案内先の記事および各公式サイトにてご確認ください。"},"questions":[{"id":"experience","step":1,"title":"現在の職種・実務経験タイプを選んでください","help":"もっとも近いご経歴の区分を1つ選択してください。","type":"cards","options":[{"value":"it_engineer","label":"IT・Webエンジニア実務経験あり","desc":"Web・アプリ開発、インフラ・SRE・クラウド、データ・AI開発など"},{"value":"maker_engineer","label":"製造業・メーカー系エンジニア（設計・生技・品管・保全・研開・メーカーIT）","desc":"機械・電気電子・制御・生産技術・品質管理・研究開発・メーカー社内ITなど"},{"value":"hybrid_it_sales","label":"ITエンジニアと営業・プリセールスの両方の経験あり","desc":"技術理解と顧客折衝の2軸を持つハイブリッド経歴"},{"value":"sales","label":"営業・法人営業・事業開発の経験あり","desc":"SaaS・IT営業、法人新規開拓、アカウント営業、事業開発など"},{"value":"consulting_biz","label":"コンサル・企画・会計・管理部門などの経験あり","desc":"DX推進、IT/業務コンサル、PM、経営企画、会計・管理部門など"},{"value":"inexperienced_young","label":"実務未経験・フリーター・既卒・第二新卒","desc":"これから正社員キャリアやIT・専門職への第一歩を目指す方"}]},{"id":"careerYears","step":2,"title":"関連業務の通算実務経験年数はどのくらいですか？","help":"市場価値レンジとスキル評価スコアの算出に使用します。","type":"cards","options":[{"value":"0_2","label":"未経験〜2年","desc":"基礎習得・定常業務を独力で進め始めた段階"},{"value":"3_5","label":"3〜5年","desc":"主要業務の自走・設計〜推進・小規模リード経験あり"},{"value":"6_9","label":"6〜9年","desc":"上流設計・チームリード・事業課題の推進を担う段階"},{"value":"10_plus","label":"10年以上","desc":"大規模案件統括・専門領域の牽引・組織マネジメント"}]},{"id":"ageBand","step":3,"title":"現在のご年齢帯を選んでください","help":"年代別の市場相場と条件に合うガイドの出し分けに使用します。","type":"cards","options":[{"value":"under_29","label":"〜29歳","desc":"ポテンシャル・第二新卒・若手成長レンジ"},{"value":"30_39","label":"30〜39歳","desc":"即戦力・リード・ハイクラス拡張レンジ"},{"value":"40_44","label":"40〜44歳","desc":"専門特化・マネジメント・上流推進レンジ"},{"value":"45_49","label":"45〜49歳","desc":"事業推進・シニア専門職・統括レンジ"},{"value":"50_plus","label":"50歳〜","desc":"ベテラン専門職・現職比較・顧問/統括レンジ"}]},{"id":"currentSalary","step":4,"title":"現在の額面年収（賞与込み目安）を教えてください","help":"スライダーまたはプリセットボタンで設定できます（250万〜1,500万円）。","type":"slider","min":250,"max":1500,"stepValue":10,"defaultValue":550,"unit":"万円","presets":[350,550,700,900,1200]},{"id":"targetArea","step":5,"title":"ご希望の勤務エリアを選んでください","help":"エリアごとの求人相場係数と対応エリアの照合に使用します。","type":"cards","options":[{"value":"tokyo_osaka","label":"東京・大阪エリア","desc":"東京・首都圏または大阪中心部の求人を幅広く検討"},{"value":"kansai","label":"関西圏（大阪・京都・兵庫）","desc":"関西エリアを拠点としたキャリア展開を重視"},{"value":"major_metro","label":"首都圏・東海・福岡・札幌など主要都市","desc":"名古屋・福岡・札幌を含む主要都市圏の拠点求人"},{"value":"regional_remote","label":"地方エリア・フルリモート中心","desc":"全国フルリモート前提、または地方エリアでの勤務"}]},{"id":"workStyleGoal","step":6,"title":"今後のキャリアで最も重視したい方向性は？","help":"ここまでの入力とあわせて、市場価値レンジ・5軸レーダー・次の一歩を算出します。","type":"cards","options":[{"value":"income_up","label":"年収アップ・好条件転職","desc":"現在のスキル評価を高め、額面・手取りの引き上げを狙う"},{"value":"inhouse_se","label":"社内SE・情シス・ワークライフバランス重視","desc":"客先常駐を卒業し、事業会社の社内SEや安定した働き方を重視"},{"value":"consulting_dx","label":"コンサル・DX企画・ハイクラス転身","desc":"上流工程・経営課題解決・DX領域でキャリアレンジを引き上げる"},{"value":"sales_upgrade","label":"営業ハイクラス・伸びる業界への転向","desc":"SaaS・IT・大手法人営業など伸びる領域で報酬レンジを伸ばす"},{"value":"freelance","label":"フリーランス独立・案件ベース稼働","desc":"案件ベースの手取り・柔軟性と正社員維持を比較検証したい"}]}],"analyticsEvents":{"simulatorStart":"sim_start","stepComplete":"sim_step_complete","resultViewed":"sim_result_view","primaryCtaClick":"sim_cta_primary_click","secondaryCtaClick":"sim_cta_secondary_click","resultImageSaved":"sim_result_image_save"},"faqs":[{"q":"手取り年収はどのような基準で計算していますか？","a":"2026年時点の一般公開されている給与所得控除、基礎控除、累進所得税率（復興特別所得税含む）、住民税（所得割10%＋均等割5,000円）、社会保険料（協会けんぽ・厚生年金・雇用保険の標準モデル・上限反映）を用いて単身者標準モデルで概算しています。"},{"q":"入力した年収や職種データは外部に送信されますか？","a":"いいえ。すべての計算とグラフ・画像生成はお使いのブラウザ内だけで完結し、氏名やメールアドレス等の個人情報は一切入力不要です。"},{"q":"現在年収が市場価値の中央値より高い場合はどう表示されますか？","a":"現在の待遇が同条件の標準水準を上回っている旨を率直に表示し、無理な転職を煽るのではなく、ハイクラス領域や上流・専門領域での選択肢を整理して提示します。"},{"q":"ITエンジニア以外のコンサル・営業・メーカー系・未経験でも診断できますか？","a":"はい。ITエンジニア、製造業・メーカー系、IT＋営業ハイブリッド、営業、コンサル・企画・管理、未経験・若手第二新卒の全6区分に対応しており、職種と年齢帯に応じた市場価値レンジと手取り目安を算出します。"},{"q":"試算された市場価値レンジや手取り額は実際の転職で保証されますか？","a":"いいえ。一般公開統計と入力条件に基づく概算の目安であり、特定企業の内定や提示年収を保証するものではありません。実際の手取りは扶養控除・iDeCo・ふるさと納税等によっても変動します。"}]};
 </script>
 <script>
 (function (root, factory) {
@@ -1870,9 +2135,14 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","toolId":"career_salary_simula
 
   function renderFaqs() {
     var faqList = el("faqList");
-    if (!faqList || !state.config.faqs) return;
-    faqList.innerHTML = state.config.faqs.map(function (item) {
-      return '<details class="faq-item"><summary>' + escapeHtml(item.q) + '</summary><p>' + escapeHtml(item.a) + '</p></details>';
+    if (!faqList || !state.config || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item, idx) {
+      return (
+        '<details class="faq-item"' + (idx === 0 ? " open" : "") + ">" +
+          "<summary>" + escapeHtml(item.q) + "</summary>" +
+          "<p>" + escapeHtml(item.a) + "</p>" +
+        "</details>"
+      );
     }).join("");
   }
 
@@ -2353,7 +2623,22 @@ window.INLINE_CONFIG = {"appId":"tool1-it-salary","toolId":"career_salary_simula
     });
   }
 
+  function stripLiveOnlyForDemo() {
+    if (!isDemoMode) return;
+    var selectors = ['[data-live-only="true"]', '.live-only', '.breadcrumb', '.cross-tool-section'];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = document.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] && typeof nodes[i].remove === "function") {
+          nodes[i].remove();
+        }
+      }
+    }
+  }
+
+  stripLiveOnlyForDemo();
   loadConfig().then(function (cfg) {
+    stripLiveOnlyForDemo();
     state.config = cfg;
     renderHeaderBadges();
     el("heroTitle").textContent = cfg.title;

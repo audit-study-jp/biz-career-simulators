@@ -76,6 +76,7 @@
       }
     ],
     recommendations: {
+      prBadge: "PR",
       prNotice: "本セクションにはプロモーションが含まれる公開解説記事への案内リンクを掲載しています。各記事は比較・検討の参考情報としてご覧ください。",
       fallbackTopUrl: "https://note.com/kakei_tenken_lab",
       items: {
@@ -107,16 +108,24 @@
     },
     faqs: [
       {
-        q: "この診断結果だけで青色申告特別控除（65万円など）の適用が確定しますか？",
-        a: "いいえ。本ツールは2026年時点の一般的な公開制度基準をもとにした準備度セルフチェック（概算）です。実際の控除適用には法定要件を満たす必要があり、個別判断は税理士または所轄税務署へご確認ください。"
+        "q": "この診断結果だけで青色申告特別控除（65万円など）の適用が確定しますか？",
+        "a": "いいえ。本ツールは2026年時点の一般的な公開制度基準をもとにした準備度セルフチェック（概算）です。実際の控除適用には、期限内の承認申請書提出・正規の簿記の原則による記帳・期限内申告・e-Tax提出などの法定要件を満たす必要があり、個別判断は税理士または所轄税務署へご確認ください。"
       },
       {
-        q: "青色申告の55万円控除と65万円控除の違いは何ですか？",
-        a: "一般的な公開基準では、複式簿記による記帳と期限内申告などの要件を満たすと55万円控除となり、さらにe-Taxによる電子申告または優良電子帳簿保存の要件を満たすことで65万円控除の対象となります。"
+        "q": "副業で年間所得がまだ少ない場合でも青色申告の準備をする意味はありますか？",
+        "a": "事業所得として継続的に取り組む場合、口座分離や記帳習慣を早い段階から作っておくと確定申告期の負担が大きく軽減されます。なお、副業収入が事業所得に該当するか雑所得に該当するかは実態によって異なるため、国税庁の公開基準や専門家へご確認ください。"
       },
       {
-        q: "入力した回答データは外部サーバーへ送信・保存されますか？",
-        a: "いいえ。回答内容や診断結果、PNG画像の生成はすべてお使いのブラウザ内で完結しており、外部送信や個人情報収集は一切行っていません。"
+        "q": "55万円控除と65万円控除の主な違いは何ですか？",
+        "a": "一般的な公開基準では、複式簿記による記帳・貸借対照表と損益計算書の添付・期限内申告などの要件を満たすと55万円控除となり、さらにe-Taxによる電子申告または優良電子帳簿保存の要件を満たすことで65万円控除の対象となります。"
+      },
+      {
+        "q": "青色申告承認申請書の提出期限はいつですか？",
+        "a": "一般的な公開基準では、青色申告を受けたい年の3月15日まで（その年の1月16日以降に新規開業した場合は開業日から2か月以内）に所轄税務署へ提出する必要があります。土日祝による期限移動や個別要件は国税庁公式サイト・税務署でご確認ください。"
+      },
+      {
+        "q": "入力した回答データは外部サーバーへ送信・保存されますか？",
+        "a": "いいえ。回答内容・スコア計算・5軸レーダー描画・PNG結果画像の生成はすべてお使いのブラウザ内だけで完結しており、外部送信や個人情報収集は一切行いません。"
       }
     ]
   };
@@ -184,13 +193,13 @@
   }
 
   function renderFaqs() {
-    var list = el("faqList");
-    var faqs = (state.config && state.config.faqs) || [];
-    list.innerHTML = faqs.map(function (item, idx) {
+    var faqList = el("faqList");
+    if (!faqList || !state.config || !state.config.faqs) return;
+    faqList.innerHTML = state.config.faqs.map(function (item, idx) {
       return (
         '<details class="faq-item"' + (idx === 0 ? " open" : "") + ">" +
-          "<summary>Q. " + escapeHtml(item.q) + "</summary>" +
-          "<p>A. " + escapeHtml(item.a) + "</p>" +
+          "<summary>" + escapeHtml(item.q) + "</summary>" +
+          "<p>" + escapeHtml(item.a) + "</p>" +
         "</details>"
       );
     }).join("");
@@ -496,7 +505,7 @@
     h3.textContent = "あなたの準備段階に合うおすすめ解説ガイド";
     var pr = document.createElement("span");
     pr.className = "pr-tag";
-    pr.textContent = "PR";
+    pr.textContent = recCfg.prBadge || "";
     head.appendChild(h3);
     head.appendChild(pr);
     sec.appendChild(head);
@@ -559,6 +568,16 @@
       questions: state.config.questions
     };
     var jsonText = JSON.stringify(sanitized, null, 2);
+
+    var noticeBox = document.createElement("section");
+    noticeBox.className = "demo-fallback-box";
+    noticeBox.setAttribute("data-testid", "demo-fallback-notice");
+    noticeBox.innerHTML =
+      '<span class="demo-fallback-badge">デモモード表示中</span>' +
+      '<h3>診断結果に応じた個別のご案内エリア（サンプル枠）</h3>' +
+      '<p>※デモモード：本番導入時は、診断スコア・控除区分に合わせて貴社フォーム、相談予約ページ、公式LINE、サービス案内ページなどへ自動で誘導を出し分けられます。</p>' +
+      '<button type="button" class="btn btn-demo-disabled" data-testid="demo-disabled-cta" disabled aria-disabled="true">貴社のお問い合わせ・予約ページへ（デモボタン）</button>';
+    slot.appendChild(noticeBox);
 
     var panel = document.createElement("div");
     panel.className = "demo-panel";
@@ -697,8 +716,23 @@
     });
   }
 
+  function stripLiveOnlyForDemo() {
+    if (!state.demo) return;
+    var selectors = ['[data-live-only="true"]', '.live-only', '.breadcrumb', '.cross-tool-section'];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = document.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] && typeof nodes[i].remove === "function") {
+          nodes[i].remove();
+        }
+      }
+    }
+  }
+
   function init() {
+    stripLiveOnlyForDemo();
     loadConfig().then(function (cfg) {
+      stripLiveOnlyForDemo();
       state.config = cfg;
       el("headerTitle").textContent = cfg.shortTitle || cfg.title;
       el("heroHeading").textContent = cfg.title;
