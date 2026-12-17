@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "toolId": "tool14-career-match",
+    "version": "1.0.0",
+    "title": "SaaS営業・AIエンジニア・キャリア特化窓口 30秒適性＆年収シミュレーター",
+    "shortTitle": "特化型キャリア窓口 30秒適性＆年収診断",
+    "tagline": "年齢帯・現職種・現在年収・目的・進め方の5問30秒で、SaaS営業・AI/IT転職・無料キャリアコーチング・オンライン資格の4タイプから最適な特化窓口と想定年収レンジを即時診断します。",
+    "updatedAt": "2026-12-17"
+  },
+  "defaults": {
+    "ageBand": "30_34",
+    "currentRole": "sales",
+    "currentIncome": 450,
+    "primaryGoal": "saas_pivot",
+    "timeline": "within_3m"
+  },
+  "demoPreset": {
+    "ageBand": "30_34",
+    "currentRole": "it_ai",
+    "currentIncome": 600,
+    "primaryGoal": "ai_career",
+    "timeline": "within_3m"
+  },
+  "guides": {
+    "primaryNote": {
+      "badge": "PR・4窓口 徹底比較ガイド",
+      "title": "SaaS営業・AI/IT転職・無料キャリアコーチング・オンライン資格の特化型4窓口を徹底比較",
+      "desc": "診断で出た最適タイプに合わせて、対象年齢・サポート形式・向いている人・失敗しない比較ポイントを1記事にまとめて確認できます。",
+      "ctaLabel": "4窓口の比較ガイドを見る（無料note） →",
+      "url": "https://note.com/eng_tenshoku/n/nc3161a1459d0"
+    },
+    "byType": {
+      "saas_sales": {
+        "ctaLabel": "SaaS営業特化を含む4窓口比較ガイドを見る →",
+        "noteHint": "SaaS営業・無形法人営業の選考対策や他窓口との違いを詳しく確認できます。"
+      },
+      "ai_tech": {
+        "ctaLabel": "AI・IT特化（20〜50代対応）含む4窓口比較を見る →",
+        "noteHint": "AI・ITエンジニア向けの専門評価窓口と申込時の注意点を詳しく確認できます。"
+      },
+      "career_coaching": {
+        "ctaLabel": "20〜34歳向け無料キャリア相談含む4窓口比較を見る →",
+        "noteHint": "強み棚卸し・無料キャリアコーチングの特徴と活用手順を詳しく確認できます。"
+      },
+      "qualification_reskill": {
+        "ctaLabel": "オンライン資格講座含む4窓口比較ガイドを見る →",
+        "noteHint": "働きながら学べるオンライン資格・リスキリングの選び方を詳しく確認できます。"
+      }
+    }
+  }
+}
