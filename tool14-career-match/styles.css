@@ -755,3 +755,55 @@ button, select, input { font-family: inherit; font-size: 16px; }
     grid-template-columns: 1fr;
   }
 }
+
+/* CRO-TOP1: Mobile FV optimization (keep Q1 above the fold <= 520px on 375x812) */
+@media (max-width: 640px) {
+  .site-header { position: static; }
+  .header-inner { min-height: 44px; padding: 6px 0; }
+  .breadcrumb { margin: 4px 0 4px; font-size: 0.74rem; }
+  .hero, .hero-card { margin: 6px 0 8px; padding: 12px 14px; border-radius: 14px; }
+  .hero-box { padding: 12px 14px; border-radius: 14px; }
+  .hero-kicker, .hero-meta, .hero-pills, .hero-actions, .hero-lead, .hero p { display: none !important; }
+  .hero h1, .hero-box h1, .hero-card h1 { font-size: 1.06rem; line-height: 1.32; margin: 0; }
+  .hero-disclaimer,
+  main > .mandatory-disclaimer,
+  .hero .mandatory-disclaimer {
+    margin: 6px 0 8px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card { padding: 12px 14px; margin-bottom: 12px; }
+  .mode-switch-bar, .input-header-bar { margin-bottom: 8px; gap: 6px; }
+  .progress-wrap { margin-bottom: 8px; }
+  .progress-track { margin-bottom: 8px; }
+  .question-title, .q-title, #questionTitle { font-size: 0.98rem; margin: 0 0 4px; }
+  .question-help, .q-help, #questionHelp { font-size: 0.78rem; margin: 0 0 8px; line-height: 1.4; }
+}
+
+/* CRO-TOP4: First-person mini CTA jump bar right under KPI grid (live-only) */
+.mini-cta-jump {
+  margin: 12px 0 16px;
+}
+.mini-cta-jump a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  color: #1e40af;
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-decoration: none;
+  text-align: center;
+}
+.mini-cta-jump a:hover {
+  background: #dbeafe;
+}

@@ -947,6 +947,7 @@
       renderModeDynamicSlot(result);
 
       els.resultSection.classList.remove("hidden");
+    if (window.SimTelemetry && typeof window.SimTelemetry.track === "function") { window.SimTelemetry.track("sim_result_view", { tool_id: "tool10-sales-mfg-salary" }); }
       if (shouldScroll && typeof els.resultSection.scrollIntoView === "function") {
         els.resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
       }

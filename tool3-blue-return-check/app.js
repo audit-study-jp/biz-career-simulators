@@ -643,6 +643,7 @@
 
     el("wizardSection").classList.add("hidden");
     el("resultSection").classList.remove("hidden");
+    if (window.SimTelemetry && typeof window.SimTelemetry.track === "function") { window.SimTelemetry.track("sim_result_view", { tool_id: "tool3-blue-return-check" }); }
 
     var heroBox = el("scoreHeroBox");
     heroBox.className = "score-hero " + res.rankTone;

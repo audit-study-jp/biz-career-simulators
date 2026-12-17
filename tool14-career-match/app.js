@@ -312,7 +312,7 @@
   }
 
   function renderRadarSvg(radar) {
-    var cx = 175;
+    var cx = 195;
     var cy = 112;
     var rMax = 76;
     var rings = [0.33, 0.66, 1.0];
@@ -349,7 +349,7 @@
     }
 
     return (
-      '<svg viewBox="0 0 350 228" role="img" aria-label="5軸キャリア適性レーダーチャート">' +
+      '<svg viewBox="0 0 390 228" role="img" aria-label="5軸キャリア適性レーダーチャート">' +
       grid +
       axes +
       '<polygon points="' + pts.join(" ") + '" fill="rgba(29, 78, 216, 0.22)" stroke="#1d4ed8" stroke-width="2.5" />' +
