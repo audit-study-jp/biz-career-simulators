@@ -1,0 +1,55 @@
+{
+  "appId": "tool26-luxury-stay-sauna-matcher",
+  "toolId": "luxury_stay_sauna_30s_matcher",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18",
+  "title": "冬旅・贅沢ホテル＆客室サウナ 30秒予算＆コスパ診断",
+  "shortTitle": "冬旅・贅沢ホテル＆客室サウナ30秒コスパ診断",
+  "subtitle": "全4問・30秒・登録不要。エリア・同行者・重視軸・1人予算を選ぶだけで、最適な冬旅スタイル・予算配分・コスパ評価スコアを即時診断し、条件に合う客室サウナ宿・家族向け温泉宿の比較ガイドをご案内します。",
+  "defaultRef": "tool26-direct",
+  "modeConfig": {
+    "demoQueryParam": "mode",
+    "demoQueryValue": "demo",
+    "hideExternalCtaInDemoMode": true,
+    "demoFallbackNotice": {
+      "badge": "デモモード表示中（宿泊メディア・施設提案用クリーン画面）",
+      "headline": "診断条件に一致する冬旅・客室サウナ宿ガイド（デモ枠）",
+      "body": "※デモモード：通常公開版では、診断結果（エリア・同行者・重視軸・予算帯）に合わせて自社お宿メディアの該当特集記事および比較ガイドへ自然にご案内します。",
+      "ctaLabel": "条件に合う宿の比較ガイドを見る（デモボタン）",
+      "ctaDisabled": true
+    }
+  },
+  "links": {
+    "sauna": {
+      "top": { "label": "サウなお宿｜客室サウナ付きの宿を探す", "url": "https://saunaoyado.com/" },
+      "kanto_chiba": { "label": "サウなお宿｜千葉で客室サウナ付きの宿を選ぶ", "url": "https://saunaoyado.com/articles/chiba-sauna-rooms.html" },
+      "hokkaido": { "label": "サウなお宿｜北海道・東北の客室サウナ付き宿", "url": "https://saunaoyado.com/articles/hokkaido-tohoku-sauna-rooms.html" },
+      "nagano": { "label": "サウなお宿｜軽井沢・信州の客室サウナ付き宿", "url": "https://saunaoyado.com/articles/karuizawa-sauna-rooms.html" },
+      "kansai": { "label": "サウなお宿｜関西エリアの客室サウナ付き宿", "url": "https://saunaoyado.com/area/kansai.html" },
+      "under30": { "label": "サウなお宿｜1泊3万円未満のコスパ客室サウナ宿", "url": "https://saunaoyado.com/articles/budget-under-30000.html" },
+      "mid30_50": { "label": "サウなお宿｜1泊3万〜5万円の客室サウナ宿", "url": "https://saunaoyado.com/articles/budget-30000-50000.html" },
+      "high50": { "label": "サウなお宿｜1泊5万円以上の贅沢客室サウナ宿", "url": "https://saunaoyado.com/articles/budget-over-50000.html" },
+      "couple": { "label": "サウなお宿｜カップルにおすすめの客室サウナ宿", "url": "https://saunaoyado.com/articles/couples-sauna-rooms.html" },
+      "group": { "label": "サウなお宿｜大人数・グループ向け貸切サウナ宿", "url": "https://saunaoyado.com/articles/large-group-sauna-rooms.html" },
+      "onsen": { "label": "サウなお宿｜温泉露天風呂×客室サウナの宿", "url": "https://saunaoyado.com/articles/onsen-roten-sauna-rooms.html" }
+    },
+    "kazoku": {
+      "top": { "label": "かぞくお宿｜子連れ・三世代向け温泉宿を探す", "url": "https://kazokuoyado.com/" },
+      "kanto_chiba": { "label": "かぞくお宿｜関東の子連れ・家族向け温泉宿", "url": "https://kazokuoyado.com/articles/kanto-onsen-family-ryokan.html" },
+      "hokkaido": { "label": "かぞくお宿｜北海道（登別・定山渓）の家族温泉宿", "url": "https://kazokuoyado.com/articles/hokkaido-noboribetsu-jozankei-family-onsen.html" },
+      "nagano": { "label": "かぞくお宿｜那須・軽井沢の家族向け温泉宿", "url": "https://kazokuoyado.com/articles/nasu-karuizawa-family.html" },
+      "kansai": { "label": "かぞくお宿｜関西・四国の家族向け温泉宿", "url": "https://kazokuoyado.com/articles/kansai-shikoku-family-ryokan.html" },
+      "room_dining": { "label": "かぞくお宿｜夕朝とも部屋食で安心の温泉宿", "url": "https://kazokuoyado.com/articles/in-room-both-dining-ryokan.html" },
+      "three_gen": { "label": "かぞくお宿｜三世代・二間続きで泊まれる温泉宿", "url": "https://kazokuoyado.com/articles/three-generation-futama-rooms.html" }
+    },
+    "shiori": {
+      "top": { "label": "遠征係のしおり｜宿エリア＆移動の比較noteを見る", "url": "https://note.com/hikakumemo_lab" },
+      "winter": { "label": "遠征係のしおり｜冬旅・遠征の宿選び比較ガイド（note）", "url": "https://note.com/hikakumemo_lab/n/n7c729a088d01" }
+    }
+  },
+  "disclaimer": {
+    "mandatory": "本診断の宿泊単価・予算配分・コスパ評価スコアは一般的な冬旅・温泉宿の相場モデルに基づく概算目安です。実際の宿泊料金・空室・設備条件は季節や曜日により変動するため、予約前に各宿泊施設・予約サイトの公式情報をご確認ください。",
+    "privacy": "本診断の計算およびグラフ生成はすべてお使いのブラウザ内だけで完結し、個人情報の入力や外部サーバーへの送信は一切ありません。",
+    "pr": "本ページで紹介する比較ガイド記事（サウなお宿・かぞくお宿・遠征係のしおりnote）には、広告・PRリンクが含まれる場合があります。"
+  }
+}
