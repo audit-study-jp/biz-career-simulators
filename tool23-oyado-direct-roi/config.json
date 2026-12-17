@@ -1,0 +1,106 @@
+{
+  "appId": "tool23-oyado-direct-roi",
+  "toolId": "oyado_direct_booking_roi_30s",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-17",
+  "title": "お宿DX・直予約利益アップ＆インバウンド自動化 30秒シミュレーター",
+  "shortTitle": "お宿DX・直予約利益アップ 30秒シミュレーター",
+  "subtitle": "登録不要・30秒・ブラウザ内完結。客室数・平均客室単価（ADR）・稼働率（OCC）・OTA比率・OTA手数料率を入力（または1クリック業態プリセットを選択）するだけで、RevPAR・年間OTA手数料流出額・直予約シフト＆多言語AI接客による年間手取り利益増インパクトをSVGグラフで即時試算します。",
+  "estimatedTime": "1クリックまたは30秒",
+  "defaultRef": "tool23-direct",
+  "modeConfig": {
+    "demoQueryParam": "mode",
+    "demoQueryValue": "demo",
+    "hideExternalCtaInDemoMode": true,
+    "demoFallbackNotice": {
+      "badge": "デモモード表示中（宿泊施設様・ホテル/旅館・観光DX商談サンプル）",
+      "headline": "貴館の直予約導線改善・多言語/AI接客DXのご相談エリア（サンプル枠）",
+      "body": "※デモモード：本番導入時は、貴館の客室構成・ADR・OTA比率に合わせて、専門メディア送客・公式サイト直予約導線の改善・多言語LP/AIコンシェルジュ導入の個別試算と無料相談窓口へ自然に接続できます。",
+      "ctaLabel": "貴館向けの直予約DX・無料個別診断を相談する（デモボタン）",
+      "ctaDisabled": true
+    }
+  },
+  "cta": {
+    "prBadge": "【PR・宿泊施設様向けB2B直予約＆インバウンドDX支援】",
+    "prNotice": "本セクションには、宿泊施設様向けの直予約タイアップ送客・公式サイト導線改善・多言語AI接客DX支援のご案内リンクを掲載しています。",
+    "fallbackUrl": "https://note.com/mirai_study",
+    "primaryLabel": "【宿泊施設様向け】直予約利益アップ＆多言語AI接客DXの相談窓口を見る →",
+    "primarySub": "※非対面テキスト完結で個別試算・構成案をご提示します（特定の予約件数・利益額を保証するものではありません）。"
+  },
+  "disclaimer": {
+    "mandatory": "本試算は一般的な稼働率（OCC）・平均客室単価（ADR）・OTA手数料モデルに基づく概算シミュレーションであり、特定の直予約比率・売上・利益額の達成を保証するものではありません。",
+    "scopeNotice": "ご入力いただいた施設数値はすべてお使いのブラウザ内のみで計算され、外部サーバーへ送信・保存されることは一切ありません。"
+  },
+  "presets": [
+    {
+      "id": "luxury_villa",
+      "label": "高級ヴィラ（10室）",
+      "desc": "ADR ¥65,000 / 稼働65% / OTA80% / 手数料12%",
+      "rooms": 10,
+      "adr": 65000,
+      "occupancy": 65,
+      "otaRatio": 80,
+      "otaFeeRate": 12,
+      "directShiftPt": 20,
+      "inboundLift": 6
+    },
+    {
+      "id": "onsen_ryokan",
+      "label": "温泉旅館（25室）",
+      "desc": "ADR ¥38,000 / 稼働70% / OTA75% / 手数料10%",
+      "rooms": 25,
+      "adr": 38000,
+      "occupancy": 70,
+      "otaRatio": 75,
+      "otaFeeRate": 10,
+      "directShiftPt": 20,
+      "inboundLift": 3
+    },
+    {
+      "id": "sauna_glamping",
+      "label": "サウナ付グランピング（12棟）",
+      "desc": "ADR ¥48,000 / 稼働62% / OTA82% / 手数料12%",
+      "rooms": 12,
+      "adr": 48000,
+      "occupancy": 62,
+      "otaRatio": 82,
+      "otaFeeRate": 12,
+      "directShiftPt": 20,
+      "inboundLift": 6
+    },
+    {
+      "id": "family_hotel",
+      "label": "ファミリーリゾート宿（40室）",
+      "desc": "ADR ¥28,000 / 稼働74% / OTA78% / 手数料11%",
+      "rooms": 40,
+      "adr": 28000,
+      "occupancy": 74,
+      "otaRatio": 78,
+      "otaFeeRate": 11,
+      "directShiftPt": 20,
+      "inboundLift": 3
+    }
+  ],
+  "faqs": [
+    {
+      "q": "入力した客室数や単価・OTA比率のデータは外部へ送信されますか？",
+      "a": "いいえ。すべての計算とSVGグラフ描画はブラウザ内のJavaScriptだけで完結しており、施設データが外部サーバーへ送信・保存されることは一切ありません。"
+    },
+    {
+      "q": "OTA手数料削減がそのまま「手取り利益増」になるのはなぜですか？",
+      "a": "同じ宿泊売上がOTA経由から公式サイト直予約へ置き換わると、売上の8〜15%にあたるOTA送客手数料が丸ごと残るため、固定費を増やさず営業利益（手取り）へ直結する構造になります。"
+    },
+    {
+      "q": "インバウンド・多言語AI接客の利益試算はどのように計算していますか？",
+      "a": "多言語LPや24時間AI接客による稼働率・単価の底上げ（0% / +3% / +6%）に対し、清掃・アメニティ等の変動費を控除した一般的な限界利益率65%を乗じた参考目安として算出しています。"
+    },
+    {
+      "q": "既存の予約エンジン（TL-リンカーン・手間いらず・予約番等）のまま導入できますか？",
+      "a": "はい。既存の予約エンジンを変更せず、公式サイトの導線改善・専門メディアからの直着地設計・多言語AIコンシェルジュの埋め込みだけで導入可能です。"
+    },
+    {
+      "q": "社内稟議やオーナー説明用のデモとしてそのまま使えますか？",
+      "a": "はい。URL末尾に ?mode=demo を付けると外部導線を非表示にしたクリーン表示に切り替わり、試算メモのワンクリックコピーやオフライン単体HTML版（standalone-demo.html）も活用できます。"
+    }
+  ]
+}

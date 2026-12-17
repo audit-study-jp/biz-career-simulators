@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>【技術デモ】お宿DX・直予約利益アップ＆インバウンド自動化 30秒シミュレーター（単体HTML版）</title>
+  <style>*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e5e4;
+  --primary: #0f766e;
+  --primary-2: #115e59;
+  --accent: #b45309;
+  --accent-soft: #fffbeb;
+  --warn-bg: #fffbeb;
+  --warn-line: #fde68a;
+  --radius: 14px;
+}
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.65; overflow-x: hidden; font-size: 16px;
+}
+.container { max-width: 860px; margin: 0 auto; padding: 16px 16px 48px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.topbar a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ccfbf1; color: #115e59; }
+.badge-accent { background: #fef3c7; color: #92400e; }
+.badge-demo { background: #e0e7ff; color: #3730a3; }
+.hero {
+  background: linear-gradient(135deg, #1c1917 0%, #115e59 58%, #b45309 100%);
+  color: #fff; border-radius: var(--radius); padding: 18px 20px 16px; margin-bottom: 12px;
+}
+.hero h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #f5f5f4; }
+.disclaimer-fold { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 8px 12px; font-size: 13px; color: #78350f; margin-bottom: 12px; }
+.disclaimer-fold summary { cursor: pointer; font-weight: 700; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(28,25,23,0.04); }
+.preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0 14px; }
+.preset-btn {
+  display: block; width: 100%; text-align: left; min-height: 48px; padding: 10px 12px;
+  border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+  cursor: pointer; font-size: 14px; transition: border-color 0.15s, background 0.15s;
+}
+.preset-btn:hover, .preset-btn.active { border-color: var(--primary); background: #f0fdfa; }
+.preset-label { display: block; font-weight: 800; font-size: 14px; color: var(--primary-2); }
+.preset-desc { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%; min-height: 46px; padding: 10px 12px; font-size: 16px;
+  border: 2px solid #d6d3d1; border-radius: 10px; background: #fff; color: var(--ink);
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--primary); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 16px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+.btn-primary { background: linear-gradient(135deg, #0f766e, #b45309); color: #fff; width: 100%; text-align: center; }
+.btn-secondary { background: #f5f5f4; color: var(--ink); border-color: #d6d3d1; }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.kpi-box { background: #fafaf9; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.kpi-box.highlight { background: #f0fdfa; border-color: #5eead4; }
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+.kpi-value { font-size: 22px; font-weight: 800; color: var(--primary-2); line-height: 1.25; margin: 4px 0; }
+.kpi-sub { font-size: 12px; color: var(--accent); font-weight: 700; }
+.mini-cta-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--accent-soft); border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: 14px; }
+.mini-cta-bar a { color: #b45309; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.svg-box { margin: 12px 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.svg-box svg { width: 100%; height: auto; display: block; }
+.plan-panel { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 14px; margin: 12px 0; }
+.action-list { margin: 8px 0 0; padding-left: 20px; }
+.action-list li { margin-bottom: 8px; font-size: 15px; }
+.share-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.cta-card { background: linear-gradient(180deg, #f0fdfa 0%, #fffbeb 100%); border: 2px solid #5eead4; border-radius: var(--radius); padding: 18px; margin-top: 14px; }
+.pr-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #115e59; background: #ccfbf1; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+.demo-box { background: #fffbeb; border: 2px dashed #f59e0b; border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+.config-pre { background: #1c1917; color: #f5f5f4; padding: 12px; border-radius: 10px; font-size: 12px; overflow-x: auto; max-height: 220px; }
+.faq-item { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item summary { font-weight: 700; cursor: pointer; font-size: 15px; }
+.faq-item p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.cross-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.cross-links a { display: block; padding: 10px 12px; background: #fafaf9; border: 1px solid var(--line); border-radius: 10px; color: var(--primary-2); text-decoration: none; font-size: 13px; font-weight: 700; }
+.footer-disclaimer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 16px; }
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+  .container { padding: 10px 12px 36px; }
+  .hero { padding: 12px 14px 10px; margin-bottom: 8px; }
+  .hero h1 { font-size: 17px; margin-bottom: 3px; }
+  .hero p { font-size: 12px; line-height: 1.4; }
+  .disclaimer-fold { padding: 6px 10px; margin-bottom: 8px; font-size: 12px; }
+  .card { padding: 14px; }
+  .preset-grid, .form-grid, .kpi-grid, .share-row, .cross-links { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge badge-demo">単体HTML技術デモ（オフライン完結・外部通信ゼロ）</span>
+        <span class="badge badge-accent">1クリック30秒試算</span>
+      </div>
+      <h1>お宿DX・直予約利益アップ＆インバウンド自動化 30秒シミュレーター</h1>
+      <p>ホテル・旅館・ヴィラ様へのご提案・社内稟議向けに、オフライン単体HTMLで動作する試算デモサンプルです。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>免責事項（概算試算モデル・売上/利益非保証）</summary>
+      <p style="margin:6px 0 0;">本試算は一般的な稼働率（OCC）・平均客室単価（ADR）・OTA手数料モデルに基づく概算シミュレーションであり、特定の直予約比率・売上・利益額の達成を保証するものではありません。</p>
+    </details>
+
+
+    <section class="card" id="input-card" aria-label="お宿DX直予約利益試算フォーム">
+      <h2 style="margin:0 0 4px;font-size:17px;">1クリック業態プリセット（タップで即試算）</h2>
+      <div class="preset-grid" id="preset-grid"></div>
+
+      <h3 style="margin:12px 0 8px;font-size:16px;">貴館の数値でカスタム試算（外部送信なし）</h3>
+      <form id="sim-form">
+        <div class="form-grid">
+          <div class="field"><label for="inp-rooms">客室・棟数（室）</label><input type="number" id="inp-rooms" min="1" max="500" value="10" required /></div>
+          <div class="field"><label for="inp-adr">平均客室単価 ADR（円）</label><input type="number" id="inp-adr" min="5000" max="300000" step="1000" value="65000" required /></div>
+          <div class="field"><label for="inp-occ">平均稼働率 OCC（%）</label><input type="number" id="inp-occ" min="10" max="100" value="65" required /></div>
+          <div class="field"><label for="inp-ota-ratio">現在のOTA予約比率（%）</label><input type="number" id="inp-ota-ratio" min="5" max="100" value="80" required /></div>
+          <div class="field"><label for="inp-ota-fee">平均OTA手数料率（%）</label><input type="number" id="inp-ota-fee" min="3" max="25" step="0.5" value="12" required /></div>
+          <div class="field"><label for="inp-shift">直予約シフト目標（+pt）</label>
+            <select id="inp-shift">
+              <option value="10">保守（直予約 +10pt）</option>
+              <option value="20" selected>標準（直予約 +20pt）</option>
+              <option value="30">積極（直予約 +30pt）</option>
+            </select>
+          </div>
+          <div class="field"><label for="inp-inbound">多言語LP・AI接客による売上底上げ</label>
+            <select id="inp-inbound">
+              <option value="0">見込まない（OTA削減のみで試算）</option>
+              <option value="3">保守（+3%・限界利益率65%）</option>
+              <option value="6" selected>標準（+6%・限界利益率65%）</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="submit" class="btn btn-primary" id="btn-calc">30秒で年間手取り利益増を試算する →</button>
+        </div>
+      </form>
+    </section>
+
+
+    <section class="card hidden" id="result-panel">
+      <span class="badge badge-accent" id="res-summary-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:20px;">直予約シフト＆お宿DX 年間手取り利益増シミュレーション</h2>
+      <div class="kpi-grid">
+        <div class="kpi-box highlight"><div class="kpi-label">年間手取り利益増（目安）</div><div class="kpi-value" id="kpi-profit">-</div><div class="kpi-sub" id="kpi-profit-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">現状OTA手数料流出</div><div class="kpi-value" id="kpi-ota-fee">-</div><div class="kpi-sub" id="kpi-ota-fee-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">DX初期投資回収目安</div><div class="kpi-value" id="kpi-payback">-</div><div class="kpi-sub" id="kpi-payback-sub"></div></div>
+      </div>
+      <div class="svg-box" id="svg-fee-compare"></div>
+      <div class="svg-box" id="svg-scenarios"></div>
+      <div class="plan-panel"><div style="font-size:13px;font-weight:700;color:#0f766e;">推奨DX導入ステップ</div><div style="font-size:16px;font-weight:800;margin:4px 0;" id="res-plan-name"></div><div style="font-size:14px;font-weight:700;color:#b45309;" id="res-plan-price"></div></div>
+      <h3 style="margin:14px 0 4px;font-size:17px;">直予約利益を伸ばす優先3アクション</h3>
+      <ol class="action-list" id="res-actions"></ol>
+      <div class="share-row"><button type="button" class="btn btn-secondary" id="btn-copy-memo">社内説明用メモをコピー</button><button type="button" class="btn btn-secondary" id="btn-copy-share">シェア文をコピー</button></div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+      <div id="cta-area"></div>
+    </section>
+
+    <section class="card"><h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2><div id="faq-list"></div></section>
+    <footer class="footer-disclaimer"><p style="margin:0;">本試算は一般的な稼働率（OCC）・平均客室単価（ADR）・OTA手数料モデルに基づく概算シミュレーションであり、特定の直予約比率・売上・利益額の達成を保証するものではありません。</p></footer>
+  </main>
+  <script>
+    window.__FORCE_STANDALONE_DEMO__ = true;
+    window.__INLINE_TOOL23_CONFIG__ = {"appId": "tool23-oyado-direct-roi", "toolId": "oyado_direct_booking_roi_30s", "version": "1.0.0", "updatedAt": "2026-12-17", "title": "お宿DX・直予約利益アップ＆インバウンド自動化 30秒シミュレーター", "shortTitle": "お宿DX・直予約利益アップ 30秒シミュレーター", "subtitle": "登録不要・30秒・ブラウザ内完結。客室数・平均客室単価（ADR）・稼働率（OCC）・OTA比率・OTA手数料率を入力（または1クリック業態プリセットを選択）するだけで、RevPAR・年間OTA手数料流出額・直予約シフト＆多言語AI接客による年間手取り利益増インパクトをSVGグラフで即時試算します。", "estimatedTime": "1クリックまたは30秒", "defaultRef": "tool23-direct", "modeConfig": {"demoQueryParam": "mode", "demoQueryValue": "demo", "hideExternalCtaInDemoMode": true, "demoFallbackNotice": {"badge": "デモモード表示中（宿泊施設様・ホテル/旅館・観光DX商談サンプル）", "headline": "貴館の直予約導線改善・多言語/AI接客DXのご相談エリア（サンプル枠）", "body": "※デモモード：本番導入時は、貴館の客室構成・ADR・OTA比率に合わせて、専門メディア送客・公式サイト直予約導線の改善・多言語LP/AIコンシェルジュ導入の個別試算と無料相談窓口へ自然に接続できます。", "ctaLabel": "貴館向けの直予約DX・無料個別診断を相談する（デモボタン）", "ctaDisabled": true}}, "cta": {"prBadge": "【PR・宿泊施設様向けB2B直予約＆インバウンドDX支援】", "prNotice": "本セクションには、宿泊施設様向けの直予約タイアップ送客・公式サイト導線改善・多言語AI接客DX支援のご案内リンクを掲載しています。", "fallbackUrl": "https://note.com/mirai_study", "primaryLabel": "【宿泊施設様向け】直予約利益アップ＆多言語AI接客DXの相談窓口を見る →", "primarySub": "※非対面テキスト完結で個別試算・構成案をご提示します（特定の予約件数・利益額を保証するものではありません）。"}, "disclaimer": {"mandatory": "本試算は一般的な稼働率（OCC）・平均客室単価（ADR）・OTA手数料モデルに基づく概算シミュレーションであり、特定の直予約比率・売上・利益額の達成を保証するものではありません。", "scopeNotice": "ご入力いただいた施設数値はすべてお使いのブラウザ内のみで計算され、外部サーバーへ送信・保存されることは一切ありません。"}, "presets": [{"id": "luxury_villa", "label": "高級ヴィラ（10室）", "desc": "ADR ¥65,000 / 稼働65% / OTA80% / 手数料12%", "rooms": 10, "adr": 65000, "occupancy": 65, "otaRatio": 80, "otaFeeRate": 12, "directShiftPt": 20, "inboundLift": 6}, {"id": "onsen_ryokan", "label": "温泉旅館（25室）", "desc": "ADR ¥38,000 / 稼働70% / OTA75% / 手数料10%", "rooms": 25, "adr": 38000, "occupancy": 70, "otaRatio": 75, "otaFeeRate": 10, "directShiftPt": 20, "inboundLift": 3}, {"id": "sauna_glamping", "label": "サウナ付グランピング（12棟）", "desc": "ADR ¥48,000 / 稼働62% / OTA82% / 手数料12%", "rooms": 12, "adr": 48000, "occupancy": 62, "otaRatio": 82, "otaFeeRate": 12, "directShiftPt": 20, "inboundLift": 6}, {"id": "family_hotel", "label": "ファミリーリゾート宿（40室）", "desc": "ADR ¥28,000 / 稼働74% / OTA78% / 手数料11%", "rooms": 40, "adr": 28000, "occupancy": 74, "otaRatio": 78, "otaFeeRate": 11, "directShiftPt": 20, "inboundLift": 3}], "faqs": [{"q": "入力した客室数や単価・OTA比率のデータは外部へ送信されますか？", "a": "いいえ。すべての計算とSVGグラフ描画はブラウザ内のJavaScriptだけで完結しており、施設データが外部サーバーへ送信・保存されることは一切ありません。"}, {"q": "OTA手数料削減がそのまま「手取り利益増」になるのはなぜですか？", "a": "同じ宿泊売上がOTA経由から公式サイト直予約へ置き換わると、売上の8〜15%にあたるOTA送客手数料が丸ごと残るため、固定費を増やさず営業利益（手取り）へ直結する構造になります。"}, {"q": "インバウンド・多言語AI接客の利益試算はどのように計算していますか？", "a": "多言語LPや24時間AI接客による稼働率・単価の底上げ（0% / +3% / +6%）に対し、清掃・アメニティ等の変動費を控除した一般的な限界利益率65%を乗じた参考目安として算出しています。"}, {"q": "既存の予約エンジン（TL-リンカーン・手間いらず・予約番等）のまま導入できますか？", "a": "はい。既存の予約エンジンを変更せず、公式サイトの導線改善・専門メディアからの直着地設計・多言語AIコンシェルジュの埋め込みだけで導入可能です。"}, {"q": "社内稟議やオーナー説明用のデモとしてそのまま使えますか？", "a": "はい。URL末尾に ?mode=demo を付けると外部導線を非表示にしたクリーン表示に切り替わり、試算メモのワンクリックコピーやオフライン単体HTML版（standalone-demo.html）も活用できます。"}]};
+  </script>
+  <script>(function (global, factory) {
+  if (typeof module === 'object' && typeof module.exports === 'object') {
+    module.exports = factory();
+  } else {
+    global.OyadoDirectRoiCalc = factory();
+  }
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  function clamp(v, min, max) {
+    var n = Number(v);
+    if (!Number.isFinite(n)) return min;
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function evaluate(input) {
+    var rooms = Math.round(clamp(input.rooms, 1, 500));
+    var adr = Math.round(clamp(input.adr, 5000, 300000));
+    var occupancy = clamp(input.occupancy, 10, 100);
+    var otaRatio = clamp(input.otaRatio, 5, 100);
+    var otaFeeRate = clamp(input.otaFeeRate, 3, 25);
+    var directShiftPt = clamp(input.directShiftPt, 5, 50);
+    var inboundLift = clamp(input.inboundLift, 0, 15);
+
+    var revpar = Math.round(adr * (occupancy / 100));
+    var annualRoomNights = Math.round(rooms * 365 * (occupancy / 100));
+    var annualSales = Math.round(rooms * 365 * (occupancy / 100) * adr);
+
+    var currentOtaSales = Math.round(annualSales * (otaRatio / 100));
+    var currentOtaFee = Math.round(currentOtaSales * (otaFeeRate / 100));
+
+    var effectiveShift = Math.min(otaRatio, directShiftPt);
+    var afterOtaRatio = Math.max(0, Math.round((otaRatio - effectiveShift) * 10) / 10);
+    var savedOtaFee = Math.round(annualSales * (effectiveShift / 100) * (otaFeeRate / 100));
+    var afterOtaFee = Math.max(0, currentOtaFee - savedOtaFee);
+
+    // インバウンド多言語LP＆AI接客による売上増 × 限界利益率65%モデル
+    var inboundExtraSales = Math.round(annualSales * (inboundLift / 100));
+    var inboundExtraProfit = Math.round(inboundExtraSales * 0.65);
+
+    var totalAnnualProfitLift = savedOtaFee + inboundExtraProfit;
+    var monthlyProfitLift = Math.round(totalAnnualProfitLift / 12);
+
+    // 3シナリオ比較（保守+10pt / 標準+20pt / 積極+30pt）
+    var scenarios = [10, 20, 30].map(function (pt) {
+      var eff = Math.min(otaRatio, pt);
+      var feeSave = Math.round(annualSales * (eff / 100) * (otaFeeRate / 100));
+      return {
+        shiftPt: pt,
+        effectiveShift: eff,
+        feeSave: feeSave,
+        totalLift: feeSave + inboundExtraProfit
+      };
+    });
+
+    // 推奨DXパッケージ判定
+    var recTier = 'take';
+    var recPlanName = '【竹・本命推奨】直予約導線改善＋多言語＆24時間AI接客コンシェルジュ導入';
+    var recPrice = '初期 ¥200,000 ＋ 月額保守 ¥50,000';
+    var initialCost = 200000;
+    if (annualSales < 80000000) {
+      recTier = 'ume';
+      recPlanName = '【梅・スモールスタート推奨】専門メディア直予約タイアップ＆公式LP導線改善';
+      recPrice = '¥100,000（買い切り・月額 ¥0）';
+      initialCost = 100000;
+    } else if (annualSales >= 250000000 || rooms >= 35) {
+      recTier = 'matsu';
+      recPlanName = '【松・全館DX伴走推奨】直予約自動化＋多言語インバウンド＆月次RevPAR改善伴走';
+      recPrice = '初期 ¥350,000 ＋ 月額保守 ¥100,000';
+      initialCost = 350000;
+    }
+
+    var paybackMonths = Math.max(0.5, Math.round((initialCost / Math.max(1, monthlyProfitLift)) * 10) / 10);
+
+    var actions = [
+      '公式サイトの予約ボタン直着地と「ベストレート・特典」のファーストビュー訴求を整え、OTA比率を' + otaRatio + '%→' + afterOtaRatio + '%へ段階移行する',
+      '客室サウナ・温泉・ファミリー設備などOTA一覧で埋もれる一次魅力を専門比較記事・特集LPで可視化し、指名検索と高単価ADR直予約を増やす',
+      inboundLift > 0
+        ? '英語・繁体字等の多言語FAQと24時間AI接客コンシェルジュを設置し、夜間・海外からの問い合わせ離脱を防ぎながらフロント対応工数を削減する'
+        : 'まずは既存日本語サイトからの直予約転換率と掲載後30/60/90日のクリック・予約実測ループを確立してから多言語展開へ進む'
+    ];
+
+    return {
+      rooms: rooms,
+      adr: adr,
+      occupancy: occupancy,
+      revpar: revpar,
+      otaRatio: otaRatio,
+      afterOtaRatio: afterOtaRatio,
+      otaFeeRate: otaFeeRate,
+      directShiftPt: directShiftPt,
+      effectiveShift: effectiveShift,
+      inboundLift: inboundLift,
+      annualRoomNights: annualRoomNights,
+      annualSales: annualSales,
+      currentOtaFee: currentOtaFee,
+      afterOtaFee: afterOtaFee,
+      savedOtaFee: savedOtaFee,
+      inboundExtraSales: inboundExtraSales,
+      inboundExtraProfit: inboundExtraProfit,
+      totalAnnualProfitLift: totalAnnualProfitLift,
+      monthlyProfitLift: monthlyProfitLift,
+      paybackMonths: paybackMonths,
+      scenarios: scenarios,
+      recTier: recTier,
+      recPlanName: recPlanName,
+      recPrice: recPrice,
+      actions: actions
+    };
+  }
+
+  return {
+    evaluate: evaluate
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  var params = new URLSearchParams(window.location.search);
+  var isDemo = params.get('mode') === 'demo' || window.__FORCE_STANDALONE_DEMO__ === true;
+  var refParam = (params.get('ref') || '').trim();
+
+  function el(id) { return document.getElementById(id); }
+  function fmtYen(n) { return '¥' + Math.round(n).toLocaleString('ja-JP'); }
+  function fmtMan(n) { return (Math.round(n / 10000)).toLocaleString('ja-JP') + '万円'; }
+
+  function appendRef(baseUrl, refVal) {
+    if (!baseUrl) return '';
+    try {
+      var u = new URL(baseUrl);
+      u.searchParams.set('ref', refVal);
+      return u.toString();
+    } catch (e) {
+      return baseUrl;
+    }
+  }
+
+  function readInput() {
+    return {
+      rooms: Number(el('inp-rooms').value) || 10,
+      adr: Number(el('inp-adr').value) || 65000,
+      occupancy: Number(el('inp-occ').value) || 65,
+      otaRatio: Number(el('inp-ota-ratio').value) || 80,
+      otaFeeRate: Number(el('inp-ota-fee').value) || 12,
+      directShiftPt: Number(el('inp-shift').value) || 20,
+      inboundLift: Number(el('inp-inbound').value) || 0
+    };
+  }
+
+  function buildFeeCompareSvg(res) {
+    var maxV = Math.max(res.currentOtaFee, res.totalAnnualProfitLift, 100000);
+    var curW = Math.round((res.currentOtaFee / maxV) * 320);
+    var aftW = Math.round((res.afterOtaFee / maxV) * 320);
+    var liftW = Math.round((res.totalAnnualProfitLift / maxV) * 320);
+    return (
+      '<svg viewBox="0 0 560 176" role="img" aria-label="年間OTA手数料流出と利益増インパクト比較">' +
+      '<rect x="0" y="0" width="560" height="176" rx="10" fill="#fafaf9"/>' +
+      '<text x="16" y="28" font-size="13" font-weight="700" fill="#1c1917">現状OTA手数料流出</text>' +
+      '<rect x="165" y="14" width="' + curW + '" height="22" rx="8" fill="#dc2626"/>' +
+      '<text x="544" y="30" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="end">' + fmtMan(res.currentOtaFee) + '/年</text>' +
+      '<text x="16" y="72" font-size="13" font-weight="700" fill="#1c1917">直予約シフト後OTA費</text>' +
+      '<rect x="165" y="58" width="' + aftW + '" height="22" rx="8" fill="#94a3b8"/>' +
+      '<text x="544" y="74" font-size="13" font-weight="800" fill="#475569" text-anchor="end">' + fmtMan(res.afterOtaFee) + '/年</text>' +
+      '<text x="16" y="116" font-size="13" font-weight="700" fill="#0f766e">年間手取り利益増</text>' +
+      '<rect x="165" y="102" width="' + liftW + '" height="22" rx="8" fill="#0f766e"/>' +
+      '<text x="544" y="118" font-size="13" font-weight="800" fill="#0f766e" text-anchor="end">+' + fmtMan(res.totalAnnualProfitLift) + '/年</text>' +
+      '<text x="16" y="156" font-size="12" fill="#57534e">内訳：OTA手数料削減 +' + fmtMan(res.savedOtaFee) + ' ＋ インバウンド/AI接客限界利益 +' + fmtMan(res.inboundExtraProfit) + '（限界利益率65%モデル）</text>' +
+      '</svg>'
+    );
+  }
+
+  function buildScenarioSvg(res) {
+    var maxL = Math.max.apply(null, res.scenarios.map(function (s) { return s.totalLift; }).concat([100000]));
+    var labels = ['保守（直予約+10pt）', '標準（直予約+20pt）', '積極（直予約+30pt）'];
+    var colors = ['#0284c7', '#0f766e', '#b45309'];
+    var parts = ['<svg viewBox="0 0 560 148" role="img" aria-label="直予約シフト3シナリオ年間手取り増比較"><rect x="0" y="0" width="560" height="148" rx="10" fill="#fafaf9"/>'];
+    res.scenarios.forEach(function (s, idx) {
+      var y = 20 + idx * 42;
+      var w = Math.round((s.totalLift / maxL) * 320);
+      parts.push('<text x="16" y="' + (y + 16) + '" font-size="13" font-weight="700" fill="#1c1917">' + labels[idx] + '</text>');
+      parts.push('<rect x="170" y="' + y + '" width="' + w + '" height="22" rx="8" fill="' + colors[idx] + '"/>');
+      parts.push('<text x="544" y="' + (y + 16) + '" font-size="13" font-weight="800" fill="' + colors[idx] + '" text-anchor="end">+' + fmtMan(s.totalLift) + '/年</text>');
+    });
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  function renderResult(cfg, isAutoDemo) {
+    var input = readInput();
+    var res = window.OyadoDirectRoiCalc.evaluate(input);
+
+    el('result-panel').classList.remove('hidden');
+    el('res-summary-badge').textContent = res.rooms + '室 × ADR ' + fmtYen(res.adr) + ' × 稼働' + res.occupancy + '%（RevPAR ' + fmtYen(res.revpar) + '）';
+
+    el('kpi-profit').textContent = '+' + fmtMan(res.totalAnnualProfitLift) + '/年';
+    el('kpi-profit-sub').textContent = '月間 +' + fmtMan(res.monthlyProfitLift) + ' の手取り増目安';
+    el('kpi-ota-fee').textContent = fmtMan(res.currentOtaFee) + '/年';
+    el('kpi-ota-fee-sub').textContent = 'うち ' + fmtMan(res.savedOtaFee) + ' を直予約化で削減';
+    el('kpi-payback').textContent = '約 ' + res.paybackMonths + ' ヶ月';
+    el('kpi-payback-sub').textContent = '推奨DXプラン初期投資回収目安';
+
+    el('svg-fee-compare').innerHTML = buildFeeCompareSvg(res);
+    el('svg-scenarios').innerHTML = buildScenarioSvg(res);
+    el('res-plan-name').textContent = res.recPlanName;
+    el('res-plan-price').textContent = res.recPrice;
+
+    var actUl = el('res-actions');
+    actUl.innerHTML = '';
+    res.actions.forEach(function (a) {
+      var li = document.createElement('li');
+      li.textContent = a;
+      actUl.appendChild(li);
+    });
+
+    var effRef = refParam || cfg.defaultRef || 'tool23-direct';
+    var ctaContainer = el('cta-area');
+    ctaContainer.innerHTML = '';
+
+    if (isDemo) {
+      var demoDiv = document.createElement('div');
+      demoDiv.className = 'demo-box';
+      var sanitizedCfg = {
+        appId: cfg.appId,
+        version: cfg.version,
+        mode: 'demo (external links isolated)',
+        inputs: input,
+        annualProfitLiftYen: res.totalAnnualProfitLift,
+        recommendedTier: res.recTier
+      };
+      demoDiv.innerHTML =
+        '<span class="badge badge-demo">' + cfg.modeConfig.demoFallbackNotice.badge + '</span>' +
+        '<h3 style="margin:8px 0 6px;font-size:17px;">' + cfg.modeConfig.demoFallbackNotice.headline + '</h3>' +
+        '<p style="margin:0 0 10px;font-size:14px;">' + cfg.modeConfig.demoFallbackNotice.body + '</p>' +
+        '<button type="button" class="btn btn-secondary" disabled style="width:100%;opacity:0.85;">' + cfg.modeConfig.demoFallbackNotice.ctaLabel + '</button>' +
+        '<details style="margin-top:10px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">config.json プレビュー（施設DX商談カスタマイズ用・サニタイズ済）</summary>' +
+        '<pre class="config-pre">' + JSON.stringify(sanitizedCfg, null, 2) + '</pre></details>';
+      ctaContainer.appendChild(demoDiv);
+    } else {
+      var targetUrl = appendRef(cfg.cta.fallbackUrl, effRef);
+      ctaContainer.innerHTML =
+        '<div class="cta-card" id="cta-target">' +
+        '<span class="pr-tag">' + cfg.cta.prBadge + '</span>' +
+        '<h3 style="margin:4px 0 6px;font-size:18px;">OTA手数料流出を抑え、専門メディア送客＆多言語AI接客で直予約利益を最大化</h3>' +
+        '<p style="margin:0 0 12px;font-size:14px;color:#44403c;">' + cfg.cta.prNotice + '</p>' +
+        '<a class="btn btn-primary" id="main-cta-link" href="' + targetUrl + '" target="_blank" rel="noopener noreferrer">' + cfg.cta.primaryLabel + '</a>' +
+        '<p style="margin:8px 0 0;font-size:12px;color:#57534e;">' + cfg.cta.primarySub + '</p>' +
+        '</div>';
+
+      var mainCta = el('main-cta-link');
+      if (mainCta) {
+        mainCta.addEventListener('click', function () {
+          if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+            window.SimTelemetry.track('sim_cta_click', { tool: cfg.appId, tier: res.recTier, profitLift: res.totalAnnualProfitLift, ref: effRef });
+          }
+        });
+      }
+    }
+
+    var memoText = '【お宿DX・直予約利益30秒試算メモ】\n前提: ' + res.rooms + '室 / ADR ' + fmtYen(res.adr) + ' / 稼働率 ' + res.occupancy + '%（RevPAR ' + fmtYen(res.revpar) + '）/ OTA比率 ' + res.otaRatio + '% / 手数料 ' + res.otaFeeRate + '%\n現状OTA手数料流出: 年 ' + fmtMan(res.currentOtaFee) + '\n直予約+' + res.effectiveShift + 'pt＆多言語AI接客(+' + res.inboundLift + '%)による年間手取り利益増目安: +' + fmtMan(res.totalAnnualProfitLift) + '/年（月+' + fmtMan(res.monthlyProfitLift) + '）\n推奨DXプラン: ' + res.recPlanName + '（投資回収目安 約' + res.paybackMonths + 'ヶ月）';
+    var shareText = 'お宿DX直予約シミュレーターで試算したら、OTA比率を' + res.effectiveShift + 'pt直予約シフトするだけで年間+' + fmtMan(res.totalAnnualProfitLift) + 'の手取り利益増インパクト！ #宿泊DX #ホテル経営 #直予約';
+
+    el('btn-copy-memo').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(memoText);
+      el('copy-status').textContent = '施設オーナー説明用メモをコピーしました！';
+    };
+    el('btn-copy-share').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(shareText);
+      el('copy-status').textContent = 'Xシェア用サマリー文をコピーしました！';
+    };
+
+    if (!isAutoDemo && window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+      window.SimTelemetry.track('sim_result_view', { tool: cfg.appId, rooms: res.rooms, profitLift: res.totalAnnualProfitLift, tier: res.recTier });
+    }
+  }
+
+  function applyPreset(preset, cfg, scrollToRes) {
+    el('inp-rooms').value = preset.rooms;
+    el('inp-adr').value = preset.adr;
+    el('inp-occ').value = preset.occupancy;
+    el('inp-ota-ratio').value = preset.otaRatio;
+    el('inp-ota-fee').value = preset.otaFeeRate;
+    el('inp-shift').value = preset.directShiftPt;
+    el('inp-inbound').value = preset.inboundLift;
+    document.querySelectorAll('.preset-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-preset') === preset.id);
+    });
+    renderResult(cfg, !scrollToRes);
+    if (scrollToRes) {
+      el('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function boot(cfg) {
+    if (isDemo) {
+      document.querySelectorAll('.live-only').forEach(function (node) { node.remove(); });
+      var topBadge = el('demo-top-badge');
+      if (topBadge) topBadge.classList.remove('hidden');
+    }
+
+    var pWrap = el('preset-grid');
+    pWrap.innerHTML = '';
+    cfg.presets.forEach(function (p) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-btn';
+      btn.setAttribute('data-preset', p.id);
+      btn.innerHTML = '<span class="preset-label">' + p.label + '</span><span class="preset-desc">' + p.desc + '</span>';
+      btn.addEventListener('click', function () { applyPreset(p, cfg, true); });
+      pWrap.appendChild(btn);
+    });
+
+    el('sim-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      renderResult(cfg, false);
+      el('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    var faqWrap = el('faq-list');
+    if (faqWrap && cfg.faqs) {
+      faqWrap.innerHTML = cfg.faqs.map(function (f) {
+        return '<details class="faq-item"><summary>' + f.q + '</summary><p>' + f.a + '</p></details>';
+      }).join('');
+    }
+
+    applyPreset(cfg.presets[0], cfg, false);
+    if (!isDemo) {
+      el('result-panel').classList.add('hidden');
+    }
+  }
+
+  if (window.__INLINE_TOOL23_CONFIG__) {
+    boot(window.__INLINE_TOOL23_CONFIG__);
+  } else {
+    fetch('./config.json')
+      .then(function (r) { return r.json(); })
+      .then(boot)
+      .catch(function (err) { console.error('config load failed', err); });
+  }
+})();
+</script>
+</body>
+</html>

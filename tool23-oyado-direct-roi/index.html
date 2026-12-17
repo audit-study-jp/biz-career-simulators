@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お宿DX・直予約利益アップ＆インバウンド自動化 30秒シミュレーター｜ホテル・旅館向け無料</title>
+  <meta name="description" content="登録不要・30秒・ブラウザ内完結。ホテル・旅館・ヴィラ・グランピング向けに、OTA手数料流出額と直予約シフト・多言語AI接客による年間手取り利益増（RevPAR・投資回収月数）をSVGグラフで無料試算します。" />
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool23-oyado-direct-roi/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="お宿DX・直予約利益アップ＆インバウンド自動化 30秒シミュレーター" />
+  <meta property="og:description" content="客室数・ADR・稼働率・OTA比率から年間OTA手数料削減＆直予約利益増インパクトを30秒可視化。" />
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool23-oyado-direct-roi/" />
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool23.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "お宿DX・直予約利益アップ＆インバウンド自動化 30秒シミュレーター", "url": "https://audit-study-jp.github.io/biz-career-simulators/tool23-oyado-direct-roi/", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "入力した客室数や単価・OTA比率のデータは外部へ送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。すべての計算とSVGグラフ描画はブラウザ内のJavaScriptだけで完結しており、施設データが外部サーバーへ送信・保存されることは一切ありません。"}}, {"@type": "Question", "name": "OTA手数料削減がそのまま「手取り利益増」になるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ宿泊売上がOTA経由から公式サイト直予約へ置き換わると、売上の8〜15%にあたるOTA送客手数料が丸ごと残るため、固定費を増やさず営業利益（手取り）へ直結する構造になります。"}}, {"@type": "Question", "name": "インバウンド・多言語AI接客の利益試算はどのように計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "多言語LPや24時間AI接客による稼働率・単価の底上げ（0% / +3% / +6%）に対し、清掃・アメニティ等の変動費を控除した一般的な限界利益率65%を乗じた参考目安として算出しています。"}}, {"@type": "Question", "name": "既存の予約エンジン（TL-リンカーン・手間いらず・予約番等）のまま導入できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。既存の予約エンジンを変更せず、公式サイトの導線改善・専門メディアからの直着地設計・多言語AIコンシェルジュの埋め込みだけで導入可能です。"}}, {"@type": "Question", "name": "社内稟議やオーナー説明用のデモとしてそのまま使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。URL末尾に ?mode=demo を付けると外部導線を非表示にしたクリーン表示に切り替わり、試算メモのワンクリックコピーやオフライン単体HTML版（standalone-demo.html）も活用できます。"}}]}]}</script>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar live-only">
+      <a href="../">← 無料診断ツール一覧へ戻る</a>
+      <span>宿泊施設様向け・登録不要</span>
+    </div>
+
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">ホテル・旅館・ヴィラ向け</span>
+        <span class="badge badge-accent">1クリック30秒試算</span>
+        <span class="badge badge-demo hidden" id="demo-top-badge">施設商談デモモード</span>
+      </div>
+      <h1>お宿DX・直予約利益アップ＆インバウンド自動化 30秒シミュレーター</h1>
+      <p>OTA手数料流出額と直予約シフト＋多言語AI接客による年間手取り利益増（OCC・ADR・RevPAR観点）を即時可視化します。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>ご利用前の免責事項（概算試算モデル・売上/利益非保証）</summary>
+      <p style="margin:6px 0 0;">本試算は一般的な稼働率（OCC）・平均客室単価（ADR）・OTA手数料モデルに基づく概算シミュレーションであり、特定の直予約比率・売上・利益額の達成を保証するものではありません。 ご入力いただいた施設数値はすべてお使いのブラウザ内のみで計算され、外部サーバーへ送信・保存されることは一切ありません。</p>
+    </details>
+
+
+    <section class="card" id="input-card" aria-label="お宿DX直予約利益試算フォーム">
+      <h2 style="margin:0 0 4px;font-size:17px;">1クリック業態プリセット（タップで即試算）</h2>
+      <div class="preset-grid" id="preset-grid"></div>
+
+      <h3 style="margin:12px 0 8px;font-size:16px;">貴館の数値でカスタム試算（外部送信なし）</h3>
+      <form id="sim-form">
+        <div class="form-grid">
+          <div class="field"><label for="inp-rooms">客室・棟数（室）</label><input type="number" id="inp-rooms" min="1" max="500" value="10" required /></div>
+          <div class="field"><label for="inp-adr">平均客室単価 ADR（円）</label><input type="number" id="inp-adr" min="5000" max="300000" step="1000" value="65000" required /></div>
+          <div class="field"><label for="inp-occ">平均稼働率 OCC（%）</label><input type="number" id="inp-occ" min="10" max="100" value="65" required /></div>
+          <div class="field"><label for="inp-ota-ratio">現在のOTA予約比率（%）</label><input type="number" id="inp-ota-ratio" min="5" max="100" value="80" required /></div>
+          <div class="field"><label for="inp-ota-fee">平均OTA手数料率（%）</label><input type="number" id="inp-ota-fee" min="3" max="25" step="0.5" value="12" required /></div>
+          <div class="field"><label for="inp-shift">直予約シフト目標（+pt）</label>
+            <select id="inp-shift">
+              <option value="10">保守（直予約 +10pt）</option>
+              <option value="20" selected>標準（直予約 +20pt）</option>
+              <option value="30">積極（直予約 +30pt）</option>
+            </select>
+          </div>
+          <div class="field"><label for="inp-inbound">多言語LP・AI接客による売上底上げ</label>
+            <select id="inp-inbound">
+              <option value="0">見込まない（OTA削減のみで試算）</option>
+              <option value="3">保守（+3%・限界利益率65%）</option>
+              <option value="6" selected>標準（+6%・限界利益率65%）</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="submit" class="btn btn-primary" id="btn-calc">30秒で年間手取り利益増を試算する →</button>
+        </div>
+      </form>
+    </section>
+
+
+    <section class="card hidden" id="result-panel" aria-live="polite">
+      <span class="badge badge-accent" id="res-summary-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:20px;">直予約シフト＆お宿DX 年間手取り利益増シミュレーション</h2>
+
+      <div class="kpi-grid">
+        <div class="kpi-box highlight"><div class="kpi-label">年間手取り利益増（目安）</div><div class="kpi-value" id="kpi-profit">-</div><div class="kpi-sub" id="kpi-profit-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">現状OTA手数料流出</div><div class="kpi-value" id="kpi-ota-fee">-</div><div class="kpi-sub" id="kpi-ota-fee-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">DX初期投資回収目安</div><div class="kpi-value" id="kpi-payback">-</div><div class="kpi-sub" id="kpi-payback-sub"></div></div>
+      </div>
+
+      <div class="mini-cta-bar live-only">
+        <span>貴館向けの直予約タイアップ・多言語AI接客DX案内を見る</span>
+        <a href="#cta-area">詳細を見る ↓</a>
+      </div>
+
+      <div class="svg-box" id="svg-fee-compare"></div>
+      <div class="svg-box" id="svg-scenarios"></div>
+
+      <div class="plan-panel">
+        <div style="font-size:13px;font-weight:700;color:#0f766e;">貴館規模に最適な推奨DX導入ステップ</div>
+        <div style="font-size:16px;font-weight:800;margin:4px 0;" id="res-plan-name"></div>
+        <div style="font-size:14px;font-weight:700;color:#b45309;" id="res-plan-price"></div>
+      </div>
+
+      <h3 style="margin:14px 0 4px;font-size:17px;">直予約利益を伸ばす優先3アクション</h3>
+      <ol class="action-list" id="res-actions"></ol>
+
+      <div class="share-row">
+        <button type="button" class="btn btn-secondary" id="btn-copy-memo">社内説明用メモをコピー</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-share">Xシェア用文をコピー</button>
+      </div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+
+      <div id="cta-area"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <section class="card live-only">
+      <h2 style="margin:0 0 6px;font-size:17px;">関連する宿泊・法人DX無料ツール</h2>
+      <div class="cross-links">
+        <a href="../tool6-oyado-match/">プライベート宿タイプ診断（客室サウナ×家族旅行） →</a>
+        <a href="../tool21-ai-concierge-demo/">AIコンシェルジュ ゼロ秒一次対応デモ →</a>
+      </div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      <p style="margin:0 0 6px;">本試算は一般的な稼働率（OCC）・平均客室単価（ADR）・OTA手数料モデルに基づく概算シミュレーションであり、特定の直予約比率・売上・利益額の達成を保証するものではありません。</p>
+      <p style="margin:0;">ご入力いただいた施設数値はすべてお使いのブラウザ内のみで計算され、外部サーバーへ送信・保存されることは一切ありません。</p>
+    </footer>
+  </main>
+  <script src="../assets/js/sim-ref-tracker.js" defer></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
