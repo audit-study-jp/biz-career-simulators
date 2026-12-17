@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "toolId": "tool15-reskill-roi",
+    "version": "1.0.0",
+    "title": "IT・AIリスキリング補助金（最大70〜80%）＆年収回収30秒シミュレーター",
+    "shortTitle": "IT・AIリスキリング補助金＆回収試算",
+    "tagline": "受講料・対象制度（最大70%／最大80%）・現在年収・目指すスキル領域・目標時期の5問30秒で、実質自己負担額・年収アップ後の回収月数・3年累積純リターンをブラウザ完結で試算します。",
+    "updatedAt": "2026-12-17"
+  },
+  "defaults": {
+    "tuitionYen": 450000,
+    "scheme": "meti_70",
+    "currentIncome": 450,
+    "targetTrack": "ai_data",
+    "timeline": "within_6m"
+  },
+  "demoPreset": {
+    "tuitionYen": 600000,
+    "scheme": "mhlw_80",
+    "currentIncome": 450,
+    "targetTrack": "ai_data",
+    "timeline": "within_6m"
+  },
+  "guides": {
+    "primaryNote": {
+      "badge": "PR・リスキリング＆特化窓口 比較ガイド",
+      "title": "AI・IT転職・リスキリング資格・特化型キャリア窓口の選び方を徹底比較",
+      "desc": "補助金対象スクールの比較軸と、学習後の転職・キャリアアップまで一気通貫で進めるための特化窓口ガイドを確認できます。",
+      "ctaLabel": "私の試算結果に合う比較ガイドを見る（無料note） →",
+      "url": "https://note.com/eng_tenshoku/n/nc3161a1459d0"
+    },
+    "optionalSlots": {
+      "reskillSchoolNoteUrl": "",
+      "careerCoachingNoteUrl": ""
+    }
+  }
+}

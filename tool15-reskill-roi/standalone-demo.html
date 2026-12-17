@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>【技術デモ】IT・AIリスキリング補助金（最大70〜80%）＆年収回収30秒シミュレーター（単体HTML版）</title>
+  <meta name="description" content="登録不要・5問30秒で経済産業省リスキリング通過支援（最大70%・上限56万円）や専門実践教育訓練給付金（最大80%・上限64万円/年）適用後の実質自己負担額、受講費回収月数、3年累積純リターンをブラウザ完結で試算。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f172a'/%3E%3Cstop offset='1' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3ERS%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f3f7f6;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --ink-soft: #1e293b;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --border-soft: #d7e3e0;
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --teal-soft: #f0fdfa;
+  --teal-border: #99f6e4;
+  --blue: #1d4ed8;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --radius: 16px;
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: inherit; }
+button, select, input { font-family: inherit; font-size: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+.wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header-inner {
+  min-height: 56px; padding: 8px 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.brand-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.96rem; }
+.brand-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #0f172a, var(--teal));
+  color: #fff; display: inline-grid; place-items: center; font-size: 0.78rem; font-weight: 800; flex-shrink: 0;
+}
+.badge-free, .badge-demo {
+  display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+}
+.badge-free { background: var(--teal-soft); border: 1px solid var(--teal-border); color: var(--teal-dark); }
+.badge-demo { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+
+.breadcrumb { margin: 12px 0 6px; font-size: 0.82rem; color: var(--muted); }
+.breadcrumb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.breadcrumb-list li + li::before { content: "›"; margin-right: 6px; color: #94a3b8; }
+.breadcrumb-list a { text-decoration: underline; text-underline-offset: 3px; }
+
+.demo-banner {
+  margin: 12px 0; padding: 14px 16px; border-radius: 14px;
+  background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.9rem;
+}
+.demo-banner strong { display: block; margin-bottom: 4px; }
+
+.hero-card {
+  margin: 12px 0 16px; padding: 24px 22px; border-radius: 20px;
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%);
+  color: #fff; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+}
+.hero-kicker {
+  display: inline-block; margin-bottom: 8px; padding: 4px 11px; border-radius: 999px;
+  background: rgba(255,255,255,0.16); font-size: 0.78rem; font-weight: 700;
+}
+.hero-card h1 { margin: 0 0 8px; font-size: clamp(1.26rem, 3vw, 1.85rem); line-height: 1.35; }
+.hero-lead { margin: 0 0 12px; font-size: 0.94rem; color: #e2e8f0; max-width: 78ch; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-pill {
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+  font-size: 0.78rem; font-weight: 700;
+}
+
+.mandatory-disclaimer {
+  margin: 10px 0; padding: 11px 14px; border-radius: 12px;
+  background: var(--amber-soft); border: 1px solid var(--amber-border);
+  color: #78350f; font-size: 0.82rem; line-height: 1.55;
+}
+
+.card {
+  background: var(--surface); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.mode-switch-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.progress-meta { font-size: 0.86rem; font-weight: 800; color: var(--teal-dark); }
+.progress-track { width: 100%; height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-bottom: 16px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), #0ea5e9); border-radius: 999px; transition: width 0.2s ease; }
+
+.tab-group { display: inline-flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+.mode-tab-btn {
+  min-height: 44px; padding: 8px 14px; border: none; border-radius: 9px;
+  background: transparent; color: var(--muted); font-size: 0.86rem; font-weight: 700; cursor: pointer;
+}
+.mode-tab-btn.active { background: #fff; color: var(--teal-dark); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+
+.question-title { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.4; }
+.question-help { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
+.options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.option-btn {
+  width: 100%; min-height: 54px; text-align: left; padding: 12px 14px;
+  border-radius: 13px; border: 2px solid var(--border-soft); background: #fff; color: var(--ink);
+  cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+}
+.option-btn:hover { border-color: var(--teal); background: #f8fffe; }
+.option-btn.selected { border-color: var(--teal); background: var(--teal-soft); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+.option-label { font-weight: 800; font-size: 0.94rem; }
+.option-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+.wizard-nav { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 18px; border-radius: 11px;
+  font-size: 0.92rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; text-decoration: none;
+}
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-secondary { background: #f1f5f9; color: var(--ink); border-color: var(--border); }
+.btn-ghost { background: transparent; color: var(--muted); border-color: var(--border-soft); }
+
+.bulk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.field-group { display: flex; flex-direction: column; gap: 6px; }
+.field-group label { font-size: 0.86rem; font-weight: 800; color: var(--ink-soft); }
+.field-select {
+  width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: #fff; color: var(--ink); font-size: 16px;
+}
+
+.result-hero {
+  padding: 20px; border-radius: 16px;
+  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+  border: 1.5px solid var(--teal-border); margin-bottom: 16px;
+}
+.result-badge {
+  display: inline-block; padding: 4px 11px; border-radius: 999px;
+  background: var(--teal); color: #fff; font-size: 0.78rem; font-weight: 800; margin-bottom: 8px;
+}
+.result-type-title { margin: 0 0 6px; font-size: clamp(1.2rem, 2.8vw, 1.52rem); }
+.result-headline { margin: 0 0 8px; font-size: 0.96rem; font-weight: 700; color: var(--teal-dark); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+.kpi-box { background: #fff; border: 1px solid var(--border-soft); border-radius: 13px; padding: 14px 16px; }
+.kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.kpi-value { font-size: 1.34rem; font-weight: 900; color: var(--ink); }
+.kpi-sub { font-size: 0.78rem; color: var(--teal-dark); font-weight: 700; margin-top: 2px; }
+
+.mini-cta-jump { margin: 10px 0 16px; }
+.mini-cta-jump a {
+  display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px;
+  border-radius: 11px; background: var(--teal-soft); border: 1.5px solid var(--teal-border);
+  color: var(--teal-dark); font-weight: 800; font-size: 0.92rem; text-decoration: none; text-align: center;
+}
+
+.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 14px 0; }
+.chart-panel { background: #fff; border: 1px solid var(--border-soft); border-radius: 14px; padding: 15px; }
+.chart-panel h3 { margin: 0 0 10px; font-size: 0.96rem; }
+.chart-panel svg { width: 100%; height: auto; display: block; }
+
+.list-box { background: #f8fafc; border: 1px solid var(--border-soft); border-radius: 13px; padding: 16px; margin: 14px 0; }
+.list-box h3 { margin: 0 0 8px; font-size: 0.96rem; }
+.list-box ol { margin: 0; padding-left: 20px; font-size: 0.9rem; }
+.list-box li + li { margin-top: 6px; }
+
+.cta-box {
+  margin: 16px 0; padding: 20px; border-radius: 16px;
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color: #fff;
+}
+.cta-pr-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.18); font-size: 0.76rem; font-weight: 800; margin-bottom: 8px;
+}
+.cta-box h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.cta-box p { margin: 0 0 14px; font-size: 0.9rem; color: #e2e8f0; }
+.cta-link-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 20px;
+  border-radius: 12px; background: #f59e0b; color: #0f172a; font-weight: 900; font-size: 0.96rem;
+  text-decoration: none; width: 100%; max-width: 440px;
+}
+
+.action-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.copy-toast { font-size: 0.84rem; font-weight: 700; color: var(--teal-dark); min-height: 20px; }
+
+.demo-config-box {
+  margin-top: 14px; padding: 15px; border-radius: 14px; background: #0f172a; color: #e2e8f0; overflow-x: auto;
+}
+.demo-config-box pre { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+
+.faq-card, .cross-tool-section {
+  background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+}
+.faq-card h2, .cross-tool-section h2 { margin: 0 0 12px; font-size: 1.14rem; }
+.faq-item { border-top: 1px solid var(--border-soft); padding: 10px 0; }
+.faq-item:first-child { border-top: none; }
+.faq-item summary { font-weight: 800; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.faq-item p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+.cross-tool-lead { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); }
+.cross-tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.cross-tool-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 15px; border-radius: 13px;
+  border: 1px solid var(--border-soft); background: #f8fafc; text-decoration: none;
+}
+.cross-tool-kicker { font-size: 0.76rem; font-weight: 800; color: var(--teal-dark); }
+.cross-tool-title { font-size: 0.95rem; font-weight: 800; }
+.cross-tool-desc { font-size: 0.82rem; color: var(--muted); }
+.cross-tool-cta { margin-top: auto; font-size: 0.84rem; font-weight: 800; color: var(--teal); }
+.cross-tool-footer { margin-top: 12px; text-align: right; }
+.cross-portal-btn { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; font-weight: 800; color: var(--teal-dark); }
+.site-footer { padding-bottom: 24px; }
+
+/* Mobile FV optimization: keep Q1 firstInputY <= 520px on 375x812 */
+@media (max-width: 640px) {
+  .site-header { position: static; }
+  .header-inner { min-height: 42px; padding: 6px 0; }
+  .breadcrumb { margin: 4px 0; font-size: 0.74rem; }
+  .hero-card { margin: 6px 0 8px; padding: 12px 14px; border-radius: 14px; }
+  .hero-kicker, .hero-lead, .hero-pills { display: none !important; }
+  .hero-card h1 { font-size: 1.04rem; line-height: 1.32; margin: 0; }
+  main > .mandatory-disclaimer {
+    margin: 6px 0 8px; padding: 6px 10px; font-size: 0.72rem; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card, .faq-card, .cross-tool-section { padding: 12px 14px; }
+  .mode-switch-bar { margin-bottom: 8px; gap: 6px; }
+  .progress-track { margin-bottom: 8px; }
+  .question-title { font-size: 0.98rem; margin: 0 0 4px; }
+  .question-help { font-size: 0.78rem; margin: 0 0 8px; line-height: 1.4; }
+  .options-grid, .charts-grid, .bulk-grid, .cross-tool-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">RS</span>
+        <span>IT・AIリスキリング補助金＆回収試算</span>
+      </div>
+      <div id="headerBadgeSlot">
+        <span class="badge-free">無料・登録不要・ブラウザ完結</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+
+    <div id="demoBanner" class="demo-banner hidden" data-testid="demo-banner" role="status">
+      <strong>クリーン技術デモモード（ITスクール・EdTech・法人研修B2B導入実演用）</strong>
+      外部記事・PR表記・回遊リンクをDOMレベルで完全非表示にし、補助金計算・回収月数SVG・config.json分離設計のみを実演できます。
+    </div>
+
+    <section class="hero-card">
+      <span class="hero-kicker">5問・約30秒・個人情報入力ゼロ</span>
+      <h1>IT・AIリスキリング補助金（最大70〜80%）＆年収回収30秒シミュレーター</h1>
+      <p class="hero-lead">経済産業省リスキリング通過支援（最大70%）と専門実践教育訓練給付金（最大80%）の実質自己負担額、年収アップ後の回収月数、3年累積純リターンをブラウザ完結で試算します。</p>
+      <div class="hero-pills">
+        <span class="hero-pill">最大70% / 80% 公的上限反映</span>
+        <span class="hero-pill">定価 vs 補助後の回収月数比較</span>
+        <span class="hero-pill">SVG3種＋PNGカード保存</span>
+      </div>
+    </section>
+
+    <aside class="mandatory-disclaimer" data-disclaimer="hero" role="note" aria-label="試算の前提と免責事項">
+      <strong>【試算の前提】</strong>
+      一般公開されている公的補助・給付基準と2026年標準税社保モデルに基づく参考概算です。実際の対象講座認定・支給可否・年収アップ額を保証するものではなく、申込前に必ず各公式機関・スクール案内をご確認ください。
+    </aside>
+
+    <section class="card" aria-label="試算フォーム">
+      <div class="mode-switch-bar">
+        <div id="progressMeta" class="progress-meta">ステップ 1 / 5（約30秒・選択で自動遷移）</div>
+        <div class="tab-group" role="tablist" aria-label="入力モード切替">
+          <button id="tabWizard" type="button" class="mode-tab-btn active" role="tab">1問ずつ診断</button>
+          <button id="tabBulk" type="button" class="mode-tab-btn" role="tab">全5問一括調整</button>
+        </div>
+      </div>
+
+      <div id="wizardPanel">
+        <div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill" style="width: 20%;"></div></div>
+        <h2 id="questionTitle" class="question-title"></h2>
+        <p id="questionHelp" class="question-help"></p>
+        <div id="optionsGrid" class="options-grid"></div>
+        <div class="wizard-nav">
+          <button id="btnPrev" type="button" class="btn btn-secondary">← 前の質問に戻る</button>
+          <button id="btnNext" type="button" class="btn btn-primary">次の質問へ →</button>
+        </div>
+      </div>
+
+      <div id="bulkPanel" class="hidden">
+        <div id="bulkFields" class="bulk-grid"></div>
+        <div class="wizard-nav">
+          <span></span>
+          <button id="btnRunBulk" type="button" class="btn btn-primary">この条件で試算結果を更新 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden" data-testid="result-section" aria-live="polite">
+      <div class="result-hero">
+        <span id="resultBadge" class="result-badge"></span>
+        <h2 id="resultTypeTitle" class="result-type-title"></h2>
+        <p id="resultHeadline" class="result-headline"></p>
+        <p id="resultSummary"></p>
+        <p id="schemeNote" class="question-help"></p>
+      </div>
+
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      
+
+      <div class="charts-grid">
+        <div class="chart-panel"><h3>定価 vs 補助金適用後の実質負担</h3><div id="chartCostSvg"></div></div>
+        <div class="chart-panel"><h3>受講費回収月数（定価 vs 補助後）</h3><div id="chartPaybackSvg"></div></div>
+        <div class="chart-panel"><h3>5軸リスキリングROIレーダー</h3><div id="chartRadarSvg"></div></div>
+      </div>
+
+      <div class="list-box">
+        <h3>失敗しないための優先3ステップ</h3>
+        <ol id="actionsList"></ol>
+      </div>
+
+      
+
+      <div class="action-toolbar">
+        <button id="btnCopyMemo" type="button" class="btn btn-secondary">試算メモをコピー</button>
+        <button id="btnDownloadPng" type="button" class="btn btn-secondary">結果カードPNG保存（1200×630）</button>
+        <button id="btnReset" type="button" class="btn btn-ghost">条件をリセットして再試算</button>
+      </div>
+      <div id="copyToast" class="copy-toast" aria-live="polite"></div>
+
+      <div id="demoConfigSlot" class="hidden"></div>
+
+      <aside class="mandatory-disclaimer" data-disclaimer="result" role="note" aria-label="結果画面免責事項">
+        <strong>【免責事項】</strong>
+        上記の補助概算額・実質自己負担・回収月数・3年純リターンは一般公開制度基準と2026年標準税社保モデルに基づく参考目安です。対象講座の認定要件、税抜/税込算定、雇用保険加入歴等により実際の支給額は異なります。
+      </aside>
+    </section>
+
+    <section class="faq-card" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">よくある質問（FAQ）</h2>
+      <div>
+        <details class="faq-item" open>
+          <summary>リスキリング補助金（最大70%）と専門実践教育訓練給付金（最大80%）の違いは何ですか？</summary>
+          <p>経済産業省のリスキリングを通じたキャリアアップ支援事業は在職中の転職検討者等を対象に修了50%・転職後1年継続で最大70%（上限56万円目安）、専門実践教育訓練給付金は雇用保険加入要件を満たす方を対象に修了50%・資格就職70%・賃金5%上昇で最大80%（上限64万円/年目安）が還付される仕組みです。</p>
+        </details>
+        <details class="faq-item">
+          <summary>入力した年収や受講料データは外部送信されますか？</summary>
+          <p>いいえ。すべての計算・SVGグラフ描画・1200×630 PNG結果カード生成はブラウザ内のみで完結し、個人情報や入力データを外部サーバーへ送信することはありません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>補助金は申込時にその場で値引きされますか？</summary>
+          <p>原則として受講開始時は定価費用を支払い（または分割契約）、受講修了や転職・継続要件の達成後に還付・キャッシュバックされる仕組みです。初期立替額もあわせて確認することが重要です。</p>
+        </details>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="wrap site-footer">
+    <aside class="mandatory-disclaimer" data-disclaimer="footer" role="note" aria-label="フッター免責事項">
+      <strong>【ご利用上の注意】</strong>
+      本シミュレーターはすべての計算・SVGグラフ描画・1200×630 PNGカード生成をブラウザ内のみで完結し、入力データを外部送信しません。一般公開制度ベースの概算参考ツールであり、受給保証や個別相談には該当しません。
+    </aside>
+  </footer>
+
+  <script>window.APP_FORCE_DEMO = true;</script>
+<script>
+(function (global) {
+  "use strict";
+
+  /**
+   * 2026年標準税社保モデル（概算・給与所得者）
+   */
+  function calcNetAnnualMan(grossMan) {
+    var gross = Math.max(200, Math.min(2500, Number(grossMan) || 450));
+    var socialRate = gross <= 600 ? 0.148 : (gross <= 1000 ? 0.142 : 0.125);
+    var social = Math.min(gross * socialRate, 178);
+
+    var salaryDeduction;
+    if (gross <= 162.5) salaryDeduction = 55;
+    else if (gross <= 180) salaryDeduction = gross * 0.4 - 10;
+    else if (gross <= 360) salaryDeduction = gross * 0.3 + 8;
+    else if (gross <= 660) salaryDeduction = gross * 0.2 + 44;
+    else if (gross <= 850) salaryDeduction = gross * 0.1 + 110;
+    else salaryDeduction = 195;
+
+    var taxableIncomeTax = Math.max(0, gross - salaryDeduction - social - 48);
+    var incomeTax;
+    if (taxableIncomeTax <= 195) incomeTax = taxableIncomeTax * 0.05;
+    else if (taxableIncomeTax <= 330) incomeTax = taxableIncomeTax * 0.10 - 9.75;
+    else if (taxableIncomeTax <= 695) incomeTax = taxableIncomeTax * 0.20 - 42.75;
+    else if (taxableIncomeTax <= 900) incomeTax = taxableIncomeTax * 0.23 - 63.6;
+    else if (taxableIncomeTax <= 1800) incomeTax = taxableIncomeTax * 0.33 - 153.6;
+    else incomeTax = taxableIncomeTax * 0.40 - 279.6;
+    incomeTax = Math.max(0, incomeTax * 1.021);
+
+    var taxableResident = Math.max(0, gross - salaryDeduction - social - 43);
+    var residentTax = taxableResident * 0.10 + 0.5;
+
+    return Math.round(Math.max(150, gross - social - incomeTax - residentTax));
+  }
+
+  var TRACK_META = {
+    ai_data: {
+      id: "ai_data",
+      title: "AI・データエンジニア特化リスキリング型",
+      badge: "高回収・AI専門人材ルート",
+      liftBaseMan: 135,
+      headline: "補助金で実質負担を圧縮しつつ、AI・データ領域の高単価帯へ早期回収するルート",
+      summary: "生成AI・機械学習・データ基盤の実装スキルは求人需要と年収伸び幅が大きく、リスキリング補助金（最大70%）または専門実践教育訓練給付金（最大80%）と組み合わせることで、極めて短い回収期間が狙える領域です。",
+      actions: [
+        "検討スクールの対象講座が経済産業省リスキリング通過支援・専門実践のどちらに該当するか確認する",
+        "ポートフォリオ1本（業務自動化やAIアプリ）を修了前までに公開できるカリキュラムを比較する",
+        "修了後のキャリア相談・転職支援の実績と受講条件を比較ガイドで確認する"
+      ]
+    },
+    web_cloud: {
+      id: "web_cloud",
+      title: "Web・クラウド開発エンジニア転身型",
+      badge: "実務直結・開発キャリア型",
+      liftBaseMan: 110,
+      headline: "実務水準のWeb・クラウド開発力を補助金活用で身につけ、年収底上げを狙うルート",
+      summary: "フロントエンド・バックエンド・クラウド設計の体系的な習得は、異業種からのエンジニア転身や社内DX推進の王道ルートです。補助制度の活用で初期の自己負担を大きく抑えながら実務案件レベルのスキルを固められます。",
+      actions: [
+        "現役エンジニアによるコードレビュー・質問回数制限の有無を比較チェックする",
+        "補助金の支給タイミング（受講修了時50%＋転職・継続後追加）と初期立替額を確認する",
+        "複数スクール・転職支援窓口の特徴を比較ガイドで横断確認する"
+      ]
+    },
+    it_saas_career: {
+      id: "it_saas_career",
+      title: "IT・SaaSキャリア転身＆リスキリング型",
+      badge: "営業・企画×IT掛け算型",
+      liftBaseMan: 95,
+      headline: "現職のビジネス経験にIT・AIリテラシーを掛け合わせ、SaaS・DX職種へ転身するルート",
+      summary: "コード実装専門だけでなく、IT基礎・AI活用・プロダクト理解を掛け合わせてSaaS営業・PM・DX推進へ転身するキャリアは、未経験からのハードルが低く年収回収スピードも安定しやすいのが特徴です。",
+      actions: [
+        "現職の業務成果（営業・企画・運用）とIT学習テーマの接点を3行で整理する",
+        "転職支援（書類添削・模擬面接・求人紹介）まで一体で受けられる窓口を優先比較する",
+        "補助金対象講座と特化型キャリア窓口の比較ガイドで最適ルートを選ぶ"
+      ]
+    },
+    design_dx: {
+      id: "design_dx",
+      title: "Webデザイン・UI/UX・DX企画スキル型",
+      badge: "柔軟な働き方・副業両立型",
+      liftBaseMan: 80,
+      headline: "Web制作・UI/UX・DX企画力を補助金で習得し、転職と副業の両輪で回収するルート",
+      summary: "Webデザイン・UI/UX設計・ノーコード/AI制作スキルは、リモート勤務や副業案件との親和性が高く、中長期のキャリアの柔軟性を高めたい層に適しています。補助制度を使うことで投資回収ラインを大きく下げられます。",
+      actions: [
+        "デザインツール操作だけでなく、実案件ベースの課題制作・添削があるか確認する",
+        "受講期間中に週10〜15時間の学習時間を確保できるスケジュールを組む",
+        "対象制度の要件と主要スクールの比較ポイントをガイドで確認する"
+      ]
+    }
+  };
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function normalizeInput(raw) {
+    var src = raw || {};
+    var validTuitions = [300000, 450000, 600000, 800000];
+    var validSchemes = ["meti_70", "mhlw_80", "self_only"];
+    var validIncomes = [350, 450, 600, 800];
+    var validTracks = ["ai_data", "web_cloud", "it_saas_career", "design_dx"];
+    var validTimelines = ["within_6m", "within_1y", "explore"];
+
+    var tuitionYen = validTuitions.indexOf(Number(src.tuitionYen)) !== -1 ? Number(src.tuitionYen) : 450000;
+    var scheme = validSchemes.indexOf(src.scheme) !== -1 ? src.scheme : "meti_70";
+    var currentIncome = validIncomes.indexOf(Number(src.currentIncome)) !== -1 ? Number(src.currentIncome) : 450;
+    var targetTrack = validTracks.indexOf(src.targetTrack) !== -1 ? src.targetTrack : "ai_data";
+    var timeline = validTimelines.indexOf(src.timeline) !== -1 ? src.timeline : "within_6m";
+
+    return {
+      tuitionYen: tuitionYen,
+      scheme: scheme,
+      currentIncome: currentIncome,
+      targetTrack: targetTrack,
+      timeline: timeline
+    };
+  }
+
+  function evaluate(rawInput) {
+    var input = normalizeInput(rawInput);
+    var meta = TRACK_META[input.targetTrack];
+
+    // 補助金・給付金計算（一般公開基準の概算）
+    // meti_70: 経産省リスキリング通過支援（税抜相当ベース目安：修了50% 上限40万 / 転職+1年継続70% 上限56万）
+    // mhlw_80: 専門実践教育訓練給付金（修了50% 上限40万 / 資格就職70% 上限56万 / 賃金5%上昇80% 上限64万）
+    // self_only: 補助なし（0%）
+    var baseBenefitYen = 0;
+    var step2BenefitYen = 0;
+    var maxBenefitYen = 0;
+    var maxRatePct = 0;
+    var schemeLabel = "";
+
+    if (input.scheme === "meti_70") {
+      schemeLabel = "経済産業省リスキリングを通じたキャリアアップ支援（最大70%・上限56万円目安）";
+      baseBenefitYen = Math.min(Math.round(input.tuitionYen * 0.5), 400000);
+      step2BenefitYen = Math.min(Math.round(input.tuitionYen * 0.7), 560000);
+      maxBenefitYen = step2BenefitYen;
+      maxRatePct = 70;
+    } else if (input.scheme === "mhlw_80") {
+      schemeLabel = "専門実践教育訓練給付金（最大80%・上限64万円/年目安）";
+      baseBenefitYen = Math.min(Math.round(input.tuitionYen * 0.5), 400000);
+      step2BenefitYen = Math.min(Math.round(input.tuitionYen * 0.7), 560000);
+      maxBenefitYen = Math.min(Math.round(input.tuitionYen * 0.8), 640000);
+      maxRatePct = 80;
+    } else {
+      schemeLabel = "補助金・給付金対象外（全額自己投資モデル）";
+      baseBenefitYen = 0;
+      step2BenefitYen = 0;
+      maxBenefitYen = 0;
+      maxRatePct = 0;
+    }
+
+    var netCostBaseYen = Math.max(0, input.tuitionYen - baseBenefitYen);
+    var netCostMaxYen = Math.max(0, input.tuitionYen - maxBenefitYen);
+
+    // 想定年収アップ幅（現在年収・領域・時期を反映）
+    var incScale = input.currentIncome <= 350 ? 1.05 : (input.currentIncome <= 450 ? 1.0 : (input.currentIncome <= 600 ? 0.92 : 0.85));
+    var timeScale = input.timeline === "within_6m" ? 1.05 : (input.timeline === "within_1y" ? 1.0 : 0.9);
+    var expectedLiftMan = Math.max(40, Math.round((meta.liftBaseMan * incScale * timeScale) / 10) * 10);
+    var afterGrossMan = input.currentIncome + expectedLiftMan;
+
+    var curNetMan = calcNetAnnualMan(input.currentIncome);
+    var afterNetMan = calcNetAnnualMan(afterGrossMan);
+    var netLiftMan = Math.max(25, afterNetMan - curNetMan);
+    var monthlyNetLiftYen = Math.round((netLiftMan * 10000) / 12);
+
+    // 受講費回収月数（実質手取りアップベース）
+    var paybackListMonths = Math.max(1, Math.round((input.tuitionYen / monthlyNetLiftYen) * 10) / 10);
+    var paybackNetMonths = Math.max(0.5, Math.round((netCostMaxYen / monthlyNetLiftYen) * 10) / 10);
+    var threeYearNetReturnMan = Math.round(netLiftMan * 3 - netCostMaxYen / 10000);
+
+    var radar = [
+      { label: "実質負担軽減", score: clamp(input.scheme === "mhlw_80" ? 94 : (input.scheme === "meti_70" ? 86 : 40), 35, 98) },
+      { label: "回収スピード", score: clamp(Math.round(98 - paybackNetMonths * 4.2), 38, 98) },
+      { label: "年収伸びしろ", score: clamp(Math.round(58 + expectedLiftMan * 0.28), 40, 98) },
+      { label: "市場需要", score: clamp(input.targetTrack === "ai_data" ? 95 : (input.targetTrack === "web_cloud" ? 88 : (input.targetTrack === "it_saas_career" ? 84 : 76)), 40, 98) },
+      { label: "行動準備度", score: clamp(input.timeline === "within_6m" ? 90 : (input.timeline === "within_1y" ? 76 : 62), 40, 98) }
+    ];
+
+    return {
+      input: input,
+      meta: meta,
+      schemeLabel: schemeLabel,
+      maxRatePct: maxRatePct,
+      costs: {
+        listTuitionYen: input.tuitionYen,
+        baseBenefitYen: baseBenefitYen,
+        step2BenefitYen: step2BenefitYen,
+        maxBenefitYen: maxBenefitYen,
+        netCostBaseYen: netCostBaseYen,
+        netCostMaxYen: netCostMaxYen
+      },
+      roi: {
+        currentGrossMan: input.currentIncome,
+        afterGrossMan: afterGrossMan,
+        expectedLiftMan: expectedLiftMan,
+        curNetMan: curNetMan,
+        afterNetMan: afterNetMan,
+        netLiftMan: netLiftMan,
+        monthlyNetLiftYen: monthlyNetLiftYen,
+        paybackListMonths: paybackListMonths,
+        paybackNetMonths: paybackNetMonths,
+        threeYearNetReturnMan: threeYearNetReturnMan
+      },
+      radar: radar
+    };
+  }
+
+  var api = {
+    TRACK_META: TRACK_META,
+    calcNetAnnualMan: calcNetAnnualMan,
+    normalizeInput: normalizeInput,
+    evaluate: evaluate
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+  global.Tool15Calc = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var Calc = window.Tool15Calc;
+
+  var QUESTIONS = [
+    {
+      id: "tuitionYen",
+      step: 1,
+      title: "検討中のIT・AIスクール／講座の受講料目安（定価）は？",
+      help: "補助金・給付金適用前の定価レンジを選ぶと、実質自己負担と回収月数を試算します。",
+      options: [
+        { value: 300000, label: "30万円前後（コンパクト・単科コース）", desc: "AI活用・Web基礎・デザイン等の短期〜中期講座目安" },
+        { value: 450000, label: "45万円前後（標準エンジニア・DXコース）", desc: "実践課題・転職支援付きの標準的なリスキリング講座目安" },
+        { value: 600000, label: "60万円前後（AI・データ・本格転職コース）", desc: "ポートフォリオ制作・伴走支援を含む本格講座目安" },
+        { value: 800000, label: "80万円前後（長期・専門実践上位コース）", desc: "6ヶ月〜1年規模のハイレベル開発・AI専門講座目安" }
+      ]
+    },
+    {
+      id: "scheme",
+      step: 2,
+      title: "利用を想定している補助・給付制度はどれですか？",
+      help: "経済産業省リスキリング通過支援（最大70%）と専門実践教育訓練給付金（最大80%）の公的上限を反映します。",
+      options: [
+        { value: "meti_70", label: "リスキリング通過支援（最大70%・上限56万円）", desc: "修了50%＋転職・1年継続で+20%（在職中の転職検討者向け）" },
+        { value: "mhlw_80", label: "専門実践教育訓練給付金（最大80%・上限64万円/年）", desc: "修了50%＋資格就職70%＋賃金5%上昇で最大80%（雇用保険要件あり）" },
+        { value: "self_only", label: "補助金・給付金は対象外（全額自己投資で試算）", desc: "制度を使わずに定価ベースで回収月数を保守的に試算" }
+      ]
+    },
+    {
+      id: "currentIncome",
+      step: 3,
+      title: "現在の年収目安（額面）はどのあたりですか？",
+      help: "2026年標準税社保モデルで、年収アップ後の概算手取り増加額と回収スピードを算出します。",
+      options: [
+        { value: 350, label: "〜350万円（目安350万円）", desc: "異業種・未経験からIT/AI職種でベースアップを狙うレンジ" },
+        { value: 450, label: "400万〜500万円（目安450万円）", desc: "実務経験＋ITスキル掛け算で550万円超を狙うレンジ" },
+        { value: 600, label: "550万〜650万円（目安600万円）", desc: "AI・開発・DX専門性でハイクラス帯を狙うレンジ" },
+        { value: 800, label: "700万円以上（目安800万円）", desc: "上流・AI推進・専門職として希少性を高めるレンジ" }
+      ]
+    },
+    {
+      id: "targetTrack",
+      step: 4,
+      title: "身につけたいスキル・目指すキャリア領域は？",
+      help: "領域ごとの一般的な年収伸び幅と市場需要をモデル計算に反映します。",
+      options: [
+        { value: "ai_data", label: "AI・データエンジニア／生成AI実装", desc: "需要と年収伸び幅が最も大きい高回収領域" },
+        { value: "web_cloud", label: "Web・クラウド開発エンジニア", desc: "実務直結のアプリ・バックエンド・インフラ開発領域" },
+        { value: "it_saas_career", label: "IT・SaaSキャリア転身（営業/PM/DX推進）", desc: "現職ビジネス経験×ITリテラシーの掛け算領域" },
+        { value: "design_dx", label: "Webデザイン・UI/UX・DX企画", desc: "転職と副業の両輪で柔軟な働き方を狙う領域" }
+      ]
+    },
+    {
+      id: "timeline",
+      step: 5,
+      title: "学習開始〜キャリアアップの目標時期は？",
+      help: "タップするとそのまま30秒試算結果・回収月数グラフが表示されます。",
+      options: [
+        { value: "within_6m", label: "6ヶ月以内に学習完了・転職/昇給を狙いたい", desc: "短期集中で補助要件と回収スピードを最大化" },
+        { value: "within_1y", label: "1年以内に着実にスキル習得して動きたい", desc: "働きながら無理なくポートフォリオと転職準備を両立" },
+        { value: "explore", label: "まずは実質負担と回収見込みの相場を把握したい", desc: "制度条件とスクール比較の基準づくりからスタート" }
+      ]
+    }
+  ];
+
+  var FALLBACK_CONFIG = {
+    schemaVersion: "1.0.0",
+    meta: {
+      toolId: "tool15-reskill-roi",
+      version: "1.0.0",
+      title: "IT・AIリスキリング補助金（最大70〜80%）＆年収回収30秒シミュレーター",
+      shortTitle: "IT・AIリスキリング補助金＆回収試算",
+      updatedAt: "2026-12-17"
+    },
+    defaults: { tuitionYen: 450000, scheme: "meti_70", currentIncome: 450, targetTrack: "ai_data", timeline: "within_6m" },
+    demoPreset: { tuitionYen: 600000, scheme: "mhlw_80", currentIncome: 450, targetTrack: "ai_data", timeline: "within_6m" },
+    guides: null
+  };
+
+  var params = new URLSearchParams(window.location.search || "");
+  var IS_DEMO = window.APP_FORCE_DEMO === true || params.get("mode") === "demo";
+
+  var appConfig = FALLBACK_CONFIG;
+  var state = Object.assign({}, FALLBACK_CONFIG.defaults);
+  var currentStep = 0;
+  var inputMode = "wizard";
+  var hasEvaluated = false;
+  var lastResult = null;
+
+  var els = {
+    headerBadgeSlot: document.getElementById("headerBadgeSlot"),
+    demoBanner: document.getElementById("demoBanner"),
+    tabWizard: document.getElementById("tabWizard"),
+    tabBulk: document.getElementById("tabBulk"),
+    wizardPanel: document.getElementById("wizardPanel"),
+    bulkPanel: document.getElementById("bulkPanel"),
+    progressMeta: document.getElementById("progressMeta"),
+    progressFill: document.getElementById("progressFill"),
+    questionTitle: document.getElementById("questionTitle"),
+    questionHelp: document.getElementById("questionHelp"),
+    optionsGrid: document.getElementById("optionsGrid"),
+    btnPrev: document.getElementById("btnPrev"),
+    btnNext: document.getElementById("btnNext"),
+    btnRunBulk: document.getElementById("btnRunBulk"),
+    bulkFields: document.getElementById("bulkFields"),
+    resultSection: document.getElementById("resultSection"),
+    resultBadge: document.getElementById("resultBadge"),
+    resultTypeTitle: document.getElementById("resultTypeTitle"),
+    resultHeadline: document.getElementById("resultHeadline"),
+    resultSummary: document.getElementById("resultSummary"),
+    schemeNote: document.getElementById("schemeNote"),
+    kpiGrid: document.getElementById("kpiGrid"),
+    chartCostSvg: document.getElementById("chartCostSvg"),
+    chartPaybackSvg: document.getElementById("chartPaybackSvg"),
+    chartRadarSvg: document.getElementById("chartRadarSvg"),
+    actionsList: document.getElementById("actionsList"),
+    liveCtaSlot: document.getElementById("liveCtaSlot"),
+    btnCopyMemo: document.getElementById("btnCopyMemo"),
+    btnDownloadPng: document.getElementById("btnDownloadPng"),
+    btnReset: document.getElementById("btnReset"),
+    copyToast: document.getElementById("copyToast"),
+    demoConfigSlot: document.getElementById("demoConfigSlot")
+  };
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function yenMan(yen) {
+    return (Math.round(yen / 1000) / 10).toLocaleString("ja-JP") + "万円";
+  }
+
+  function applyDemoIsolation() {
+    if (!IS_DEMO) return;
+    if (els.headerBadgeSlot) {
+      els.headerBadgeSlot.innerHTML = '<span class="badge-demo">クリーン技術デモモード（B2B実演用）</span>';
+    }
+    if (els.demoBanner) els.demoBanner.classList.remove("hidden");
+    var nodes = document.querySelectorAll(".live-only, [data-live-only='true']");
+    for (var i = 0; i < nodes.length; i += 1) nodes[i].remove();
+  }
+
+  function renderWizard() {
+    var q = QUESTIONS[currentStep];
+    var pct = Math.round(((currentStep + 1) / QUESTIONS.length) * 100);
+    els.progressMeta.textContent = "ステップ " + (currentStep + 1) + " / " + QUESTIONS.length + "（約30秒・選択で自動遷移）";
+    els.progressFill.style.width = pct + "%";
+    els.questionTitle.textContent = "Q" + q.step + ". " + q.title;
+    els.questionHelp.textContent = q.help;
+
+    var html = "";
+    for (var i = 0; i < q.options.length; i += 1) {
+      var opt = q.options[i];
+      var sel = String(state[q.id]) === String(opt.value);
+      html +=
+        '<button type="button" class="option-btn' + (sel ? " selected" : "") + '" data-qid="' + esc(q.id) + '" data-val="' + esc(opt.value) + '" aria-pressed="' + (sel ? "true" : "false") + '">' +
+        '<span class="option-label">' + esc(opt.label) + "</span>" +
+        '<span class="option-desc">' + esc(opt.desc) + "</span></button>";
+    }
+    els.optionsGrid.innerHTML = html;
+    els.btnPrev.disabled = currentStep === 0;
+    els.btnPrev.style.visibility = currentStep === 0 ? "hidden" : "visible";
+    els.btnNext.textContent = currentStep === QUESTIONS.length - 1 ? "試算結果を見る →" : "次の質問へ →";
+
+    var btns = els.optionsGrid.querySelectorAll(".option-btn");
+    for (var b = 0; b < btns.length; b += 1) {
+      btns[b].addEventListener("click", function (ev) {
+        var el = ev.currentTarget;
+        var qid = el.getAttribute("data-qid");
+        var v = el.getAttribute("data-val");
+        state[qid] = (qid === "tuitionYen" || qid === "currentIncome") ? Number(v) : v;
+        syncBulkInputs();
+        if (currentStep < QUESTIONS.length - 1) {
+          currentStep += 1;
+          renderWizard();
+        } else {
+          runEvaluation(true);
+        }
+      });
+    }
+  }
+
+  function renderBulkForm() {
+    var html = "";
+    for (var i = 0; i < QUESTIONS.length; i += 1) {
+      var q = QUESTIONS[i];
+      html += '<div class="field-group"><label for="bulk_' + esc(q.id) + '">Q' + q.step + ". " + esc(q.title) + '</label><select id="bulk_' + esc(q.id) + '" class="field-select" data-qid="' + esc(q.id) + '">';
+      for (var j = 0; j < q.options.length; j += 1) {
+        var opt = q.options[j];
+        html += '<option value="' + esc(opt.value) + '"' + (String(state[q.id]) === String(opt.value) ? " selected" : "") + ">" + esc(opt.label) + "</option>";
+      }
+      html += "</select></div>";
+    }
+    els.bulkFields.innerHTML = html;
+    var sels = els.bulkFields.querySelectorAll("select");
+    for (var s = 0; s < sels.length; s += 1) {
+      sels[s].addEventListener("change", function (ev) {
+        var el = ev.currentTarget;
+        var qid = el.getAttribute("data-qid");
+        state[qid] = (qid === "tuitionYen" || qid === "currentIncome") ? Number(el.value) : el.value;
+        if (hasEvaluated) runEvaluation(false);
+      });
+    }
+  }
+
+  function syncBulkInputs() {
+    var sels = els.bulkFields.querySelectorAll("select");
+    for (var s = 0; s < sels.length; s += 1) {
+      var qid = sels[s].getAttribute("data-qid");
+      if (state[qid] !== undefined) sels[s].value = String(state[qid]);
+    }
+  }
+
+  function setInputMode(mode) {
+    inputMode = mode === "bulk" ? "bulk" : "wizard";
+    var isBulk = inputMode === "bulk";
+    els.tabWizard.classList.toggle("active", !isBulk);
+    els.tabBulk.classList.toggle("active", isBulk);
+    els.wizardPanel.classList.toggle("hidden", isBulk);
+    els.bulkPanel.classList.toggle("hidden", !isBulk);
+    if (isBulk) syncBulkInputs(); else renderWizard();
+  }
+
+  function renderCostSvg(c) {
+    var maxV = Math.max(c.listTuitionYen, 100000);
+    var items = [
+      { label: "定価受講料", val: c.listTuitionYen, color: "#64748b" },
+      { label: "修了50%後 実質", val: c.netCostBaseYen, color: "#0ea5e9" },
+      { label: "最大補助後 実質", val: c.netCostMaxYen, color: "#0f766e" }
+    ];
+    var barMax = 195;
+    var rows = "";
+    for (var i = 0; i < items.length; i += 1) {
+      var it = items[i];
+      var y = 24 + i * 54;
+      var w = Math.max(16, Math.round((it.val / maxV) * barMax));
+      rows +=
+        '<text x="6" y="' + (y + 18) + '" font-size="12" font-weight="700" fill="#0f172a">' + esc(it.label) + "</text>" +
+        '<rect x="132" y="' + y + '" width="' + barMax + '" height="26" rx="7" fill="#e2e8f0" />' +
+        '<rect x="132" y="' + y + '" width="' + w + '" height="26" rx="7" fill="' + it.color + '" />' +
+        '<text x="' + (132 + barMax + 8) + '" y="' + (y + 18) + '" font-size="12" font-weight="800" fill="#0f172a">' + esc(yenMan(it.val)) + "</text>";
+    }
+    return '<svg viewBox="0 0 420 194" role="img" aria-label="定価と補助金適用後の実質自己負担比較グラフ">' + rows + "</svg>";
+  }
+
+  function renderPaybackSvg(roi) {
+    var maxM = Math.max(roi.paybackListMonths, roi.paybackNetMonths, 6);
+    var items = [
+      { label: "定価ベース回収", val: roi.paybackListMonths, color: "#94a3b8" },
+      { label: "最大補助後回収", val: roi.paybackNetMonths, color: "#0f766e" }
+    ];
+    var barMax = 195;
+    var rows = "";
+    for (var i = 0; i < items.length; i += 1) {
+      var it = items[i];
+      var y = 36 + i * 68;
+      var w = Math.max(18, Math.round((it.val / maxM) * barMax));
+      rows +=
+        '<text x="6" y="' + (y + 18) + '" font-size="12" font-weight="700" fill="#0f172a">' + esc(it.label) + "</text>" +
+        '<rect x="132" y="' + y + '" width="' + barMax + '" height="28" rx="7" fill="#e2e8f0" />' +
+        '<rect x="132" y="' + y + '" width="' + w + '" height="28" rx="7" fill="' + it.color + '" />' +
+        '<text x="' + (132 + barMax + 8) + '" y="' + (y + 19) + '" font-size="13" font-weight="800" fill="#0f172a">約' + it.val + "ヶ月</text>";
+    }
+    return '<svg viewBox="0 0 420 194" role="img" aria-label="受講費回収月数比較グラフ">' + rows + "</svg>";
+  }
+
+  function renderRadarSvg(radar) {
+    var cx = 195;
+    var cy = 114;
+    var rMax = 74;
+    var grid = "", axes = "", pts = [], labels = "";
+    var rings = [0.33, 0.66, 1.0];
+    for (var ri = 0; ri < rings.length; ri += 1) {
+      var r = rMax * rings[ri], rp = [];
+      for (var k = 0; k < 5; k += 1) {
+        var ang = -Math.PI / 2 + (k * 2 * Math.PI) / 5;
+        rp.push((cx + r * Math.cos(ang)).toFixed(1) + "," + (cy + r * Math.sin(ang)).toFixed(1));
+      }
+      grid += '<polygon points="' + rp.join(" ") + '" fill="none" stroke="#cbd5e1" stroke-width="1" />';
+    }
+    for (var i = 0; i < radar.length; i += 1) {
+      var angle = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+      axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + rMax * Math.cos(angle)).toFixed(1) + '" y2="' + (cy + rMax * Math.sin(angle)).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1" />';
+      var vr = (radar[i].score / 100) * rMax;
+      pts.push((cx + vr * Math.cos(angle)).toFixed(1) + "," + (cy + vr * Math.sin(angle)).toFixed(1));
+      var lx = cx + (rMax + 22) * Math.cos(angle);
+      var ly = cy + (rMax + 20) * Math.sin(angle);
+      var anchor = Math.abs(Math.cos(angle)) < 0.2 ? "middle" : (Math.cos(angle) > 0 ? "start" : "end");
+      labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#1e293b">' + esc(radar[i].label) + " (" + radar[i].score + ")</text>";
+    }
+    return '<svg viewBox="0 0 390 228" role="img" aria-label="5軸リスキリングROIレーダーチャート">' + grid + axes + '<polygon points="' + pts.join(" ") + '" fill="rgba(15,118,110,0.22)" stroke="#0f766e" stroke-width="2.5" />' + labels + "</svg>";
+  }
+
+  function renderLiveCta() {
+    if (IS_DEMO || !els.liveCtaSlot) return;
+    var guide = appConfig && appConfig.guides && appConfig.guides.primaryNote;
+    if (!guide || !guide.url) { els.liveCtaSlot.innerHTML = ""; return; }
+    els.liveCtaSlot.innerHTML =
+      '<div class="cta-box live-only" data-live-only="true">' +
+      '<span class="cta-pr-tag">' + esc(guide.badge || "PR・比較ガイド") + "</span>" +
+      "<h3>" + esc(guide.title) + "</h3>" +
+      "<p>" + esc(guide.desc) + "</p>" +
+      '<a class="cta-link-btn" data-testid="primary-note-cta" href="' + esc(guide.url) + '" target="_blank" rel="noopener noreferrer">' + esc(guide.ctaLabel) + "</a></div>";
+    if (window.SimTelemetry && typeof window.SimTelemetry.decorateLinks === "function") {
+      window.SimTelemetry.decorateLinks(els.liveCtaSlot);
+    }
+  }
+
+  function renderDemoConfigPreview() {
+    if (!IS_DEMO || !els.demoConfigSlot) return;
+    var sanitized = {
+      schemaVersion: appConfig.schemaVersion,
+      meta: appConfig.meta,
+      mode: "demo_clean_isolated",
+      inputState: state,
+      supportedSchemes: ["meti_70", "mhlw_80", "self_only"]
+    };
+    els.demoConfigSlot.classList.remove("hidden");
+    els.demoConfigSlot.innerHTML =
+      '<div class="demo-config-box" data-testid="demo-config-preview"><strong>config.json 分離設定プレビュー（EdTech・研修B2B導入検証用／外部URL除外済）</strong><pre>' + esc(JSON.stringify(sanitized, null, 2)) + "</pre></div>";
+  }
+
+  function buildMemoText(res) {
+    return [
+      "【IT・AIリスキリング補助金＆年収回収30秒試算メモ】",
+      "・対象ルート: " + res.meta.title,
+      "・適用制度目安: " + res.schemeLabel,
+      "・定価受講料: " + yenMan(res.costs.listTuitionYen) + " → 最大補助後 実質自己負担: " + yenMan(res.costs.netCostMaxYen) + "（補助概算 " + yenMan(res.costs.maxBenefitYen) + "）",
+      "・想定年収アップ目安: +" + res.roi.expectedLiftMan + "万円（概算手取り +" + res.roi.netLiftMan + "万円/年）",
+      "・実質負担の回収月数: 約" + res.roi.paybackNetMonths + "ヶ月（定価ベース 約" + res.roi.paybackListMonths + "ヶ月）",
+      "・3年累積純リターン目安: +" + res.roi.threeYearNetReturnMan + "万円",
+      "※一般公開制度・2026年標準税社保モデルによる概算参考値です。"
+    ].join("\n");
+  }
+
+  function downloadPng(res) {
+    var c = document.createElement("canvas");
+    c.width = 1200; c.height = 630;
+    var ctx = c.getContext("2d");
+    if (!ctx) return;
+    var g = ctx.createLinearGradient(0, 0, 1200, 630);
+    g.addColorStop(0, "#0f172a"); g.addColorStop(0.6, "#134e4a"); g.addColorStop(1, "#0f766e");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1200, 630);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 28px sans-serif";
+    ctx.fillText("IT・AIリスキリング補助金＆年収回収 30秒試算カード", 56, 78);
+    ctx.fillStyle = "#5eead4"; ctx.font = "bold 40px sans-serif";
+    ctx.fillText(res.meta.title, 56, 154);
+    ctx.fillStyle = "rgba(255,255,255,0.14)"; ctx.fillRect(56, 206, 1088, 178);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 22px sans-serif";
+    ctx.fillText("最大補助後 実質負担", 86, 256);
+    ctx.fillText("実質負担の回収月数", 468, 256);
+    ctx.fillText("3年累積純リターン", 840, 256);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 46px sans-serif";
+    ctx.fillText(yenMan(res.costs.netCostMaxYen), 86, 326);
+    ctx.fillStyle = "#fde047"; ctx.fillText("約" + res.roi.paybackNetMonths + "ヶ月", 468, 326);
+    ctx.fillStyle = "#6ee7b7"; ctx.fillText("+" + res.roi.threeYearNetReturnMan + "万円", 840, 326);
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "22px sans-serif";
+    ctx.fillText("定価 " + yenMan(res.costs.listTuitionYen) + " ／ 補助概算 " + yenMan(res.costs.maxBenefitYen) + "（最大" + res.maxRatePct + "%）", 56, 456);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "18px sans-serif";
+    ctx.fillText("※一般公開制度・2026年標準税社保モデルに基づく参考概算（ブラウザ内完結生成）", 56, 564);
+    var a = document.createElement("a");
+    a.download = "reskill-roi-result-1200x630.png";
+    a.href = c.toDataURL("image/png");
+    a.click();
+  }
+
+  function runEvaluation(shouldScroll) {
+    var res = Calc.evaluate(state);
+    lastResult = res;
+    hasEvaluated = true;
+
+    els.resultSection.classList.remove("hidden");
+    els.resultBadge.textContent = res.meta.badge + "（最大補助 " + res.maxRatePct + "%）";
+    els.resultTypeTitle.textContent = res.meta.title;
+    els.resultHeadline.textContent = res.meta.headline;
+    els.resultSummary.textContent = res.meta.summary;
+    els.schemeNote.textContent = "適用想定制度：" + res.schemeLabel;
+
+    els.kpiGrid.innerHTML =
+      '<div class="kpi-box"><div class="kpi-label">最大補助適用後の実質自己負担</div><div class="kpi-value num">' + esc(yenMan(res.costs.netCostMaxYen)) + '</div><div class="kpi-sub">定価 ' + esc(yenMan(res.costs.listTuitionYen)) + " − 補助 " + esc(yenMan(res.costs.maxBenefitYen)) + "</div></div>" +
+      '<div class="kpi-box"><div class="kpi-label">受講費の回収月数（実質負担ベース）</div><div class="kpi-value num">約' + res.roi.paybackNetMonths + 'ヶ月</div><div class="kpi-sub">定価ベース約' + res.roi.paybackListMonths + "ヶ月から短縮</div></div>" +
+      '<div class="kpi-box"><div class="kpi-label">3年累積純リターン（概算手取り）</div><div class="kpi-value num">+' + res.roi.threeYearNetReturnMan + '万円</div><div class="kpi-sub">年間手取り増目安 +' + res.roi.netLiftMan + "万円/年</div></div>";
+
+    els.chartCostSvg.innerHTML = renderCostSvg(res.costs);
+    els.chartPaybackSvg.innerHTML = renderPaybackSvg(res.roi);
+    els.chartRadarSvg.innerHTML = renderRadarSvg(res.radar);
+    els.actionsList.innerHTML = res.meta.actions.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+
+    renderLiveCta();
+    renderDemoConfigPreview();
+
+    if (!IS_DEMO && window.SimTelemetry && typeof window.SimTelemetry.track === "function") {
+      window.SimTelemetry.track("sim_result_view", { tool_id: "tool15-reskill-roi", track: res.meta.id, scheme: state.scheme });
+    }
+    if (shouldScroll && typeof els.resultSection.scrollIntoView === "function") {
+      els.resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function wireEvents() {
+    els.tabWizard.addEventListener("click", function () { setInputMode("wizard"); });
+    els.tabBulk.addEventListener("click", function () { setInputMode("bulk"); });
+    els.btnPrev.addEventListener("click", function () { if (currentStep > 0) { currentStep -= 1; renderWizard(); } });
+    els.btnNext.addEventListener("click", function () { if (currentStep < QUESTIONS.length - 1) { currentStep += 1; renderWizard(); } else { runEvaluation(true); } });
+    els.btnRunBulk.addEventListener("click", function () { runEvaluation(true); });
+    els.btnCopyMemo.addEventListener("click", function () {
+      if (!lastResult) return;
+      var t = buildMemoText(lastResult);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { els.copyToast.textContent = "試算メモをクリップボードにコピーしました。"; }).catch(function () { els.copyToast.textContent = "試算メモを作成しました。"; });
+      } else { els.copyToast.textContent = "試算メモを作成しました。"; }
+    });
+    els.btnDownloadPng.addEventListener("click", function () { if (lastResult) { downloadPng(lastResult); els.copyToast.textContent = "1200×630 結果カードPNGを生成しました。"; } });
+    els.btnReset.addEventListener("click", function () {
+      state = Object.assign({}, IS_DEMO ? appConfig.demoPreset : appConfig.defaults);
+      currentStep = 0; hasEvaluated = false;
+      els.resultSection.classList.add("hidden"); els.copyToast.textContent = "";
+      setInputMode("wizard");
+    });
+  }
+
+  function init() {
+    applyDemoIsolation();
+    wireEvents();
+    function startUi() {
+      state = Object.assign({}, IS_DEMO && appConfig.demoPreset ? appConfig.demoPreset : appConfig.defaults);
+      renderBulkForm(); renderWizard();
+      if (IS_DEMO) runEvaluation(false);
+    }
+    if (IS_DEMO || window.location.protocol === "file:") { startUi(); return; }
+    fetch("./config.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.meta) appConfig = j; startUi(); })
+      .catch(function () { startUi(); });
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>
