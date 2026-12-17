@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ｜無料Webツール</title>
+  <meta name="description" content="登録不要・30秒・ブラウザ完結（外部送信ゼロ）。サンプル証憑（領収書・請求書・通帳明細）×会計仕訳CSVを1クリック自動突合し、金額不一致・日付ズレ・税区分誤り・T番号不備・二重計上疑いの5種アラート抽出と修正済みMF/freee取込用CSV出力を即時体感できます。" />
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool25-tax-voucher-reconcile/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ" />
+  <meta property="og:description" content="外部送信ゼロ・30秒完結。証憑×会計仕訳CSVの5種不備アラート抽出と修正済みMF/freeeインポートCSVダウンロードを即時体感。" />
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool25-tax-voucher-reconcile/" />
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool25.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ",
+        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool25-tax-voucher-reconcile/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "顧問先の領収書や仕訳データが外部サーバーへ送信されたり、AIの学習に使われたりしませんか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本デモの突合処理とCSV生成はすべてブラウザ内のみで完結し、外部送信は一切発生しません。本番導入版でも有料API契約（学習不使用・処理後即時自動削除）またはローカルPC完結構成を選択いただけます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "どの会計ソフトの仕訳CSVフォーマットに対応していますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "デモではマネーフォワード クラウド会計（軽減8%「課税仕入 (軽)8%」等）とfreee会計（固定メモタグ「証憑自動突合」付与）の2形式を1クリック切替でダウンロードできます。本番導入時は弥生・TKC・JDL等の独自列順へもカスタム対応可能です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "どのような不備・誤りを自動アラートで抽出できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "①金額不一致、②日付ズレ（月跨ぎ・期ズレ含む）、③税区分誤り（10%・軽減8%・非課税）、④インボイス登録番号（T+13桁）の欠落・形式不備、⑤同一取引先・同額の二重計上疑いの5種類を自動でハイライト抽出します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "最終的な税務判断や仕訳の確定も自動化されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。本ツールは証憑と仕訳の形式・数値照合および確認メモ作成を補助するものであり、税理士業務の代行ではありません。最終の税務判断・仕訳確定は必ず税理士または担当者が行ってください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "まずは少数の顧問先や匿名化テストデータでパイロット検証できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。初期導入セットアップパック（買い切り¥49,800）や匿名化サンプル1顧問先分での事前検証からスモールスタート可能です。またURL末尾に ?mode=demo を付けると外部リンクのない所内共有・商談デモ表示に切り替わります。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="top-nav" id="topNav">
+        <a class="back-link" id="portalBackLink" href="../">← 無料ツール一覧へ</a>
+        <div class="badge-row">
+          <span class="pill pill-accent">登録不要・30秒</span>
+          <span class="pill">ブラウザ完結・外部送信ゼロ</span>
+          <span class="pill">MF / freee CSV出力</span>
+        </div>
+      </div>
+      <h1>税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ</h1>
+      <p class="hero-sub">証憑データ×会計仕訳CSVを1クリック自動突合。5種の不備アラート抽出・修正済みMF/freee取込用CSV出力・月間削減工数試算をブラウザ内で即体感。</p>
+      <div class="demo-banner" id="demoBanner" role="status">
+        商談デモモード表示中（外部リンク・PR導線を非表示化しています）
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: 突合条件＆1クリック実行 -->
+    <section class="card" aria-labelledby="sec1Title">
+      <h2 class="section-title" id="sec1Title">
+        <span class="step-badge">1</span>
+        実務シナリオと会計ソフトを選んで1クリック自動突合
+      </h2>
+      <div class="control-grid">
+        <div class="field-group">
+          <label class="field-label" for="scenarioSelect">体験シナリオ（サンプル証憑×仕訳CSV）</label>
+          <select id="scenarioSelect" aria-label="体験シナリオを選択">
+            <option value="monthly_corp">月次監査（中小法人・5種アラート全網羅）</option>
+            <option value="tax_return_sole">確定申告期（個人事業主・軽減8%＆期ズレ）</option>
+            <option value="multi_client_audit">顧問先一括監査（建設・IT混在・高額リスク）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <span class="field-label">出力する会計ソフト形式</span>
+          <div class="seg-group" role="group" aria-label="会計ソフト形式">
+            <button type="button" class="seg-btn" data-software="mf" aria-pressed="true">MFクラウド形式</button>
+            <button type="button" class="seg-btn" data-software="freee" aria-pressed="false">freee形式</button>
+          </div>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" id="runReconcileBtn">▶ 証憑×仕訳CSVを1クリック自動突合する</button>
+        <button type="button" class="btn btn-accent" id="downloadImportBtn">⬇ 修正済みMF/freee取込用CSVをDL</button>
+        <button type="button" class="btn btn-outline" id="downloadAuditBtn">⬇ 不一致・要確認リストCSVをDL</button>
+      </div>
+    </section>
+
+    <!-- Step 2: 突合結果＆5種アラートハイライト -->
+    <section class="card" id="resultSection" aria-labelledby="sec2Title">
+      <h2 class="section-title" id="sec2Title">
+        <span class="step-badge">2</span>
+        自動突合結果＆5種アラート抽出一覧
+      </h2>
+
+      <div class="kpi-grid" id="reconcileKpis">
+        <div class="kpi-box">
+          <div class="kpi-label">突合対象仕訳</div>
+          <div class="kpi-value" id="kpiTotalEntries">-</div>
+          <div class="kpi-sub" id="kpiTotalVouchers">証憑 - 件</div>
+        </div>
+        <div class="kpi-box kpi-danger">
+          <div class="kpi-label">要確認・不備検知</div>
+          <div class="kpi-value" id="kpiAlertRows">-</div>
+          <div class="kpi-sub">5種ルールで自動抽出</div>
+        </div>
+        <div class="kpi-box kpi-accent">
+          <div class="kpi-label">自動補正対象額</div>
+          <div class="kpi-value" id="kpiCorrectionYen">-</div>
+          <div class="kpi-sub">差額＋重複除外合計</div>
+        </div>
+        <div class="kpi-box kpi-ok">
+          <div class="kpi-label">そのまま取込OK</div>
+          <div class="kpi-value" id="kpiMatched">-</div>
+          <div class="kpi-sub" id="kpiMatchRate">一致率 -%</div>
+        </div>
+      </div>
+
+      <div class="alert-summary-chips" id="alertChips" aria-label="5種アラート件数サマリー"></div>
+
+      <div class="table-wrap">
+        <table aria-label="証憑と仕訳の自動突合結果一覧">
+          <thead>
+            <tr>
+              <th>仕訳 / 証憑</th>
+              <th>取引先・科目</th>
+              <th>アラート判定</th>
+              <th>日付（仕訳→補正）</th>
+              <th>金額（仕訳→補正）</th>
+              <th>税区分 / T番号</th>
+              <th>自動補正・顧問先確認メモ</th>
+            </tr>
+          </thead>
+          <tbody id="reconcileTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="chart-title" id="csvPreviewTitle">生成された取込用CSVプレビュー（UTF-8 BOM付・Excel文字化けゼロ）</h3>
+      <pre class="csv-preview" id="csvPreview"></pre>
+    </section>
+
+    <!-- Step 3: 月間削減工数＆人件費ROIシミュレーター -->
+    <section class="card" aria-labelledby="sec3Title">
+      <h2 class="section-title" id="sec3Title">
+        <span class="step-badge">3</span>
+        貴事務所の月間削減工数・人件費＆松竹梅プラン試算
+      </h2>
+      <div class="control-grid">
+        <div class="field-group">
+          <label class="field-label" for="clientsSelect">担当顧問先数</label>
+          <select id="clientsSelect">
+            <option value="10">10社（個人・小規模事務所）</option>
+            <option value="30" selected>30社（標準的な税理士事務所）</option>
+            <option value="50">50社（中堅事務所）</option>
+            <option value="100">100社（税理士法人・複数拠点）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="vouchersSelect">1社あたり月間平均証憑数</label>
+          <select id="vouchersSelect">
+            <option value="30">月30枚 / 社</option>
+            <option value="50" selected>月50枚 / 社</option>
+            <option value="120">月120枚 / 社</option>
+            <option value="250">月250枚 / 社（飲食・小売多め）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="wageSelect">記帳・監査スタッフ想定時給</label>
+          <select id="wageSelect">
+            <option value="2000">¥2,000 / 時間</option>
+            <option value="2500" selected>¥2,500 / 時間</option>
+            <option value="3000">¥3,000 / 時間</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box kpi-accent">
+          <div class="kpi-label">月間削減見込時間</div>
+          <div class="kpi-value" id="roiSavedHours">-</div>
+          <div class="kpi-sub" id="roiYearlyHours">年間約 - 時間</div>
+        </div>
+        <div class="kpi-box kpi-ok">
+          <div class="kpi-label">月間人件費削減目安</div>
+          <div class="kpi-value" id="roiSavedYen">-</div>
+          <div class="kpi-sub" id="roiYearlyYen">年間目安 -</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">月間処理証憑ボリューム</div>
+          <div class="kpi-value" id="roiTotalVouchers">-</div>
+          <div class="kpi-sub" id="roiRecPlan">推奨：-</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">初期導入費 回収目安</div>
+          <div class="kpi-value" id="roiPayback">-</div>
+          <div class="kpi-sub">※概算モデル試算</div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <p class="chart-title">月間突合・チェック工数の比較（手作業 vs AI補助）</p>
+          <div id="hoursChartWrap"></div>
+        </div>
+        <div class="chart-card">
+          <p class="chart-title">今回デモで検知した5種アラート内訳</p>
+          <div id="alertsChartWrap"></div>
+        </div>
+      </div>
+
+      <div class="plan-grid" id="planGrid"></div>
+    </section>
+
+    <!-- CTA Box (demoモードでは外部リンクDOM完全隔離) -->
+    <section class="cta-box" id="ctaSection" aria-labelledby="ctaHeading">
+      <span class="pr-tag" id="ctaBadge">【PR・税理士事務所向け 証憑突合＆CSV自動整形B2Bパッケージ】</span>
+      <h2 class="section-title" id="ctaHeading">貴事務所の顧問先データに合わせたパイロット検証・カスタム構築のご相談</h2>
+      <p id="ctaBody" style="margin:0;font-size:14px;color:#1e293b;">
+        月次監査・確定申告期の目視チェック工数を圧縮する「帳票→CSV自動整形＆AI証憑突合」のパイロット導入・個別構築をご案内しています。まずは匿名化サンプル1顧問先分での動作検証から相談可能です。
+      </p>
+      <div class="cta-actions" id="ctaActions">
+        <a class="btn btn-primary" id="primaryCtaLink" href="https://coconala.com/services/4593220" target="_blank" rel="noopener noreferrer">【B2B導入】帳票→CSV自動整形＆証憑突合の相談・見積を見る →</a>
+        <a class="btn btn-outline" id="secondaryCtaLink" href="https://coconala.com/users/4188561#services" target="_blank" rel="noopener noreferrer">パイロット導入・事務所カスタム相談窓口（全メニュー一覧）を見る →</a>
+      </div>
+      <p id="ctaSubNote" style="margin:8px 0 0;font-size:12.5px;color:#475569;">
+        ※ココナラ法人向け公式窓口（非対面テキスト完結）。初回は匿名化サンプル1顧問先分での動作検証から相談可能です。
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card faq-list" aria-labelledby="faqTitle">
+      <h2 class="section-title" id="faqTitle">よくあるご質問</h2>
+      <details>
+        <summary>顧問先の領収書や仕訳データが外部サーバーへ送信されたり、AIの学習に使われたりしませんか？</summary>
+        <p>本デモの突合処理とCSV生成はすべてブラウザ内のみで完結し、外部送信は一切発生しません。本番導入版でも有料API契約（学習不使用・処理後即時自動削除）またはローカルPC完結構成を選択いただけます。</p>
+      </details>
+      <details>
+        <summary>どの会計ソフトの仕訳CSVフォーマットに対応していますか？</summary>
+        <p>デモではマネーフォワード クラウド会計（軽減8%「課税仕入 (軽)8%」等）とfreee会計（固定メモタグ「証憑自動突合」付与）の2形式を1クリック切替でダウンロードできます。本番導入時は弥生・TKC・JDL等の独自列順へもカスタム対応可能です。</p>
+      </details>
+      <details>
+        <summary>どのような不備・誤りを自動アラートで抽出できますか？</summary>
+        <p>①金額不一致、②日付ズレ（月跨ぎ・期ズレ含む）、③税区分誤り（10%・軽減8%・非課税）、④インボイス登録番号（T+13桁）の欠落・形式不備、⑤同一取引先・同額の二重計上疑いの5種類を自動でハイライト抽出します。</p>
+      </details>
+      <details>
+        <summary>最終的な税務判断や仕訳の確定も自動化されますか？</summary>
+        <p>いいえ。本ツールは証憑と仕訳の形式・数値照合および確認メモ作成を補助するものであり、税理士業務の代行ではありません。最終の税務判断・仕訳確定は必ず税理士または担当者が行ってください。</p>
+      </details>
+      <details>
+        <summary>まずは少数の顧問先や匿名化テストデータでパイロット検証できますか？</summary>
+        <p>はい。初期導入セットアップパック（買い切り¥49,800）や匿名化サンプル1顧問先分での事前検証からスモールスタート可能です。またURL末尾に ?mode=demo を付けると外部リンクのない所内共有・商談デモ表示に切り替わります。</p>
+      </details>
+    </section>
+
+    <!-- 免責事項（必須3箇所） -->
+    <section class="disclaimer-box" aria-label="ご利用上の注意・免責事項">
+      <strong>ご利用上の注意・免責事項</strong>
+      <ul>
+        <li id="discMandatory">本ツールは証憑データと会計仕訳CSVの形式・数値照合を補助する体感デモです。最終の税務判断・仕訳確定・申告処理は必ず税理士または担当者が行ってください（個別税務相談・税理士業務代行には該当しません）。</li>
+        <li id="discPrivacy">本デモの突合処理およびCSVファイル生成はすべてお使いのブラウザ内だけで完結し、外部サーバーへのデータ送信やAI学習利用は一切発生しません。</li>
+        <li id="discRoi">月間削減時間・人件費目安・投資回収期間は標準的な記帳代行・月次監査工数モデルに基づく概算試算であり、特定の削減額や業務成果を保証するものではありません。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-links" id="footerLinks">
+      <a href="../">無料ツール一覧へ戻る</a>
+      <a href="../tool22-doc-csv-batch-demo/">帳票→基幹CSV自動整形デモ</a>
+      <a href="../tool18-tax-ai-check/">税理士試験AI適性診断</a>
+      <a href="../tool2-sole-vs-microcorp/">個人vsマイクロ法人試算</a>
+    </div>
+    <div>税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/js/sim-ref-tracker.js" defer></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

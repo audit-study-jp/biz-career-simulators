@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会計士・税理士・経理 転職年収アップ＆市場価値 30秒シミュレーター｜無料診断</title>
+  <meta name="description" content="全6問・30秒・登録不要。公認会計士・税理士・科目合格・事業会社経理の推定市場価値レンジ・年収アップ余地・計算根拠をブラウザ内で無料試算します。" />
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool24-cpa-career-roi/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="会計士・税理士・経理 転職年収アップ＆市場価値 30秒シミュレーター" />
+  <meta property="og:description" content="資格・経験年数・所属・志望領域（FAS/CFO/上場経理/税理士法人）から推定市場価値レンジを30秒可視化。" />
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool24-cpa-career-roi/" />
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool24.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "会計士・税理士・経理 転職年収アップ＆市場価値 30秒シミュレーター", "url": "https://audit-study-jp.github.io/biz-career-simulators/tool24-cpa-career-roi/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "算出された市場価値レンジは転職時の年収を保証するものですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。本ツールは公開求人レンジと一般的な経験・領域係数から算出する参考目安であり、特定の年収・内定・転職成果を保証するものではありません。"}}, {"@type": "Question", "name": "どのような計算式で市場価値を算出していますか？", "acceptedAnswer": {"@type": "Answer", "text": "保有資格別の基準値（510〜820万円）に、実務経験係数（0.90〜1.32倍）・所属フィールド係数（0.90〜1.06倍）・志望領域係数（1.05〜1.18倍）を乗じ、上下10%の幅を市場レンジとして透明に表示しています。"}}, {"@type": "Question", "name": "入力した年収や資格情報が外部へ送信されることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。すべてブラウザ内のみで計算が完結し、氏名・メールアドレス入力や外部サーバーへの送信は一切ありません。"}}, {"@type": "Question", "name": "資格勉強（税理士科目・公認会計士論文式）と転職を並行しても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。試験休暇制度や残業月20時間未満の会計事務所・上場経理を選ぶことで、勉強時間を確保しながら実務経験と年収の両立を目指すキャリア設計が可能です。"}}, {"@type": "Question", "name": "人材紹介会社や法人採用チームがデモ・OEM用途で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。URL末尾に ?mode=demo を付けると外部導線を完全に非表示にした法人商談デモ表示に切り替わり、貴社向けの面談フォームへ差し替え可能です。"}}]}]}</script>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar live-only">
+      <a href="../">← 無料診断ツール一覧へ戻る</a>
+      <span>登録不要・計算根拠の透明表示</span>
+    </div>
+
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">公認会計士・税理士・経理向け</span>
+        <span class="badge badge-accent">全6問・30秒</span>
+        <span class="badge badge-demo hidden" id="demo-top-badge">法人商談デモモード</span>
+      </div>
+      <h1>会計士・税理士・経理 転職年収アップ＆市場価値 30秒シミュレーター</h1>
+      <p>資格・経験年数・志望領域（FAS/CFO/上場経理/専門税務）から推定市場価値レンジと計算根拠を即時可視化します。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>ご利用前の免責事項（公開求人レンジに基づく参考試算・年収非保証）</summary>
+      <p style="margin:6px 0 0;">本シミュレーターは会計・税務・経理領域の一般的な公開求人レンジおよび経験係数に基づく参考試算であり、特定の年収・内定・転職成果を保証するものではありません。 ご入力いただいた条件はすべてお使いのブラウザ内のみで計算され、外部サーバーへ送信・保存されることはありません。</p>
+    </details>
+
+    <section class="card" id="quiz-card" aria-label="30秒市場価値診断フォーム">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progress-label">質問 1 / 6</span><span id="progress-pct">17%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:17%;"></div></div>
+      </div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-help" id="q-help"></p>
+      <div class="options-grid" id="step-options"></div>
+      <div class="step-nav">
+        <button type="button" class="btn btn-secondary hidden" id="btn-prev">← 前の質問へ</button>
+        <span style="font-size:12px;color:#64748b;">選択すると自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-panel" aria-live="polite">
+      <span class="badge badge-accent" id="res-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:20px;">あなたの推定市場価値＆年収アップシミュレーション</h2>
+
+      <div class="kpi-grid">
+        <div class="kpi-box highlight"><div class="kpi-label">推定市場価値レンジ</div><div class="kpi-value" id="kpi-range">-</div><div class="kpi-sub" id="kpi-range-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">現年収との差分目安</div><div class="kpi-value" id="kpi-diff">-</div><div class="kpi-sub" id="kpi-diff-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">5年累積手取り増目安</div><div class="kpi-value" id="kpi-5y">-</div><div class="kpi-sub" id="kpi-5y-sub"></div></div>
+      </div>
+
+      <div class="formula-box" id="formula-box"></div>
+
+      <div class="mini-cta-bar live-only">
+        <span>特化キャリア比較ガイド＆AI論文添削（無料体験）を見る</span>
+        <a href="#cta-area">案内を見る ↓</a>
+      </div>
+
+      <div class="svg-box" id="svg-range"></div>
+      <div class="svg-box" id="svg-axes"></div>
+
+      <h3 style="margin:14px 0 4px;font-size:17px;">市場価値を引き上げる優先3アクション</h3>
+      <ol class="action-list" id="res-actions"></ol>
+
+      <div class="share-row">
+        <button type="button" class="btn btn-secondary" id="btn-copy-memo">診断メモをコピー</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-share">Xシェア用文をコピー</button>
+      </div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+
+      <div id="cta-area"></div>
+
+      <div style="margin-top:14px;text-align:center;">
+        <button type="button" class="btn btn-secondary" id="btn-retry">条件を変えてもう一度診断する</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <section class="card live-only">
+      <h2 style="margin:0 0 6px;font-size:17px;">関連する資格・キャリア無料診断</h2>
+      <div class="cross-links">
+        <a href="../tool7-cpa-roadmap/">公認会計士 論文式 6科目配分診断 →</a>
+        <a href="../tool18-tax-ai-check/">税理士試験 合格可能性＆AI添削適性診断 →</a>
+        <a href="../tool19-shindanshi2-weakness/">中小企業診断士2次 弱点＆100字診断 →</a>
+        <a href="../tool2-sole-vs-microcorp/">個人事業主 vs マイクロ法人 手取り比較 →</a>
+      </div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      <p style="margin:0 0 6px;">本シミュレーターは会計・税務・経理領域の一般的な公開求人レンジおよび経験係数に基づく参考試算であり、特定の年収・内定・転職成果を保証するものではありません。</p>
+      <p style="margin:0;">ご入力いただいた条件はすべてお使いのブラウザ内のみで計算され、外部サーバーへ送信・保存されることはありません。</p>
+    </footer>
+  </main>
+  <script src="../assets/js/sim-ref-tracker.js" defer></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1854 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ｜無料Webツール</title>
+  <meta name="description" content="登録不要・30秒・ブラウザ完結（外部送信ゼロ）。サンプル証憑（領収書・請求書・通帳明細）×会計仕訳CSVを1クリック自動突合し、金額不一致・日付ズレ・税区分誤り・T番号不備・二重計上疑いの5種アラート抽出と修正済みMF/freee取込用CSV出力を即時体感できます。" />
+  <style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #dce3ec;
+  --primary: #0f4c81;
+  --primary-dark: #0a365c;
+  --primary-soft: #e8f1f8;
+  --accent: #0d9488;
+  --accent-soft: #e6f7f5;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --critical: #7f1d1d;
+  --critical-soft: #fee2e2;
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.site-header {
+  background: linear-gradient(135deg, #0b2e52 0%, #0f4c81 60%, #0d7477 100%);
+  color: #ffffff;
+  padding: 18px 16px 20px;
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.back-link {
+  color: #dbeafe;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.back-link:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.pill-accent {
+  background: #14b8a6;
+  color: #042f2e;
+}
+
+h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(20px, 4vw, 28px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 14px;
+  color: #e2e8f0;
+  max-width: 820px;
+}
+
+.demo-banner {
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+}
+
+.demo-banner.is-visible {
+  display: block;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+select, input[type="number"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.seg-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seg-btn {
+  flex: 1 1 110px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background: #0f766e;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary-soft);
+}
+
+.btn-disabled {
+  background: #cbd5e1;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.kpi-box.kpi-danger {
+  background: var(--danger-soft);
+  border-color: #fecaca;
+}
+
+.kpi-box.kpi-ok {
+  background: var(--ok-soft);
+  border-color: #bbf7d0;
+}
+
+.kpi-box.kpi-accent {
+  background: var(--accent-soft);
+  border-color: #99f6e4;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.alert-summary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.sev-critical {
+  background: var(--critical-soft);
+  color: var(--critical);
+  border-color: #fca5a5;
+}
+
+.sev-high {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+.sev-medium {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: #fde68a;
+}
+
+.sev-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: #bbf7d0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f1f5f9;
+  font-weight: 800;
+  color: #334155;
+  white-space: nowrap;
+}
+
+tr.row-alert {
+  background: #fffafa;
+}
+
+tr.row-dup {
+  background: #fef2f2;
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  margin: 0 4px 4px 0;
+}
+
+.diff-old {
+  text-decoration: line-through;
+  color: #991b1b;
+  font-size: 12px;
+  display: block;
+}
+
+.diff-new {
+  color: #0f766e;
+  font-weight: 800;
+  display: block;
+}
+
+.csv-preview {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+  max-height: 220px;
+  margin: 10px 0 12px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.chart-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.chart-title {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.chart-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.plan-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plan-card.is-recommended {
+  border-color: var(--primary);
+  background: #f8fbff;
+  box-shadow: 0 4px 14px rgba(15, 76, 129, 0.1);
+}
+
+.plan-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.plan-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.plan-price {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--primary-dark);
+}
+
+.plan-cycle {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.plan-desc {
+  font-size: 13px;
+  color: #334155;
+  margin: 4px 0 0;
+}
+
+.cta-box {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e6f7f5 100%);
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.pr-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  background: #dbeafe;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.faq-list details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--surface-alt);
+}
+
+.faq-list summary {
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.faq-list p {
+  margin: 8px 0 2px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.disclaimer-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.disclaimer-box ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.disclaimer-box li {
+  margin-bottom: 4px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 18px 16px 28px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 999;
+}
+
+.toast.is-show {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 12px 14px 14px;
+  }
+  .hero-sub {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .container {
+    padding: 12px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+</style>
+  </head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="top-nav" id="topNav">
+        
+        <div class="badge-row">
+          <span class="pill pill-accent">登録不要・30秒</span>
+          <span class="pill">ブラウザ完結・外部送信ゼロ</span>
+          <span class="pill">MF / freee CSV出力</span>
+        </div>
+      </div>
+      <h1>税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ</h1>
+      <p class="hero-sub">証憑データ×会計仕訳CSVを1クリック自動突合。5種の不備アラート抽出・修正済みMF/freee取込用CSV出力・月間削減工数試算をブラウザ内で即体感。</p>
+      <div class="demo-banner" id="demoBanner" role="status">
+        商談デモモード表示中（外部リンク・PR導線を非表示化しています）
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: 突合条件＆1クリック実行 -->
+    <section class="card" aria-labelledby="sec1Title">
+      <h2 class="section-title" id="sec1Title">
+        <span class="step-badge">1</span>
+        実務シナリオと会計ソフトを選んで1クリック自動突合
+      </h2>
+      <div class="control-grid">
+        <div class="field-group">
+          <label class="field-label" for="scenarioSelect">体験シナリオ（サンプル証憑×仕訳CSV）</label>
+          <select id="scenarioSelect" aria-label="体験シナリオを選択">
+            <option value="monthly_corp">月次監査（中小法人・5種アラート全網羅）</option>
+            <option value="tax_return_sole">確定申告期（個人事業主・軽減8%＆期ズレ）</option>
+            <option value="multi_client_audit">顧問先一括監査（建設・IT混在・高額リスク）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <span class="field-label">出力する会計ソフト形式</span>
+          <div class="seg-group" role="group" aria-label="会計ソフト形式">
+            <button type="button" class="seg-btn" data-software="mf" aria-pressed="true">MFクラウド形式</button>
+            <button type="button" class="seg-btn" data-software="freee" aria-pressed="false">freee形式</button>
+          </div>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" id="runReconcileBtn">▶ 証憑×仕訳CSVを1クリック自動突合する</button>
+        <button type="button" class="btn btn-accent" id="downloadImportBtn">⬇ 修正済みMF/freee取込用CSVをDL</button>
+        <button type="button" class="btn btn-outline" id="downloadAuditBtn">⬇ 不一致・要確認リストCSVをDL</button>
+      </div>
+    </section>
+
+    <!-- Step 2: 突合結果＆5種アラートハイライト -->
+    <section class="card" id="resultSection" aria-labelledby="sec2Title">
+      <h2 class="section-title" id="sec2Title">
+        <span class="step-badge">2</span>
+        自動突合結果＆5種アラート抽出一覧
+      </h2>
+
+      <div class="kpi-grid" id="reconcileKpis">
+        <div class="kpi-box">
+          <div class="kpi-label">突合対象仕訳</div>
+          <div class="kpi-value" id="kpiTotalEntries">-</div>
+          <div class="kpi-sub" id="kpiTotalVouchers">証憑 - 件</div>
+        </div>
+        <div class="kpi-box kpi-danger">
+          <div class="kpi-label">要確認・不備検知</div>
+          <div class="kpi-value" id="kpiAlertRows">-</div>
+          <div class="kpi-sub">5種ルールで自動抽出</div>
+        </div>
+        <div class="kpi-box kpi-accent">
+          <div class="kpi-label">自動補正対象額</div>
+          <div class="kpi-value" id="kpiCorrectionYen">-</div>
+          <div class="kpi-sub">差額＋重複除外合計</div>
+        </div>
+        <div class="kpi-box kpi-ok">
+          <div class="kpi-label">そのまま取込OK</div>
+          <div class="kpi-value" id="kpiMatched">-</div>
+          <div class="kpi-sub" id="kpiMatchRate">一致率 -%</div>
+        </div>
+      </div>
+
+      <div class="alert-summary-chips" id="alertChips" aria-label="5種アラート件数サマリー"></div>
+
+      <div class="table-wrap">
+        <table aria-label="証憑と仕訳の自動突合結果一覧">
+          <thead>
+            <tr>
+              <th>仕訳 / 証憑</th>
+              <th>取引先・科目</th>
+              <th>アラート判定</th>
+              <th>日付（仕訳→補正）</th>
+              <th>金額（仕訳→補正）</th>
+              <th>税区分 / T番号</th>
+              <th>自動補正・顧問先確認メモ</th>
+            </tr>
+          </thead>
+          <tbody id="reconcileTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="chart-title" id="csvPreviewTitle">生成された取込用CSVプレビュー（UTF-8 BOM付・Excel文字化けゼロ）</h3>
+      <pre class="csv-preview" id="csvPreview"></pre>
+    </section>
+
+    <!-- Step 3: 月間削減工数＆人件費ROIシミュレーター -->
+    <section class="card" aria-labelledby="sec3Title">
+      <h2 class="section-title" id="sec3Title">
+        <span class="step-badge">3</span>
+        貴事務所の月間削減工数・人件費＆松竹梅プラン試算
+      </h2>
+      <div class="control-grid">
+        <div class="field-group">
+          <label class="field-label" for="clientsSelect">担当顧問先数</label>
+          <select id="clientsSelect">
+            <option value="10">10社（個人・小規模事務所）</option>
+            <option value="30" selected>30社（標準的な税理士事務所）</option>
+            <option value="50">50社（中堅事務所）</option>
+            <option value="100">100社（税理士法人・複数拠点）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="vouchersSelect">1社あたり月間平均証憑数</label>
+          <select id="vouchersSelect">
+            <option value="30">月30枚 / 社</option>
+            <option value="50" selected>月50枚 / 社</option>
+            <option value="120">月120枚 / 社</option>
+            <option value="250">月250枚 / 社（飲食・小売多め）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="wageSelect">記帳・監査スタッフ想定時給</label>
+          <select id="wageSelect">
+            <option value="2000">¥2,000 / 時間</option>
+            <option value="2500" selected>¥2,500 / 時間</option>
+            <option value="3000">¥3,000 / 時間</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box kpi-accent">
+          <div class="kpi-label">月間削減見込時間</div>
+          <div class="kpi-value" id="roiSavedHours">-</div>
+          <div class="kpi-sub" id="roiYearlyHours">年間約 - 時間</div>
+        </div>
+        <div class="kpi-box kpi-ok">
+          <div class="kpi-label">月間人件費削減目安</div>
+          <div class="kpi-value" id="roiSavedYen">-</div>
+          <div class="kpi-sub" id="roiYearlyYen">年間目安 -</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">月間処理証憑ボリューム</div>
+          <div class="kpi-value" id="roiTotalVouchers">-</div>
+          <div class="kpi-sub" id="roiRecPlan">推奨：-</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">初期導入費 回収目安</div>
+          <div class="kpi-value" id="roiPayback">-</div>
+          <div class="kpi-sub">※概算モデル試算</div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <p class="chart-title">月間突合・チェック工数の比較（手作業 vs AI補助）</p>
+          <div id="hoursChartWrap"></div>
+        </div>
+        <div class="chart-card">
+          <p class="chart-title">今回デモで検知した5種アラート内訳</p>
+          <div id="alertsChartWrap"></div>
+        </div>
+      </div>
+
+      <div class="plan-grid" id="planGrid"></div>
+    </section>
+
+    <!-- CTA Box (demoモードでは外部リンクDOM完全隔離) -->
+    <section class="cta-box" id="ctaSection" aria-labelledby="ctaHeading">
+      <span class="pr-tag" id="ctaBadge">【PR・税理士事務所向け 証憑突合＆CSV自動整形B2Bパッケージ】</span>
+      <h2 class="section-title" id="ctaHeading">貴事務所の顧問先データに合わせたパイロット検証・カスタム構築のご相談</h2>
+      <p id="ctaBody" style="margin:0;font-size:14px;color:#1e293b;">
+        月次監査・確定申告期の目視チェック工数を圧縮する「帳票→CSV自動整形＆AI証憑突合」のパイロット導入・個別構築をご案内しています。まずは匿名化サンプル1顧問先分での動作検証から相談可能です。
+      </p>
+      <div class="cta-actions" id="ctaActions"></div>
+      <p id="ctaSubNote" style="margin:8px 0 0;font-size:12.5px;color:#475569;">
+        ※ココナラ法人向け公式窓口（非対面テキスト完結）。初回は匿名化サンプル1顧問先分での動作検証から相談可能です。
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card faq-list" aria-labelledby="faqTitle">
+      <h2 class="section-title" id="faqTitle">よくあるご質問</h2>
+      <details>
+        <summary>顧問先の領収書や仕訳データが外部サーバーへ送信されたり、AIの学習に使われたりしませんか？</summary>
+        <p>本デモの突合処理とCSV生成はすべてブラウザ内のみで完結し、外部送信は一切発生しません。本番導入版でも有料API契約（学習不使用・処理後即時自動削除）またはローカルPC完結構成を選択いただけます。</p>
+      </details>
+      <details>
+        <summary>どの会計ソフトの仕訳CSVフォーマットに対応していますか？</summary>
+        <p>デモではマネーフォワード クラウド会計（軽減8%「課税仕入 (軽)8%」等）とfreee会計（固定メモタグ「証憑自動突合」付与）の2形式を1クリック切替でダウンロードできます。本番導入時は弥生・TKC・JDL等の独自列順へもカスタム対応可能です。</p>
+      </details>
+      <details>
+        <summary>どのような不備・誤りを自動アラートで抽出できますか？</summary>
+        <p>①金額不一致、②日付ズレ（月跨ぎ・期ズレ含む）、③税区分誤り（10%・軽減8%・非課税）、④インボイス登録番号（T+13桁）の欠落・形式不備、⑤同一取引先・同額の二重計上疑いの5種類を自動でハイライト抽出します。</p>
+      </details>
+      <details>
+        <summary>最終的な税務判断や仕訳の確定も自動化されますか？</summary>
+        <p>いいえ。本ツールは証憑と仕訳の形式・数値照合および確認メモ作成を補助するものであり、税理士業務の代行ではありません。最終の税務判断・仕訳確定は必ず税理士または担当者が行ってください。</p>
+      </details>
+      <details>
+        <summary>まずは少数の顧問先や匿名化テストデータでパイロット検証できますか？</summary>
+        <p>はい。初期導入セットアップパック（買い切り¥49,800）や匿名化サンプル1顧問先分での事前検証からスモールスタート可能です。またURL末尾に ?mode=demo を付けると外部リンクのない所内共有・商談デモ表示に切り替わります。</p>
+      </details>
+    </section>
+
+    <!-- 免責事項（必須3箇所） -->
+    <section class="disclaimer-box" aria-label="ご利用上の注意・免責事項">
+      <strong>ご利用上の注意・免責事項</strong>
+      <ul>
+        <li id="discMandatory">本ツールは証憑データと会計仕訳CSVの形式・数値照合を補助する体感デモです。最終の税務判断・仕訳確定・申告処理は必ず税理士または担当者が行ってください（個別税務相談・税理士業務代行には該当しません）。</li>
+        <li id="discPrivacy">本デモの突合処理およびCSVファイル生成はすべてお使いのブラウザ内だけで完結し、外部サーバーへのデータ送信やAI学習利用は一切発生しません。</li>
+        <li id="discRoi">月間削減時間・人件費目安・投資回収期間は標準的な記帳代行・月次監査工数モデルに基づく概算試算であり、特定の削減額や業務成果を保証するものではありません。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    
+    <div>税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+window.__STANDALONE_DEMO__ = true;
+window.__EMBEDDED_CONFIG__ = {"appId": "tool25-tax-voucher-reconcile", "toolId": "tax_voucher_reconcile_30s_demo", "version": "1.0.0", "updatedAt": "2026-12-18", "title": "税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ", "shortTitle": "税理士AI証憑突合＆仕訳チェック 30秒デモ", "subtitle": "登録不要・30秒・ブラウザ完結（外部送信ゼロ）。サンプル証憑（領収書・請求書・通帳明細）× 会計仕訳CSVを1クリックで自動突合し、5種の不備アラート抽出・修正済みMF/freee取込用CSVダウンロード・月間削減工数試算まで即時体感できます。", "estimatedTime": "1クリック・約30秒", "defaultRef": "tool25-direct", "modeConfig": {"demoQueryParam": "mode", "demoQueryValue": "demo", "hideExternalCtaInDemoMode": true, "demoFallbackNotice": {"badge": "商談デモモード表示中（税理士事務所・会計事務所パイロット導入サンプル）", "headline": "貴事務所の顧問先フォーマット対応 AI証憑突合＆仕訳チェック導入相談（デモ枠）", "body": "※デモモード：本番導入時は、有料API契約（AI学習不使用・処理後即時自動削除）またはローカル完結構成で、MFクラウド・freee・弥生等の仕訳CSVと顧問先PDF証憑の自動突合・補正仕訳CSV出力まで実装します。", "ctaLabel": "テストデータ1顧問先分での無料パイロット検証を相談する（デモボタン）", "ctaDisabled": true}}, "cta": {"prBadge": "【PR・税理士事務所向け 証憑突合＆CSV自動整形B2Bパッケージ】", "prNotice": "月次監査・確定申告期の目視チェック工数を圧縮する「帳票→CSV自動整形＆AI証憑突合」のパイロット導入・個別構築をご案内しています。", "primaryUrl": "https://coconala.com/services/4593220", "primaryLabel": "【B2B導入】帳票→CSV自動整形＆証憑突合の相談・見積を見る →", "primarySub": "※ココナラ法人向け公式窓口（非対面テキスト完結）。初回は匿名化サンプル1顧問先分での動作検証から相談可能です。", "secondaryUrl": "https://coconala.com/users/4188561#services", "secondaryLabel": "パイロット導入・事務所カスタム相談窓口（全メニュー一覧）を見る →"}, "plans": [{"id": "ume", "badge": "梅｜最小検証・買い切り", "name": "初期導入セットアップパック", "price": "¥49,800", "cycle": "買い切り（初期カスタム含む）", "desc": "主要1〜2顧問先・カスタム勘定科目マッピング・MF/freee公式仕様CSV出力の最小検証導入", "recommended": false}, {"id": "take", "badge": "竹｜本命・推奨", "name": "事務所スタンダード", "price": "¥19,800 / 月", "cycle": "月500証憑まで・スタッフ1〜3名", "desc": "5種アラート自動突合・MF/freee補正仕訳CSV＆顧問先確認リスト出力・30/60/90日定着伴走", "recommended": true}, {"id": "matsu", "badge": "松｜大規模事務所向け", "name": "事務所プロ", "price": "¥39,800 / 月", "cycle": "月2,000証憑まで・無制限スタッフ", "desc": "顧問先フォルダ完全分離・複数会計ソフト併用・月次フォーマット追従・優先サポート", "recommended": false}], "disclaimer": {"mandatory": "本ツールは証憑データと会計仕訳CSVの形式・数値照合を補助する体感デモです。最終の税務判断・仕訳確定・申告処理は必ず税理士または担当者が行ってください（個別税務相談・税理士業務代行には該当しません）。", "privacy": "本デモの突合処理およびCSVファイル生成はすべてお使いのブラウザ内だけで完結し、外部サーバーへのデータ送信やAI学習利用は一切発生しません。", "roi": "月間削減時間・人件費目安・投資回収期間は標準的な記帳代行・月次監査工数モデルに基づく概算試算であり、特定の削減額や業務成果を保証するものではありません。"}};
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.TaxVoucherCalc = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var INVOICE_REGEX = /^T\d{13}$/;
+
+  var ALERT_META = {
+    AMOUNT_MISMATCH: {
+      code: 'AMOUNT_MISMATCH',
+      label: '① 金額不一致',
+      severity: 'high',
+      badgeClass: 'sev-high',
+      shortLabel: '金額不一致'
+    },
+    DATE_SHIFT: {
+      code: 'DATE_SHIFT',
+      label: '② 日付ズレ',
+      severity: 'medium',
+      badgeClass: 'sev-medium',
+      shortLabel: '日付ズレ'
+    },
+    TAX_CLASS_ERROR: {
+      code: 'TAX_CLASS_ERROR',
+      label: '③ 税区分誤り',
+      severity: 'high',
+      badgeClass: 'sev-high',
+      shortLabel: '税区分誤り'
+    },
+    INVOICE_NUMBER_INVALID: {
+      code: 'INVOICE_NUMBER_INVALID',
+      label: '④ インボイスT番号不備',
+      severity: 'high',
+      badgeClass: 'sev-high',
+      shortLabel: 'T番号不備'
+    },
+    DUPLICATE_SUSPECT: {
+      code: 'DUPLICATE_SUSPECT',
+      label: '⑤ 二重計上疑い',
+      severity: 'critical',
+      badgeClass: 'sev-critical',
+      shortLabel: '二重計上疑い'
+    },
+    MATCHED: {
+      code: 'MATCHED',
+      label: '正常一致',
+      severity: 'ok',
+      badgeClass: 'sev-ok',
+      shortLabel: '正常一致'
+    }
+  };
+
+  var TAX_CLASS_MAP = {
+    mf: {
+      '10': '課税仕入 10%',
+      '8': '課税仕入 (軽)8%',
+      '0': '非課税仕入'
+    },
+    freee: {
+      '10': '課対仕入10%',
+      '8': '課対仕入8%（軽）',
+      '0': '非課仕入'
+    }
+  };
+
+  var SCENARIOS = {
+    monthly_corp: {
+      id: 'monthly_corp',
+      name: '月次監査（中小法人・MFクラウド想定）',
+      desc: '領収書・請求書・通帳明細8件と会計仕訳CSVを突合。5種すべての実務アラートを網羅検証できます。',
+      defaultSoftware: 'mf',
+      vouchers: [
+        { id: 'V-101', sourceType: '請求書PDF', date: '2026-11-05', vendor: '株式会社クラウドワークス', account: '外注費', amount: 110000, taxRate: '10', invoiceNo: 'T8011001092483', memo: '11月分デザイン外注' },
+        { id: 'V-102', sourceType: '領収書画像', date: '2026-11-08', vendor: 'セブン-イレブン 渋谷店', account: '会議費', amount: 3240, taxRate: '8', invoiceNo: 'T1010001008844', memo: '来客用飲料・軽食（軽減8%）' },
+        { id: 'V-103', sourceType: '請求書PDF', date: '2026-11-12', vendor: '東京オフィスサプライ株式会社', account: '消耗品費', amount: 24800, taxRate: '10', invoiceNo: 'T5010401023456', memo: 'コピー用紙・トナー一式' },
+        { id: 'V-104', sourceType: '通帳明細CSV', date: '2026-11-15', vendor: '日本郵便（収入印紙・切手）', account: '租税公課', amount: 4000, taxRate: '0', invoiceNo: '', memo: '契約書用収入印紙（非課税）' },
+        { id: 'V-105', sourceType: '領収書画像', date: '2026-11-20', vendor: '居酒屋まるやま 新宿本店', account: '交際費', amount: 18500, taxRate: '10', invoiceNo: 'T12345678', memo: '取引先会食（T番号桁数不足）' },
+        { id: 'V-106', sourceType: '請求書PDF', date: '2026-11-28', vendor: '株式会社デジタル広告パートナーズ', account: '広告宣伝費', amount: 55000, taxRate: '10', invoiceNo: 'T9011101056789', memo: '11月度リスティング運用費' },
+        { id: 'V-107', sourceType: '領収書画像', date: '2026-11-29', vendor: 'アスクル株式会社', account: '消耗品費', amount: 8800, taxRate: '10', invoiceNo: 'T3010601032412', memo: '梱包資材（二重計上テスト）' },
+        { id: 'V-108', sourceType: '通帳明細CSV', date: '2026-11-30', vendor: '株式会社NTTドコモ', account: '通信費', amount: 12100, taxRate: '10', invoiceNo: 'T7010001067912', memo: '法人携帯11月分' }
+      ],
+      entries: [
+        { entryId: 'J-001', voucherId: 'V-101', date: '2026-11-05', vendor: '株式会社クラウドワークス', account: '外注費', amount: 110000, taxRate: '10', invoiceNo: 'T8011001092483' },
+        { entryId: 'J-002', voucherId: 'V-102', date: '2026-11-08', vendor: 'セブン-イレブン 渋谷店', account: '会議費', amount: 3240, taxRate: '10', invoiceNo: 'T1010001008844' },
+        { entryId: 'J-003', voucherId: 'V-103', date: '2026-11-12', vendor: '東京オフィスサプライ株式会社', account: '消耗品費', amount: 28400, taxRate: '10', invoiceNo: 'T5010401023456' },
+        { entryId: 'J-004', voucherId: 'V-104', date: '2026-11-15', vendor: '日本郵便（収入印紙・切手）', account: '租税公課', amount: 4000, taxRate: '10', invoiceNo: '' },
+        { entryId: 'J-005', voucherId: 'V-105', date: '2026-11-20', vendor: '居酒屋まるやま 新宿本店', account: '交際費', amount: 18500, taxRate: '10', invoiceNo: 'T12345678' },
+        { entryId: 'J-006', voucherId: 'V-106', date: '2026-12-02', vendor: '株式会社デジタル広告パートナーズ', account: '広告宣伝費', amount: 55000, taxRate: '10', invoiceNo: 'T9011101056789' },
+        { entryId: 'J-007', voucherId: 'V-107', date: '2026-11-29', vendor: 'アスクル株式会社', account: '消耗品費', amount: 8800, taxRate: '10', invoiceNo: 'T3010601032412' },
+        { entryId: 'J-008', voucherId: 'V-107', date: '2026-11-30', vendor: 'アスクル株式会社', account: '消耗品費', amount: 8800, taxRate: '10', invoiceNo: 'T3010601032412' },
+        { entryId: 'J-009', voucherId: 'V-108', date: '2026-11-30', vendor: '株式会社NTTドコモ', account: '通信費', amount: 12100, taxRate: '10', invoiceNo: 'T7010001067912' }
+      ]
+    },
+    tax_return_sole: {
+      id: 'tax_return_sole',
+      name: '確定申告期（個人事業主・軽減8%混在・freee想定）',
+      desc: '飲食・小売・フリーランス顧問先の確定申告チェック。軽減税率8%混在とT番号欠落・年末期ズレを一括抽出。',
+      defaultSoftware: 'freee',
+      vouchers: [
+        { id: 'S-201', sourceType: '領収書画像', date: '2026-12-10', vendor: '業務スーパー 横浜店', account: '仕入高', amount: 16200, taxRate: '8', invoiceNo: 'T2140001038219', memo: '食材仕入（軽減8%）' },
+        { id: 'S-202', sourceType: '請求書PDF', date: '2026-12-18', vendor: '個人デザイン工房 佐藤', account: '外注費', amount: 44000, taxRate: '10', invoiceNo: '', memo: 'メニュー表制作（T番号未記載）' },
+        { id: 'S-203', sourceType: '領収書画像', date: '2026-12-24', vendor: 'ビックカメラ 川崎店', account: '消耗品費', amount: 39600, taxRate: '10', invoiceNo: 'T6013301014258', memo: 'レジ用タブレット備品' },
+        { id: 'S-204', sourceType: '通帳明細CSV', date: '2026-12-28', vendor: '東京電力エナジーパートナー', account: '水道光熱費', amount: 22300, taxRate: '10', invoiceNo: 'T1010001166927', memo: '12月分店舗電気代' },
+        { id: 'S-205', sourceType: '領収書画像', date: '2026-12-29', vendor: 'ヤマト運輸', account: '荷造運賃', amount: 5500, taxRate: '10', invoiceNo: 'T8010001092605', memo: '年末発送費（二重計上疑い）' },
+        { id: 'S-206', sourceType: '請求書PDF', date: '2026-12-30', vendor: '株式会社フードデリバリー卸', account: '仕入高', amount: 48600, taxRate: '8', invoiceNo: 'T4010001045511', memo: '年末食材一括仕入（期ズレ注意）' }
+      ],
+      entries: [
+        { entryId: 'F-001', voucherId: 'S-201', date: '2026-12-10', vendor: '業務スーパー 横浜店', account: '仕入高', amount: 16200, taxRate: '10', invoiceNo: 'T2140001038219' },
+        { entryId: 'F-002', voucherId: 'S-202', date: '2026-12-18', vendor: '個人デザイン工房 佐藤', account: '外注費', amount: 44000, taxRate: '10', invoiceNo: '' },
+        { entryId: 'F-003', voucherId: 'S-203', date: '2026-12-24', vendor: 'ビックカメラ 川崎店', account: '消耗品費', amount: 36900, taxRate: '10', invoiceNo: 'T6013301014258' },
+        { entryId: 'F-004', voucherId: 'S-204', date: '2026-12-28', vendor: '東京電力エナジーパートナー', account: '水道光熱費', amount: 22300, taxRate: '10', invoiceNo: 'T1010001166927' },
+        { entryId: 'F-005', voucherId: 'S-205', date: '2026-12-29', vendor: 'ヤマト運輸', account: '荷造運賃', amount: 5500, taxRate: '10', invoiceNo: 'T8010001092605' },
+        { entryId: 'F-006', voucherId: 'S-205', date: '2026-12-29', vendor: 'ヤマト運輸', account: '荷造運賃', amount: 5500, taxRate: '10', invoiceNo: 'T8010001092605' },
+        { entryId: 'F-007', voucherId: 'S-206', date: '2027-01-05', vendor: '株式会社フードデリバリー卸', account: '仕入高', amount: 48600, taxRate: '8', invoiceNo: 'T4010001045511' }
+      ]
+    },
+    multi_client_audit: {
+      id: 'multi_client_audit',
+      name: '顧問先一括監査（建設・IT混在・高金額リスク）',
+      desc: '高額外注費・建設資材・SaaS請求の金額転記ミスと重複支払いを優先度順に抽出する監査デモ。',
+      defaultSoftware: 'mf',
+      vouchers: [
+        { id: 'M-301', sourceType: '請求書PDF', date: '2026-11-10', vendor: '関東資材リース株式会社', account: '外注費', amount: 385000, taxRate: '10', invoiceNo: 'T5011101099887', memo: '足場・重機リース11月分' },
+        { id: 'M-302', sourceType: '通帳明細CSV', date: '2026-11-14', vendor: '東京海上日動火災保険', account: '保険料', amount: 62000, taxRate: '0', invoiceNo: '', memo: '賠償責任保険（非課税）' },
+        { id: 'M-303', sourceType: '請求書PDF', date: '2026-11-18', vendor: '合同会社ローカル開発スタジオ', account: '外注費', amount: 165000, taxRate: '10', invoiceNo: 'T99999', memo: 'LP改修費（T番号形式エラー）' },
+        { id: 'M-304', sourceType: '請求書PDF', date: '2026-11-25', vendor: 'AWS Japan合同会社', account: '通信費', amount: 74200, taxRate: '10', invoiceNo: 'T3010001123456', memo: 'クラウド基盤11月利用料' },
+        { id: 'M-305', sourceType: '領収書画像', date: '2026-11-26', vendor: 'ENEOS 環七給油所', account: '旅費交通費', amount: 11800, taxRate: '10', invoiceNo: 'T2010001077123', memo: '社用車ガソリン代' },
+        { id: 'M-306', sourceType: '請求書PDF', date: '2026-11-30', vendor: '株式会社ネクスト人材紹介', account: '採用教育費', amount: 220000, taxRate: '10', invoiceNo: 'T6010401088234', memo: '採用広告費（月跨ぎズレ）' }
+      ],
+      entries: [
+        { entryId: 'A-001', voucherId: 'M-301', date: '2026-11-10', vendor: '関東資材リース株式会社', account: '外注費', amount: 358000, taxRate: '10', invoiceNo: 'T5011101099887' },
+        { entryId: 'A-002', voucherId: 'M-302', date: '2026-11-14', vendor: '東京海上日動火災保険', account: '保険料', amount: 62000, taxRate: '10', invoiceNo: '' },
+        { entryId: 'A-003', voucherId: 'M-303', date: '2026-11-18', vendor: '合同会社ローカル開発スタジオ', account: '外注費', amount: 165000, taxRate: '10', invoiceNo: 'T99999' },
+        { entryId: 'A-004', voucherId: 'M-304', date: '2026-11-25', vendor: 'AWS Japan合同会社', account: '通信費', amount: 74200, taxRate: '10', invoiceNo: 'T3010001123456' },
+        { entryId: 'A-005', voucherId: 'M-304', date: '2026-11-26', vendor: 'AWS Japan合同会社', account: '通信費', amount: 74200, taxRate: '10', invoiceNo: 'T3010001123456' },
+        { entryId: 'A-006', voucherId: 'M-305', date: '2026-11-26', vendor: 'ENEOS 環七給油所', account: '旅費交通費', amount: 11800, taxRate: '10', invoiceNo: 'T2010001077123' },
+        { entryId: 'A-007', voucherId: 'M-306', date: '2026-12-03', vendor: '株式会社ネクスト人材紹介', account: '採用教育費', amount: 220000, taxRate: '10', invoiceNo: 'T6010401088234' }
+      ]
+    }
+  };
+
+  function isValidInvoiceNo(invoiceNo) {
+    if (typeof invoiceNo !== 'string') return false;
+    return INVOICE_REGEX.test(invoiceNo.trim());
+  }
+
+  function diffDays(dateStrA, dateStrB) {
+    var a = Date.parse(dateStrA + 'T00:00:00Z');
+    var b = Date.parse(dateStrB + 'T00:00:00Z');
+    if (isNaN(a) || isNaN(b)) return 0;
+    return Math.round(Math.abs(a - b) / 86400000);
+  }
+
+  function formatTaxClass(software, taxRate) {
+    var sw = software === 'freee' ? 'freee' : 'mf';
+    var rateKey = String(taxRate || '10');
+    return (TAX_CLASS_MAP[sw] && TAX_CLASS_MAP[sw][rateKey]) || TAX_CLASS_MAP[sw]['10'];
+  }
+
+  function reconcileRecords(vouchers, entries, options) {
+    var opts = options || {};
+    var software = opts.software === 'freee' ? 'freee' : 'mf';
+    var voucherMap = {};
+    var i;
+
+    for (i = 0; i < vouchers.length; i++) {
+      voucherMap[vouchers[i].id] = vouchers[i];
+    }
+
+    var seenVoucherCount = {};
+    var seenFingerprint = {};
+    var rows = [];
+    var counts = {
+      totalEntries: entries.length,
+      totalVouchers: vouchers.length,
+      matched: 0,
+      alertRows: 0,
+      AMOUNT_MISMATCH: 0,
+      DATE_SHIFT: 0,
+      TAX_CLASS_ERROR: 0,
+      INVOICE_NUMBER_INVALID: 0,
+      DUPLICATE_SUSPECT: 0
+    };
+    var totalCorrectionYen = 0;
+
+    for (i = 0; i < entries.length; i++) {
+      var entry = entries[i];
+      var voucher = voucherMap[entry.voucherId] || null;
+      var alerts = [];
+      var notes = [];
+      var isDuplicate = false;
+
+      if (entry.voucherId) {
+        seenVoucherCount[entry.voucherId] = (seenVoucherCount[entry.voucherId] || 0) + 1;
+        if (seenVoucherCount[entry.voucherId] > 1) {
+          isDuplicate = true;
+        }
+      }
+      var fpKey = entry.vendor + '|' + String(entry.amount);
+      if (!isDuplicate && seenFingerprint[fpKey]) {
+        if (diffDays(seenFingerprint[fpKey], entry.date) <= 3) {
+          isDuplicate = true;
+        }
+      }
+      if (!seenFingerprint[fpKey]) {
+        seenFingerprint[fpKey] = entry.date;
+      }
+
+      if (isDuplicate) {
+        alerts.push('DUPLICATE_SUSPECT');
+        counts.DUPLICATE_SUSPECT++;
+        notes.push('同一証憑または近接日の同額仕訳が重複しています（重複仕訳の除外対象）。');
+        totalCorrectionYen += Number(entry.amount) || 0;
+      }
+
+      if (voucher) {
+        var vAmt = Number(voucher.amount) || 0;
+        var eAmt = Number(entry.amount) || 0;
+        if (vAmt !== eAmt) {
+          alerts.push('AMOUNT_MISMATCH');
+          counts.AMOUNT_MISMATCH++;
+          var diff = vAmt - eAmt;
+          var sign = diff > 0 ? '+' : '';
+          notes.push('証憑 ¥' + vAmt.toLocaleString('ja-JP') + ' vs 仕訳 ¥' + eAmt.toLocaleString('ja-JP') + '（差額 ' + sign + '¥' + diff.toLocaleString('ja-JP') + '）→ 証憑金額へ補正。');
+          totalCorrectionYen += Math.abs(diff);
+        }
+
+        if (voucher.date !== entry.date) {
+          var days = diffDays(voucher.date, entry.date);
+          var crossMonth = voucher.date.slice(0, 7) !== entry.date.slice(0, 7);
+          alerts.push('DATE_SHIFT');
+          counts.DATE_SHIFT++;
+          notes.push('証憑日 ' + voucher.date + ' vs 仕訳日 ' + entry.date + '（' + days + '日ズレ' + (crossMonth ? '・月跨ぎ/期ズレ注意' : '') + '）→ 証憑日へ補正。');
+        }
+
+        if (String(voucher.taxRate) !== String(entry.taxRate)) {
+          alerts.push('TAX_CLASS_ERROR');
+          counts.TAX_CLASS_ERROR++;
+          notes.push('税区分を「' + formatTaxClass(software, entry.taxRate) + '」から「' + formatTaxClass(software, voucher.taxRate) + '」へ自動補正。');
+        }
+
+        if (String(voucher.taxRate) !== '0') {
+          var checkNo = (voucher.invoiceNo || entry.invoiceNo || '').trim();
+          if (!isValidInvoiceNo(checkNo)) {
+            alerts.push('INVOICE_NUMBER_INVALID');
+            counts.INVOICE_NUMBER_INVALID++;
+            if (!checkNo) {
+              notes.push('課税仕入ですが適格請求書登録番号（T+13桁）が未記載です（経過措置80%控除・免税事業者区分を顧問先へ要確認）。');
+            } else {
+              notes.push('登録番号「' + checkNo + '」がT+13桁形式と一致しません（国税庁公表サイト照合＆顧問先へ原本再確認）。');
+            }
+          }
+        }
+      }
+
+      var primaryAlert = alerts.length > 0 ? alerts[0] : 'MATCHED';
+      if (alerts.length === 0) {
+        counts.matched++;
+        notes.push('金額・日付・税区分・T番号すべて一致。そのまま会計ソフト取込OK。');
+      } else {
+        counts.alertRows++;
+      }
+
+      var correctedDate = voucher ? voucher.date : entry.date;
+      var correctedAmount = voucher ? Number(voucher.amount) : Number(entry.amount);
+      var correctedTaxRate = voucher ? String(voucher.taxRate) : String(entry.taxRate);
+      var correctedTaxClass = formatTaxClass(software, correctedTaxRate);
+      var correctedInvoiceNo = voucher ? (voucher.invoiceNo || '') : (entry.invoiceNo || '');
+
+      rows.push({
+        entryId: entry.entryId,
+        voucherId: entry.voucherId,
+        sourceType: voucher ? voucher.sourceType : '仕訳のみ',
+        vendor: voucher ? voucher.vendor : entry.vendor,
+        account: voucher ? voucher.account : entry.account,
+        memo: voucher ? voucher.memo : '',
+        voucherDate: voucher ? voucher.date : '',
+        entryDate: entry.date,
+        voucherAmount: voucher ? Number(voucher.amount) : 0,
+        entryAmount: Number(entry.amount),
+        voucherTaxRate: voucher ? String(voucher.taxRate) : '',
+        entryTaxRate: String(entry.taxRate),
+        entryTaxClass: formatTaxClass(software, entry.taxRate),
+        invoiceNo: correctedInvoiceNo,
+        alerts: alerts,
+        primaryAlert: primaryAlert,
+        primaryMeta: ALERT_META[primaryAlert],
+        excludeFromImport: isDuplicate,
+        corrected: {
+          date: correctedDate,
+          vendor: voucher ? voucher.vendor : entry.vendor,
+          account: voucher ? voucher.account : entry.account,
+          amount: correctedAmount,
+          taxRate: correctedTaxRate,
+          taxClass: correctedTaxClass,
+          invoiceNo: correctedInvoiceNo
+        },
+        noteText: notes.join(' / ')
+      });
+    }
+
+    var matchRate = entries.length > 0 ? Math.round((counts.matched / entries.length) * 100) : 0;
+
+    return {
+      software: software,
+      counts: counts,
+      matchRate: matchRate,
+      totalCorrectionYen: totalCorrectionYen,
+      rows: rows
+    };
+  }
+
+  function escapeCsvCell(value) {
+    var s = value === null || value === undefined ? '' : String(value);
+    if (s.indexOf('"') !== -1 || s.indexOf(',') !== -1 || s.indexOf('\n') !== -1 || s.indexOf('\r') !== -1) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function buildImportCsv(result) {
+    var sw = result.software === 'freee' ? 'freee' : 'mf';
+    var lines = [];
+    var i, row, c;
+
+    if (sw === 'mf') {
+      lines.push([
+        '取引No', '取引日', '借方勘定科目', '借方補助科目', '借方税区分', '借方金額(円)',
+        '貸方勘定科目', '貸方補助科目', '貸方税区分', '貸方金額(円)', '摘要', '仕訳メモ', 'タグ'
+      ].map(escapeCsvCell).join(','));
+
+      var txNo = 1;
+      for (i = 0; i < result.rows.length; i++) {
+        row = result.rows[i];
+        if (row.excludeFromImport) continue;
+        c = row.corrected;
+        var statusTag = row.alerts.length > 0 ? 'AI補正済' : '突合済';
+        lines.push([
+          txNo++,
+          c.date.replace(/-/g, '/'),
+          c.account,
+          '',
+          c.taxClass,
+          c.amount,
+          '未払金',
+          c.vendor,
+          '対象外',
+          c.amount,
+          c.vendor + ' ' + (row.memo || ''),
+          c.invoiceNo ? ('登録番号:' + c.invoiceNo) : '登録番号要確認',
+          statusTag
+        ].map(escapeCsvCell).join(','));
+      }
+    } else {
+      lines.push([
+        '収支区分', '管理番号', '発生日', '決済期日', '取引先', '勘定科目', '税区分',
+        '金額', '税計算区分', '備考', 'メモタグ', '決済口座', '決済金額'
+      ].map(escapeCsvCell).join(','));
+
+      for (i = 0; i < result.rows.length; i++) {
+        row = result.rows[i];
+        if (row.excludeFromImport) continue;
+        c = row.corrected;
+        lines.push([
+          '支出',
+          row.voucherId || row.entryId,
+          c.date,
+          '',
+          c.vendor,
+          c.account,
+          c.taxClass,
+          c.amount,
+          '内税',
+          (row.memo || '') + (c.invoiceNo ? ' [' + c.invoiceNo + ']' : ' [T番号要確認]'),
+          '証憑自動突合',
+          '未決済',
+          ''
+        ].map(escapeCsvCell).join(','));
+      }
+    }
+
+    return '\uFEFF' + lines.join('\r\n');
+  }
+
+  function buildAuditListCsv(result) {
+    var lines = [];
+    lines.push([
+      '仕訳ID', '証憑ID', '取引先', '勘定科目', '判定ステータス', 'アラート件数',
+      '証憑日', '仕訳日', '証憑金額(円)', '仕訳金額(円)', '補正後税区分', 'インボイスT番号', '確認・補正内容メモ'
+    ].map(escapeCsvCell).join(','));
+
+    for (var i = 0; i < result.rows.length; i++) {
+      var r = result.rows[i];
+      var statusLabels = r.alerts.length > 0
+        ? r.alerts.map(function (code) { return ALERT_META[code].shortLabel; }).join('・')
+        : '正常一致';
+      lines.push([
+        r.entryId,
+        r.voucherId,
+        r.vendor,
+        r.account,
+        statusLabels,
+        r.alerts.length,
+        r.voucherDate,
+        r.entryDate,
+        r.voucherAmount,
+        r.entryAmount,
+        r.corrected.taxClass,
+        r.invoiceNo || '(未記載)',
+        r.noteText
+      ].map(escapeCsvCell).join(','));
+    }
+
+    return '\uFEFF' + lines.join('\r\n');
+  }
+
+  function calculateRoi(params) {
+    var clients = Number(params.clients) || 30;
+    var vouchersPerClient = Number(params.vouchersPerClient) || 50;
+    var hourlyWage = Number(params.hourlyWage) || 2500;
+    var software = params.software === 'freee' ? 'freee' : 'mf';
+
+    var totalMonthlyVouchers = clients * vouchersPerClient;
+    // 1証憑あたりの手作業突合・T番号確認・税区分チェック平均: 2.4分 → AI突合＋例外のみ目視確認: 0.5分（削減率約79%）
+    var manualMinutesPerVoucher = 2.4;
+    var aiMinutesPerVoucher = 0.5;
+
+    var manualHoursMonthly = Math.round((totalMonthlyVouchers * manualMinutesPerVoucher) / 60 * 10) / 10;
+    var aiHoursMonthly = Math.round((totalMonthlyVouchers * aiMinutesPerVoucher) / 60 * 10) / 10;
+    var savedHoursMonthly = Math.max(0, Math.round((manualHoursMonthly - aiHoursMonthly) * 10) / 10);
+    var savedHoursYearly = Math.round(savedHoursMonthly * 12);
+
+    var savedYenMonthly = Math.round(savedHoursMonthly * hourlyWage);
+    var savedYenYearly = savedYenMonthly * 12;
+
+    var recommendedPlanId = 'take';
+    var planMonthlyCost = 19800;
+    var planName = '事務所スタンダード（竹・推奨）';
+    if (totalMonthlyVouchers <= 250) {
+      recommendedPlanId = 'ume';
+      planMonthlyCost = 49800; // 買い切り初期パック
+      planName = '初期導入セットアップパック（梅・買い切り）';
+    } else if (totalMonthlyVouchers > 500) {
+      recommendedPlanId = 'matsu';
+      planMonthlyCost = 39800;
+      planName = '事務所プロ（松・無制限スタッフ）';
+    }
+
+    var netMonthlyBenefit = recommendedPlanId === 'ume'
+      ? savedYenMonthly
+      : Math.max(0, savedYenMonthly - planMonthlyCost);
+
+    var paybackMonths = savedYenMonthly > 0
+      ? Math.max(0.2, Math.round((49800 / savedYenMonthly) * 10) / 10)
+      : 0;
+
+    return {
+      software: software,
+      clients: clients,
+      vouchersPerClient: vouchersPerClient,
+      hourlyWage: hourlyWage,
+      totalMonthlyVouchers: totalMonthlyVouchers,
+      manualHoursMonthly: manualHoursMonthly,
+      aiHoursMonthly: aiHoursMonthly,
+      savedHoursMonthly: savedHoursMonthly,
+      savedHoursYearly: savedHoursYearly,
+      savedYenMonthly: savedYenMonthly,
+      savedYenYearly: savedYenYearly,
+      recommendedPlanId: recommendedPlanId,
+      recommendedPlanName: planName,
+      planMonthlyCost: planMonthlyCost,
+      netMonthlyBenefit: netMonthlyBenefit,
+      paybackMonths: paybackMonths
+    };
+  }
+
+  return {
+    ALERT_META: ALERT_META,
+    TAX_CLASS_MAP: TAX_CLASS_MAP,
+    SCENARIOS: SCENARIOS,
+    isValidInvoiceNo: isValidInvoiceNo,
+    diffDays: diffDays,
+    formatTaxClass: formatTaxClass,
+    reconcileRecords: reconcileRecords,
+    buildImportCsv: buildImportCsv,
+    buildAuditListCsv: buildAuditListCsv,
+    calculateRoi: calculateRoi
+  };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var Calc = window.TaxVoucherCalc;
+  if (!Calc) return;
+
+  var DEFAULT_CONFIG = {
+    appId: 'tool25-tax-voucher-reconcile',
+    toolId: 'tax_voucher_reconcile_30s_demo',
+    modeConfig: {
+      demoQueryParam: 'mode',
+      demoQueryValue: 'demo',
+      hideExternalCtaInDemoMode: true,
+      demoFallbackNotice: {
+        badge: '商談デモモード表示中（税理士事務所・会計事務所パイロット導入サンプル）',
+        headline: '貴事務所の顧問先フォーマット対応 AI証憑突合＆仕訳チェック導入相談（デモ枠）',
+        body: '※デモモード：本番導入時は、有料API契約（AI学習不使用・処理後即時自動削除）またはローカル完結構成で、MFクラウド・freee・弥生等の仕訳CSVと顧問先PDF証憑の自動突合・補正仕訳CSV出力まで実装します。',
+        ctaLabel: 'テストデータ1顧問先分での無料パイロット検証を相談する（デモボタン）',
+        ctaDisabled: true
+      }
+    },
+    cta: {
+      prBadge: '【PR・税理士事務所向け 証憑突合＆CSV自動整形B2Bパッケージ】',
+      prNotice: '月次監査・確定申告期の目視チェック工数を圧縮する「帳票→CSV自動整形＆AI証憑突合」のパイロット導入・個別構築をご案内しています。',
+      primaryUrl: 'https://coconala.com/services/4593220',
+      primaryLabel: '【B2B導入】帳票→CSV自動整形＆証憑突合の相談・見積を見る →',
+      primarySub: '※ココナラ法人向け公式窓口（非対面テキスト完結）。初回は匿名化サンプル1顧問先分での動作検証から相談可能です。',
+      secondaryUrl: 'https://coconala.com/users/4188561#services',
+      secondaryLabel: 'パイロット導入・事務所カスタム相談窓口（全メニュー一覧）を見る →'
+    },
+    plans: [
+      { id: 'ume', badge: '梅｜最小検証・買い切り', name: '初期導入セットアップパック', price: '¥49,800', cycle: '買い切り（初期カスタム含む）', desc: '主要1〜2顧問先・カスタム勘定科目マッピング・MF/freee公式仕様CSV出力の最小検証導入', recommended: false },
+      { id: 'take', badge: '竹｜本命・推奨', name: '事務所スタンダード', price: '¥19,800 / 月', cycle: '月500証憑まで・スタッフ1〜3名', desc: '5種アラート自動突合・MF/freee補正仕訳CSV＆顧問先確認リスト出力・30/60/90日定着伴走', recommended: true },
+      { id: 'matsu', badge: '松｜大規模事務所向け', name: '事務所プロ', price: '¥39,800 / 月', cycle: '月2,000証憑まで・無制限スタッフ', desc: '顧問先フォルダ完全分離・複数会計ソフト併用・月次フォーマット追従・優先サポート', recommended: false }
+    ]
+  };
+
+  var state = {
+    config: window.__EMBEDDED_CONFIG__ || DEFAULT_CONFIG,
+    scenarioId: 'monthly_corp',
+    software: 'mf',
+    clients: 30,
+    vouchersPerClient: 50,
+    hourlyWage: 2500,
+    isDemo: false,
+    isStandalone: Boolean(window.__STANDALONE_DEMO__),
+    lastResult: null,
+    lastRoi: null,
+    trackedResultView: false
+  };
+
+  function track(eventName, payload) {
+    try {
+      if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+        window.SimTelemetry.track(eventName, Object.assign({ tool: state.config.appId }, payload || {}));
+      }
+    } catch (e) {
+      // telemetry failure must never break UI
+    }
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    window.clearTimeout(showToast._timer);
+    showToast._timer = window.setTimeout(function () {
+      el.classList.remove('is-show');
+    }, 2600);
+  }
+
+  function detectDemoMode() {
+    if (state.isStandalone) return true;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var mode = params.get('mode');
+      return mode === 'demo' || mode === 'embed';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function applyModeIsolation() {
+    var demoBanner = document.getElementById('demoBanner');
+    var portalBackLink = document.getElementById('portalBackLink');
+    var footerLinks = document.getElementById('footerLinks');
+    var ctaBadge = document.getElementById('ctaBadge');
+    var ctaHeading = document.getElementById('ctaHeading');
+    var ctaBody = document.getElementById('ctaBody');
+    var ctaActions = document.getElementById('ctaActions');
+    var ctaSubNote = document.getElementById('ctaSubNote');
+
+    if (state.isDemo) {
+      if (demoBanner) demoBanner.classList.add('is-visible');
+      if (portalBackLink && portalBackLink.parentNode) {
+        portalBackLink.parentNode.removeChild(portalBackLink);
+      }
+      if (footerLinks && footerLinks.parentNode) {
+        footerLinks.parentNode.removeChild(footerLinks);
+      }
+      var notice = (state.config.modeConfig && state.config.modeConfig.demoFallbackNotice) || DEFAULT_CONFIG.modeConfig.demoFallbackNotice;
+      if (ctaBadge) ctaBadge.textContent = notice.badge;
+      if (ctaHeading) ctaHeading.textContent = notice.headline;
+      if (ctaBody) ctaBody.textContent = notice.body;
+      if (ctaActions) {
+        ctaActions.innerHTML = '';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-disabled';
+        btn.disabled = true;
+        btn.textContent = notice.ctaLabel;
+        ctaActions.appendChild(btn);
+      }
+      if (ctaSubNote) {
+        ctaSubNote.textContent = '※デモモードのため外部リンク・PR導線を非表示にしています。';
+      }
+    } else {
+      var cta = state.config.cta || DEFAULT_CONFIG.cta;
+      if (ctaBadge) ctaBadge.textContent = cta.prBadge;
+      if (ctaBody) ctaBody.textContent = cta.prNotice;
+      var pLink = document.getElementById('primaryCtaLink');
+      var sLink = document.getElementById('secondaryCtaLink');
+      if (pLink) {
+        pLink.href = cta.primaryUrl;
+        pLink.textContent = cta.primaryLabel;
+      }
+      if (sLink) {
+        sLink.href = cta.secondaryUrl;
+        sLink.textContent = cta.secondaryLabel;
+      }
+      if (ctaSubNote) ctaSubNote.textContent = cta.primarySub;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str === null || str === undefined ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderHoursSvg(roi) {
+    var maxVal = Math.max(roi.manualHoursMonthly, 10);
+    var manualW = Math.round((roi.manualHoursMonthly / maxVal) * 210);
+    var aiW = Math.max(12, Math.round((roi.aiHoursMonthly / maxVal) * 210));
+    var svg = ''
+      + '<svg viewBox="0 0 360 120" role="img" aria-label="月間突合工数の比較グラフ">'
+      + '  <rect x="0" y="0" width="360" height="120" fill="#ffffff" rx="8" />'
+      + '  <text x="12" y="28" font-size="12" font-weight="700" fill="#334155">手作業突合</text>'
+      + '  <rect x="92" y="14" width="' + manualW + '" height="22" rx="4" fill="#94a3b8" />'
+      + '  <text x="' + (98 + manualW) + '" y="30" font-size="12" font-weight="800" fill="#0f172a">' + roi.manualHoursMonthly + 'h</text>'
+      + '  <text x="12" y="68" font-size="12" font-weight="700" fill="#0f4c81">AI補助突合</text>'
+      + '  <rect x="92" y="54" width="' + aiW + '" height="22" rx="4" fill="#0d9488" />'
+      + '  <text x="' + (98 + aiW) + '" y="70" font-size="12" font-weight="800" fill="#0f766e">' + roi.aiHoursMonthly + 'h</text>'
+      + '  <text x="12" y="105" font-size="12" font-weight="800" fill="#0f4c81">月間削減目安：約 ' + roi.savedHoursMonthly + ' 時間（約79%圧縮）</text>'
+      + '</svg>';
+    var wrap = document.getElementById('hoursChartWrap');
+    if (wrap) wrap.innerHTML = svg;
+  }
+
+  function renderAlertsSvg(counts) {
+    var items = [
+      { label: '金額不一致', val: counts.AMOUNT_MISMATCH, color: '#dc2626' },
+      { label: '日付ズレ', val: counts.DATE_SHIFT, color: '#d97706' },
+      { label: '税区分誤り', val: counts.TAX_CLASS_ERROR, color: '#ea580c' },
+      { label: 'T番号不備', val: counts.INVOICE_NUMBER_INVALID, color: '#7c3aed' },
+      { label: '二重計上疑い', val: counts.DUPLICATE_SUSPECT, color: '#991b1b' }
+    ];
+    var maxVal = 1;
+    var i;
+    for (i = 0; i < items.length; i++) {
+      if (items[i].val > maxVal) maxVal = items[i].val;
+    }
+    var bars = '';
+    for (i = 0; i < items.length; i++) {
+      var y = 14 + i * 24;
+      var w = items[i].val > 0 ? Math.max(24, Math.round((items[i].val / maxVal) * 180)) : 6;
+      bars += ''
+        + '<text x="10" y="' + (y + 13) + '" font-size="11.5" font-weight="700" fill="#334155">' + items[i].label + '</text>'
+        + '<rect x="104" y="' + y + '" width="' + w + '" height="16" rx="4" fill="' + items[i].color + '" />'
+        + '<text x="' + (110 + w) + '" y="' + (y + 13) + '" font-size="11.5" font-weight="800" fill="#0f172a">' + items[i].val + '件</text>';
+    }
+    var svg = ''
+      + '<svg viewBox="0 0 360 140" role="img" aria-label="検知した5種アラート内訳グラフ">'
+      + '  <rect x="0" y="0" width="360" height="140" fill="#ffffff" rx="8" />'
+      + bars
+      + '</svg>';
+    var wrap = document.getElementById('alertsChartWrap');
+    if (wrap) wrap.innerHTML = svg;
+  }
+
+  function renderPlans(recommendedPlanId) {
+    var plans = state.config.plans || DEFAULT_CONFIG.plans;
+    var grid = document.getElementById('planGrid');
+    if (!grid) return;
+    var html = '';
+    for (var i = 0; i < plans.length; i++) {
+      var p = plans[i];
+      var isRec = p.id === recommendedPlanId;
+      html += ''
+        + '<article class="plan-card' + (isRec ? ' is-recommended' : '') + '">'
+        + '  <div class="plan-badge">' + escapeHtml(p.badge) + (isRec ? ' ★貴事務所規模に最適' : '') + '</div>'
+        + '  <div class="plan-name">' + escapeHtml(p.name) + '</div>'
+        + '  <div class="plan-price">' + escapeHtml(p.price) + '</div>'
+        + '  <div class="plan-cycle">' + escapeHtml(p.cycle) + '</div>'
+        + '  <p class="plan-desc">' + escapeHtml(p.desc) + '</p>'
+        + '</article>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function renderReconciliation() {
+    var scenario = Calc.SCENARIOS[state.scenarioId] || Calc.SCENARIOS.monthly_corp;
+    var result = Calc.reconcileRecords(scenario.vouchers, scenario.entries, { software: state.software });
+    state.lastResult = result;
+
+    document.getElementById('kpiTotalEntries').textContent = result.counts.totalEntries + '件';
+    document.getElementById('kpiTotalVouchers').textContent = '証憑 ' + result.counts.totalVouchers + ' 件';
+    document.getElementById('kpiAlertRows').textContent = result.counts.alertRows + '件';
+    document.getElementById('kpiCorrectionYen').textContent = '¥' + result.totalCorrectionYen.toLocaleString('ja-JP');
+    document.getElementById('kpiMatched').textContent = result.counts.matched + '件';
+    document.getElementById('kpiMatchRate').textContent = '一致率 ' + result.matchRate + '%';
+
+    var chipDefs = [
+      { key: 'AMOUNT_MISMATCH', cls: 'sev-high', label: '① 金額不一致' },
+      { key: 'DATE_SHIFT', cls: 'sev-medium', label: '② 日付ズレ' },
+      { key: 'TAX_CLASS_ERROR', cls: 'sev-high', label: '③ 税区分誤り' },
+      { key: 'INVOICE_NUMBER_INVALID', cls: 'sev-high', label: '④ T番号不備' },
+      { key: 'DUPLICATE_SUSPECT', cls: 'sev-critical', label: '⑤ 二重計上疑い' }
+    ];
+    var chipsHtml = '';
+    for (var c = 0; c < chipDefs.length; c++) {
+      var def = chipDefs[c];
+      chipsHtml += '<span class="chip ' + def.cls + '">' + def.label + '：' + result.counts[def.key] + '件</span>';
+    }
+    document.getElementById('alertChips').innerHTML = chipsHtml;
+
+    var tbody = document.getElementById('reconcileTableBody');
+    var rowsHtml = '';
+    for (var i = 0; i < result.rows.length; i++) {
+      var r = result.rows[i];
+      var trClass = r.excludeFromImport ? 'row-dup' : (r.alerts.length > 0 ? 'row-alert' : '');
+      var tagsHtml = '';
+      if (r.alerts.length === 0) {
+        tagsHtml = '<span class="status-tag sev-ok">正常一致</span>';
+      } else {
+        for (var a = 0; a < r.alerts.length; a++) {
+          var meta = Calc.ALERT_META[r.alerts[a]];
+          tagsHtml += '<span class="status-tag ' + meta.badgeClass + '">' + escapeHtml(meta.shortLabel) + '</span>';
+        }
+      }
+
+      var dateHtml = r.entryDate !== r.corrected.date
+        ? '<span class="diff-old">' + escapeHtml(r.entryDate) + '</span><span class="diff-new">' + escapeHtml(r.corrected.date) + '</span>'
+        : escapeHtml(r.entryDate);
+
+      var amtHtml = r.entryAmount !== r.corrected.amount
+        ? '<span class="diff-old">¥' + r.entryAmount.toLocaleString('ja-JP') + '</span><span class="diff-new">¥' + r.corrected.amount.toLocaleString('ja-JP') + '</span>'
+        : '¥' + r.entryAmount.toLocaleString('ja-JP');
+
+      var taxHtml = r.entryTaxClass !== r.corrected.taxClass
+        ? '<span class="diff-old">' + escapeHtml(r.entryTaxClass) + '</span><span class="diff-new">' + escapeHtml(r.corrected.taxClass) + '</span>'
+        : escapeHtml(r.corrected.taxClass);
+
+      var invText = r.invoiceNo ? escapeHtml(r.invoiceNo) : '<span style="color:#b91c1c;font-weight:700;">未記載</span>';
+
+      rowsHtml += ''
+        + '<tr class="' + trClass + '">'
+        + '  <td><strong>' + escapeHtml(r.entryId) + '</strong><br><span style="color:#64748b;">' + escapeHtml(r.voucherId) + ' (' + escapeHtml(r.sourceType) + ')</span></td>'
+        + '  <td><strong>' + escapeHtml(r.vendor) + '</strong><br><span style="color:#475569;">' + escapeHtml(r.account) + '</span></td>'
+        + '  <td>' + tagsHtml + '</td>'
+        + '  <td>' + dateHtml + '</td>'
+        + '  <td>' + amtHtml + '</td>'
+        + '  <td>' + taxHtml + '<br><span style="font-size:11px;color:#475569;">' + invText + '</span></td>'
+        + '  <td>' + escapeHtml(r.noteText) + '</td>'
+        + '</tr>';
+    }
+    tbody.innerHTML = rowsHtml;
+
+    var swLabel = state.software === 'freee' ? 'freee会計インポート用CSV（固定メモタグ: 証憑自動突合）' : 'マネーフォワード クラウド会計 仕訳インポート用CSV';
+    document.getElementById('csvPreviewTitle').textContent = '生成された取込用CSVプレビュー：' + swLabel;
+    var csvText = Calc.buildImportCsv(result).replace(/^\uFEFF/, '');
+    document.getElementById('csvPreview').textContent = csvText;
+
+    renderAlertsSvg(result.counts);
+
+    if (!state.trackedResultView) {
+      state.trackedResultView = true;
+      track('sim_result_view', { scenario: state.scenarioId, software: state.software, alertRows: result.counts.alertRows });
+    }
+  }
+
+  function renderRoi() {
+    var roi = Calc.calculateRoi({
+      clients: state.clients,
+      vouchersPerClient: state.vouchersPerClient,
+      hourlyWage: state.hourlyWage,
+      software: state.software
+    });
+    state.lastRoi = roi;
+
+    document.getElementById('roiSavedHours').textContent = roi.savedHoursMonthly + '時間/月';
+    document.getElementById('roiYearlyHours').textContent = '年間約 ' + roi.savedHoursYearly.toLocaleString('ja-JP') + ' 時間';
+    document.getElementById('roiSavedYen').textContent = '¥' + roi.savedYenMonthly.toLocaleString('ja-JP');
+    document.getElementById('roiYearlyYen').textContent = '年間目安 ¥' + roi.savedYenYearly.toLocaleString('ja-JP');
+    document.getElementById('roiTotalVouchers').textContent = roi.totalMonthlyVouchers.toLocaleString('ja-JP') + '枚/月';
+    document.getElementById('roiRecPlan').textContent = '推奨：' + roi.recommendedPlanName;
+    document.getElementById('roiPayback').textContent = '約 ' + roi.paybackMonths + ' か月';
+
+    renderHoursSvg(roi);
+    renderPlans(roi.recommendedPlanId);
+  }
+
+  function triggerDownload(filename, content) {
+    var blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 500);
+  }
+
+  function setSoftware(sw) {
+    state.software = sw === 'freee' ? 'freee' : 'mf';
+    var btns = document.querySelectorAll('.seg-btn[data-software]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-software') === state.software ? 'true' : 'false');
+    }
+    var dlBtn = document.getElementById('downloadImportBtn');
+    if (dlBtn) {
+      dlBtn.textContent = state.software === 'freee'
+        ? '⬇ 修正済みfreee取込用CSVをDL'
+        : '⬇ 修正済みMFクラウド取込用CSVをDL';
+    }
+    renderReconciliation();
+    renderRoi();
+  }
+
+  function bindEvents() {
+    var scenarioSel = document.getElementById('scenarioSelect');
+    if (scenarioSel) {
+      scenarioSel.addEventListener('change', function () {
+        state.scenarioId = scenarioSel.value;
+        var sc = Calc.SCENARIOS[state.scenarioId];
+        if (sc && sc.defaultSoftware) {
+          setSoftware(sc.defaultSoftware);
+        } else {
+          renderReconciliation();
+        }
+        showToast('シナリオを切替＆自動突合を更新しました');
+      });
+    }
+
+    var swBtns = document.querySelectorAll('.seg-btn[data-software]');
+    for (var i = 0; i < swBtns.length; i++) {
+      swBtns[i].addEventListener('click', function (ev) {
+        setSoftware(ev.currentTarget.getAttribute('data-software'));
+        showToast((state.software === 'freee' ? 'freee' : 'MFクラウド') + '形式へ切替えました');
+      });
+    }
+
+    var runBtn = document.getElementById('runReconcileBtn');
+    if (runBtn) {
+      runBtn.addEventListener('click', function () {
+        renderReconciliation();
+        var sec = document.getElementById('resultSection');
+        if (sec && typeof sec.scrollIntoView === 'function') {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        showToast('1クリック自動突合が完了しました（5種アラート抽出済）');
+        track('sim_reconcile_run', { scenario: state.scenarioId, software: state.software });
+      });
+    }
+
+    var dlImportBtn = document.getElementById('downloadImportBtn');
+    if (dlImportBtn) {
+      dlImportBtn.addEventListener('click', function () {
+        if (!state.lastResult) renderReconciliation();
+        var csv = Calc.buildImportCsv(state.lastResult);
+        var fname = 'corrected_' + state.software + '_' + state.scenarioId + '.csv';
+        triggerDownload(fname, csv);
+        showToast('修正済みインポートCSV（' + fname + '）をダウンロードしました');
+        track('sim_csv_download', { type: 'import', software: state.software });
+      });
+    }
+
+    var dlAuditBtn = document.getElementById('downloadAuditBtn');
+    if (dlAuditBtn) {
+      dlAuditBtn.addEventListener('click', function () {
+        if (!state.lastResult) renderReconciliation();
+        var csv = Calc.buildAuditListCsv(state.lastResult);
+        var fname = 'audit_alert_list_' + state.scenarioId + '.csv';
+        triggerDownload(fname, csv);
+        showToast('不一致・要確認リストCSV（' + fname + '）をダウンロードしました');
+        track('sim_csv_download', { type: 'audit_list', software: state.software });
+      });
+    }
+
+    var clientsSel = document.getElementById('clientsSelect');
+    var vouchersSel = document.getElementById('vouchersSelect');
+    var wageSel = document.getElementById('wageSelect');
+    function onRoiChange() {
+      state.clients = Number(clientsSel.value) || 30;
+      state.vouchersPerClient = Number(vouchersSel.value) || 50;
+      state.hourlyWage = Number(wageSel.value) || 2500;
+      renderRoi();
+    }
+    if (clientsSel) clientsSel.addEventListener('change', onRoiChange);
+    if (vouchersSel) vouchersSel.addEventListener('change', onRoiChange);
+    if (wageSel) wageSel.addEventListener('change', onRoiChange);
+
+    var pLink = document.getElementById('primaryCtaLink');
+    if (pLink) {
+      pLink.addEventListener('click', function () {
+        track('sim_cta_click', { position: 'primary', target: 'coconala_4593220' });
+      });
+    }
+    var sLink = document.getElementById('secondaryCtaLink');
+    if (sLink) {
+      sLink.addEventListener('click', function () {
+        track('sim_cta_click', { position: 'secondary', target: 'coconala_profile' });
+      });
+    }
+  }
+
+  function init() {
+    state.isDemo = detectDemoMode();
+    applyModeIsolation();
+    bindEvents();
+    setSoftware('mf');
+    track('sim_tool_open', { isDemo: state.isDemo });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

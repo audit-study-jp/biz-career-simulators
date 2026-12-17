@@ -1,0 +1,66 @@
+{
+  "appId": "tool25-tax-voucher-reconcile",
+  "toolId": "tax_voucher_reconcile_30s_demo",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18",
+  "title": "税理士事務所向け AI証憑突合＆仕訳チェック 30秒体感デモ",
+  "shortTitle": "税理士AI証憑突合＆仕訳チェック 30秒デモ",
+  "subtitle": "登録不要・30秒・ブラウザ完結（外部送信ゼロ）。サンプル証憑（領収書・請求書・通帳明細）× 会計仕訳CSVを1クリックで自動突合し、5種の不備アラート抽出・修正済みMF/freee取込用CSVダウンロード・月間削減工数試算まで即時体感できます。",
+  "estimatedTime": "1クリック・約30秒",
+  "defaultRef": "tool25-direct",
+  "modeConfig": {
+    "demoQueryParam": "mode",
+    "demoQueryValue": "demo",
+    "hideExternalCtaInDemoMode": true,
+    "demoFallbackNotice": {
+      "badge": "商談デモモード表示中（税理士事務所・会計事務所パイロット導入サンプル）",
+      "headline": "貴事務所の顧問先フォーマット対応 AI証憑突合＆仕訳チェック導入相談（デモ枠）",
+      "body": "※デモモード：本番導入時は、有料API契約（AI学習不使用・処理後即時自動削除）またはローカル完結構成で、MFクラウド・freee・弥生等の仕訳CSVと顧問先PDF証憑の自動突合・補正仕訳CSV出力まで実装します。",
+      "ctaLabel": "テストデータ1顧問先分での無料パイロット検証を相談する（デモボタン）",
+      "ctaDisabled": true
+    }
+  },
+  "cta": {
+    "prBadge": "【PR・税理士事務所向け 証憑突合＆CSV自動整形B2Bパッケージ】",
+    "prNotice": "月次監査・確定申告期の目視チェック工数を圧縮する「帳票→CSV自動整形＆AI証憑突合」のパイロット導入・個別構築をご案内しています。",
+    "primaryUrl": "https://coconala.com/services/4593220",
+    "primaryLabel": "【B2B導入】帳票→CSV自動整形＆証憑突合の相談・見積を見る →",
+    "primarySub": "※ココナラ法人向け公式窓口（非対面テキスト完結）。初回は匿名化サンプル1顧問先分での動作検証から相談可能です。",
+    "secondaryUrl": "https://coconala.com/users/4188561#services",
+    "secondaryLabel": "パイロット導入・事務所カスタム相談窓口（全メニュー一覧）を見る →"
+  },
+  "plans": [
+    {
+      "id": "ume",
+      "badge": "梅｜最小検証・買い切り",
+      "name": "初期導入セットアップパック",
+      "price": "¥49,800",
+      "cycle": "買い切り（初期カスタム含む）",
+      "desc": "主要1〜2顧問先・カスタム勘定科目マッピング・MF/freee公式仕様CSV出力の最小検証導入",
+      "recommended": false
+    },
+    {
+      "id": "take",
+      "badge": "竹｜本命・推奨",
+      "name": "事務所スタンダード",
+      "price": "¥19,800 / 月",
+      "cycle": "月500証憑まで・スタッフ1〜3名",
+      "desc": "5種アラート自動突合・MF/freee補正仕訳CSV＆顧問先確認リスト出力・30/60/90日定着伴走",
+      "recommended": true
+    },
+    {
+      "id": "matsu",
+      "badge": "松｜大規模事務所向け",
+      "name": "事務所プロ",
+      "price": "¥39,800 / 月",
+      "cycle": "月2,000証憑まで・無制限スタッフ",
+      "desc": "顧問先フォルダ完全分離・複数会計ソフト併用・月次フォーマット追従・優先サポート",
+      "recommended": false
+    }
+  ],
+  "disclaimer": {
+    "mandatory": "本ツールは証憑データと会計仕訳CSVの形式・数値照合を補助する体感デモです。最終の税務判断・仕訳確定・申告処理は必ず税理士または担当者が行ってください（個別税務相談・税理士業務代行には該当しません）。",
+    "privacy": "本デモの突合処理およびCSVファイル生成はすべてお使いのブラウザ内だけで完結し、外部サーバーへのデータ送信やAI学習利用は一切発生しません。",
+    "roi": "月間削減時間・人件費目安・投資回収期間は標準的な記帳代行・月次監査工数モデルに基づく概算試算であり、特定の削減額や業務成果を保証するものではありません。"
+  }
+}

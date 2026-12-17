@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>【技術デモ】会計士・税理士・経理 転職年収アップ＆市場価値 30秒シミュレーター（単体HTML版）</title>
+  <style>*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --primary: #1e3a8a;
+  --primary-2: #2563eb;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --warn-bg: #fffbeb;
+  --warn-line: #fde68a;
+  --radius: 14px;
+}
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.65; overflow-x: hidden; font-size: 16px;
+}
+.container { max-width: 820px; margin: 0 auto; padding: 16px 16px 48px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.topbar a { color: var(--primary-2); text-decoration: none; font-weight: 600; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #dbeafe; color: var(--primary); }
+.badge-accent { background: #ccfbf1; color: #115e59; }
+.badge-demo { background: #fef3c7; color: #92400e; }
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+  color: #fff; border-radius: var(--radius); padding: 18px 20px 16px; margin-bottom: 12px;
+}
+.hero h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #e2e8f0; }
+.disclaimer-fold { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 8px 12px; font-size: 13px; color: #78350f; margin-bottom: 12px; }
+.disclaimer-fold summary { cursor: pointer; font-weight: 700; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+.progress-wrap { margin-bottom: 12px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.progress-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary-2), var(--accent)); transition: width 0.2s ease; }
+.q-title { margin: 0 0 4px; font-size: 18px; line-height: 1.4; }
+.q-help { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.options-grid { display: grid; gap: 10px; }
+.option-btn {
+  display: block; width: 100%; text-align: left; min-height: 52px; padding: 12px 14px;
+  border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+  cursor: pointer; font-size: 16px; transition: border-color 0.15s, background 0.15s;
+}
+.option-btn:hover, .option-btn:focus-visible { border-color: var(--primary-2); background: #eff6ff; outline: none; }
+.option-btn.selected { border-color: var(--primary); background: #eff6ff; }
+.option-label { display: block; font-weight: 700; font-size: 16px; }
+.option-desc { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.step-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+.btn-secondary { background: #f1f5f9; color: var(--ink); border-color: #cbd5e1; }
+.btn-primary { background: linear-gradient(135deg, #1d4ed8, #0f766e); color: #fff; width: 100%; text-align: center; padding: 14px 16px; font-size: 16px; }
+.btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary-2); width: 100%; text-align: center; }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.kpi-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.kpi-box.highlight { background: #eff6ff; border-color: #93c5fd; }
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+.kpi-value { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.25; margin: 4px 0; }
+.kpi-sub { font-size: 12px; color: var(--accent); font-weight: 700; }
+.formula-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #334155; margin: 10px 0; }
+.mini-cta-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--accent-soft); border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: 14px; }
+.mini-cta-bar a { color: #0f766e; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.svg-box { margin: 12px 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.svg-box svg { width: 100%; height: auto; display: block; }
+.action-list { margin: 8px 0 0; padding-left: 20px; }
+.action-list li { margin-bottom: 8px; font-size: 15px; }
+.share-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.cta-card { background: linear-gradient(180deg, #eff6ff 0%, #f0fdfa 100%); border: 2px solid #93c5fd; border-radius: var(--radius); padding: 18px; margin-top: 14px; }
+.pr-tag { display: inline-block; font-size: 12px; font-weight: 800; color: var(--primary); background: #dbeafe; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+.sub-card { margin-top: 12px; padding: 12px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; }
+.demo-box { background: #fffbeb; border: 2px dashed #f59e0b; border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+.config-pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px; font-size: 12px; overflow-x: auto; max-height: 220px; }
+.faq-item { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item summary { font-weight: 700; cursor: pointer; font-size: 15px; }
+.faq-item p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.cross-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.cross-links a { display: block; padding: 10px 12px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 700; }
+.footer-disclaimer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 16px; }
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+  .container { padding: 10px 12px 36px; }
+  .hero { padding: 12px 14px 10px; margin-bottom: 8px; }
+  .hero h1 { font-size: 17px; margin-bottom: 3px; }
+  .hero p { font-size: 12px; line-height: 1.4; }
+  .disclaimer-fold { padding: 6px 10px; margin-bottom: 8px; font-size: 12px; }
+  .card { padding: 14px; }
+  .q-title { font-size: 16px; }
+  .kpi-grid, .share-row, .cross-links { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge badge-demo">単体HTML技術デモ（オフライン完結・外部通信ゼロ）</span>
+        <span class="badge badge-accent">全6問・30秒</span>
+      </div>
+      <h1>会計士・税理士・経理 転職年収アップ＆市場価値 30秒シミュレーター</h1>
+      <p>会計・士業特化人材紹介会社・採用企業様向けに、自社面談フォームへ差し替え可能な単体HTML納品サンプルです。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>免責事項（公開求人レンジに基づく参考試算・年収非保証）</summary>
+      <p style="margin:6px 0 0;">本シミュレーターは会計・税務・経理領域の一般的な公開求人レンジおよび経験係数に基づく参考試算であり、特定の年収・内定・転職成果を保証するものではありません。</p>
+    </details>
+
+    <section class="card" id="quiz-card">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progress-label">質問 1 / 6</span><span id="progress-pct">17%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:17%;"></div></div>
+      </div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-help" id="q-help"></p>
+      <div class="options-grid" id="step-options"></div>
+      <div class="step-nav">
+        <button type="button" class="btn btn-secondary hidden" id="btn-prev">← 前の質問へ</button>
+        <span style="font-size:12px;color:#64748b;">選択すると自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-panel">
+      <span class="badge badge-accent" id="res-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:20px;">推定市場価値＆年収アップシミュレーション</h2>
+      <div class="kpi-grid">
+        <div class="kpi-box highlight"><div class="kpi-label">推定市場価値レンジ</div><div class="kpi-value" id="kpi-range">-</div><div class="kpi-sub" id="kpi-range-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">現年収との差分目安</div><div class="kpi-value" id="kpi-diff">-</div><div class="kpi-sub" id="kpi-diff-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">5年累積手取り増目安</div><div class="kpi-value" id="kpi-5y">-</div><div class="kpi-sub" id="kpi-5y-sub"></div></div>
+      </div>
+      <div class="formula-box" id="formula-box"></div>
+      <div class="svg-box" id="svg-range"></div>
+      <div class="svg-box" id="svg-axes"></div>
+      <h3 style="margin:14px 0 4px;font-size:17px;">市場価値を引き上げる優先3アクション</h3>
+      <ol class="action-list" id="res-actions"></ol>
+      <div class="share-row"><button type="button" class="btn btn-secondary" id="btn-copy-memo">診断メモをコピー</button><button type="button" class="btn btn-secondary" id="btn-copy-share">シェア文をコピー</button></div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+      <div id="cta-area"></div>
+      <div style="margin-top:14px;text-align:center;"><button type="button" class="btn btn-secondary" id="btn-retry">条件を変えてもう一度試す</button></div>
+    </section>
+
+    <section class="card"><h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2><div id="faq-list"></div></section>
+    <footer class="footer-disclaimer"><p style="margin:0;">本シミュレーターは会計・税務・経理領域の一般的な公開求人レンジおよび経験係数に基づく参考試算であり、特定の年収・内定・転職成果を保証するものではありません。</p></footer>
+  </main>
+  <script>
+    window.__FORCE_STANDALONE_DEMO__ = true;
+    window.__INLINE_TOOL24_CONFIG__ = {"appId": "tool24-cpa-career-roi", "toolId": "cpa_tax_career_market_roi_30s", "version": "1.0.0", "updatedAt": "2026-12-18", "title": "会計士・税理士・経理 転職年収アップ＆市場価値 30秒シミュレーター", "shortTitle": "会計士・税理士・経理 市場価値＆年収アップ30秒診断", "subtitle": "全6問・約30秒・登録不要。保有資格（公認会計士・税理士・科目合格・経理実務）・経験年数・所属フィールド・志望キャリア・現年収帯から、推定市場価値レンジ・年収アップ目安・計算根拠・キャリア別優先3アクションをブラウザ内で即時可視化します。", "estimatedTime": "全6問・約30秒", "defaultRef": "tool24-direct", "modeConfig": {"demoQueryParam": "mode", "demoQueryValue": "demo", "hideExternalCtaInDemoMode": true, "demoFallbackNotice": {"badge": "デモモード表示中（会計・税務・士業特化エージェント／採用企業向けサンプル）", "headline": "診断タイプ別のハイクラス求人・キャリア面談のご案内エリア（サンプル枠）", "body": "※デモモード：本番導入時は、求職者の資格区分（会計士・税理士・科目合格・経理実務）と志望領域（FAS/M&A・CFO/IPO・上場経理・コンサル税理士法人）に応じて、貴社の無料キャリア面談・非公開求人紹介フォームへ自動で誘導を出し分けられます。", "ctaLabel": "貴社の無料キャリア面談・非公開求人紹介フォームへ（デモボタン）", "ctaDisabled": true}}, "cta": {"prBadge": "【PR・キャリア比較ガイド＆自社学習サービス】", "prNotice": "本セクションには、会計士・税理士・経理向けキャリア比較note（未来の勉強教室）および自社提供の公認会計士論文式AI答案添削サービス（Mirai CPA AI 無料体験）への案内リンクを掲載しています。", "careerNoteUrl": "https://note.com/mirai_study", "careerNoteLabel": "会計士・税理士・経理特化キャリア比較ガイド（未来の勉強教室 note）を読む →", "careerNoteSub": "※特化エージェントの選び方・FAS/IPO/税理士法人の比較ポイントを公開記事で整理しています。", "miraiCpaUrl": "https://mirai-beta-859917997044.asia-northeast1.run.app/join", "miraiCpaLabel": "資格取得・論文式対策と両立したい方向け：Mirai CPA AI（無料体験）を見る →", "miraiCpaSub": "※勉強とキャリアアップを両立したい受験生・準会員向けのAI答案添削サービスです。"}, "disclaimer": {"mandatory": "本シミュレーターは会計・税務・経理領域の一般的な公開求人レンジおよび経験係数に基づく参考試算であり、特定の年収・内定・転職成果を保証するものではありません。", "scopeNotice": "ご入力いただいた条件はすべてお使いのブラウザ内のみで計算され、外部サーバーへ送信・保存されることはありません。"}, "questions": [{"id": "qualification", "step": 1, "title": "現在の保有資格・試験ステータスは？", "help": "資格・科目合格の希少性に応じた基準市場レンジを設定します。", "options": [{"value": "cpa_full", "label": "公認会計士（登録済・修了考査合格）", "desc": "監査・FAS・IPO・CFO領域で最高クラスの市場価値帯"}, {"value": "cpa_pass", "label": "公認会計士 論文式合格（準会員・実務経験中）", "desc": "監査法人・コンサル・事業会社成長枠での評価が高い層"}, {"value": "tax_full", "label": "税理士（登録済・5科目合格）", "desc": "資産税・国際税務・M&A税務・事業会社税務リードの希少層"}, {"value": "tax_subjects", "label": "税理士 科目合格（2〜4科目）または USCPA", "desc": "専門事務所・グローバル経理・IPO準備で年収アップ余地が大"}, {"value": "keiri_pro", "label": "事業会社 経理・財務実務（日商簿記1〜2級等）", "desc": "決算取りまとめ・開示・連結経験で評価が大きく伸びる層"}]}, {"id": "experience", "step": 2, "title": "会計・税務・経理の実務経験年数は？", "help": "実務年数に応じた経験係数（0.90〜1.32倍）を適用します。", "options": [{"value": "lt2", "label": "2年未満（ポテンシャル・立ち上げ期）", "desc": "基礎実務の習得と将来の専門軸選定が重要なフェーズ"}, {"value": "y2_5", "label": "2〜5年（主査・シニアスタッフ相当）", "desc": "最も求人数が多く、FAS・IPO・上場経理へ動きやすい黄金期"}, {"value": "y5_10", "label": "5〜10年（マネージャー・主計リーダー相当）", "desc": "マネジメント・高度な論点整理で年収レンジが一段上がる層"}, {"value": "gt10", "label": "10年以上（部長・パートナー候補・M&A経験有）", "desc": "経営ボード・CFO・事業承継リーダーとしての高単価帯"}]}, {"id": "currentOrg", "step": 3, "title": "現在の所属フィールドに最も近いものは？", "help": "現職環境での市場評価係数と転職時のギャップを算出します。", "options": [{"value": "big4_audit", "label": "大手監査法人・Big4税理士法人", "desc": "大手基準の内部統制・複雑論点経験が転職市場で高く評価"}, {"value": "mid_firm", "label": "中堅・準大手監査法人／会計事務所", "desc": "一気通貫の顧客対応力が事業会社・コンサルで強みに"}, {"value": "listed_keiri", "label": "上場企業 経理・財務・IPO準備部門", "desc": "開示・連結・監査対応経験が即戦力として評価されやすい"}, {"value": "sme_keiri", "label": "中小・ベンチャー企業 経理・管理部門", "desc": "幅広い実務を土台に、上場準備や専門事務所へのステップアップ余地大"}]}, {"id": "targetField", "step": 4, "title": "次期キャリアで最も関心がある領域は？", "help": "志望領域ごとの報酬プレミアム係数を反映します。", "options": [{"value": "fas_ma", "label": "FAS・M&Aアドバイザリー・PEファンド", "desc": "高報酬・高専門性のディール領域（基準比 +18%モデル）"}, {"value": "cfo_ipo", "label": "スタートアップCFO・IPO準備・経営企画", "desc": "ストックオプション含め裁量と成長性が大きい領域（+12%モデル）"}, {"value": "tax_advisory", "label": "コンサル系税理士法人・資産税/国際税務", "desc": "高付加価値案件で専門性と年収を伸ばす領域（+8%モデル）"}, {"value": "listed_mgmt", "label": "上場企業 経理・財務マネージャー（WLB重視含む）", "desc": "安定報酬とリモート・残業抑制を両立しやすい領域（+5%モデル）"}]}, {"id": "currentIncome", "step": 5, "title": "現在の税込年収に最も近い帯を選んでください", "help": "推定市場価値レンジとの差分（年収アップ余地）を比較算出します。", "options": [{"value": "i450", "label": "450万円未満", "desc": "基準比較値：420万円で試算"}, {"value": "i600", "label": "450万〜650万円", "desc": "基準比較値：560万円で試算"}, {"value": "i800", "label": "650万〜900万円", "desc": "基準比較値：760万円で試算"}, {"value": "i1000", "label": "900万円以上", "desc": "基準比較値：1,000万円で試算"}]}, {"id": "priority", "step": 6, "title": "今後のキャリア選択で最優先したい軸は？", "help": "優先軸に合わせた具体的な3アクションを提示します。", "options": [{"value": "income_up", "label": "年収・市場価値を最速で引き上げたい", "desc": "高単価領域の非公開求人とスキル棚卸しを優先"}, {"value": "work_life", "label": "残業抑制・リモート・WLBを改善したい", "desc": "繁忙期負荷の低い上場経理・フレックス環境を優先"}, {"value": "exam_compat", "label": "資格勉強・科目合格（税理士/CPA等）と両立したい", "desc": "試験休暇・残業少なめ環境とAI添削等の学習効率化を両立"}]}], "faqs": [{"q": "算出された市場価値レンジは転職時の年収を保証するものですか？", "a": "いいえ。本ツールは公開求人レンジと一般的な経験・領域係数から算出する参考目安であり、特定の年収・内定・転職成果を保証するものではありません。"}, {"q": "どのような計算式で市場価値を算出していますか？", "a": "保有資格別の基準値（510〜820万円）に、実務経験係数（0.90〜1.32倍）・所属フィールド係数（0.90〜1.06倍）・志望領域係数（1.05〜1.18倍）を乗じ、上下10%の幅を市場レンジとして透明に表示しています。"}, {"q": "入力した年収や資格情報が外部へ送信されることはありますか？", "a": "いいえ。すべてブラウザ内のみで計算が完結し、氏名・メールアドレス入力や外部サーバーへの送信は一切ありません。"}, {"q": "資格勉強（税理士科目・公認会計士論文式）と転職を並行しても大丈夫ですか？", "a": "はい。試験休暇制度や残業月20時間未満の会計事務所・上場経理を選ぶことで、勉強時間を確保しながら実務経験と年収の両立を目指すキャリア設計が可能です。"}, {"q": "人材紹介会社や法人採用チームがデモ・OEM用途で使えますか？", "a": "はい。URL末尾に ?mode=demo を付けると外部導線を完全に非表示にした法人商談デモ表示に切り替わり、貴社向けの面談フォームへ差し替え可能です。"}]};
+  </script>
+  <script>(function (global, factory) {
+  if (typeof module === 'object' && typeof module.exports === 'object') {
+    module.exports = factory();
+  } else {
+    global.CpaCareerRoiCalc = factory();
+  }
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  var QUAL_META = {
+    cpa_full: { name: '公認会計士（登録済）', base: 820, scarcity: 94 },
+    cpa_pass: { name: '公認会計士 論文式合格', base: 650, scarcity: 84 },
+    tax_full: { name: '税理士（登録済・5科目）', base: 760, scarcity: 90 },
+    tax_subjects: { name: '税理士 科目合格 / USCPA', base: 580, scarcity: 74 },
+    keiri_pro: { name: '事業会社 経理・財務実務', base: 510, scarcity: 62 }
+  };
+
+  var EXP_MULT = { lt2: 0.90, y2_5: 1.00, y5_10: 1.16, gt10: 1.32 };
+  var EXP_SCORE = { lt2: 56, y2_5: 76, y5_10: 88, gt10: 95 };
+  var ORG_MULT = { big4_audit: 1.06, mid_firm: 0.96, listed_keiri: 1.02, sme_keiri: 0.90 };
+  var TARGET_META = {
+    fas_ma: { name: 'FAS・M&A・PEファンド', mult: 1.18, score: 94 },
+    cfo_ipo: { name: 'CFO・IPO準備・経営企画', mult: 1.12, score: 88 },
+    tax_advisory: { name: 'コンサル系税理士法人・専門税務', mult: 1.08, score: 82 },
+    listed_mgmt: { name: '上場企業 経理・財務マネージャー', mult: 1.05, score: 78 }
+  };
+  var INCOME_BASE = { i450: 420, i600: 560, i800: 760, i1000: 1000 };
+
+  function evaluate(input) {
+    var qualification = QUAL_META[input.qualification] ? input.qualification : 'cpa_pass';
+    var experience = EXP_MULT[input.experience] ? input.experience : 'y2_5';
+    var currentOrg = ORG_MULT[input.currentOrg] ? input.currentOrg : 'big4_audit';
+    var targetField = TARGET_META[input.targetField] ? input.targetField : 'fas_ma';
+    var currentIncomeKey = INCOME_BASE[input.currentIncome] ? input.currentIncome : 'i600';
+    var priority = ['income_up', 'work_life', 'exam_compat'].indexOf(input.priority) !== -1 ? input.priority : 'income_up';
+
+    var q = QUAL_META[qualification];
+    var t = TARGET_META[targetField];
+    var eMult = EXP_MULT[experience];
+    var oMult = ORG_MULT[currentOrg];
+    var curInc = INCOME_BASE[currentIncomeKey];
+
+    var rawMid = q.base * eMult * oMult * t.mult;
+    var marketMid = Math.round(rawMid / 10) * 10;
+    var marketLow = Math.round((rawMid * 0.90) / 10) * 10;
+    var marketHigh = Math.round((rawMid * 1.10) / 10) * 10;
+
+    var diffMid = marketMid - curInc;
+    var diffHigh = marketHigh - curInc;
+    // 5年間累積手取り増目安（増額がある場合のみ70%手取り係数×5年）
+    var fiveYearNetLift = diffMid > 0 ? Math.round(diffMid * 0.70 * 5) : 0;
+
+    var axisScarcity = q.scarcity;
+    var axisExp = EXP_SCORE[experience];
+    var axisTarget = t.score;
+    var axisExpand = Math.min(96, Math.round((q.scarcity + t.score) / 2 + (currentOrg === 'big4_audit' ? 4 : 0)));
+
+    var formulaText = '基準 ' + q.base + '万円 × 経験 ' + eMult.toFixed(2) + ' × 所属 ' + oMult.toFixed(2) + ' × 志望領域 ' + t.mult.toFixed(2) + ' ＝ 中央目安 ' + marketMid + '万円（±10%レンジ）';
+
+    var actions = [
+      '「' + q.name + ' × ' + t.name + '」に強い会計・士業特化エージェントを2社併用し、非公開求人のリアルな提示レンジを照合する',
+      priority === 'income_up'
+        ? '職務経歴書に「担当した決算規模・連結社数・M&A/税務論点の金額インパクト」を定量記載し、上位レンジ交渉の根拠を固める'
+        : priority === 'work_life'
+        ? '求人比較時に「繁忙期（3〜5月）の平均残業・リモート比率・決算人員体制」を事前確認し、年収維持とWLB改善を両立する'
+        : '試験休暇制度・残業月20時間未満の環境を条件軸に据え、AI答案添削等で限られた勉強時間の回転率を引き上げる',
+      '面接前に志望先（' + t.name + '）の直近IR・開示資料または取扱案件領域を3社分読み込み、即戦力としての再現性を言語化する'
+    ];
+
+    return {
+      qualification: qualification,
+      qualificationName: q.name,
+      targetField: targetField,
+      targetFieldName: t.name,
+      currentIncome: curInc,
+      marketLow: marketLow,
+      marketMid: marketMid,
+      marketHigh: marketHigh,
+      diffMid: diffMid,
+      diffHigh: diffHigh,
+      fiveYearNetLift: fiveYearNetLift,
+      axisScarcity: axisScarcity,
+      axisExp: axisExp,
+      axisTarget: axisTarget,
+      axisExpand: axisExpand,
+      formulaText: formulaText,
+      priority: priority,
+      actions: actions
+    };
+  }
+
+  return {
+    evaluate: evaluate,
+    QUAL_META: QUAL_META,
+    TARGET_META: TARGET_META
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  var params = new URLSearchParams(window.location.search);
+  var isDemo = params.get('mode') === 'demo' || window.__FORCE_STANDALONE_DEMO__ === true;
+  var refParam = (params.get('ref') || '').trim();
+
+  var state = {
+    step: 0,
+    answers: {
+      qualification: 'cpa_pass',
+      experience: 'y2_5',
+      currentOrg: 'big4_audit',
+      targetField: 'fas_ma',
+      currentIncome: 'i600',
+      priority: 'income_up'
+    }
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function appendRef(baseUrl, refVal) {
+    if (!baseUrl) return '';
+    try {
+      var u = new URL(baseUrl);
+      u.searchParams.set('ref', refVal);
+      return u.toString();
+    } catch (e) {
+      return baseUrl;
+    }
+  }
+
+  function buildRangeSvg(res) {
+    var maxVal = Math.max(res.marketHigh, res.currentIncome, 1000) * 1.08;
+    var curW = Math.round((res.currentIncome / maxVal) * 330);
+    var lowW = Math.round((res.marketLow / maxVal) * 330);
+    var midW = Math.round((res.marketMid / maxVal) * 330);
+    var highW = Math.round((res.marketHigh / maxVal) * 330);
+    return (
+      '<svg viewBox="0 0 560 154" role="img" aria-label="現在年収と推定市場価値レンジの比較">' +
+      '<rect x="0" y="0" width="560" height="154" rx="10" fill="#f8fafc"/>' +
+      '<text x="16" y="28" font-size="13" font-weight="700" fill="#0f172a">現在年収（比較基準）</text>' +
+      '<rect x="165" y="14" width="' + curW + '" height="22" rx="8" fill="#94a3b8"/>' +
+      '<text x="544" y="30" font-size="13" font-weight="800" fill="#475569" text-anchor="end">' + res.currentIncome + '万円</text>' +
+      '<text x="16" y="72" font-size="13" font-weight="700" fill="#1e3a8a">推定市場価値（中央）</text>' +
+      '<rect x="165" y="58" width="' + midW + '" height="22" rx="8" fill="#2563eb"/>' +
+      '<text x="544" y="74" font-size="13" font-weight="800" fill="#1e3a8a" text-anchor="end">' + res.marketMid + '万円</text>' +
+      '<text x="16" y="116" font-size="13" font-weight="700" fill="#0f766e">上位レンジ目安（+10%）</text>' +
+      '<rect x="165" y="102" width="' + highW + '" height="22" rx="8" fill="#0f766e"/>' +
+      '<text x="544" y="118" font-size="13" font-weight="800" fill="#0f766e" text-anchor="end">' + res.marketHigh + '万円</text>' +
+      '<text x="16" y="144" font-size="11" fill="#475569">下限目安 ' + res.marketLow + '万円 〜 上限目安 ' + res.marketHigh + '万円（公開求人モデル参考値・内定保証ではありません）</text>' +
+      '</svg>'
+    );
+  }
+
+  function buildAxesSvg(res) {
+    var rows = [
+      { label: '資格・専門希少性', val: res.axisScarcity, color: '#1d4ed8' },
+      { label: '実務経験レンジ', val: res.axisExp, color: '#0f766e' },
+      { label: '志望領域プレミアム', val: res.axisTarget, color: '#7c3aed' },
+      { label: 'キャリア拡張性', val: res.axisExpand, color: '#d97706' }
+    ];
+    var parts = ['<svg viewBox="0 0 560 184" role="img" aria-label="4軸市場価値バランス"><rect x="0" y="0" width="560" height="184" rx="10" fill="#f8fafc"/>'];
+    rows.forEach(function (r, idx) {
+      var y = 24 + idx * 38;
+      var w = Math.round(r.val * 3.2);
+      parts.push('<text x="16" y="' + (y + 14) + '" font-size="14" font-weight="700" fill="#0f172a">' + r.label + '</text>');
+      parts.push('<rect x="170" y="' + y + '" width="320" height="20" rx="10" fill="#e2e8f0"/>');
+      parts.push('<rect x="170" y="' + y + '" width="' + w + '" height="20" rx="10" fill="' + r.color + '"/>');
+      parts.push('<text x="544" y="' + (y + 15) + '" font-size="14" font-weight="800" fill="#0f172a" text-anchor="end">' + r.val + '</text>');
+    });
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  function renderStep(cfg) {
+    var q = cfg.questions[state.step];
+    var total = cfg.questions.length;
+    el('progress-label').textContent = '質問 ' + (state.step + 1) + ' / ' + total;
+    el('progress-pct').textContent = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('progress-fill').style.width = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('q-title').textContent = 'Q' + q.step + '. ' + q.title;
+    el('q-help').textContent = q.help;
+
+    var wrap = el('step-options');
+    wrap.innerHTML = '';
+    q.options.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn' + (state.answers[q.id] === opt.value ? ' selected' : '');
+      btn.innerHTML = '<span class="option-label">' + opt.label + '</span><span class="option-desc">' + opt.desc + '</span>';
+      btn.addEventListener('click', function () {
+        state.answers[q.id] = opt.value;
+        if (state.step < total - 1) {
+          state.step += 1;
+          renderStep(cfg);
+        } else {
+          renderResult(cfg, false);
+        }
+      });
+      wrap.appendChild(btn);
+    });
+    el('btn-prev').classList.toggle('hidden', state.step === 0);
+  }
+
+  function renderResult(cfg, isAutoDemo) {
+    var res = window.CpaCareerRoiCalc.evaluate(state.answers);
+    el('result-panel').classList.remove('hidden');
+    el('res-badge').textContent = res.qualificationName + ' × ' + res.targetFieldName;
+    el('kpi-range').textContent = res.marketLow + '〜' + res.marketHigh + '万円';
+    el('kpi-range-sub').textContent = '中央目安 ' + res.marketMid + '万円';
+    el('kpi-diff').textContent = res.diffMid > 0 ? ('+' + res.diffMid + '万円') : '現水準維持〜上位狙い';
+    el('kpi-diff-sub').textContent = res.diffHigh > 0 ? ('上限比較 +' + res.diffHigh + '万円余地') : 'ハイクラス条件交渉フェーズ';
+    el('kpi-5y').textContent = res.fiveYearNetLift > 0 ? ('+' + res.fiveYearNetLift + '万円') : '条件・WLB改善重視';
+    el('kpi-5y-sub').textContent = res.fiveYearNetLift > 0 ? '5年累積手取り増目安（70%換算）' : '残業抑制・裁量アップ重視';
+    el('formula-box').textContent = '【計算根拠の透明表示】' + res.formulaText;
+
+    el('svg-range').innerHTML = buildRangeSvg(res);
+    el('svg-axes').innerHTML = buildAxesSvg(res);
+
+    var actUl = el('res-actions');
+    actUl.innerHTML = '';
+    res.actions.forEach(function (a) {
+      var li = document.createElement('li');
+      li.textContent = a;
+      actUl.appendChild(li);
+    });
+
+    var effRef = refParam || cfg.defaultRef || 'tool24-direct';
+    var ctaContainer = el('cta-area');
+    ctaContainer.innerHTML = '';
+
+    if (isDemo) {
+      var demoDiv = document.createElement('div');
+      demoDiv.className = 'demo-box';
+      var sanitizedCfg = {
+        appId: cfg.appId,
+        version: cfg.version,
+        mode: 'demo (external links isolated)',
+        selectedPreview: state.answers,
+        marketMidManYen: res.marketMid
+      };
+      demoDiv.innerHTML =
+        '<span class="badge badge-demo">' + cfg.modeConfig.demoFallbackNotice.badge + '</span>' +
+        '<h3 style="margin:8px 0 6px;font-size:17px;">' + cfg.modeConfig.demoFallbackNotice.headline + '</h3>' +
+        '<p style="margin:0 0 10px;font-size:14px;">' + cfg.modeConfig.demoFallbackNotice.body + '</p>' +
+        '<button type="button" class="btn btn-secondary" disabled style="width:100%;opacity:0.85;">' + cfg.modeConfig.demoFallbackNotice.ctaLabel + '</button>' +
+        '<details style="margin-top:10px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">config.json プレビュー（法人カスタマイズ用・サニタイズ済）</summary>' +
+        '<pre class="config-pre">' + JSON.stringify(sanitizedCfg, null, 2) + '</pre></details>';
+      ctaContainer.appendChild(demoDiv);
+    } else {
+      var noteUrl = appendRef(cfg.cta.careerNoteUrl, effRef);
+      var miraiUrl = appendRef(cfg.cta.miraiCpaUrl, effRef);
+      ctaContainer.innerHTML =
+        '<div class="cta-card" id="cta-target">' +
+        '<span class="pr-tag">' + cfg.cta.prBadge + '</span>' +
+        '<h3 style="margin:4px 0 6px;font-size:18px;">次のステップ：特化キャリア比較ガイド＆AI論文添削で市場価値を最大化</h3>' +
+        '<p style="margin:0 0 12px;font-size:14px;color:#334155;">' + cfg.cta.prNotice + '</p>' +
+        '<a class="btn btn-primary" id="main-cta-link" href="' + noteUrl + '" target="_blank" rel="noopener noreferrer">' + cfg.cta.careerNoteLabel + '</a>' +
+        '<p style="margin:6px 0 0;font-size:12px;color:#475569;">' + cfg.cta.careerNoteSub + '</p>' +
+        '<div class="sub-card">' +
+        '<span class="badge badge-accent">姉妹サービス・無料体験</span>' +
+        '<p style="margin:6px 0;font-size:13px;font-weight:700;">' + cfg.cta.miraiCpaSub + '</p>' +
+        '<a class="btn btn-outline" id="sub-cta-link" href="' + miraiUrl + '" target="_blank" rel="noopener noreferrer">' + cfg.cta.miraiCpaLabel + '</a>' +
+        '</div>' +
+        '</div>';
+
+      var mainCta = el('main-cta-link');
+      if (mainCta) {
+        mainCta.addEventListener('click', function () {
+          if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+            window.SimTelemetry.track('sim_cta_click', { tool: cfg.appId, cta: 'career_note', qual: res.qualification, ref: effRef });
+          }
+        });
+      }
+      var subCta = el('sub-cta-link');
+      if (subCta) {
+        subCta.addEventListener('click', function () {
+          if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+            window.SimTelemetry.track('sim_cta_click', { tool: cfg.appId, cta: 'mirai_cpa_ai', qual: res.qualification, ref: effRef });
+          }
+        });
+      }
+    }
+
+    var memoText = '【会計士・税理士・経理 市場価値30秒診断メモ】\n条件: ' + res.qualificationName + ' × ' + res.targetFieldName + '\n推定市場価値レンジ: ' + res.marketLow + '〜' + res.marketHigh + '万円（中央 ' + res.marketMid + '万円）\n根拠: ' + res.formulaText + '\n優先アクション:\n1. ' + res.actions[0] + '\n2. ' + res.actions[1] + '\n3. ' + res.actions[2];
+    var shareText = '会計士・税理士・経理の市場価値30秒診断を試してみたら【' + res.marketLow + '〜' + res.marketHigh + '万円】レンジだった！計算根拠まで全部見えるのわかりやすい。 #公認会計士 #税理士 #経理転職';
+
+    el('btn-copy-memo').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(memoText);
+      el('copy-status').textContent = '診断メモをコピーしました！';
+    };
+    el('btn-copy-share').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(shareText);
+      el('copy-status').textContent = 'Xシェア用サマリー文をコピーしました！';
+    };
+
+    if (!isAutoDemo && window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+      window.SimTelemetry.track('sim_result_view', { tool: cfg.appId, qual: res.qualification, target: res.targetField, marketMid: res.marketMid });
+    }
+    if (!isAutoDemo) {
+      el('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function boot(cfg) {
+    if (isDemo) {
+      document.querySelectorAll('.live-only').forEach(function (node) { node.remove(); });
+      var topBadge = el('demo-top-badge');
+      if (topBadge) topBadge.classList.remove('hidden');
+    }
+
+    var faqWrap = el('faq-list');
+    if (faqWrap && cfg.faqs) {
+      faqWrap.innerHTML = cfg.faqs.map(function (f) {
+        return '<details class="faq-item"><summary>' + f.q + '</summary><p>' + f.a + '</p></details>';
+      }).join('');
+    }
+
+    el('btn-prev').addEventListener('click', function () {
+      if (state.step > 0) { state.step -= 1; renderStep(cfg); }
+    });
+    el('btn-retry').addEventListener('click', function () {
+      state.step = 0; renderStep(cfg);
+      el('quiz-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    renderStep(cfg);
+    if (isDemo) {
+      renderResult(cfg, true);
+    }
+  }
+
+  if (window.__INLINE_TOOL24_CONFIG__) {
+    boot(window.__INLINE_TOOL24_CONFIG__);
+  } else {
+    fetch('./config.json')
+      .then(function (r) { return r.json(); })
+      .then(boot)
+      .catch(function (err) { console.error('config load failed', err); });
+  }
+})();
+</script>
+</body>
+</html>
