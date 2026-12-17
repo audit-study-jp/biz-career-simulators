@@ -294,12 +294,26 @@
 
     d.addEventListener("click", function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
-      if (!a || !isTargetLink(a)) return;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, w.location.href);
+        if (u.hostname === "ck.jp.ap.valuecommerce.com") {
+          track("sim_cta_click", {
+            cta_type: "vc_direct",
+            cta_host: u.hostname,
+            vc_sid: sanitizeToken(u.searchParams.get("sid") || ""),
+            vc_pid: sanitizeToken(u.searchParams.get("pid") || ""),
+            cta_slot: "vc_direct"
+          });
+          return;
+        }
+      } catch (_) {}
+      if (!isTargetLink(a)) return;
       decorateLinks(a.parentElement || d);
       try {
-        var u = new URL(a.href);
-        if (u.origin !== w.location.origin) {
-          track("sim_cta_click", parseCtaMeta(a, u));
+        var u2 = new URL(a.href);
+        if (u2.origin !== w.location.origin) {
+          track("sim_cta_click", parseCtaMeta(a, u2));
         }
       } catch (_) {}
     });

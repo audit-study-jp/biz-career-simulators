@@ -1451,3 +1451,102 @@ html, body {
     white-space: normal;
   }
 }
+
+/* Direct PR offer block (styles verbatim affiliate anchor via outer wrapper without modifying link attributes) */
+.vc-direct-offer-box {
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.vc-direct-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.vc-pr-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.vc-direct-heading {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.vc-direct-note {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.vc-direct-list {
+  display: grid;
+  gap: 10px;
+}
+
+.vc-direct-item {
+  display: grid;
+  gap: 6px;
+}
+
+.vc-direct-target {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.vc-direct-link-wrap a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #0f4c81;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.45;
+  text-decoration: none;
+  text-align: center;
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+.vc-direct-link-wrap a:hover {
+  background: #0a365c;
+}
+
+.vc-direct-link-sub a {
+  background: #ffffff;
+  color: #0f4c81;
+  border: 1.5px solid #0f4c81;
+}
+
+.vc-direct-link-sub a:hover {
+  background: #eff6ff;
+}
+
+.vc-direct-link-wrap img {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  pointer-events: none;
+}

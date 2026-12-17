@@ -755,6 +755,20 @@
           + '  <a id="primaryCtaLink" class="btn btn-primary" data-testid="primary-cta" href="' + escapeHtml(route.primary.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.primary.ctaLabel) + '</a>'
           + (route.primary.microCopy ? '  <p class="cta-microcopy">' + escapeHtml(route.primary.microCopy) + '</p>' : '')
           + '</article>'
+          + '<div class="vc-direct-offer-box" data-testid="vc-direct-offer-box">'
+          + '  <div class="vc-direct-header"><span class="vc-pr-pill">PR</span><span class="vc-direct-heading">公式無料キャリア相談へ直接進む（広告リンク）</span></div>'
+          + '  <p class="vc-direct-note">※本枠には広告（PR）リンクを含みます。現在のキャリア・年齢帯に合う窓口をお選びください。</p>'
+          + '  <div class="vc-direct-list">'
+          + '    <div class="vc-direct-item">'
+          + '      <span class="vc-direct-target">現役ITエンジニアの高年収・事業会社転職向け</span>'
+          + '      <div class="vc-direct-link-wrap" data-vc-pid="892776697"><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3792814&pid=892776697" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3792814&pid=892776697" height="1" width="1" border="0">TechClipsエージェントで現役エンジニアに高年収・事業会社求人を無料相談する →</a></div>'
+          + '    </div>'
+          + '    <div class="vc-direct-item">'
+          + '      <span class="vc-direct-target">40〜50代のIT人材・ハイクラス転職支援向け</span>'
+          + '      <div class="vc-direct-link-wrap vc-direct-link-sub" data-vc-pid="892776700"><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3792814&pid=892776700" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3792814&pid=892776700" height="1" width="1" border="0">40〜50代のIT人材向け｜エイジレスエージェントの無料キャリア相談を見る →</a></div>'
+          + '    </div>'
+          + '  </div>'
+          + '</div>'
           + preCheckHtml
           + secondaryHtml
           + browserTipHtml;

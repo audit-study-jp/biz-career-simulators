@@ -969,6 +969,16 @@
         '<a id="primaryCtaLink" class="btn btn-next" data-testid="primary-cta" href="' + escapeHtml(primaryUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(route.primary.ctaLabel) + "</a>" +
         (route.primary.microCopy ? '<p class="cta-microcopy">' + escapeHtml(route.primary.microCopy) + "</p>" : "") +
       "</article>" +
+      '<div class="vc-direct-offer-box" data-testid="vc-direct-offer-box">' +
+        '<div class="vc-direct-header"><span class="vc-pr-pill">PR</span><span class="vc-direct-heading">生命保険・家計固定費の無料FP相談へ直接進む（広告リンク）</span></div>' +
+        '<p class="vc-direct-note">※本枠には広告（PR）リンクを含みます。生命保険の新規加入・見直しや家計全体のバランス整理をご希望の方向けの相談窓口です。</p>' +
+        '<div class="vc-direct-list">' +
+          '<div class="vc-direct-item">' +
+            '<span class="vc-direct-target">全国対応・生命保険の新規加入および見直し無料相談</span>' +
+            '<div class="vc-direct-link-wrap" data-vc-pid="892776702"><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3792814&pid=892776702" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3792814&pid=892776702" height="1" width="1" border="0">みんなの生命保険アドバイザーで生命保険・固定費の見直しを無料相談する →</a></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
       preCheckHtml +
       secondaryHtml +
       browserTipHtml;
