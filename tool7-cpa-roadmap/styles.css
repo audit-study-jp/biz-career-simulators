@@ -1390,3 +1390,12 @@ a {
   flex: 1 1 auto;
   min-width: 0;
 }
+
+/* CRO-CPA-MINI-CTA */
+.mini-cta-jump { margin: 12px 0 16px; }
+.mini-cta-jump a {
+  display: flex; align-items: center; justify-content: center; min-height: 46px;
+  padding: 10px 16px; border-radius: 11px; background: #eff6ff; border: 1.5px solid #93c5fd;
+  color: #1e40af; font-weight: 800; font-size: 0.92rem; text-decoration: none; text-align: center;
+}
+.mini-cta-jump a:hover { background: #dbeafe; }

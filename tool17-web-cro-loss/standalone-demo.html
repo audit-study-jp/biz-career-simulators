@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>【技術デモ】中小企業のWeb集客・LP離脱＆SEO/AEO機会損失 30秒ROI診断（単体HTML版）</title>
+  <meta name="description" content="登録不要・5問30秒で自社サイト・LPの月間PV・CVR・成約単価から、放置している年間機会損失額、改善3シナリオ、投資回収月数、初年度ROIと社内稟議カードをブラウザ完結で試算。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f172a'/%3E%3Cstop offset='1' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3EROI%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --ink-soft: #1e293b;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --border-soft: #d8e0ec;
+  --navy: #0f172a;
+  --blue: #0284c7;
+  --blue-dark: #0369a1;
+  --blue-soft: #f0f9ff;
+  --blue-border: #bae6fd;
+  --emerald: #047857;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --radius: 16px;
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+a { color: inherit; }
+button, select, input { font-family: inherit; font-size: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+.wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+
+.site-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-soft); }
+.header-inner { min-height: 56px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.brand-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.96rem; }
+.brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0f172a, var(--blue)); color: #fff; display: inline-grid; place-items: center; font-size: 0.78rem; font-weight: 800; flex-shrink: 0; }
+.badge-free, .badge-demo { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+.badge-free { background: var(--blue-soft); border: 1px solid var(--blue-border); color: var(--blue-dark); }
+.badge-demo { background: #ecfdf5; border: 1px solid #a7f3d0; color: var(--emerald); }
+
+.breadcrumb { margin: 12px 0 6px; font-size: 0.82rem; color: var(--muted); }
+.breadcrumb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.breadcrumb-list li + li::before { content: "›"; margin-right: 6px; color: #94a3b8; }
+.breadcrumb-list a { text-decoration: underline; text-underline-offset: 3px; }
+
+.demo-banner { margin: 12px 0; padding: 14px 16px; border-radius: 14px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; font-size: 0.9rem; }
+.demo-banner strong { display: block; margin-bottom: 4px; }
+
+.hero-card { margin: 12px 0 16px; padding: 24px 22px; border-radius: 20px; background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 55%, #0284c7 100%); color: #fff; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14); }
+.hero-kicker { display: inline-block; margin-bottom: 8px; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 0.78rem; font-weight: 700; }
+.hero-card h1 { margin: 0 0 8px; font-size: clamp(1.26rem, 3vw, 1.85rem); line-height: 1.35; }
+.hero-lead { margin: 0 0 12px; font-size: 0.94rem; color: #e2e8f0; max-width: 78ch; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-pill { padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); font-size: 0.78rem; font-weight: 700; }
+
+.mandatory-disclaimer { margin: 10px 0; padding: 11px 14px; border-radius: 12px; background: var(--amber-soft); border: 1px solid var(--amber-border); color: #78350f; font-size: 0.82rem; line-height: 1.55; }
+.card { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+.mode-switch-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.progress-meta { font-size: 0.86rem; font-weight: 800; color: var(--blue-dark); }
+.progress-track { width: 100%; height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-bottom: 16px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), #38bdf8); border-radius: 999px; transition: width 0.2s ease; }
+
+.tab-group { display: inline-flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+.mode-tab-btn { min-height: 44px; padding: 8px 14px; border: none; border-radius: 9px; background: transparent; color: var(--muted); font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+.mode-tab-btn.active { background: #fff; color: var(--blue-dark); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+
+.question-title { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.4; }
+.question-help { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
+.options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.option-btn { width: 100%; min-height: 54px; text-align: left; padding: 12px 14px; border-radius: 13px; border: 2px solid var(--border-soft); background: #fff; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+.option-btn:hover { border-color: var(--blue); background: #f8fcff; }
+.option-btn.selected { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
+.option-label { font-weight: 800; font-size: 0.94rem; }
+.option-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+.wizard-nav { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 11px; font-size: 0.92rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-secondary { background: #f1f5f9; color: var(--ink); border-color: var(--border); }
+.btn-ghost { background: transparent; color: var(--muted); border-color: var(--border-soft); }
+
+.bulk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.field-group { display: flex; flex-direction: column; gap: 6px; }
+.field-group label { font-size: 0.86rem; font-weight: 800; color: var(--ink-soft); }
+.field-select { width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; color: var(--ink); font-size: 16px; }
+
+.result-hero { padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%); border: 1.5px solid var(--blue-border); margin-bottom: 16px; }
+.result-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 0.78rem; font-weight: 800; margin-bottom: 8px; }
+.result-type-title { margin: 0 0 6px; font-size: clamp(1.2rem, 2.8vw, 1.52rem); }
+.result-headline { margin: 0 0 8px; font-size: 0.96rem; font-weight: 700; color: var(--blue-dark); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+.kpi-box { background: #fff; border: 1px solid var(--border-soft); border-radius: 13px; padding: 14px 16px; }
+.kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.kpi-value { font-size: 1.34rem; font-weight: 900; color: var(--ink); }
+.kpi-sub { font-size: 0.78rem; color: var(--emerald); font-weight: 700; margin-top: 2px; }
+
+.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 14px 0; }
+.chart-panel { background: #fff; border: 1px solid var(--border-soft); border-radius: 14px; padding: 15px; }
+.chart-panel h3 { margin: 0 0 10px; font-size: 0.96rem; }
+.chart-panel svg { width: 100%; height: auto; display: block; }
+
+.list-box { background: #f8fafc; border: 1px solid var(--border-soft); border-radius: 13px; padding: 16px; margin: 14px 0; }
+.list-box h3 { margin: 0 0 8px; font-size: 0.96rem; }
+.list-box ol { margin: 0; padding-left: 20px; font-size: 0.9rem; }
+.list-box li + li { margin-top: 6px; }
+
+.cta-box { margin: 16px 0; padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 100%); color: #fff; }
+.cta-pr-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); font-size: 0.76rem; font-weight: 800; margin-bottom: 8px; }
+.cta-box h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.cta-box p { margin: 0 0 14px; font-size: 0.9rem; color: #e2e8f0; }
+.cta-link-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 20px; border-radius: 12px; background: #f59e0b; color: #0f172a; font-weight: 900; font-size: 0.96rem; text-decoration: none; width: 100%; max-width: 440px; }
+
+.action-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.copy-toast { font-size: 0.84rem; font-weight: 700; color: var(--emerald); min-height: 20px; }
+.demo-config-box { margin-top: 14px; padding: 15px; border-radius: 14px; background: #0f172a; color: #e2e8f0; overflow-x: auto; }
+.demo-config-box pre { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+
+.faq-card, .cross-tool-section { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+.faq-card h2, .cross-tool-section h2 { margin: 0 0 12px; font-size: 1.14rem; }
+.faq-item { border-top: 1px solid var(--border-soft); padding: 10px 0; }
+.faq-item:first-child { border-top: none; }
+.faq-item summary { font-weight: 800; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.faq-item p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); }
+.cross-tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.cross-tool-card { display: flex; flex-direction: column; gap: 6px; padding: 15px; border-radius: 13px; border: 1px solid var(--border-soft); background: #f8fafc; text-decoration: none; }
+.cross-tool-kicker { font-size: 0.76rem; font-weight: 800; color: var(--blue-dark); }
+.cross-tool-title { font-size: 0.95rem; font-weight: 800; }
+.cross-tool-desc { font-size: 0.82rem; color: var(--muted); }
+.cross-tool-cta { margin-top: auto; font-size: 0.84rem; font-weight: 800; color: var(--blue); }
+.site-footer { padding-bottom: 24px; }
+
+@media (max-width: 640px) {
+  .site-header { position: static; }
+  .header-inner { min-height: 42px; padding: 6px 0; }
+  .breadcrumb { margin: 4px 0; font-size: 0.74rem; }
+  .hero-card { margin: 6px 0 8px; padding: 12px 14px; border-radius: 14px; }
+  .hero-kicker, .hero-lead, .hero-pills { display: none !important; }
+  .hero-card h1 { font-size: 1.04rem; line-height: 1.32; margin: 0; }
+  main > .mandatory-disclaimer { margin: 6px 0 8px; padding: 6px 10px; font-size: 0.72rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card, .faq-card, .cross-tool-section { padding: 12px 14px; }
+  .mode-switch-bar { margin-bottom: 8px; gap: 6px; }
+  .progress-track { margin-bottom: 8px; }
+  .question-title { font-size: 0.98rem; margin: 0 0 4px; }
+  .question-help { font-size: 0.78rem; margin: 0 0 8px; line-height: 1.4; }
+  .options-grid, .charts-grid, .bulk-grid, .cross-tool-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title"><span class="brand-icon" aria-hidden="true">ROI</span><span>Web集客・LP離脱＆SEO機会損失ROI診断</span></div>
+      <div id="headerBadgeSlot"><span class="badge-free">無料・登録不要・ブラウザ完結</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+
+    <div id="demoBanner" class="demo-banner hidden" data-testid="demo-banner" role="status">
+      <strong>クリーン技術デモモード（法人Web改善・診断ツール受託商談用）</strong>
+      外部リンク・回遊導線をDOMレベルで完全非表示にし、機会損失ROI試算・3シナリオSVG・config.json分離設計のみを実演できます。
+    </div>
+
+    <section class="hero-card">
+      <span class="hero-kicker">5問・約30秒・法人稟議カードPNG生成対応</span>
+      <h1>中小企業のWeb集客・LP離脱＆SEO/AEO機会損失 30秒ROI診断</h1>
+      <p class="hero-lead">月間PV・現在CVR・成約単価・最大課題・改善予算の5問から、放置している年間機会損失額・改善3シナリオ・投資回収期間・初年度ROIをブラウザ完結で試算します。</p>
+      <div class="hero-pills">
+        <span class="hero-pill">保守/標準/上位 3シナリオ試算</span>
+        <span class="hero-pill">投資回収月数＆初年度ROI</span>
+        <span class="hero-pill">稟議カードPNG＆メモ出力</span>
+      </div>
+    </section>
+
+    <aside class="mandatory-disclaimer" data-disclaimer="hero" role="note" aria-label="試算の前提と免責事項">
+      <strong>【試算の前提】</strong>
+      本ツールは一般的なWeb改善モデル（問い合わせ成約率25%想定）に基づく参考概算です。実際の売上・CVR・検索順位の改善効果を保証するものではないため、導入判断前は必ず個別見積・現状分析をご確認ください。
+    </aside>
+
+    <section class="card" aria-label="ROI診断フォーム">
+      <div class="mode-switch-bar">
+        <div id="progressMeta" class="progress-meta">ステップ 1 / 5（約30秒・選択で自動遷移）</div>
+        <div class="tab-group" role="tablist" aria-label="入力モード切替">
+          <button id="tabWizard" type="button" class="mode-tab-btn active" role="tab">1問ずつ診断</button>
+          <button id="tabBulk" type="button" class="mode-tab-btn" role="tab">全5問一括調整</button>
+        </div>
+      </div>
+
+      <div id="wizardPanel">
+        <div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill" style="width: 20%;"></div></div>
+        <h2 id="questionTitle" class="question-title"></h2>
+        <p id="questionHelp" class="question-help"></p>
+        <div id="optionsGrid" class="options-grid"></div>
+        <div class="wizard-nav">
+          <button id="btnPrev" type="button" class="btn btn-secondary">← 前の質問に戻る</button>
+          <button id="btnNext" type="button" class="btn btn-primary">次の質問へ →</button>
+        </div>
+      </div>
+
+      <div id="bulkPanel" class="hidden">
+        <div id="bulkFields" class="bulk-grid"></div>
+        <div class="wizard-nav">
+          <span></span>
+          <button id="btnRunBulk" type="button" class="btn btn-primary">この条件でROIを再試算 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden" data-testid="result-section" aria-live="polite">
+      <div class="result-hero">
+        <span id="resultBadge" class="result-badge"></span>
+        <h2 id="resultTypeTitle" class="result-type-title"></h2>
+        <p id="resultHeadline" class="result-headline"></p>
+        <p id="resultSummary"></p>
+      </div>
+
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <div class="charts-grid">
+        <div class="chart-panel"><h3>現状 vs 改善後の年間売上目安</h3><div id="chartSalesSvg"></div></div>
+        <div class="chart-panel"><h3>3シナリオ 年間機会損失の回収余地</h3><div id="chartScenarioSvg"></div></div>
+        <div class="chart-panel"><h3>5軸 Web集客改善ROIレーダー</h3><div id="chartRadarSvg"></div></div>
+      </div>
+
+      <div class="list-box">
+        <h3>優先して着手すべき改善3ステップ</h3>
+        <ol id="actionsList"></ol>
+      </div>
+
+      
+
+      <div class="action-toolbar">
+        <button id="btnCopyMemo" type="button" class="btn btn-secondary">社内稟議メモをコピー</button>
+        <button id="btnDownloadPng" type="button" class="btn btn-secondary">稟議カードPNG保存（1200×630）</button>
+        <button id="btnReset" type="button" class="btn btn-ghost">条件をリセットして再試算</button>
+      </div>
+      <div id="copyToast" class="copy-toast" aria-live="polite"></div>
+
+      <div id="demoConfigSlot" class="hidden"></div>
+
+      <aside class="mandatory-disclaimer" data-disclaimer="result" role="note" aria-label="結果画面免責事項">
+        <strong>【免責事項】</strong>
+        上記の機会損失額・投資回収月数・初年度ROIは標準モデルに基づく参考概算であり、売上・成約率・検索順位の成果保証を行うものではありません。
+      </aside>
+    </section>
+
+    
+  </main>
+
+  <footer class="wrap site-footer">
+    <aside class="mandatory-disclaimer" data-disclaimer="footer" role="note" aria-label="フッター免責事項">
+      <strong>【ご利用上の注意】</strong>
+      本シミュレーターはすべての計算・SVGグラフ描画・1200×630 PNG生成をブラウザ内のみで完結し、入力データを外部サーバーへ送信しません。標準モデルに基づく概算参考ツールであり、成果保証には該当しません。
+    </aside>
+  </footer>
+
+  <script>window.APP_FORCE_DEMO = true;</script>
+<script>
+(function (global) {
+  "use strict";
+
+  var ISSUE_META = {
+    mobile_speed: {
+      id: "mobile_speed",
+      badge: "スマホFV・表示速度改善優先型",
+      title: "スマホ表示崩れ・初期離脱の改善で即効回収するタイプ",
+      liftLow: 0.20,
+      liftStd: 0.35,
+      liftHigh: 0.55,
+      headline: "スマホ初期画面と表示速度のボトルネック解消だけで、広告費を増やさず問い合わせ数を底上げ",
+      summary: "モバイル画面でのファーストビュー離脱・タップしづらさ・重い読み込みは最も機会損失が大きいポイントです。LP構造とスマホUI・表示速度をピンポイント改修することで、既存アクセスのまま問い合わせ件数を短期間で伸ばせます。",
+      actions: [
+        "スマホ（375px幅）でファーストビュー内に価値提案と最初のアクションボタンが収まるか点検する",
+        "入力フォームの項目数と文字サイズ（16px以上・ボタン44px以上）を統一し途中離脱を防ぐ",
+        "軽量静的パーツ・WebP画像・不要スクリプト削減で1秒以内の初期表示を実現する"
+      ]
+    },
+    lp_form_drop: {
+      id: "lp_form_drop",
+      badge: "LP導線・フォームCRO優先型",
+      title: "LP構成・フォーム摩擦の削減でCVRを引き上げるタイプ",
+      liftLow: 0.25,
+      liftStd: 0.45,
+      liftHigh: 0.70,
+      headline: "「読まれて終わり」のLPへ30秒診断と一人称CTAを組み込み、見込み客の取りこぼしを回収",
+      summary: "訪問数があるのに問い合わせが少ない場合、フォーム入力の心理ハードルとCTA導線の弱さが主因です。登録不要の30秒セルフ診断や比較ステップを入口に置くことで、検討層の納得度と問い合わせ転換率を同時に改善できます。",
+      actions: [
+        "問い合わせ前のワンクッションとして30秒でメリットが見える簡易シミュレーターを導入する",
+        "CTAボタンを「送信」ではなく「自分の試算結果をもとに相談する」などベネフィット明示へ改善する",
+        "GA4・イベント計測（診断完了→CTAクリック）を設置し、改善前後のCVRを定量検証する"
+      ]
+    },
+    seo_aeo_gap: {
+      id: "seo_aeo_gap",
+      badge: "テクニカルSEO・AEO/llms.txt強化型",
+      title: "構造化データ・AI検索対応で自然流入と信頼性を伸ばすタイプ",
+      liftLow: 0.20,
+      liftStd: 0.40,
+      liftHigh: 0.65,
+      headline: "JSON-LD構造化データ・llms.txt・FAQ最適化で検索エンジン＆AI検索からの高品質流入を拡大",
+      summary: "検索エンジンや生成AI検索（AEO/GEO）に正しく自社サービスが引用されない状態では、検討度の高い法人見込み客を競合へ逃し続けます。テクニカルSEO基盤とFAQ構造化を一括整備することで、広告に依存しない資産型集客を構築できます。",
+      actions: [
+        "WebApplication / FAQPage / BreadcrumbList 等のJSON-LD構造化データとsitemap.xmlを整備する",
+        "AI検索クローラー向けの llms.txt を配置し、サービス特徴・料金目安・FAQを明快に記述する",
+        "比較・料金・導入事例の意図別ページを内部リンクで接続し、問い合わせ導線を最短化する"
+      ]
+    },
+    no_interactive_tool: {
+      id: "no_interactive_tool",
+      badge: "無料診断ツール・インタラクティブ提案導入型",
+      title: "動く30秒Web診断ツール導入でリード獲得と商談化を加速するタイプ",
+      liftLow: 0.30,
+      liftStd: 0.50,
+      liftHigh: 0.80,
+      headline: "「読むだけLP」から「触って納得する30秒診断ツール」へ進化させ、見込み客の質と商談化率を向上",
+      summary: "B2B・高単価商材では、顧客が自分で金額メリットや適性を30秒で試算できる体験（Engineering as Marketing）が圧倒的な差別化になります。維持費¥0の静的HTML/JS構成ならサーバー負担ゼロで既存サイトへ組み込めます。",
+      actions: [
+        "顧客が商談前に最も気にする数値（削減コスト・ROI・適性）を5問30秒で試算できるツールを設計する",
+        "通常Web集客用と商談実演用（?mode=demo・オフライン単体HTML）を1ソースで両立させる",
+        "結果カードPNG保存やメモコピー機能を付け、社内稟議・チーム共有からの自然紹介を生む"
+      ]
+    }
+  };
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function normalizeInput(raw) {
+    var src = raw || {};
+    var validPvs = [1000, 5000, 15000, 50000];
+    var validCvrs = [0.3, 0.8, 1.5, 2.5];
+    var validPrices = [3, 10, 30, 80];
+    var validIssues = ["mobile_speed", "lp_form_drop", "seo_aeo_gap", "no_interactive_tool"];
+    var validBudgets = [5, 8, 15];
+
+    var monthlyPv = validPvs.indexOf(Number(src.monthlyPv)) !== -1 ? Number(src.monthlyPv) : 5000;
+    var currentCvrPct = validCvrs.indexOf(Number(src.currentCvrPct)) !== -1 ? Number(src.currentCvrPct) : 0.8;
+    var dealValueMan = validPrices.indexOf(Number(src.dealValueMan)) !== -1 ? Number(src.dealValueMan) : 10;
+    var mainIssue = validIssues.indexOf(src.mainIssue) !== -1 ? src.mainIssue : "lp_form_drop";
+    var budgetMan = validBudgets.indexOf(Number(src.budgetMan)) !== -1 ? Number(src.budgetMan) : 8;
+
+    return {
+      monthlyPv: monthlyPv,
+      currentCvrPct: currentCvrPct,
+      dealValueMan: dealValueMan,
+      mainIssue: mainIssue,
+      budgetMan: budgetMan
+    };
+  }
+
+  function evaluate(rawInput) {
+    var input = normalizeInput(rawInput);
+    var meta = ISSUE_META[input.mainIssue];
+
+    var currentMonthlyLeads = Math.max(0.5, Math.round((input.monthlyPv * (input.currentCvrPct / 100)) * 10) / 10);
+    // 問い合わせ→成約率の標準モデル（25%）
+    var closeRate = 0.25;
+    var currentMonthlySalesMan = Math.round(currentMonthlyLeads * closeRate * input.dealValueMan * 10) / 10;
+    var currentAnnualSalesMan = Math.max(10, Math.round(currentMonthlySalesMan * 12));
+
+    var lowGainAnnualMan = Math.max(5, Math.round(currentAnnualSalesMan * meta.liftLow));
+    var stdGainAnnualMan = Math.max(lowGainAnnualMan + 5, Math.round(currentAnnualSalesMan * meta.liftStd));
+    var highGainAnnualMan = Math.max(stdGainAnnualMan + 10, Math.round(currentAnnualSalesMan * meta.liftHigh));
+
+    var stdMonthlyGainMan = Math.max(0.5, Math.round((stdGainAnnualMan / 12) * 10) / 10);
+    var paybackMonths = Math.max(0.3, Math.round((input.budgetMan / stdMonthlyGainMan) * 10) / 10);
+    var firstYearNetMan = Math.round(stdGainAnnualMan - input.budgetMan);
+    var firstYearRoiPct = Math.round(((stdGainAnnualMan - input.budgetMan) / input.budgetMan) * 100);
+
+    var radar = [
+      { label: "改善インパクト", score: clamp(Math.round(58 + meta.liftStd * 75), 40, 98) },
+      { label: "回収スピード", score: clamp(Math.round(98 - paybackMonths * 6.5), 35, 98) },
+      { label: "導入コスト効率", score: clamp(Math.round(92 - input.budgetMan * 1.6), 55, 96) },
+      { label: "自然流入資産性", score: clamp(input.mainIssue === "seo_aeo_gap" || input.mainIssue === "no_interactive_tool" ? 92 : 78, 50, 96) },
+      { label: "商談転用性", score: clamp(input.mainIssue === "no_interactive_tool" ? 95 : 82, 50, 96) }
+    ];
+
+    return {
+      input: input,
+      meta: meta,
+      current: {
+        monthlyLeads: currentMonthlyLeads,
+        monthlySalesMan: currentMonthlySalesMan,
+        annualSalesMan: currentAnnualSalesMan
+      },
+      scenarios: {
+        lowGainAnnualMan: lowGainAnnualMan,
+        stdGainAnnualMan: stdGainAnnualMan,
+        highGainAnnualMan: highGainAnnualMan,
+        stdAfterAnnualMan: currentAnnualSalesMan + stdGainAnnualMan,
+        stdMonthlyGainMan: stdMonthlyGainMan,
+        paybackMonths: paybackMonths,
+        firstYearNetMan: firstYearNetMan,
+        firstYearRoiPct: firstYearRoiPct
+      },
+      radar: radar
+    };
+  }
+
+  var api = { ISSUE_META: ISSUE_META, normalizeInput: normalizeInput, evaluate: evaluate };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  global.Tool17Calc = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var Calc = window.Tool17Calc;
+
+  var QUESTIONS = [
+    {
+      id: "monthlyPv",
+      step: 1,
+      title: "自社サイト・LPの月間アクセス数（PV目安）は？",
+      help: "現在のアクセス規模から、CVR改善・SEO強化による売上伸びしろを算出します。",
+      options: [
+        { value: 1000, label: "月間 1,000 PV前後", desc: "立ち上げ期・小規模サービスサイト・特定LP" },
+        { value: 5000, label: "月間 5,000 PV前後", desc: "中小企業の標準的なコーポレート・サービスサイト" },
+        { value: 15000, label: "月間 15,000 PV前後", desc: "SEO記事や広告運用が回り始めている成長サイト" },
+        { value: 50000, label: "月間 50,000 PV以上", desc: "CVR 0.1%改善だけで大きな売上インパクトが出る規模" }
+      ]
+    },
+    {
+      id: "currentCvrPct",
+      step: 2,
+      title: "現在の問い合わせ・資料請求・申込率（CVR目安）は？",
+      help: "訪問数に対する問い合わせ・申込の割合（概算）を選んでください。",
+      options: [
+        { value: 0.3, label: "0.3%前後（ほぼ問い合わせが来ない）", desc: "LP構造・スマホUI・CTA導線に大きな改善余地あり" },
+        { value: 0.8, label: "0.8%前後（平均的だが伸ばしたい）", desc: "30秒診断ツールやフォーム改善で1.2%超を狙える水準" },
+        { value: 1.5, label: "1.5%前後（一定反応あり）", desc: "SEO/AEO自然流入増と商談化率向上の掛け算が有効" },
+        { value: 2.5, label: "2.5%以上（高反応・規模拡大期）", desc: "AI検索対応と診断コンテンツ横展開でリード量を拡大" }
+      ]
+    },
+    {
+      id: "dealValueMan",
+      step: 3,
+      title: "1件成約あたりの平均単価・LTV（万円）は？",
+      help: "機会損失額（年間）と投資回収月数を試算する基準になります。",
+      options: [
+        { value: 3, label: "3万円前後（スポット・小額商品）", desc: "単品サービス・講座・サブスク初期単価" },
+        { value: 10, label: "10万円前後（標準B2B/専門サービス）", desc: "定額パッケージ・制作・コンサル・士業案件" },
+        { value: 30, label: "30万円前後（法人継続・中規模案件）", desc: "年契約SaaS・法人受託・人材紹介・住宅/不動産" },
+        { value: 80, label: "80万円以上（高単価B2B・エンタープライズ）", desc: "年間顧問・システム開発・大型法人契約" }
+      ]
+    },
+    {
+      id: "mainIssue",
+      step: 4,
+      title: "現在いちばん気になっているWeb集客の課題は？",
+      help: "課題タイプに応じた標準改善シナリオ（保守・標準・上位）と優先3ステップを提示します。",
+      options: [
+        { value: "mobile_speed", label: "スマホで見づらい・表示が重くすぐ離脱される", desc: "スマホFV短縮・表示速度1秒以内化が最優先" },
+        { value: "lp_form_drop", label: "アクセスはあるのに問い合わせ・申込に至らない", desc: "フォーム摩擦削減・一人称CTA・診断入口導入が有効" },
+        { value: "seo_aeo_gap", label: "Google検索やAI検索（ChatGPT/Gemini等）で出てこない", desc: "JSON-LD構造化データ・llms.txt・テクニカルSEO整備" },
+        { value: "no_interactive_tool", label: "他社と差別化できる「動く30秒診断ツール」がない", desc: "維持費¥0の診断シミュレーターでリード獲得と商談化を加速" }
+      ]
+    },
+    {
+      id: "budgetMan",
+      step: 5,
+      title: "想定しているWeb改善・ツール導入予算は？",
+      help: "タップするとそのまま年間機会損失額・投資回収月数・初年度ROIが表示されます。",
+      options: [
+        { value: 5, label: "5万円パッケージ（スポット改修・SEO/構造化）", desc: "サイト高速化・JSON-LD・llms.txt・スマホUI改修目安" },
+        { value: 8, label: "8万円パッケージ（30秒Web診断ツール開発）", desc: "維持費¥0の静的Web診断＋商談用オフライン単体HTML込み" },
+        { value: 15, label: "15万円パッケージ（LP改善＋診断ツール一式）", desc: "CVR改善・計測設計・診断アプリ＋提案スライド一括導入" }
+      ]
+    }
+  ];
+
+  var FALLBACK_CONFIG = {
+    schemaVersion: "1.0.0",
+    meta: { toolId: "tool17-web-cro-loss", version: "1.0.0", title: "中小企業のWeb集客・LP離脱＆SEO/AEO機会損失 30秒ROI診断", shortTitle: "Web集客・LP離脱＆SEO機会損失ROI診断", updatedAt: "2026-12-17" },
+    defaults: { monthlyPv: 5000, currentCvrPct: 0.8, dealValueMan: 10, mainIssue: "lp_form_drop", budgetMan: 8 },
+    demoPreset: { monthlyPv: 15000, currentCvrPct: 0.8, dealValueMan: 30, mainIssue: "no_interactive_tool", budgetMan: 8 },
+    guides: null
+  };
+
+  var params = new URLSearchParams(window.location.search || "");
+  var IS_DEMO = window.APP_FORCE_DEMO === true || params.get("mode") === "demo";
+
+  var appConfig = FALLBACK_CONFIG;
+  var state = Object.assign({}, FALLBACK_CONFIG.defaults);
+  var currentStep = 0, inputMode = "wizard", hasEvaluated = false, lastResult = null;
+
+  var els = {
+    headerBadgeSlot: document.getElementById("headerBadgeSlot"),
+    demoBanner: document.getElementById("demoBanner"),
+    tabWizard: document.getElementById("tabWizard"),
+    tabBulk: document.getElementById("tabBulk"),
+    wizardPanel: document.getElementById("wizardPanel"),
+    bulkPanel: document.getElementById("bulkPanel"),
+    progressMeta: document.getElementById("progressMeta"),
+    progressFill: document.getElementById("progressFill"),
+    questionTitle: document.getElementById("questionTitle"),
+    questionHelp: document.getElementById("questionHelp"),
+    optionsGrid: document.getElementById("optionsGrid"),
+    btnPrev: document.getElementById("btnPrev"),
+    btnNext: document.getElementById("btnNext"),
+    btnRunBulk: document.getElementById("btnRunBulk"),
+    bulkFields: document.getElementById("bulkFields"),
+    resultSection: document.getElementById("resultSection"),
+    resultBadge: document.getElementById("resultBadge"),
+    resultTypeTitle: document.getElementById("resultTypeTitle"),
+    resultHeadline: document.getElementById("resultHeadline"),
+    resultSummary: document.getElementById("resultSummary"),
+    kpiGrid: document.getElementById("kpiGrid"),
+    chartSalesSvg: document.getElementById("chartSalesSvg"),
+    chartScenarioSvg: document.getElementById("chartScenarioSvg"),
+    chartRadarSvg: document.getElementById("chartRadarSvg"),
+    actionsList: document.getElementById("actionsList"),
+    liveCtaSlot: document.getElementById("liveCtaSlot"),
+    btnCopyMemo: document.getElementById("btnCopyMemo"),
+    btnDownloadPng: document.getElementById("btnDownloadPng"),
+    btnReset: document.getElementById("btnReset"),
+    copyToast: document.getElementById("copyToast"),
+    demoConfigSlot: document.getElementById("demoConfigSlot")
+  };
+
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+
+  function applyDemoIsolation() {
+    if (!IS_DEMO) return;
+    if (els.headerBadgeSlot) els.headerBadgeSlot.innerHTML = '<span class="badge-demo">クリーン技術デモモード（B2B法人商談用）</span>';
+    if (els.demoBanner) els.demoBanner.classList.remove("hidden");
+    var nodes = document.querySelectorAll(".live-only, [data-live-only='true']");
+    for (var i = 0; i < nodes.length; i += 1) nodes[i].remove();
+  }
+
+  function renderWizard() {
+    var q = QUESTIONS[currentStep];
+    els.progressMeta.textContent = "ステップ " + (currentStep + 1) + " / " + QUESTIONS.length + "（約30秒・選択で自動遷移）";
+    els.progressFill.style.width = Math.round(((currentStep + 1) / QUESTIONS.length) * 100) + "%";
+    els.questionTitle.textContent = "Q" + q.step + ". " + q.title;
+    els.questionHelp.textContent = q.help;
+    var html = "";
+    for (var i = 0; i < q.options.length; i += 1) {
+      var opt = q.options[i], sel = String(state[q.id]) === String(opt.value);
+      html += '<button type="button" class="option-btn' + (sel ? " selected" : "") + '" data-qid="' + esc(q.id) + '" data-val="' + esc(opt.value) + '" aria-pressed="' + (sel ? "true" : "false") + '"><span class="option-label">' + esc(opt.label) + '</span><span class="option-desc">' + esc(opt.desc) + "</span></button>";
+    }
+    els.optionsGrid.innerHTML = html;
+    els.btnPrev.disabled = currentStep === 0;
+    els.btnPrev.style.visibility = currentStep === 0 ? "hidden" : "visible";
+    els.btnNext.textContent = currentStep === QUESTIONS.length - 1 ? "ROI診断結果を見る →" : "次の質問へ →";
+    var btns = els.optionsGrid.querySelectorAll(".option-btn");
+    for (var b = 0; b < btns.length; b += 1) {
+      btns[b].addEventListener("click", function (ev) {
+        var el = ev.currentTarget, qid = el.getAttribute("data-qid"), v = el.getAttribute("data-val");
+        state[qid] = (qid === "mainIssue") ? v : Number(v);
+        syncBulkInputs();
+        if (currentStep < QUESTIONS.length - 1) { currentStep += 1; renderWizard(); } else { runEvaluation(true); }
+      });
+    }
+  }
+
+  function renderBulkForm() {
+    var html = "";
+    for (var i = 0; i < QUESTIONS.length; i += 1) {
+      var q = QUESTIONS[i];
+      html += '<div class="field-group"><label for="bulk_' + esc(q.id) + '">Q' + q.step + ". " + esc(q.title) + '</label><select id="bulk_' + esc(q.id) + '" class="field-select" data-qid="' + esc(q.id) + '">';
+      for (var j = 0; j < q.options.length; j += 1) {
+        var opt = q.options[j];
+        html += '<option value="' + esc(opt.value) + '"' + (String(state[q.id]) === String(opt.value) ? " selected" : "") + ">" + esc(opt.label) + "</option>";
+      }
+      html += "</select></div>";
+    }
+    els.bulkFields.innerHTML = html;
+    var sels = els.bulkFields.querySelectorAll("select");
+    for (var s = 0; s < sels.length; s += 1) {
+      sels[s].addEventListener("change", function (ev) {
+        var el = ev.currentTarget, qid = el.getAttribute("data-qid");
+        state[qid] = (qid === "mainIssue") ? el.value : Number(el.value);
+        if (hasEvaluated) runEvaluation(false);
+      });
+    }
+  }
+
+  function syncBulkInputs() {
+    var sels = els.bulkFields.querySelectorAll("select");
+    for (var s = 0; s < sels.length; s += 1) {
+      var qid = sels[s].getAttribute("data-qid");
+      if (state[qid] !== undefined) sels[s].value = String(state[qid]);
+    }
+  }
+
+  function setInputMode(mode) {
+    inputMode = mode === "bulk" ? "bulk" : "wizard";
+    var isBulk = inputMode === "bulk";
+    els.tabWizard.classList.toggle("active", !isBulk);
+    els.tabBulk.classList.toggle("active", isBulk);
+    els.wizardPanel.classList.toggle("hidden", isBulk);
+    els.bulkPanel.classList.toggle("hidden", !isBulk);
+    if (isBulk) syncBulkInputs(); else renderWizard();
+  }
+
+  function renderSalesSvg(res) {
+    var maxV = Math.max(res.scenarios.stdAfterAnnualMan, 50);
+    var items = [
+      { label: "現状 年間売上目安", val: res.current.annualSalesMan, color: "#64748b" },
+      { label: "改善後（標準）", val: res.scenarios.stdAfterAnnualMan, color: "#0284c7" }
+    ];
+    var barMax = 195, rows = "";
+    for (var i = 0; i < items.length; i += 1) {
+      var it = items[i], y = 36 + i * 68;
+      var w = Math.max(18, Math.round((it.val / maxV) * barMax));
+      rows += '<text x="6" y="' + (y + 18) + '" font-size="12" font-weight="700" fill="#0f172a">' + esc(it.label) + '</text><rect x="132" y="' + y + '" width="' + barMax + '" height="28" rx="7" fill="#e2e8f0" /><rect x="132" y="' + y + '" width="' + w + '" height="28" rx="7" fill="' + it.color + '" /><text x="' + (132 + barMax + 8) + '" y="' + (y + 19) + '" font-size="12" font-weight="800" fill="#0f172a">' + it.val + "万円</text>";
+    }
+    return '<svg viewBox="0 0 420 194" role="img" aria-label="現状と改善後の年間売上比較グラフ">' + rows + "</svg>";
+  }
+
+  function renderScenarioSvg(sc) {
+    var maxV = Math.max(sc.highGainAnnualMan, 30);
+    var items = [
+      { label: "保守シナリオ増収", val: sc.lowGainAnnualMan, color: "#94a3b8" },
+      { label: "標準シナリオ増収", val: sc.stdGainAnnualMan, color: "#0284c7" },
+      { label: "上位シナリオ増収", val: sc.highGainAnnualMan, color: "#047857" }
+    ];
+    var barMax = 195, rows = "";
+    for (var i = 0; i < items.length; i += 1) {
+      var it = items[i], y = 24 + i * 54;
+      var w = Math.max(18, Math.round((it.val / maxV) * barMax));
+      rows += '<text x="6" y="' + (y + 18) + '" font-size="12" font-weight="700" fill="#0f172a">' + esc(it.label) + '</text><rect x="132" y="' + y + '" width="' + barMax + '" height="26" rx="7" fill="#e2e8f0" /><rect x="132" y="' + y + '" width="' + w + '" height="26" rx="7" fill="' + it.color + '" /><text x="' + (132 + barMax + 8) + '" y="' + (y + 18) + '" font-size="12" font-weight="800" fill="#0f172a">+' + it.val + "万円</text>";
+    }
+    return '<svg viewBox="0 0 420 194" role="img" aria-label="3シナリオ年間機会損失回収比較グラフ">' + rows + "</svg>";
+  }
+
+  function renderRadarSvg(radar) {
+    var cx = 195, cy = 114, rMax = 74, grid = "", axes = "", pts = [], labels = "";
+    var rings = [0.33, 0.66, 1.0];
+    for (var ri = 0; ri < rings.length; ri += 1) {
+      var r = rMax * rings[ri], rp = [];
+      for (var k = 0; k < 5; k += 1) {
+        var ang = -Math.PI / 2 + (k * 2 * Math.PI) / 5;
+        rp.push((cx + r * Math.cos(ang)).toFixed(1) + "," + (cy + r * Math.sin(ang)).toFixed(1));
+      }
+      grid += '<polygon points="' + rp.join(" ") + '" fill="none" stroke="#cbd5e1" stroke-width="1" />';
+    }
+    for (var i = 0; i < radar.length; i += 1) {
+      var angle = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+      axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + rMax * Math.cos(angle)).toFixed(1) + '" y2="' + (cy + rMax * Math.sin(angle)).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1" />';
+      var vr = (radar[i].score / 100) * rMax;
+      pts.push((cx + vr * Math.cos(angle)).toFixed(1) + "," + (cy + vr * Math.sin(angle)).toFixed(1));
+      var lx = cx + (rMax + 22) * Math.cos(angle), ly = cy + (rMax + 20) * Math.sin(angle);
+      var anchor = Math.abs(Math.cos(angle)) < 0.2 ? "middle" : (Math.cos(angle) > 0 ? "start" : "end");
+      labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#1e293b">' + esc(radar[i].label) + " (" + radar[i].score + ")</text>";
+    }
+    return '<svg viewBox="0 0 390 228" role="img" aria-label="5軸Web集客改善ROIレーダーチャート">' + grid + axes + '<polygon points="' + pts.join(" ") + '" fill="rgba(2,132,199,0.22)" stroke="#0284c7" stroke-width="2.5" />' + labels + "</svg>";
+  }
+
+  function renderLiveCta() {
+    if (IS_DEMO || !els.liveCtaSlot) return;
+    var g = appConfig && appConfig.guides && appConfig.guides.b2bPortalCta;
+    if (!g || !g.url) { els.liveCtaSlot.innerHTML = ""; return; }
+    els.liveCtaSlot.innerHTML =
+      '<div class="cta-box live-only" data-live-only="true"><span class="cta-pr-tag">' + esc(g.badge) + "</span><h3>" + esc(g.title) + "</h3><p>" + esc(g.desc) + '</p><a class="cta-link-btn" data-testid="primary-portal-cta" href="' + esc(g.url) + '">' + esc(g.ctaLabel) + "</a></div>";
+    if (window.SimTelemetry && typeof window.SimTelemetry.decorateLinks === "function") {
+      window.SimTelemetry.decorateLinks(els.liveCtaSlot);
+    }
+  }
+
+  function renderDemoConfigPreview() {
+    if (!IS_DEMO || !els.demoConfigSlot) return;
+    var sanitized = { schemaVersion: appConfig.schemaVersion, meta: appConfig.meta, mode: "demo_clean_isolated", inputState: state };
+    els.demoConfigSlot.classList.remove("hidden");
+    els.demoConfigSlot.innerHTML = '<div class="demo-config-box" data-testid="demo-config-preview"><strong>config.json 分離設定プレビュー（法人Web改善・診断ツール受託デモ用／外部URL除外済）</strong><pre>' + esc(JSON.stringify(sanitized, null, 2)) + "</pre></div>";
+  }
+
+  function buildMemoText(res) {
+    return [
+      "【Web集客・LP離脱＆SEO/AEO機会損失 30秒ROI稟議メモ】",
+      "・前提: 月間 " + res.input.monthlyPv + "PV / CVR " + res.input.currentCvrPct + "% / 単価 " + res.input.dealValueMan + "万円 / 改善予算 " + res.input.budgetMan + "万円",
+      "・優先改善タイプ: " + res.meta.title,
+      "・年間機会損失（標準回収見込）: +" + res.scenarios.stdGainAnnualMan + "万円/年（保守 +" + res.scenarios.lowGainAnnualMan + "万〜上位 +" + res.scenarios.highGainAnnualMan + "万円）",
+      "・投資回収期間: 約" + res.scenarios.paybackMonths + "ヶ月 / 初年度純効果: +" + res.scenarios.firstYearNetMan + "万円（ROI " + res.scenarios.firstYearRoiPct + "%）",
+      "※標準CVR改善モデルによる参考概算であり、成果保証には該当しません。"
+    ].join("\n");
+  }
+
+  function downloadPng(res) {
+    var c = document.createElement("canvas");
+    c.width = 1200; c.height = 630;
+    var ctx = c.getContext("2d");
+    if (!ctx) return;
+    var g = ctx.createLinearGradient(0, 0, 1200, 630);
+    g.addColorStop(0, "#0f172a"); g.addColorStop(0.6, "#0c4a6e"); g.addColorStop(1, "#0284c7");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1200, 630);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 28px sans-serif";
+    ctx.fillText("Web集客・LP離脱＆SEO/AEO機会損失 30秒ROI診断カード", 56, 78);
+    ctx.fillStyle = "#7dd3fc"; ctx.font = "bold 36px sans-serif";
+    ctx.fillText(res.meta.title, 56, 152);
+    ctx.fillStyle = "rgba(255,255,255,0.14)"; ctx.fillRect(56, 206, 1088, 178);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 22px sans-serif";
+    ctx.fillText("年間機会損失（標準回収目安）", 86, 256);
+    ctx.fillText("投資回収期間", 520, 256);
+    ctx.fillText("初年度ROI目安", 840, 256);
+    ctx.fillStyle = "#fde047"; ctx.font = "bold 46px sans-serif";
+    ctx.fillText("+" + res.scenarios.stdGainAnnualMan + "万円/年", 86, 326);
+    ctx.fillStyle = "#fff"; ctx.fillText("約" + res.scenarios.paybackMonths + "ヶ月", 520, 326);
+    ctx.fillStyle = "#6ee7b7"; ctx.fillText(res.scenarios.firstYearRoiPct + "%", 840, 326);
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "22px sans-serif";
+    ctx.fillText("前提: 月間" + res.input.monthlyPv + "PV / CVR " + res.input.currentCvrPct + "% / 単価" + res.input.dealValueMan + "万円 / 予算" + res.input.budgetMan + "万円", 56, 456);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "18px sans-serif";
+    ctx.fillText("※標準モデルに基づく概算参考値（成果保証には該当しません／ブラウザ内完結生成）", 56, 564);
+    var a = document.createElement("a");
+    a.download = "web-cro-loss-roi-1200x630.png";
+    a.href = c.toDataURL("image/png");
+    a.click();
+  }
+
+  function runEvaluation(shouldScroll) {
+    var res = Calc.evaluate(state);
+    lastResult = res;
+    hasEvaluated = true;
+
+    els.resultSection.classList.remove("hidden");
+    els.resultBadge.textContent = res.meta.badge;
+    els.resultTypeTitle.textContent = res.meta.title;
+    els.resultHeadline.textContent = res.meta.headline;
+    els.resultSummary.textContent = res.meta.summary;
+
+    els.kpiGrid.innerHTML =
+      '<div class="kpi-box"><div class="kpi-label">放置している年間機会損失（標準目安）</div><div class="kpi-value num">+' + res.scenarios.stdGainAnnualMan + '万円/年</div><div class="kpi-sub">保守 +' + res.scenarios.lowGainAnnualMan + "万〜上位 +" + res.scenarios.highGainAnnualMan + "万円</div></div>" +
+      '<div class="kpi-box"><div class="kpi-label">投資回収期間（予算 ' + res.input.budgetMan + '万円）</div><div class="kpi-value num">約' + res.scenarios.paybackMonths + 'ヶ月</div><div class="kpi-sub">月間増収目安 +' + res.scenarios.stdMonthlyGainMan + "万円/月</div></div>" +
+      '<div class="kpi-box"><div class="kpi-label">初年度ROI目安</div><div class="kpi-value num">' + res.scenarios.firstYearRoiPct + '%</div><div class="kpi-sub">初年度純効果目安 +' + res.scenarios.firstYearNetMan + "万円</div></div>";
+
+    els.chartSalesSvg.innerHTML = renderSalesSvg(res);
+    els.chartScenarioSvg.innerHTML = renderScenarioSvg(res.scenarios);
+    els.chartRadarSvg.innerHTML = renderRadarSvg(res.radar);
+    els.actionsList.innerHTML = res.meta.actions.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+
+    renderLiveCta();
+    renderDemoConfigPreview();
+
+    if (!IS_DEMO && window.SimTelemetry && typeof window.SimTelemetry.track === "function") {
+      window.SimTelemetry.track("sim_result_view", { tool_id: "tool17-web-cro-loss", main_issue: state.mainIssue });
+    }
+    if (shouldScroll && typeof els.resultSection.scrollIntoView === "function") {
+      els.resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function wireEvents() {
+    els.tabWizard.addEventListener("click", function () { setInputMode("wizard"); });
+    els.tabBulk.addEventListener("click", function () { setInputMode("bulk"); });
+    els.btnPrev.addEventListener("click", function () { if (currentStep > 0) { currentStep -= 1; renderWizard(); } });
+    els.btnNext.addEventListener("click", function () { if (currentStep < QUESTIONS.length - 1) { currentStep += 1; renderWizard(); } else { runEvaluation(true); } });
+    els.btnRunBulk.addEventListener("click", function () { runEvaluation(true); });
+    els.btnCopyMemo.addEventListener("click", function () {
+      if (!lastResult) return;
+      var t = buildMemoText(lastResult);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { els.copyToast.textContent = "社内稟議メモをクリップボードにコピーしました。"; }).catch(function () { els.copyToast.textContent = "稟議メモを作成しました。"; });
+      } else { els.copyToast.textContent = "稟議メモを作成しました。"; }
+    });
+    els.btnDownloadPng.addEventListener("click", function () { if (lastResult) { downloadPng(lastResult); els.copyToast.textContent = "1200×630 稟議カードPNGを生成しました。"; } });
+    els.btnReset.addEventListener("click", function () {
+      state = Object.assign({}, IS_DEMO ? appConfig.demoPreset : appConfig.defaults);
+      currentStep = 0; hasEvaluated = false;
+      els.resultSection.classList.add("hidden"); els.copyToast.textContent = "";
+      setInputMode("wizard");
+    });
+  }
+
+  function init() {
+    applyDemoIsolation();
+    wireEvents();
+    function startUi() {
+      state = Object.assign({}, IS_DEMO && appConfig.demoPreset ? appConfig.demoPreset : appConfig.defaults);
+      renderBulkForm(); renderWizard();
+      if (IS_DEMO) runEvaluation(false);
+    }
+    if (IS_DEMO || window.location.protocol === "file:") { startUi(); return; }
+    fetch("./config.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.meta) appConfig = j; startUi(); })
+      .catch(function () { startUi(); });
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>

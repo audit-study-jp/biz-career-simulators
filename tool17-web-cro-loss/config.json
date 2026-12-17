@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "toolId": "tool17-web-cro-loss",
+    "version": "1.0.0",
+    "title": "中小企業のWeb集客・LP離脱＆SEO/AEO機会損失 30秒ROI診断",
+    "shortTitle": "Web集客・LP離脱＆SEO機会損失ROI診断",
+    "tagline": "月間PV・現在CVR・成約単価・最大課題・改善予算の5問30秒で、放置している年間機会損失額・改善3シナリオ・投資回収月数・初年度ROIをブラウザ完結で試算します。",
+    "updatedAt": "2026-12-17"
+  },
+  "defaults": {
+    "monthlyPv": 5000,
+    "currentCvrPct": 0.8,
+    "dealValueMan": 10,
+    "mainIssue": "lp_form_drop",
+    "budgetMan": 8
+  },
+  "demoPreset": {
+    "monthlyPv": 15000,
+    "currentCvrPct": 0.8,
+    "dealValueMan": 30,
+    "mainIssue": "no_interactive_tool",
+    "budgetMan": 8
+  },
+  "guides": {
+    "b2bPortalCta": {
+      "badge": "Web診断・テクニカルSEO・LP改善のご相談",
+      "title": "この試算と同等の「30秒Web診断ツール開発・LP高速化・SEO/AEO改修」を定額パッケージで実装可能",
+      "desc": "サーバー維持費¥0の静的HTML/JS構成・スマホ375px最適化・GA4計測対応・商談用オフライン単体HTML込みで、非対面テキスト完結にて短納期納品します。",
+      "ctaLabel": "無料診断ツール集（稼働実績15本以上）を見る →",
+      "url": "../"
+    }
+  }
+}

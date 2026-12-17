@@ -1147,6 +1147,29 @@
       renderFaqs();
       renderQuestion();
       bindEvents();
+    (function () {
+      var _p = new URLSearchParams(window.location.search || "");
+      var _isDemo = window.APP_FORCE_DEMO === true || _p.get("mode") === "demo";
+      if (!_isDemo) return;
+      try { renderResult(); } catch (_e) {}
+      var _res = document.getElementById("resultSection");
+      if (_res && !_res.querySelector('[data-testid="demo-config-preview"]')) {
+        var _raw = (cfg) || {};
+        var _safe = {
+          toolId: "tool4-fp-household",
+          mode: "demo_clean_isolated",
+          schemaVersion: _raw.schemaVersion || "1.0.0",
+          title: (_raw.meta && _raw.meta.title) || _raw.title || "tool4-fp-household",
+          externalLinksDisabled: true
+        };
+        var _box = document.createElement("div");
+        _box.setAttribute("data-testid", "demo-config-preview");
+        _box.style.cssText = "margin-top:16px;padding:14px 16px;border-radius:12px;background:#0f172a;color:#e2e8f0;overflow-x:auto;font-size:12px;";
+        _box.innerHTML = "<strong style='display:block;margin-bottom:6px;color:#93c5fd;'>config.json 分離設定プレビュー（B2B導入・カスタマイズ実演用／外部URL除外済）</strong><pre style='margin:0;white-space:pre-wrap;word-break:break-word;'></pre>";
+        _box.querySelector("pre").textContent = JSON.stringify(_safe, null, 2);
+        _res.appendChild(_box);
+      }
+    })();
     });
   }
 
