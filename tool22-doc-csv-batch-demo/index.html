@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>帳票→基幹CSV自動整形＆異常値アラート ローカルAIバッチ 30秒体感デモ｜無料</title>
+  <meta name="description" content="全4問・30秒・完全オフライン動作。紙・PDF注文書/請求書/作業日報から金額不一致・重複・納期遅れを赤字ハイライト抽出し、Excel文字化けゼロの基幹CSVダウンロードまで即時体感できます。" />
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool22-doc-csv-batch-demo/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="帳票→基幹CSV自動整形＆異常値アラート 30秒体感デモ" />
+  <meta property="og:description" content="外部SaaS送信ゼロ・完全ローカル完結で注文書・請求書・作業日報を自動突合＆基幹CSV出力する体験デモ。" />
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool22-doc-csv-batch-demo/" />
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool22.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "紙・PDF注文書/請求書/作業日報 → 基幹CSV自動整形＆異常値アラート ローカルAIバッチ 30秒体感デモ", "url": "https://audit-study-jp.github.io/biz-career-simulators/tool22-doc-csv-batch-demo/", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "社外秘の注文書や請求書をクラウドAIへアップロードせずに動かせますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。本パッケージは完全オフライン・ローカルPC／自社サーバー内完結の構成を標準サポートしており、機密書類を外部SaaSへ送信せずに基幹CSV整形と異常値チェックを実行できます。"}}, {"@type": "Question", "name": "ダウンロードできるCSVはExcelで開いても文字化けしませんか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。本デモおよび納品版ともにUTF-8（BOM付き）または貴社基幹システム指定の文字コード（Shift_JIS等）・列順へ合わせて出力するため、Excelでも文字化けせずそのまま取り込めます。"}}, {"@type": "Question", "name": "どのような異常値を自動アラートで検知できますか？", "acceptedAnswer": {"@type": "Answer", "text": "単価×数量と小計の計算不一致、同一伝票番号・同額の二重請求/重複発注、納期遅延・必須項目欠損、過去平均から大きく外れた数量・稼働時間などを赤字ハイライトで即時抽出します。"}}, {"@type": "Question", "name": "梅・竹・松の料金と納期の目安を教えてください。", "acceptedAnswer": {"@type": "Answer", "text": "梅（¥100,000買い切り）は1〜2帳票のローカルCSV変換＆異常値HTMLレポート、竹（初期¥200,000＋月額¥80,000）は複数取引先フォーマット対応＆月次追従、松（初期¥300,000＋月額¥150,000）はfreee/MF/基幹DB連携＆週次集計ダッシュボード一式です。"}}, {"@type": "Question", "name": "Web制作会社や税理士法人が顧問先への提案デモとして使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。URL末尾に ?mode=demo を付けると外部導線を除いたクリーン商談デモ表示に切り替わり、オフライン単体HTML版（standalone-demo.html）もそのまま提案資料へ添付可能です。"}}]}]}</script>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar live-only">
+      <a href="../">← 無料診断ツール一覧へ戻る</a>
+      <span>完全オフライン・CSVダウンロード体験付</span>
+    </div>
+
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">完全オフライン・API原価¥0</span>
+        <span class="badge badge-accent">異常値赤字ハイライト＆CSV出力</span>
+        <span class="badge badge-demo hidden" id="demo-top-badge">法人商談デモモード</span>
+      </div>
+      <h1>紙・PDF注文書/請求書/日報 → 基幹CSV自動整形＆異常値アラート 30秒体感デモ</h1>
+      <p>金額不一致・二重請求・納期遅れを3秒で赤字抽出し、Excel文字化けゼロの基幹CSVダウンロードと削減ROIを体感できます。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>ご利用前の免責事項（標準工数モデルによる概算試算・成果非保証）</summary>
+      <p style="margin:6px 0 0;">本デモの削減時間・人件費目安・投資回収月数は標準的な手入力・照合工数モデルに基づく概算シミュレーションであり、特定の削減額や業務成果を保証するものではありません。 本デモの帳票解析・異常値チェック・CSVファイル生成はすべてお使いのブラウザ内だけで完結し、外部サーバーへのデータ送信やAI API課金は一切発生しません。</p>
+    </details>
+
+    <section class="card" id="quiz-card" aria-label="帳票自動整形30秒体感フォーム">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progress-label">ステップ 1 / 4</span><span id="progress-pct">25%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:25%;"></div></div>
+      </div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-help" id="q-help"></p>
+      <div class="options-grid" id="step-options"></div>
+      <div class="step-nav">
+        <button type="button" class="btn btn-secondary hidden" id="btn-prev">← 前の質問へ</button>
+        <span style="font-size:12px;color:#64748b;">選択すると自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-panel" aria-live="polite">
+      <span class="badge badge-accent" id="res-doc-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:20px;">① 異常値赤字ハイライト監査レポート（自動抽出サンプル）</h2>
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr><th>判定</th><th>伝票番号</th><th>取引先・部門</th><th>品目・工程</th><th>記載金額</th><th>アラート詳細</th></tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:14px 0 4px;font-size:17px;">② 基幹システム投入用 正規化CSVプレビュー＆即時ダウンロード</h3>
+      <pre class="csv-pre" id="csv-preview"></pre>
+      <div class="share-row">
+        <button type="button" class="btn btn-download" id="btn-download-csv">BOM付UTF-8 CSVをダウンロード（無料体験）</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-memo">試算メモをコピー</button>
+      </div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+
+      <h3 style="margin:16px 0 4px;font-size:17px;">③ 年間削減工数・人件費＆投資回収目安</h3>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">年間削減工数（目安）</div><div class="kpi-value" id="kpi-hours">-</div><div class="kpi-sub" id="kpi-hours-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">人件費削減換算</div><div class="kpi-value" id="kpi-cost">-</div><div class="kpi-sub" id="kpi-cost-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">初期投資回収目安</div><div class="kpi-value" id="kpi-payback">-</div><div class="kpi-sub" id="kpi-payback-sub"></div></div>
+      </div>
+
+      <div class="mini-cta-bar live-only">
+        <span>貴社帳票フォーマットでの導入プラン詳細・相談窓口を見る</span>
+        <a href="#cta-area">詳細を見る ↓</a>
+      </div>
+
+      <div class="svg-box" id="svg-savings"></div>
+      <div class="svg-box" id="svg-packages"></div>
+
+      <div class="plan-panel">
+        <div style="font-size:13px;font-weight:700;color:#0f766e;">今回のフォーマット数・月間枚数に最適な推奨パッケージ</div>
+        <div style="font-size:16px;font-weight:800;margin:4px 0;" id="res-plan-name"></div>
+        <div style="font-size:14px;font-weight:700;color:#0369a1;" id="res-plan-price"></div>
+      </div>
+
+      <div id="cta-area"></div>
+
+      <div style="margin-top:14px;text-align:center;">
+        <button type="button" class="btn btn-secondary" id="btn-retry">別の帳票・枚数条件でもう一度体感する</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <section class="card live-only">
+      <h2 style="margin:0 0 6px;font-size:17px;">関連する法人AI業務自動化・DX診断</h2>
+      <div class="cross-links">
+        <a href="../tool8-b2b-ai-roi/">法人AI業務自動化 ROI 30秒試算 →</a>
+        <a href="../tool20-llmo-geo-check/">30秒 AI検索（LLMO/GEO）対応度診断 →</a>
+      </div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      <p style="margin:0 0 6px;">本デモの削減時間・人件費目安・投資回収月数は標準的な手入力・照合工数モデルに基づく概算シミュレーションであり、特定の削減額や業務成果を保証するものではありません。</p>
+      <p style="margin:0;">本デモの帳票解析・異常値チェック・CSVファイル生成はすべてお使いのブラウザ内だけで完結し、外部サーバーへのデータ送信やAI API課金は一切発生しません。</p>
+    </footer>
+  </main>
+  <script src="../assets/js/sim-ref-tracker.js" defer></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

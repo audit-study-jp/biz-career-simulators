@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>【技術デモ】帳票→基幹CSV自動整形＆異常値アラート ローカルAIバッチ（単体HTML版）</title>
+  <style>*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --primary: #0f766e;
+  --primary-2: #0d9488;
+  --accent: #b45309;
+  --alert-bg: #fef2f2;
+  --alert-ink: #b91c1c;
+  --ok-bg: #ecfdf5;
+  --ok-ink: #047857;
+  --warn-bg: #fffbeb;
+  --warn-line: #fde68a;
+  --radius: 14px;
+}
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.65; overflow-x: hidden; font-size: 16px;
+}
+.container { max-width: 880px; margin: 0 auto; padding: 16px 16px 48px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.topbar a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ccfbf1; color: #115e59; }
+.badge-accent { background: #fef3c7; color: #92400e; }
+.badge-demo { background: #e0e7ff; color: #3730a3; }
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #115e59 58%, #0f766e 100%);
+  color: #fff; border-radius: var(--radius); padding: 20px 20px 18px; margin-bottom: 14px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 21px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #e2e8f0; }
+.disclaimer-fold { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 8px 12px; font-size: 13px; color: #78350f; margin-bottom: 14px; }
+.disclaimer-fold summary { cursor: pointer; font-weight: 700; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+.progress-wrap { margin-bottom: 12px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.progress-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #0284c7); transition: width 0.2s ease; }
+.q-title { margin: 0 0 4px; font-size: 18px; line-height: 1.4; }
+.q-help { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.options-grid { display: grid; gap: 10px; }
+.option-btn {
+  display: block; width: 100%; text-align: left; min-height: 52px; padding: 12px 14px;
+  border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+  cursor: pointer; font-size: 16px; transition: border-color 0.15s, background 0.15s;
+}
+.option-btn:hover, .option-btn:focus-visible { border-color: var(--primary-2); background: #f0fdfa; outline: none; }
+.option-btn.selected { border-color: var(--primary); background: #f0fdfa; }
+.option-label { display: block; font-weight: 700; font-size: 16px; }
+.option-desc { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.step-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+.btn-secondary { background: #f1f5f9; color: var(--ink); border-color: #cbd5e1; }
+.btn-primary { background: linear-gradient(135deg, #0f766e, #0369a1); color: #fff; width: 100%; text-align: center; padding: 14px 16px; font-size: 16px; }
+.btn-download { background: #0f172a; color: #fff; width: 100%; }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.kpi-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+.kpi-value { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.25; margin: 4px 0; }
+.kpi-sub { font-size: 12px; color: var(--muted); font-weight: 700; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; }
+.audit-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+.audit-table th, .audit-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.audit-table th { background: #f1f5f9; font-weight: 700; color: #334155; }
+.row-alert { background: var(--alert-bg); }
+.pill-alert { display: inline-block; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+.pill-ok { display: inline-block; background: var(--ok-ink); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+.csv-pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px; font-size: 12px; overflow-x: auto; margin: 8px 0 10px; max-height: 200px; }
+.svg-box { margin: 12px 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.svg-box svg { width: 100%; height: auto; display: block; }
+.plan-panel { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 14px; margin: 12px 0; }
+.mini-cta-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: 14px; }
+.mini-cta-bar a { color: #0f766e; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.share-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.cta-card { background: linear-gradient(180deg, #f0fdfa 0%, #eff6ff 100%); border: 2px solid #5eead4; border-radius: var(--radius); padding: 18px; margin-top: 14px; }
+.pr-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #115e59; background: #ccfbf1; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+.demo-box { background: #fffbeb; border: 2px dashed #f59e0b; border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+.faq-item { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item summary { font-weight: 700; cursor: pointer; font-size: 15px; }
+.faq-item p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.cross-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.cross-links a { display: block; padding: 10px 12px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 700; }
+.footer-disclaimer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 16px; }
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+  .container { padding: 10px 12px 36px; }
+  .hero { padding: 14px 14px 12px; margin-bottom: 10px; }
+  .hero h1 { font-size: 17px; margin-bottom: 4px; }
+  .hero p { font-size: 12px; line-height: 1.45; }
+  .disclaimer-fold { padding: 6px 10px; margin-bottom: 10px; font-size: 12px; }
+  .card { padding: 14px; }
+  .q-title { font-size: 16px; }
+  .kpi-grid, .share-row, .cross-links { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge badge-demo">単体HTML技術デモ（オフライン完結・外部通信ゼロ）</span>
+        <span class="badge badge-accent">異常値赤字ハイライト＆CSV出力</span>
+      </div>
+      <h1>紙・PDF注文書/請求書/日報 → 基幹CSV自動整形＆異常値アラート 30秒体感デモ</h1>
+      <p>製造・卸売・建設・運送・士業法人様向けに、外部SaaSへ機密書類を上げずローカル完結で導入可能なサンプルです。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>免責事項（標準工数モデルによる概算試算・成果非保証）</summary>
+      <p style="margin:6px 0 0;">本デモの削減時間・人件費目安・投資回収月数は標準的な手入力・照合工数モデルに基づく概算シミュレーションであり、特定の削減額や業務成果を保証するものではありません。</p>
+    </details>
+
+    <section class="card" id="quiz-card">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progress-label">ステップ 1 / 4</span><span id="progress-pct">25%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:25%;"></div></div>
+      </div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-help" id="q-help"></p>
+      <div class="options-grid" id="step-options"></div>
+      <div class="step-nav">
+        <button type="button" class="btn btn-secondary hidden" id="btn-prev">← 前の質問へ</button>
+        <span style="font-size:12px;color:#64748b;">選択すると自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-panel">
+      <span class="badge badge-accent" id="res-doc-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:20px;">① 異常値赤字ハイライト監査レポート</h2>
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead><tr><th>判定</th><th>伝票番号</th><th>取引先・部門</th><th>品目・工程</th><th>記載金額</th><th>アラート詳細</th></tr></thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+      <h3 style="margin:14px 0 4px;font-size:17px;">② 基幹システム投入用 正規化CSVプレビュー＆即時ダウンロード</h3>
+      <pre class="csv-pre" id="csv-preview"></pre>
+      <div class="share-row">
+        <button type="button" class="btn btn-download" id="btn-download-csv">BOM付UTF-8 CSVをダウンロード</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-memo">試算メモをコピー</button>
+      </div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+      <h3 style="margin:16px 0 4px;font-size:17px;">③ 年間削減工数・人件費＆投資回収目安</h3>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">年間削減工数（目安）</div><div class="kpi-value" id="kpi-hours">-</div><div class="kpi-sub" id="kpi-hours-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">人件費削減換算</div><div class="kpi-value" id="kpi-cost">-</div><div class="kpi-sub" id="kpi-cost-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">初期投資回収目安</div><div class="kpi-value" id="kpi-payback">-</div><div class="kpi-sub" id="kpi-payback-sub"></div></div>
+      </div>
+      <div class="svg-box" id="svg-savings"></div>
+      <div class="svg-box" id="svg-packages"></div>
+      <div class="plan-panel"><div style="font-size:13px;font-weight:700;color:#0f766e;">推奨パッケージ</div><div style="font-size:16px;font-weight:800;margin:4px 0;" id="res-plan-name"></div><div style="font-size:14px;font-weight:700;color:#0369a1;" id="res-plan-price"></div></div>
+      <div id="cta-area"></div>
+      <div style="margin-top:14px;text-align:center;"><button type="button" class="btn btn-secondary" id="btn-retry">別条件でもう一度試す</button></div>
+    </section>
+
+    <section class="card"><h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2><div id="faq-list"></div></section>
+    <footer class="footer-disclaimer"><p style="margin:0;">本デモの削減時間・人件費目安・投資回収月数は標準的な手入力・照合工数モデルに基づく概算シミュレーションであり、特定の削減額や業務成果を保証するものではありません。</p></footer>
+  </main>
+  <script>
+    window.__FORCE_STANDALONE_DEMO__ = true;
+    window.__INLINE_TOOL22_CONFIG__ = {"appId": "tool22-doc-csv-batch-demo", "toolId": "doc_csv_batch_30s_demo", "version": "1.0.0", "updatedAt": "2026-12-17", "title": "紙・PDF注文書/請求書/作業日報 → 基幹CSV自動整形＆異常値アラート ローカルAIバッチ 30秒体感デモ", "shortTitle": "帳票→基幹CSV自動整形＆異常値アラート 30秒体感デモ", "subtitle": "全4問・30秒・登録不要・完全オフライン動作。帳票種別・取引先フォーマット数・月間処理枚数を選ぶだけで、①金額不一致・重複・納期遅れの赤字ハイライト監査表、②Excel文字化けゼロの基幹CSV即時プレビュー＆ダウンロード、③年間削減工数＆松竹梅パッケージ比較をブラウザ内で体感できます。", "estimatedTime": "全4問・約30秒", "defaultRef": "tool22-direct", "modeConfig": {"demoQueryParam": "mode", "demoQueryValue": "demo", "hideExternalCtaInDemoMode": true, "demoFallbackNotice": {"badge": "デモモード表示中（製造・卸売・建設・運送・士業向け商談サンプル）", "headline": "貴社フォーマット専用 ローカルCSV自動整形＆異常値検知バッチの導入相談（サンプル枠）", "body": "※デモモード：本番導入時は、外部SaaSへ機密書類をアップロードせず、貴社ローカルPC・社内サーバー完結で複数取引先のPDF/FAX帳票を自動突合・基幹CSV変換・異常値HTMLレポート出力まで一気通貫で実装します。", "ctaLabel": "貴社帳票フォーマットでの無料サンプル検証を相談する（デモボタン）", "ctaDisabled": true}}, "cta": {"prBadge": "【PR・法人向けローカルAI帳票自動化パッケージ】", "prNotice": "機密書類を外部クラウドへ上げずに完結する「帳票→基幹CSV自動整形＆異常値アラート ローカルAIバッチ」の実装パッケージをご案内しています。", "fallbackUrl": "https://note.com/mirai_study", "primaryLabel": "【法人向け】自社帳票のローカルCSV自動化・相談窓口を見る →", "primarySub": "※梅（¥100,000買い切り・完全オフライン）／竹（初期¥200,000＋月額¥80,000）／松（初期¥300,000＋月額¥150,000）・非対面テキスト完結対応。"}, "disclaimer": {"mandatory": "本デモの削減時間・人件費目安・投資回収月数は標準的な手入力・照合工数モデルに基づく概算シミュレーションであり、特定の削減額や業務成果を保証するものではありません。", "scopeNotice": "本デモの帳票解析・異常値チェック・CSVファイル生成はすべてお使いのブラウザ内だけで完結し、外部サーバーへのデータ送信やAI API課金は一切発生しません。"}, "questions": [{"id": "docType", "step": 1, "title": "デモで体感したい主な紙・PDF帳票を選んでください", "help": "選んだ帳票のリアルなサンプル明細を自動読み込み、異常値赤字ハイライトと基幹CSVを生成します。", "options": [{"value": "purchase_order", "label": "注文書・発注書（FAX / PDF）", "desc": "単価×数量の計算不一致・重複発注・納期遅延リスクを自動検知"}, {"value": "invoice", "label": "請求書・納品書（取引先別フォーマット）", "desc": "二重請求・税込/税抜ズレ・登録番号/支払期日欠損を自動検知"}, {"value": "daily_report", "label": "作業日報・生産実績表（現場入力）", "desc": "異常稼働時間・歩留まり異常・工程コード欠損を自動検知して基幹CSV化"}]}, {"id": "vendorFormats", "step": 2, "title": "取引先・拠点ごとの帳票フォーマットは何種類ありますか？", "help": "フォーマットの多様性に応じて、単体買い切り（梅）か複数フォーマット追従バッチ（竹・松）かを判定します。", "options": [{"value": "f1_3", "label": "1〜3種類（ほぼ固定フォーマット）", "desc": "まずは買い切りトライアル（梅 ¥100,000）で最短導入しやすい規模"}, {"value": "f4_10", "label": "4〜10種類（取引先ごとにバラバラ）", "desc": "複数フォーマット対応の非同期AI自動突合バッチ（竹）が最適"}, {"value": "f11_plus", "label": "11種類以上（多数の仕入先・複数拠点）", "desc": "月次フォーマット追従＋基幹/会計ソフト連携（松）で効果最大化"}]}, {"id": "monthlyDocs", "step": 3, "title": "月間の処理枚数（注文書・請求書・日報の合計）は？", "help": "1枚あたりの手打ち転記・検算・修正工数から年間削減時間と人件費目安を試算します。", "options": [{"value": "d50", "label": "月50枚前後", "desc": "月末・週次の手作業負担をゼロ化し、入力ミスを根絶したい規模"}, {"value": "d200", "label": "月200枚前後", "desc": "月20〜35時間の転記作業が発生し、投資回収が早い標準規模"}, {"value": "d500", "label": "月500枚前後", "desc": "複数名での二重チェックや月末残業が常態化しやすい規模"}, {"value": "d1000", "label": "月1,000枚以上", "desc": "基幹・会計連携＆経営ダッシュボード（松）で年間数百万円規模の効率化余地"}]}, {"id": "currentWorkflow", "step": 4, "title": "現在のデータ入力・チェック体制に最も近いものは？", "help": "手入力時間と異常値見落としリスクの現在地から推奨プランを算出します。", "options": [{"value": "manual_excel", "label": "紙・PDFを見ながらExcel/基幹へ手打ち入力", "desc": "単価ミス・二重請求・転記漏れが月次締め後に発覚しやすい体制"}, {"value": "double_check", "label": "入力担当＋確認担当の2名体制で目視突合", "desc": "ミスは減るが、確認工数が2倍になり残業・属人化が深刻な体制"}, {"value": "ocr_manual", "label": "簡易OCRを使うが崩れたCSVを手作業で直している", "desc": "取引先ごとの列ズレ修正や異常値確認に結局時間がかかっている体制"}]}], "faqs": [{"q": "社外秘の注文書や請求書をクラウドAIへアップロードせずに動かせますか？", "a": "はい。本パッケージは完全オフライン・ローカルPC／自社サーバー内完結の構成を標準サポートしており、機密書類を外部SaaSへ送信せずに基幹CSV整形と異常値チェックを実行できます。"}, {"q": "ダウンロードできるCSVはExcelで開いても文字化けしませんか？", "a": "はい。本デモおよび納品版ともにUTF-8（BOM付き）または貴社基幹システム指定の文字コード（Shift_JIS等）・列順へ合わせて出力するため、Excelでも文字化けせずそのまま取り込めます。"}, {"q": "どのような異常値を自動アラートで検知できますか？", "a": "単価×数量と小計の計算不一致、同一伝票番号・同額の二重請求/重複発注、納期遅延・必須項目欠損、過去平均から大きく外れた数量・稼働時間などを赤字ハイライトで即時抽出します。"}, {"q": "梅・竹・松の料金と納期の目安を教えてください。", "a": "梅（¥100,000買い切り）は1〜2帳票のローカルCSV変換＆異常値HTMLレポート、竹（初期¥200,000＋月額¥80,000）は複数取引先フォーマット対応＆月次追従、松（初期¥300,000＋月額¥150,000）はfreee/MF/基幹DB連携＆週次集計ダッシュボード一式です。"}, {"q": "Web制作会社や税理士法人が顧問先への提案デモとして使えますか？", "a": "はい。URL末尾に ?mode=demo を付けると外部導線を除いたクリーン商談デモ表示に切り替わり、オフライン単体HTML版（standalone-demo.html）もそのまま提案資料へ添付可能です。"}]};
+  </script>
+  <script>(function (global, factory) {
+  if (typeof module === 'object' && typeof module.exports === 'object') {
+    module.exports = factory();
+  } else {
+    global.DocCsvBatchCalc = factory();
+  }
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  var SAMPLE_DOCS = {
+    purchase_order: {
+      name: '注文書・発注書（FAX / PDF）',
+      csvFilename: 'core_orders_normalized_demo.csv',
+      rows: [
+        { docNo: 'PO-2026-1041', partner: '株式会社北陸精密部品', item: 'アルミ筐体フレーム A-12', qty: 50, unitPrice: 4200, statedTotal: 210000, dueDate: '2026-12-24', note: '' },
+        { docNo: 'PO-2026-1042', partner: '東海金属工業株式会社', item: 'ステンレスシャフト S-08', qty: 30, unitPrice: 3500, statedTotal: 115000, dueDate: '2026-12-25', note: '単価×数量=105,000と不一致' },
+        { docNo: 'PO-2026-1041', partner: '株式会社北陸精密部品', item: 'アルミ筐体フレーム A-12', qty: 50, unitPrice: 4200, statedTotal: 210000, dueDate: '2026-12-24', note: 'FAX再送による重複伝票' },
+        { docNo: 'PO-2026-1043', partner: '大和包装資材株式会社', item: '強化段ボールケース L', qty: 200, unitPrice: 380, statedTotal: 76000, dueDate: '2026-12-10', note: '指定納期が過去日（遅延）' },
+        { docNo: 'PO-2026-1044', partner: '関東電子パーツ有限会社', item: '制御基板ユニット C-5', qty: 12, unitPrice: 18500, statedTotal: 222000, dueDate: '2026-12-28', note: '' },
+        { docNo: 'PO-2026-1045', partner: '西日本ボルト商会', item: '六角ボルト M8（100入）', qty: 40, unitPrice: 1200, statedTotal: 48000, dueDate: '', note: '希望納期が未記載（欠損）' }
+      ]
+    },
+    invoice: {
+      name: '請求書・納品書（取引先別フォーマット）',
+      csvFilename: 'core_invoices_normalized_demo.csv',
+      rows: [
+        { docNo: 'INV-2612-088', partner: '株式会社アペックス物流', item: '12月度 定期チャーター便', qty: 8, unitPrice: 32000, statedTotal: 256000, dueDate: '2027-01-31', note: '' },
+        { docNo: 'INV-2612-089', partner: '中央設備メンテナンス', item: '空調定期点検・フィルター交換', qty: 4, unitPrice: 28000, statedTotal: 122000, dueDate: '2027-01-31', note: '明細合計112,000と10,000ズレ' },
+        { docNo: 'INV-2612-088', partner: '株式会社アペックス物流', item: '12月度 定期チャーター便', qty: 8, unitPrice: 32000, statedTotal: 256000, dueDate: '2027-01-31', note: 'メール＋郵送の二重請求検知' },
+        { docNo: 'INV-2612-090', partner: 'みらい印刷株式会社', item: '会社案内パンフレット増刷', qty: 1000, unitPrice: 140, statedTotal: 140000, dueDate: '2026-12-12', note: '支払期日が過去日（要確認）' },
+        { docNo: 'INV-2612-091', partner: '株式会社クラウド電設', item: '工場LED照明交換工事', qty: 1, unitPrice: 480000, statedTotal: 480000, dueDate: '2027-01-31', note: '' },
+        { docNo: 'INV-2612-092', partner: '第一オフィスサプライ', item: 'コピー用紙・トナー一式', qty: 5, unitPrice: 8600, statedTotal: 43000, dueDate: '', note: '支払期日欄が空欄（欠損）' }
+      ]
+    },
+    daily_report: {
+      name: '作業日報・生産実績表（現場入力）',
+      csvFilename: 'core_daily_reports_normalized_demo.csv',
+      rows: [
+        { docNo: 'DR-1217-A01', partner: '第1工場・プレス班', item: '品番P-201 成形工程', qty: 120, unitPrice: 1500, statedTotal: 180000, dueDate: '2026-12-17', note: '' },
+        { docNo: 'DR-1217-A02', partner: '第1工場・溶接班', item: '品番W-104 溶接工程', qty: 45, unitPrice: 2200, statedTotal: 109000, dueDate: '2026-12-17', note: '出来高換算99,000と不一致' },
+        { docNo: 'DR-1217-A01', partner: '第1工場・プレス班', item: '品番P-201 成形工程', qty: 120, unitPrice: 1500, statedTotal: 180000, dueDate: '2026-12-17', note: '同一班・同日報の重複登録' },
+        { docNo: 'DR-1217-B03', partner: '第2工場・検査班', item: '品番K-305 出荷検査', qty: 300, unitPrice: 400, statedTotal: 120000, dueDate: '2026-12-17', note: '' },
+        { docNo: 'DR-1217-B04', partner: '第2工場・梱包班', item: '品番K-305 梱包出荷', qty: 300, unitPrice: 250, statedTotal: 75000, dueDate: '', note: '作業日コード欠損' },
+        { docNo: 'DR-1217-C05', partner: '外注・塗装工程', item: '品番T-09 焼付塗装', qty: 80, unitPrice: 1800, statedTotal: 144000, dueDate: '2026-12-11', note: '予定完了日超過（遅延）' }
+      ]
+    }
+  };
+
+  var DOC_COUNTS = { d50: 50, d200: 200, d500: 500, d1000: 1000 };
+  var MIN_PER_DOC = { manual_excel: 8, double_check: 13, ocr_manual: 6 };
+  var HOURLY_COST = 2500;
+  var REF_TODAY = '2026-12-17';
+
+  function auditRows(rows) {
+    var seen = {};
+    return rows.map(function (r) {
+      var expected = r.qty * r.unitPrice;
+      var flags = [];
+      if (expected !== r.statedTotal) {
+        flags.push('金額不一致（正: ¥' + expected.toLocaleString('ja-JP') + ' / 差額 ¥' + Math.abs(r.statedTotal - expected).toLocaleString('ja-JP') + '）');
+      }
+      if (seen[r.docNo]) {
+        flags.push('重複伝票・二重計上アラート');
+      }
+      seen[r.docNo] = true;
+      if (!r.dueDate) {
+        flags.push('必須日付欠損');
+      } else if (r.dueDate < REF_TODAY) {
+        flags.push('期日超過・遅延アラート');
+      }
+      return {
+        docNo: r.docNo,
+        partner: r.partner,
+        item: r.item,
+        qty: r.qty,
+        unitPrice: r.unitPrice,
+        statedTotal: r.statedTotal,
+        expectedTotal: expected,
+        dueDate: r.dueDate || '（未記載）',
+        status: flags.length ? 'ALERT' : 'OK',
+        flags: flags
+      };
+    });
+  }
+
+  function toCsv(auditedRows) {
+    var header = ['伝票番号', '取引先・部門', '品目・工程', '数量', '単価', '帳票記載金額', '検算金額', '期日', '監査ステータス', 'アラート内容'];
+    var esc = function (v) {
+      var s = String(v === null || v === undefined ? '' : v);
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
+    var lines = [header.map(esc).join(',')];
+    auditedRows.forEach(function (r) {
+      lines.push([
+        r.docNo, r.partner, r.item, r.qty, r.unitPrice, r.statedTotal, r.expectedTotal, r.dueDate,
+        r.status, r.flags.join(' / ')
+      ].map(esc).join(','));
+    });
+    return lines.join('\r\n');
+  }
+
+  function evaluate(input) {
+    var docType = SAMPLE_DOCS[input.docType] ? input.docType : 'purchase_order';
+    var vendorFormats = ['f1_3', 'f4_10', 'f11_plus'].indexOf(input.vendorFormats) !== -1 ? input.vendorFormats : 'f4_10';
+    var monthlyDocs = DOC_COUNTS[input.monthlyDocs] ? input.monthlyDocs : 'd200';
+    var currentWorkflow = MIN_PER_DOC[input.currentWorkflow] ? input.currentWorkflow : 'manual_excel';
+
+    var sample = SAMPLE_DOCS[docType];
+    var audited = auditRows(sample.rows);
+    var alertCount = audited.filter(function (r) { return r.status === 'ALERT'; }).length;
+    var okCount = audited.length - alertCount;
+    var csvText = toCsv(audited);
+
+    var count = DOC_COUNTS[monthlyDocs];
+    var mins = MIN_PER_DOC[currentWorkflow];
+    // 80%自動削減モデル（入力・検算・CSV整形・異常抽出）
+    var monthlySavedHours = Math.round(((count * mins) / 60) * 0.80 * 10) / 10;
+    var annualSavedHours = Math.round(monthlySavedHours * 12);
+    var annualSavedCost = annualSavedHours * HOURLY_COST;
+
+    var recTier = 'take';
+    var recPlanName = '【竹・本命推奨】複数取引先PDF/日報 非同期AI自動突合＆集計バッチ';
+    var recPrice = '初期 ¥200,000 ＋ 月額保守 ¥80,000';
+    var initialCost = 200000;
+    if (vendorFormats === 'f1_3' && count <= 200) {
+      recTier = 'ume';
+      recPlanName = '【梅・トライアル推奨】ローカルCSV自動整形＆異常値HTMLレポート（買い切り）';
+      recPrice = '¥100,000（買い切り・完全オフライン・月額 ¥0）';
+      initialCost = 100000;
+    } else if (vendorFormats === 'f11_plus' || count >= 1000) {
+      recTier = 'matsu';
+      recPlanName = '【松・全社自動化推奨】基幹/会計ソフト自動連携＆経営ダッシュボード一式';
+      recPrice = '初期 ¥300,000 ＋ 月額保守 ¥150,000';
+      initialCost = 300000;
+    }
+
+    var paybackMonths = Math.max(1, Math.round((initialCost / Math.max(1, annualSavedCost / 12)) * 10) / 10);
+
+    return {
+      docType: docType,
+      docTypeName: sample.name,
+      csvFilename: sample.csvFilename,
+      auditedRows: audited,
+      totalRows: audited.length,
+      alertCount: alertCount,
+      okCount: okCount,
+      csvText: csvText,
+      monthlyDocs: count,
+      monthlySavedHours: monthlySavedHours,
+      annualSavedHours: annualSavedHours,
+      annualSavedCost: annualSavedCost,
+      paybackMonths: paybackMonths,
+      recTier: recTier,
+      recPlanName: recPlanName,
+      recPrice: recPrice
+    };
+  }
+
+  return {
+    evaluate: evaluate,
+    auditRows: auditRows,
+    toCsv: toCsv,
+    SAMPLE_DOCS: SAMPLE_DOCS
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  var params = new URLSearchParams(window.location.search);
+  var isDemo = params.get('mode') === 'demo' || window.__FORCE_STANDALONE_DEMO__ === true;
+  var refParam = (params.get('ref') || '').trim();
+
+  var state = {
+    step: 0,
+    answers: {
+      docType: 'purchase_order',
+      vendorFormats: 'f4_10',
+      monthlyDocs: 'd200',
+      currentWorkflow: 'manual_excel'
+    }
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function fmtYen(n) { return '¥' + Math.round(n).toLocaleString('ja-JP'); }
+
+  function appendRef(baseUrl, refVal) {
+    if (!baseUrl) return '';
+    try {
+      var u = new URL(baseUrl);
+      u.searchParams.set('ref', refVal);
+      return u.toString();
+    } catch (e) {
+      return baseUrl;
+    }
+  }
+
+  function buildSavingsSvg(res) {
+    var beforeH = Math.round(res.annualSavedHours / 0.80);
+    var afterH = Math.max(1, beforeH - res.annualSavedHours);
+    var maxH = Math.max(beforeH, 100);
+    var bW = Math.round((beforeH / maxH) * 330);
+    var aW = Math.round((afterH / maxH) * 330);
+    return (
+      '<svg viewBox="0 0 560 132" role="img" aria-label="年間帳票転記・検算工数の削減比較">' +
+      '<rect x="0" y="0" width="560" height="132" rx="10" fill="#f8fafc"/>' +
+      '<text x="16" y="28" font-size="14" font-weight="700" fill="#0f172a">導入前（手動入力）</text>' +
+      '<rect x="165" y="14" width="' + bW + '" height="22" rx="8" fill="#94a3b8"/>' +
+      '<text x="544" y="30" font-size="14" font-weight="800" fill="#475569" text-anchor="end">' + beforeH + 'h/年</text>' +
+      '<text x="16" y="76" font-size="14" font-weight="700" fill="#0f172a">導入後（自動バッチ）</text>' +
+      '<rect x="165" y="62" width="' + aW + '" height="22" rx="8" fill="#0f766e"/>' +
+      '<text x="544" y="78" font-size="14" font-weight="800" fill="#0f766e" text-anchor="end">' + afterH + 'h/年（-' + res.annualSavedHours + 'h）</text>' +
+      '<text x="16" y="114" font-size="12" fill="#475569">※入力・検算・CSV整形・異常抽出の80%削減モデル（時給¥2,500換算：年' + fmtYen(res.annualSavedCost) + '相当）</text>' +
+      '</svg>'
+    );
+  }
+
+  function buildPackagesSvg(res) {
+    var tiers = [
+      { key: 'ume', name: '梅：買い切りCSV整形', price: '¥100,000', sub: '完全オフライン', x: 16 },
+      { key: 'take', name: '竹：複数帳票AI突合', price: '初期 ¥200k', sub: '+月額 ¥80k', x: 196 },
+      { key: 'matsu', name: '松：基幹/会計自動連携', price: '初期 ¥300k', sub: '+月額 ¥150k', x: 376 }
+    ];
+    var parts = ['<svg viewBox="0 0 560 120" role="img" aria-label="松竹梅パッケージ比較"><rect x="0" y="0" width="560" height="120" rx="10" fill="#f8fafc"/>'];
+    tiers.forEach(function (t) {
+      var active = t.key === res.recTier;
+      var fill = active ? '#f0fdfa' : '#ffffff';
+      var stroke = active ? '#0f766e' : '#cbd5e1';
+      var sw = active ? '3' : '1.5';
+      parts.push('<rect x="' + t.x + '" y="14" width="168" height="92" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>');
+      if (active) {
+        parts.push('<rect x="' + (t.x + 10) + '" y="22" width="64" height="18" rx="9" fill="#0f766e"/>');
+        parts.push('<text x="' + (t.x + 42) + '" y="35" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">今回推奨</text>');
+      }
+      parts.push('<text x="' + (t.x + 12) + '" y="58" font-size="12" font-weight="700" fill="#0f172a">' + t.name + '</text>');
+      parts.push('<text x="' + (t.x + 12) + '" y="80" font-size="16" font-weight="800" fill="#0f766e">' + t.price + '</text>');
+      parts.push('<text x="' + (t.x + 12) + '" y="98" font-size="12" fill="#475569">' + t.sub + '</text>');
+    });
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  function renderStep(cfg) {
+    var q = cfg.questions[state.step];
+    var total = cfg.questions.length;
+    el('progress-label').textContent = 'ステップ ' + (state.step + 1) + ' / ' + total;
+    el('progress-pct').textContent = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('progress-fill').style.width = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('q-title').textContent = 'Q' + q.step + '. ' + q.title;
+    el('q-help').textContent = q.help;
+
+    var wrap = el('step-options');
+    wrap.innerHTML = '';
+    q.options.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn' + (state.answers[q.id] === opt.value ? ' selected' : '');
+      btn.innerHTML = '<span class="option-label">' + opt.label + '</span><span class="option-desc">' + opt.desc + '</span>';
+      btn.addEventListener('click', function () {
+        state.answers[q.id] = opt.value;
+        if (state.step < total - 1) {
+          state.step += 1;
+          renderStep(cfg);
+        } else {
+          renderResult(cfg, false);
+        }
+      });
+      wrap.appendChild(btn);
+    });
+    el('btn-prev').classList.toggle('hidden', state.step === 0);
+  }
+
+  function renderResult(cfg, isAutoDemo) {
+    var res = window.DocCsvBatchCalc.evaluate(state.answers);
+    el('result-panel').classList.remove('hidden');
+    el('res-doc-badge').textContent = '自動監査完了｜' + res.docTypeName + '（異常検知 ' + res.alertCount + ' / ' + res.totalRows + '件）';
+
+    var tbody = el('audit-tbody');
+    tbody.innerHTML = res.auditedRows.map(function (r) {
+      var cls = r.status === 'ALERT' ? 'row-alert' : '';
+      var pill = r.status === 'ALERT' ? '<span class="pill-alert">要確認</span>' : '<span class="pill-ok">正常</span>';
+      var msg = r.flags.length ? '<strong style="color:#b91c1c;">' + r.flags.join('<br>') + '</strong>' : '異常なし';
+      return '<tr class="' + cls + '"><td>' + pill + '</td><td>' + r.docNo + '</td><td>' + r.partner + '</td><td>' + r.item + '</td><td>' + fmtYen(r.statedTotal) + '</td><td>' + msg + '</td></tr>';
+    }).join('');
+
+    el('csv-preview').textContent = res.csvText;
+    el('btn-download-csv').onclick = function () {
+      var bom = '\uFEFF';
+      var blob = new Blob([bom + res.csvText], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = res.csvFilename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      el('copy-status').textContent = 'BOM付UTF-8 CSV（' + res.csvFilename + '）をダウンロードしました！';
+    };
+
+    el('kpi-hours').textContent = res.annualSavedHours + ' 時間/年';
+    el('kpi-hours-sub').textContent = '月間 約' + res.monthlySavedHours + '時間削減目安';
+    el('kpi-cost').textContent = fmtYen(res.annualSavedCost);
+    el('kpi-cost-sub').textContent = '年間人件費換算（参考）';
+    el('kpi-payback').textContent = '約 ' + res.paybackMonths + ' ヶ月';
+    el('kpi-payback-sub').textContent = '初期投資回収目安';
+
+    el('svg-savings').innerHTML = buildSavingsSvg(res);
+    el('svg-packages').innerHTML = buildPackagesSvg(res);
+    el('res-plan-name').textContent = res.recPlanName;
+    el('res-plan-price').textContent = res.recPrice;
+
+    var effRef = refParam || cfg.defaultRef || 'tool22-direct';
+    var ctaContainer = el('cta-area');
+    ctaContainer.innerHTML = '';
+
+    if (isDemo) {
+      var demoDiv = document.createElement('div');
+      demoDiv.className = 'demo-box';
+      var sanitizedCfg = {
+        appId: cfg.appId,
+        version: cfg.version,
+        mode: 'demo (external links isolated)',
+        selectedPreview: state.answers,
+        recommendedTier: res.recTier,
+        detectedAlerts: res.alertCount
+      };
+      demoDiv.innerHTML =
+        '<span class="badge badge-demo">' + cfg.modeConfig.demoFallbackNotice.badge + '</span>' +
+        '<h3 style="margin:8px 0 6px;font-size:17px;">' + cfg.modeConfig.demoFallbackNotice.headline + '</h3>' +
+        '<p style="margin:0 0 10px;font-size:14px;">' + cfg.modeConfig.demoFallbackNotice.body + '</p>' +
+        '<button type="button" class="btn btn-secondary" disabled style="width:100%;opacity:0.85;">' + cfg.modeConfig.demoFallbackNotice.ctaLabel + '</button>' +
+        '<details style="margin-top:10px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">config.json プレビュー（法人カスタマイズ用・サニタイズ済）</summary>' +
+        '<pre class="csv-pre">' + JSON.stringify(sanitizedCfg, null, 2) + '</pre></details>';
+      ctaContainer.appendChild(demoDiv);
+    } else {
+      var targetUrl = appendRef(cfg.cta.fallbackUrl, effRef);
+      ctaContainer.innerHTML =
+        '<div class="cta-card" id="cta-target">' +
+        '<span class="pr-tag">' + cfg.cta.prBadge + '</span>' +
+        '<h3 style="margin:4px 0 6px;font-size:18px;">機密書類を外部SaaSへ上げず、ローカル完結で基幹CSV整形＆二重請求防止</h3>' +
+        '<p style="margin:0 0 12px;font-size:14px;color:#334155;">' + cfg.cta.prNotice + '</p>' +
+        '<a class="btn btn-primary" id="main-cta-link" href="' + targetUrl + '" target="_blank" rel="noopener noreferrer">' + cfg.cta.primaryLabel + '</a>' +
+        '<p style="margin:8px 0 0;font-size:12px;color:#475569;">' + cfg.cta.primarySub + '</p>' +
+        '</div>';
+
+      var mainCta = el('main-cta-link');
+      if (mainCta) {
+        mainCta.addEventListener('click', function () {
+          if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+            window.SimTelemetry.track('sim_cta_click', { tool: cfg.appId, docType: res.docType, tier: res.recTier, ref: effRef });
+          }
+        });
+      }
+    }
+
+    var memoText = '【帳票→基幹CSV自動整形30秒デモ 試算メモ】\n対象帳票: ' + res.docTypeName + '\n検知サンプル: ' + res.alertCount + '/' + res.totalRows + '件の異常値抽出\n年間削減工数目安: ' + res.annualSavedHours + '時間/年（人件費換算 ' + fmtYen(res.annualSavedCost) + '）\n投資回収目安: 約' + res.paybackMonths + 'ヶ月\n推奨パッケージ: ' + res.recPlanName + '（' + res.recPrice + '）';
+    el('btn-copy-memo').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(memoText);
+      el('copy-status').textContent = '試算メモをコピーしました！';
+    };
+
+    if (!isAutoDemo && window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+      window.SimTelemetry.track('sim_result_view', { tool: cfg.appId, docType: res.docType, tier: res.recTier, annualSavedHours: res.annualSavedHours });
+    }
+    if (!isAutoDemo) {
+      el('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function boot(cfg) {
+    if (isDemo) {
+      document.querySelectorAll('.live-only').forEach(function (node) { node.remove(); });
+      var topBadge = el('demo-top-badge');
+      if (topBadge) topBadge.classList.remove('hidden');
+    }
+
+    var faqWrap = el('faq-list');
+    if (faqWrap && cfg.faqs) {
+      faqWrap.innerHTML = cfg.faqs.map(function (f) {
+        return '<details class="faq-item"><summary>' + f.q + '</summary><p>' + f.a + '</p></details>';
+      }).join('');
+    }
+
+    el('btn-prev').addEventListener('click', function () {
+      if (state.step > 0) { state.step -= 1; renderStep(cfg); }
+    });
+    el('btn-retry').addEventListener('click', function () {
+      state.step = 0; renderStep(cfg);
+      el('quiz-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    renderStep(cfg);
+    if (isDemo) {
+      renderResult(cfg, true);
+    }
+  }
+
+  if (window.__INLINE_TOOL22_CONFIG__) {
+    boot(window.__INLINE_TOOL22_CONFIG__);
+  } else {
+    fetch('./config.json')
+      .then(function (r) { return r.json(); })
+      .then(boot)
+      .catch(function (err) { console.error('config load failed', err); });
+  }
+})();
+</script>
+</body>
+</html>
