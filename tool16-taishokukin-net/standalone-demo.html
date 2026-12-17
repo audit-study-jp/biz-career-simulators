@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>【技術デモ】退職金手取り＆一時金/年金受取 最適比較30秒シミュレーター（単体HTML版）</title>
+  <meta name="description" content="登録不要・5問30秒で2026年基準の退職所得控除（20年以下40万/年・21年目以降70万/年・短期5年以下300万超ルール反映）、所得税・住民税、一時金vs併用vs年金受取の概算手取り差をブラウザ完結で試算。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f172a'/%3E%3Cstop offset='1' stop-color='%234338ca'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3ETK%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --ink-soft: #1e293b;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --border-soft: #dce2ee;
+  --indigo: #4338ca;
+  --indigo-dark: #3730a3;
+  --indigo-soft: #eef2ff;
+  --indigo-border: #c7d2fe;
+  --emerald: #047857;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --radius: 16px;
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+a { color: inherit; }
+button, select, input { font-family: inherit; font-size: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+.wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header-inner { min-height: 56px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.brand-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.96rem; }
+.brand-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #0f172a, var(--indigo));
+  color: #fff; display: inline-grid; place-items: center; font-size: 0.78rem; font-weight: 800; flex-shrink: 0;
+}
+.badge-free, .badge-demo {
+  display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+}
+.badge-free { background: var(--indigo-soft); border: 1px solid var(--indigo-border); color: var(--indigo-dark); }
+.badge-demo { background: #ecfdf5; border: 1px solid #a7f3d0; color: var(--emerald); }
+
+.breadcrumb { margin: 12px 0 6px; font-size: 0.82rem; color: var(--muted); }
+.breadcrumb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.breadcrumb-list li + li::before { content: "›"; margin-right: 6px; color: #94a3b8; }
+.breadcrumb-list a { text-decoration: underline; text-underline-offset: 3px; }
+
+.demo-banner {
+  margin: 12px 0; padding: 14px 16px; border-radius: 14px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; font-size: 0.9rem;
+}
+.demo-banner strong { display: block; margin-bottom: 4px; }
+
+.hero-card {
+  margin: 12px 0 16px; padding: 24px 22px; border-radius: 20px;
+  background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #4338ca 100%);
+  color: #fff; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+}
+.hero-kicker { display: inline-block; margin-bottom: 8px; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 0.78rem; font-weight: 700; }
+.hero-card h1 { margin: 0 0 8px; font-size: clamp(1.26rem, 3vw, 1.85rem); line-height: 1.35; }
+.hero-lead { margin: 0 0 12px; font-size: 0.94rem; color: #e2e8f0; max-width: 78ch; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-pill { padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); font-size: 0.78rem; font-weight: 700; }
+
+.mandatory-disclaimer {
+  margin: 10px 0; padding: 11px 14px; border-radius: 12px;
+  background: var(--amber-soft); border: 1px solid var(--amber-border);
+  color: #78350f; font-size: 0.82rem; line-height: 1.55;
+}
+
+.card { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+.mode-switch-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.progress-meta { font-size: 0.86rem; font-weight: 800; color: var(--indigo-dark); }
+.progress-track { width: 100%; height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-bottom: 16px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--indigo), #6366f1); border-radius: 999px; transition: width 0.2s ease; }
+
+.tab-group { display: inline-flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+.mode-tab-btn { min-height: 44px; padding: 8px 14px; border: none; border-radius: 9px; background: transparent; color: var(--muted); font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+.mode-tab-btn.active { background: #fff; color: var(--indigo-dark); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+
+.question-title { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.4; }
+.question-help { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
+.options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.option-btn {
+  width: 100%; min-height: 54px; text-align: left; padding: 12px 14px;
+  border-radius: 13px; border: 2px solid var(--border-soft); background: #fff; color: var(--ink);
+  cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+}
+.option-btn:hover { border-color: var(--indigo); background: #fafbff; }
+.option-btn.selected { border-color: var(--indigo); background: var(--indigo-soft); box-shadow: 0 0 0 3px rgba(67,56,202,0.12); }
+.option-label { font-weight: 800; font-size: 0.94rem; }
+.option-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+.wizard-nav { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 11px; font-size: 0.92rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+.btn-primary { background: var(--indigo); color: #fff; }
+.btn-primary:hover { background: var(--indigo-dark); }
+.btn-secondary { background: #f1f5f9; color: var(--ink); border-color: var(--border); }
+.btn-ghost { background: transparent; color: var(--muted); border-color: var(--border-soft); }
+
+.bulk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.field-group { display: flex; flex-direction: column; gap: 6px; }
+.field-group label { font-size: 0.86rem; font-weight: 800; color: var(--ink-soft); }
+.field-select { width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; color: var(--ink); font-size: 16px; }
+
+.result-hero { padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%); border: 1.5px solid var(--indigo-border); margin-bottom: 16px; }
+.result-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; background: var(--indigo); color: #fff; font-size: 0.78rem; font-weight: 800; margin-bottom: 8px; }
+.result-type-title { margin: 0 0 6px; font-size: clamp(1.2rem, 2.8vw, 1.52rem); }
+.result-headline { margin: 0 0 8px; font-size: 0.96rem; font-weight: 700; color: var(--indigo-dark); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+.kpi-box { background: #fff; border: 1px solid var(--border-soft); border-radius: 13px; padding: 14px 16px; }
+.kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.kpi-value { font-size: 1.34rem; font-weight: 900; color: var(--ink); }
+.kpi-sub { font-size: 0.78rem; color: var(--emerald); font-weight: 700; margin-top: 2px; }
+
+.mini-cta-jump { margin: 10px 0 16px; }
+.mini-cta-jump a {
+  display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px;
+  border-radius: 11px; background: var(--indigo-soft); border: 1.5px solid var(--indigo-border);
+  color: var(--indigo-dark); font-weight: 800; font-size: 0.92rem; text-decoration: none; text-align: center;
+}
+
+.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 14px 0; }
+.chart-panel { background: #fff; border: 1px solid var(--border-soft); border-radius: 14px; padding: 15px; }
+.chart-panel h3 { margin: 0 0 10px; font-size: 0.96rem; }
+.chart-panel svg { width: 100%; height: auto; display: block; }
+
+.list-box { background: #f8fafc; border: 1px solid var(--border-soft); border-radius: 13px; padding: 16px; margin: 14px 0; }
+.list-box h3 { margin: 0 0 8px; font-size: 0.96rem; }
+.list-box ol { margin: 0; padding-left: 20px; font-size: 0.9rem; }
+.list-box li + li { margin-top: 6px; }
+
+.cta-box { margin: 16px 0; padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #0f172a 0%, #312e81 100%); color: #fff; }
+.cta-pr-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); font-size: 0.76rem; font-weight: 800; margin-bottom: 8px; }
+.cta-box h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.cta-box p { margin: 0 0 14px; font-size: 0.9rem; color: #e2e8f0; }
+.cta-link-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 20px; border-radius: 12px; background: #f59e0b; color: #0f172a; font-weight: 900; font-size: 0.96rem; text-decoration: none; width: 100%; max-width: 440px; }
+
+.action-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.copy-toast { font-size: 0.84rem; font-weight: 700; color: var(--emerald); min-height: 20px; }
+.demo-config-box { margin-top: 14px; padding: 15px; border-radius: 14px; background: #0f172a; color: #e2e8f0; overflow-x: auto; }
+.demo-config-box pre { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+
+.faq-card, .cross-tool-section { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+.faq-card h2, .cross-tool-section h2 { margin: 0 0 12px; font-size: 1.14rem; }
+.faq-item { border-top: 1px solid var(--border-soft); padding: 10px 0; }
+.faq-item:first-child { border-top: none; }
+.faq-item summary { font-weight: 800; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.faq-item p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+.cross-tool-lead { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); }
+.cross-tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.cross-tool-card { display: flex; flex-direction: column; gap: 6px; padding: 15px; border-radius: 13px; border: 1px solid var(--border-soft); background: #f8fafc; text-decoration: none; }
+.cross-tool-kicker { font-size: 0.76rem; font-weight: 800; color: var(--indigo-dark); }
+.cross-tool-title { font-size: 0.95rem; font-weight: 800; }
+.cross-tool-desc { font-size: 0.82rem; color: var(--muted); }
+.cross-tool-cta { margin-top: auto; font-size: 0.84rem; font-weight: 800; color: var(--indigo); }
+.cross-tool-footer { margin-top: 12px; text-align: right; }
+.cross-portal-btn { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; font-weight: 800; color: var(--indigo-dark); }
+.site-footer { padding-bottom: 24px; }
+
+/* Mobile FV optimization: keep Q1 firstInputY <= 520px on 375x812 */
+@media (max-width: 640px) {
+  .site-header { position: static; }
+  .header-inner { min-height: 42px; padding: 6px 0; }
+  .breadcrumb { margin: 4px 0; font-size: 0.74rem; }
+  .hero-card { margin: 6px 0 8px; padding: 12px 14px; border-radius: 14px; }
+  .hero-kicker, .hero-lead, .hero-pills { display: none !important; }
+  .hero-card h1 { font-size: 1.04rem; line-height: 1.32; margin: 0; }
+  main > .mandatory-disclaimer {
+    margin: 6px 0 8px; padding: 6px 10px; font-size: 0.72rem; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card, .faq-card, .cross-tool-section { padding: 12px 14px; }
+  .mode-switch-bar { margin-bottom: 8px; gap: 6px; }
+  .progress-track { margin-bottom: 8px; }
+  .question-title { font-size: 0.98rem; margin: 0 0 4px; }
+  .question-help { font-size: 0.78rem; margin: 0 0 8px; line-height: 1.4; }
+  .options-grid, .charts-grid, .bulk-grid, .cross-tool-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">TK</span>
+        <span>退職金手取り＆受取方式30秒試算</span>
+      </div>
+      <div id="headerBadgeSlot">
+        <span class="badge-free">無料・登録不要・ブラウザ完結</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+
+    <div id="demoBanner" class="demo-banner hidden" data-testid="demo-banner" role="status">
+      <strong>クリーン技術デモモード（金融・FP・人材紹介・福利厚生B2B導入実演用）</strong>
+      外部記事・PR表記・回遊リンクをDOMレベルで完全非表示にし、退職金税制計算・受取方式比較SVG・config.json分離設計のみを実演できます。
+    </div>
+
+    <section class="hero-card">
+      <span class="hero-kicker">5問・約30秒・個人情報入力ゼロ</span>
+      <h1>退職金手取り＆一時金/年金受取 最適比較30秒シミュレーター</h1>
+      <p class="hero-lead">2026年一般公開基準の退職所得控除（20年超70万円拡大・短期5年以下300万円超ルール反映）で、所得税・住民税・概算手取り額と「一時金 vs 併用 vs 年金」の手残り差をブラウザ完結で試算します。</p>
+      <div class="hero-pills">
+        <span class="hero-pill">2026年一般公開税率準拠</span>
+        <span class="hero-pill">一時金・併用・年金 3方式比較</span>
+        <span class="hero-pill">SVG3種＋PNGカード保存</span>
+      </div>
+    </section>
+
+    <aside class="mandatory-disclaimer" data-disclaimer="hero" role="note" aria-label="試算の前提と免責事項">
+      <strong>【税務上の重要なご注意】</strong>
+      本ツールは2026年時点の一般公開されている税率・退職所得控除基準に基づく概算参考試算です。税理士法上の個別税務相談・税務代理・社会保険労務士業務には該当しません。正確な申告・iDeCo重複判定・受取手続は必ず税務署・税理士・勤務先規程をご確認ください。
+    </aside>
+
+    <section class="card" aria-label="試算フォーム">
+      <div class="mode-switch-bar">
+        <div id="progressMeta" class="progress-meta">ステップ 1 / 5（約30秒・選択で自動遷移）</div>
+        <div class="tab-group" role="tablist" aria-label="入力モード切替">
+          <button id="tabWizard" type="button" class="mode-tab-btn active" role="tab">1問ずつ診断</button>
+          <button id="tabBulk" type="button" class="mode-tab-btn" role="tab">全5問一括調整</button>
+        </div>
+      </div>
+
+      <div id="wizardPanel">
+        <div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill" style="width: 20%;"></div></div>
+        <h2 id="questionTitle" class="question-title"></h2>
+        <p id="questionHelp" class="question-help"></p>
+        <div id="optionsGrid" class="options-grid"></div>
+        <div class="wizard-nav">
+          <button id="btnPrev" type="button" class="btn btn-secondary">← 前の質問に戻る</button>
+          <button id="btnNext" type="button" class="btn btn-primary">次の質問へ →</button>
+        </div>
+      </div>
+
+      <div id="bulkPanel" class="hidden">
+        <div id="bulkFields" class="bulk-grid"></div>
+        <div class="wizard-nav">
+          <span></span>
+          <button id="btnRunBulk" type="button" class="btn btn-primary">この条件で試算結果を更新 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden" data-testid="result-section" aria-live="polite">
+      <div class="result-hero">
+        <span id="resultBadge" class="result-badge"></span>
+        <h2 id="resultTypeTitle" class="result-type-title"></h2>
+        <p id="resultHeadline" class="result-headline"></p>
+        <p id="resultSummary"></p>
+        <p id="ruleNote" class="question-help"></p>
+      </div>
+
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      
+
+      <div class="charts-grid">
+        <div class="chart-panel"><h3>支給額・控除枠・一時金手取り</h3><div id="chartBreakdownSvg"></div></div>
+        <div class="chart-panel"><h3>受取3方式の概算手取り比較</h3><div id="chartPayoutSvg"></div></div>
+        <div class="chart-panel"><h3>5軸 退職金最適化レーダー</h3><div id="chartRadarSvg"></div></div>
+      </div>
+
+      <div class="list-box">
+        <h3>損をしないための優先3ステップ</h3>
+        <ol id="actionsList"></ol>
+      </div>
+
+      
+
+      <div class="action-toolbar">
+        <button id="btnCopyMemo" type="button" class="btn btn-secondary">試算メモをコピー</button>
+        <button id="btnDownloadPng" type="button" class="btn btn-secondary">結果カードPNG保存（1200×630）</button>
+        <button id="btnReset" type="button" class="btn btn-ghost">条件をリセットして再試算</button>
+      </div>
+      <div id="copyToast" class="copy-toast" aria-live="polite"></div>
+
+      <div id="demoConfigSlot" class="hidden"></div>
+
+      <aside class="mandatory-disclaimer" data-disclaimer="result" role="note" aria-label="結果画面免責事項">
+        <strong>【免責事項】</strong>
+        上記の退職所得控除・所得税・住民税・3受取方式の概算手取りは、一般従業員の標準モデル（退職所得の受給に関する申告書を提出済み前提）による参考目安です。役員退職金、障害退職、iDeCo・企業型DCとの重複受取（前年以前4年/9年/19年ルール）等では計算が異なるため、必ず税務署・税理士・勤務先規程をご確認ください。
+      </aside>
+    </section>
+
+    <section class="faq-card" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">よくある質問（FAQ）</h2>
+      <div>
+        <details class="faq-item" open>
+          <summary>退職所得控除は勤続年数によってどう計算されますか？</summary>
+          <p>2026年時点の一般公開基準では、勤続20年以下は「40万円×勤続年数（最低80万円）」、勤続20年超は「800万円＋70万円×（勤続年数−20年）」で計算されます（1年未満の端数は切り上げ）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>勤続5年以下の退職金でも1/2課税は使えますか？</summary>
+          <p>一般従業員（短期退職手当等）の場合、退職所得控除を差し引いた残額のうち300万円以下の部分は1/2課税が適用されますが、300万円を超える部分には1/2課税が適用されません。本ツールはこの基準も自動反映しています。</p>
+        </details>
+        <details class="faq-item">
+          <summary>入力した退職金額や勤続年数は外部サーバーに送信されますか？</summary>
+          <p>いいえ。すべての計算・SVGグラフ描画・1200×630 PNG結果カード生成はブラウザ内のみで完結し、個人情報や入力データを外部へ送信することはありません。</p>
+        </details>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="wrap site-footer">
+    <aside class="mandatory-disclaimer" data-disclaimer="footer" role="note" aria-label="フッター免責事項">
+      <strong>【ご利用上の注意】</strong>
+      本シミュレーターはすべての計算・SVGグラフ描画・1200×630 PNG結果カード生成を利用者のブラウザ内のみで完結し、入力データを外部サーバーへ送信しません。一般公開税率に基づく概算参考ツールであり、個別税務相談・社労士業務・投資助言には該当しません。
+    </aside>
+  </footer>
+
+  <script>window.APP_FORCE_DEMO = true;</script>
+<script>
+(function (global) {
+  "use strict";
+
+  /**
+   * 退職所得控除額（2026年一般公開基準・万円単位）
+   */
+  function calcRetirementDeductionMan(years) {
+    var y = Math.max(1, Math.min(45, Math.round(Number(years) || 10)));
+    if (y <= 20) {
+      return Math.max(80, 40 * y);
+    }
+    return 800 + 70 * (y - 20);
+  }
+
+  /**
+   * 課税退職所得金額（一般従業員想定・短期退職手当300万円超ルール反映・万円単位）
+   */
+  function calcTaxableRetirementMan(grossMan, years) {
+    var deduction = calcRetirementDeductionMan(years);
+    var diff = Math.max(0, grossMan - deduction);
+    if (diff <= 0) return 0;
+    if (years <= 5) {
+      if (diff <= 300) {
+        return Math.floor((diff * 0.5) * 10) / 10;
+      }
+      return Math.floor((150 + (diff - 300)) * 10) / 10;
+    }
+    return Math.floor((diff * 0.5) * 10) / 10;
+  }
+
+  /**
+   * 所得税＋復興特別所得税（2.1%）＋住民税（10%分離課税）概算（万円単位）
+   */
+  function calcLumpSumTaxMan(taxableMan) {
+    var t = Math.max(0, Number(taxableMan) || 0);
+    if (t <= 0) return { incomeTaxMan: 0, residentTaxMan: 0, totalTaxMan: 0 };
+
+    var baseIncomeTax;
+    if (t <= 195) baseIncomeTax = t * 0.05;
+    else if (t <= 330) baseIncomeTax = t * 0.10 - 9.75;
+    else if (t <= 695) baseIncomeTax = t * 0.20 - 42.75;
+    else if (t <= 900) baseIncomeTax = t * 0.23 - 63.6;
+    else if (t <= 1800) baseIncomeTax = t * 0.33 - 153.6;
+    else if (t <= 4000) baseIncomeTax = t * 0.40 - 279.6;
+    else baseIncomeTax = t * 0.45 - 479.6;
+
+    var incomeTax = Math.max(0, Math.round(baseIncomeTax * 1.021 * 10) / 10);
+    var residentTax = Math.max(0, Math.round(t * 0.10 * 10) / 10);
+    var totalTax = Math.round((incomeTax + residentTax) * 10) / 10;
+    return { incomeTaxMan: incomeTax, residentTaxMan: residentTax, totalTaxMan: totalTax };
+  }
+
+  var NEXT_PLAN_META = {
+    career_change: {
+      id: "career_change",
+      badge: "転職×退職金最適化ルート",
+      title: "転職キャリアアップ＆退職金手取り最大化タイプ",
+      headline: "退職所得控除をフル活用しつつ、次職の年収アップ交渉で資産形成を加速するルート",
+      summary: "退職金の一時金控除は給与所得と分離して課税されるため、転職による年収アップと非常に相性が良いのが特徴です。手元に残る資金を生活防衛費と新NISA等へ整理しつつ、転職エージェント比較で市場価値を最大化しましょう。",
+      actions: [
+        "勤務先へ「退職所得の受給に関する申告書」の提出有無を確認する（未提出だと20.42%源泉徴収となるため要注意）",
+        "退職金の一部を生活防衛資金（6ヶ月分）として別口座へ確保し、転職活動の交渉余力を作る",
+        "自分の職種・年齢帯に合う特化型転職窓口の比較ガイドで想定年収レンジを照合する"
+      ]
+    },
+    independent: {
+      id: "independent",
+      badge: "独立・開業×資金防衛ルート",
+      title: "フリーランス独立・マイクロ法人 運転資金最適化タイプ",
+      headline: "分離課税の優遇で手残りを厚くし、開業初年度の運転資金と社保負担に備えるルート",
+      summary: "独立・開業のタイミングでは、退職金を手取り率の高い一時金で確保しつつ、国保・国民年金や青色申告・マイクロ法人化とのバランスを事前設計することが重要です。初年度のキャッシュフロー余裕が事業成功確率を高めます。",
+      actions: [
+        "「退職所得の受給に関する申告書」を確実に提出し、手元キャッシュの目減りを防ぐ",
+        "開業1年目の運転資金・国保・住民税（前年度分）の引当額を別口座で分けて管理する",
+        "個人事業主 vs マイクロ法人の社保・手取り比較と青色申告準備ガイドを確認する"
+      ]
+    },
+    asset_build: {
+      id: "asset_build",
+      badge: "資産形成×受取方式最適化ルート",
+      title: "一時金/年金併用＆中長期資産形成タイプ",
+      headline: "退職所得控除枠を無駄なく使い切り、受取後の税・社保負担と運用配分を整えるルート",
+      summary: "退職金が控除枠を超える場合や定年・早期退職の局面では、控除枠内を一時金で非課税受取し、超過分の受取方式（一時金 vs 年金分割）と国保・介護保険への影響を比較することが手残り最大化の鍵になります。",
+      actions: [
+        "iDeCo（個人型確定拠出年金）や他社退職金の受取時期が重複しないか（10年・5年ルール）を公式案内で確認する",
+        "控除枠超過分について、一時金1/2課税と年金受取（税・社保影響込）の差額を勤務先規程と照合する",
+        "手取り確保後の生活防衛資金・新NISA・老後資金の3バケツ配分を家計ガイドで整理する"
+      ]
+    }
+  };
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function normalizeInput(raw) {
+    var src = raw || {};
+    var validAmounts = [300, 500, 1000, 1500, 2000, 3000];
+    var validYears = [3, 5, 10, 15, 20, 25, 30, 35];
+    var validReasons = ["voluntary", "company", "retirement"];
+    var validPayouts = ["lump_sum", "hybrid", "annuity"];
+    var validPlans = ["career_change", "independent", "asset_build"];
+
+    var amountMan = validAmounts.indexOf(Number(src.amountMan)) !== -1 ? Number(src.amountMan) : 1000;
+    var years = validYears.indexOf(Number(src.years)) !== -1 ? Number(src.years) : 15;
+    var reason = validReasons.indexOf(src.reason) !== -1 ? src.reason : "voluntary";
+    var payoutPref = validPayouts.indexOf(src.payoutPref) !== -1 ? src.payoutPref : "lump_sum";
+    var nextPlan = validPlans.indexOf(src.nextPlan) !== -1 ? src.nextPlan : "career_change";
+
+    return {
+      amountMan: amountMan,
+      years: years,
+      reason: reason,
+      payoutPref: payoutPref,
+      nextPlan: nextPlan
+    };
+  }
+
+  function evaluate(rawInput) {
+    var input = normalizeInput(rawInput);
+    var meta = NEXT_PLAN_META[input.nextPlan];
+
+    var deductionMan = calcRetirementDeductionMan(input.years);
+    var taxableMan = calcTaxableRetirementMan(input.amountMan, input.years);
+    var lumpTax = calcLumpSumTaxMan(taxableMan);
+    var lumpNetMan = Math.max(0, Math.round((input.amountMan - lumpTax.totalTaxMan) * 10) / 10);
+
+    // 併用モデル（控除枠内を一時金非課税、超過分を10年年金受取［概算実効負担16%想定］）
+    var overMan = Math.max(0, input.amountMan - deductionMan);
+    var hybridTaxSocialMan = Math.round((overMan * 0.16) * 10) / 10;
+    var hybridNetMan = Math.max(0, Math.round((input.amountMan - hybridTaxSocialMan) * 10) / 10);
+
+    // 年金中心モデル（全額10年分割受取時の概算税・国保影響：平均実効負担14%〜22%目安）
+    var annuityRate = input.amountMan <= 500 ? 0.12 : (input.amountMan <= 1500 ? 0.16 : 0.21);
+    var annuityTaxSocialMan = Math.round((input.amountMan * annuityRate) * 10) / 10;
+    var annuityNetMan = Math.max(0, Math.round((input.amountMan - annuityTaxSocialMan) * 10) / 10);
+
+    var bestPayoutLabel = "一時金100%受取が最も手取り優位";
+    var bestNetMan = lumpNetMan;
+    if (hybridNetMan > lumpNetMan + 2) {
+      bestPayoutLabel = "一時金（控除枠内）＋年金併用が最も手取り優位";
+      bestNetMan = hybridNetMan;
+    }
+
+    var effectiveTaxRatePct = input.amountMan > 0 ? Math.round((lumpTax.totalTaxMan / input.amountMan) * 1000) / 10 : 0;
+    var takeHomeRatioPct = Math.round((100 - effectiveTaxRatePct) * 10) / 10;
+    var shortServiceNote = input.years <= 5
+      ? "勤続5年以下の一般退職（短期退職手当等）は、控除後300万円超の部分に1/2課税が適用されない2022年改正ルールを反映しています。"
+      : (input.years >= 21
+        ? "勤続20年超は21年目以降の退職所得控除が年70万円へ拡大する優遇基準を反映しています。"
+        : "勤続20年以下は年40万円（最低80万円）の退職所得控除および1/2課税ルールを反映しています。");
+
+    var radar = [
+      { label: "控除枠活用度", score: clamp(Math.round(Math.min(1, deductionMan / Math.max(1, input.amountMan)) * 96), 35, 98) },
+      { label: "手取り残存率", score: clamp(Math.round(takeHomeRatioPct), 40, 99) },
+      { label: "受取柔軟性", score: clamp(input.payoutPref === "lump_sum" ? 90 : (input.payoutPref === "hybrid" ? 86 : 72), 40, 96) },
+      { label: "次キャリア余力", score: clamp(Math.round(52 + Math.min(44, lumpNetMan * 0.03)), 40, 98) },
+      { label: "制度最適化度", score: clamp(overMan === 0 ? 96 : (lumpNetMan >= hybridNetMan ? 88 : 82), 40, 98) }
+    ];
+
+    return {
+      input: input,
+      meta: meta,
+      deductionMan: deductionMan,
+      taxableMan: taxableMan,
+      lumpSum: {
+        incomeTaxMan: lumpTax.incomeTaxMan,
+        residentTaxMan: lumpTax.residentTaxMan,
+        totalTaxMan: lumpTax.totalTaxMan,
+        netMan: lumpNetMan,
+        effectiveTaxRatePct: effectiveTaxRatePct,
+        takeHomeRatioPct: takeHomeRatioPct
+      },
+      compare: {
+        lumpNetMan: lumpNetMan,
+        hybridNetMan: hybridNetMan,
+        annuityNetMan: annuityNetMan,
+        bestPayoutLabel: bestPayoutLabel,
+        bestNetMan: bestNetMan,
+        lumpVsAnnuityDiffMan: Math.round((lumpNetMan - annuityNetMan) * 10) / 10
+      },
+      shortServiceNote: shortServiceNote,
+      radar: radar
+    };
+  }
+
+  var api = {
+    NEXT_PLAN_META: NEXT_PLAN_META,
+    calcRetirementDeductionMan: calcRetirementDeductionMan,
+    calcTaxableRetirementMan: calcTaxableRetirementMan,
+    calcLumpSumTaxMan: calcLumpSumTaxMan,
+    normalizeInput: normalizeInput,
+    evaluate: evaluate
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+  global.Tool16Calc = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var Calc = window.Tool16Calc;
+
+  var QUESTIONS = [
+    {
+      id: "amountMan",
+      step: 1,
+      title: "退職金の支給見込額（額面）を選んでください",
+      help: "2026年一般公開の退職所得控除・分離課税モデルで概算手取りと税額を算出します。",
+      options: [
+        { value: 300, label: "300万円前後", desc: "勤続3〜10年前後の転職・中途退職の目安" },
+        { value: 500, label: "500万円前後", desc: "勤続10〜15年前後の退職金・企業型DC一時金目安" },
+        { value: 1000, label: "1,000万円前後", desc: "中堅〜ベテラン転職・早期退職の標準レンジ" },
+        { value: 1500, label: "1,500万円前後", desc: "勤続20〜25年・中堅〜大手企業の標準レンジ" },
+        { value: 2000, label: "2,000万円前後", desc: "勤続25〜30年・大手企業定年・早期優遇レンジ" },
+        { value: 3000, label: "3,000万円前後", desc: "長期勤続・管理職・企業年金合算の上位レンジ" }
+      ]
+    },
+    {
+      id: "years",
+      step: 2,
+      title: "勤続年数（1年未満は切り上げ）はどのくらいですか？",
+      help: "勤続20年以下は年40万円（最低80万円）、21年目以降は年70万円へ退職所得控除が拡大します。",
+      options: [
+        { value: 3, label: "3年（短期・5年以下）", desc: "控除120万円（控除後300万超は1/2特例なし）" },
+        { value: 5, label: "5年（短期・5年以下）", desc: "控除200万円（短期退職手当ルール適用）" },
+        { value: 10, label: "10年", desc: "退職所得控除 400万円・1/2課税適用" },
+        { value: 15, label: "15年", desc: "退職所得控除 600万円・1/2課税適用" },
+        { value: 20, label: "20年", desc: "退職所得控除 800万円・1/2課税適用" },
+        { value: 25, label: "25年（20年超）", desc: "退職所得控除 1,150万円（年70万拡大）" },
+        { value: 30, label: "30年（20年超）", desc: "退職所得控除 1,500万円（年70万拡大）" },
+        { value: 35, label: "35年（20年超）", desc: "退職所得控除 1,850万円（年70万拡大）" }
+      ]
+    },
+    {
+      id: "reason",
+      step: 3,
+      title: "退職の理由・タイミングに近いものは？",
+      help: "退職後のキャッシュ防衛と次キャリア準備のアドバイスを出し分けます。",
+      options: [
+        { value: "voluntary", label: "キャリアアップ・自己都合退職（転職・独立）", desc: "退職金を交渉余力や運転資金として活かすフェーズ" },
+        { value: "company", label: "早期退職優遇・会社都合退職", desc: "割増退職金と失業給付・再就職支援を並行検討" },
+        { value: "retirement", label: "定年退職・セカンドキャリア移行", desc: "一時金と年金の受取バランスと資産寿命設計が鍵" }
+      ]
+    },
+    {
+      id: "payoutPref",
+      step: 4,
+      title: "現在検討している受取方式に近いものは？",
+      help: "一時金100%・控除枠内一時金＋年金併用・年金中心の3パターンを手取り額で横並び比較します。",
+      options: [
+        { value: "lump_sum", label: "一時金でまとめて受け取りたい", desc: "退職所得控除と1/2分離課税の優遇を最大活用" },
+        { value: "hybrid", label: "一時金と年金の併用を検討中", desc: "非課税枠内を一時金・超過分を分割する折衷案" },
+        { value: "annuity", label: "年金形式（分割）での受取を検討中", desc: "毎年の公的年金等控除や国保・介護保険影響も比較" }
+      ]
+    },
+    {
+      id: "nextPlan",
+      step: 5,
+      title: "退職後の主な進路・優先テーマはどれですか？",
+      help: "タップするとそのまま30秒試算結果・3受取方式比較グラフが表示されます。",
+      options: [
+        { value: "career_change", label: "年収アップ転職・専門キャリアへのステップアップ", desc: "手残り資金を生活防衛費にしつつ市場価値を最大化" },
+        { value: "independent", label: "フリーランス独立・マイクロ法人・開業準備", desc: "初年度の運転資金・国保・青色申告設計を優先" },
+        { value: "asset_build", label: "新NISA・老後資金など中長期の資産形成", desc: "退職金の3バケツ配分と受取方式の最適化を優先" }
+      ]
+    }
+  ];
+
+  var FALLBACK_CONFIG = {
+    schemaVersion: "1.0.0",
+    meta: {
+      toolId: "tool16-taishokukin-net",
+      version: "1.0.0",
+      title: "退職金手取り＆一時金/年金受取 最適比較30秒シミュレーター",
+      shortTitle: "退職金手取り＆受取方式30秒試算",
+      updatedAt: "2026-12-17"
+    },
+    defaults: { amountMan: 1000, years: 15, reason: "voluntary", payoutPref: "lump_sum", nextPlan: "career_change" },
+    demoPreset: { amountMan: 1500, years: 25, reason: "retirement", payoutPref: "hybrid", nextPlan: "asset_build" },
+    guides: null
+  };
+
+  var params = new URLSearchParams(window.location.search || "");
+  var IS_DEMO = window.APP_FORCE_DEMO === true || params.get("mode") === "demo";
+
+  var appConfig = FALLBACK_CONFIG;
+  var state = Object.assign({}, FALLBACK_CONFIG.defaults);
+  var currentStep = 0;
+  var inputMode = "wizard";
+  var hasEvaluated = false;
+  var lastResult = null;
+
+  var els = {
+    headerBadgeSlot: document.getElementById("headerBadgeSlot"),
+    demoBanner: document.getElementById("demoBanner"),
+    tabWizard: document.getElementById("tabWizard"),
+    tabBulk: document.getElementById("tabBulk"),
+    wizardPanel: document.getElementById("wizardPanel"),
+    bulkPanel: document.getElementById("bulkPanel"),
+    progressMeta: document.getElementById("progressMeta"),
+    progressFill: document.getElementById("progressFill"),
+    questionTitle: document.getElementById("questionTitle"),
+    questionHelp: document.getElementById("questionHelp"),
+    optionsGrid: document.getElementById("optionsGrid"),
+    btnPrev: document.getElementById("btnPrev"),
+    btnNext: document.getElementById("btnNext"),
+    btnRunBulk: document.getElementById("btnRunBulk"),
+    bulkFields: document.getElementById("bulkFields"),
+    resultSection: document.getElementById("resultSection"),
+    resultBadge: document.getElementById("resultBadge"),
+    resultTypeTitle: document.getElementById("resultTypeTitle"),
+    resultHeadline: document.getElementById("resultHeadline"),
+    resultSummary: document.getElementById("resultSummary"),
+    ruleNote: document.getElementById("ruleNote"),
+    kpiGrid: document.getElementById("kpiGrid"),
+    chartBreakdownSvg: document.getElementById("chartBreakdownSvg"),
+    chartPayoutSvg: document.getElementById("chartPayoutSvg"),
+    chartRadarSvg: document.getElementById("chartRadarSvg"),
+    actionsList: document.getElementById("actionsList"),
+    liveCtaSlot: document.getElementById("liveCtaSlot"),
+    btnCopyMemo: document.getElementById("btnCopyMemo"),
+    btnDownloadPng: document.getElementById("btnDownloadPng"),
+    btnReset: document.getElementById("btnReset"),
+    copyToast: document.getElementById("copyToast"),
+    demoConfigSlot: document.getElementById("demoConfigSlot")
+  };
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function applyDemoIsolation() {
+    if (!IS_DEMO) return;
+    if (els.headerBadgeSlot) els.headerBadgeSlot.innerHTML = '<span class="badge-demo">クリーン技術デモモード（B2B実演用）</span>';
+    if (els.demoBanner) els.demoBanner.classList.remove("hidden");
+    var nodes = document.querySelectorAll(".live-only, [data-live-only='true']");
+    for (var i = 0; i < nodes.length; i += 1) nodes[i].remove();
+  }
+
+  function renderWizard() {
+    var q = QUESTIONS[currentStep];
+    els.progressMeta.textContent = "ステップ " + (currentStep + 1) + " / " + QUESTIONS.length + "（約30秒・選択で自動遷移）";
+    els.progressFill.style.width = Math.round(((currentStep + 1) / QUESTIONS.length) * 100) + "%";
+    els.questionTitle.textContent = "Q" + q.step + ". " + q.title;
+    els.questionHelp.textContent = q.help;
+
+    var html = "";
+    for (var i = 0; i < q.options.length; i += 1) {
+      var opt = q.options[i];
+      var sel = String(state[q.id]) === String(opt.value);
+      html +=
+        '<button type="button" class="option-btn' + (sel ? " selected" : "") + '" data-qid="' + esc(q.id) + '" data-val="' + esc(opt.value) + '" aria-pressed="' + (sel ? "true" : "false") + '">' +
+        '<span class="option-label">' + esc(opt.label) + "</span>" +
+        '<span class="option-desc">' + esc(opt.desc) + "</span></button>";
+    }
+    els.optionsGrid.innerHTML = html;
+    els.btnPrev.disabled = currentStep === 0;
+    els.btnPrev.style.visibility = currentStep === 0 ? "hidden" : "visible";
+    els.btnNext.textContent = currentStep === QUESTIONS.length - 1 ? "手取り試算結果を見る →" : "次の質問へ →";
+
+    var btns = els.optionsGrid.querySelectorAll(".option-btn");
+    for (var b = 0; b < btns.length; b += 1) {
+      btns[b].addEventListener("click", function (ev) {
+        var el = ev.currentTarget;
+        var qid = el.getAttribute("data-qid");
+        var v = el.getAttribute("data-val");
+        state[qid] = (qid === "amountMan" || qid === "years") ? Number(v) : v;
+        syncBulkInputs();
+        if (currentStep < QUESTIONS.length - 1) {
+          currentStep += 1;
+          renderWizard();
+        } else {
+          runEvaluation(true);
+        }
+      });
+    }
+  }
+
+  function renderBulkForm() {
+    var html = "";
+    for (var i = 0; i < QUESTIONS.length; i += 1) {
+      var q = QUESTIONS[i];
+      html += '<div class="field-group"><label for="bulk_' + esc(q.id) + '">Q' + q.step + ". " + esc(q.title) + '</label><select id="bulk_' + esc(q.id) + '" class="field-select" data-qid="' + esc(q.id) + '">';
+      for (var j = 0; j < q.options.length; j += 1) {
+        var opt = q.options[j];
+        html += '<option value="' + esc(opt.value) + '"' + (String(state[q.id]) === String(opt.value) ? " selected" : "") + ">" + esc(opt.label) + "</option>";
+      }
+      html += "</select></div>";
+    }
+    els.bulkFields.innerHTML = html;
+    var sels = els.bulkFields.querySelectorAll("select");
+    for (var s = 0; s < sels.length; s += 1) {
+      sels[s].addEventListener("change", function (ev) {
+        var el = ev.currentTarget;
+        var qid = el.getAttribute("data-qid");
+        state[qid] = (qid === "amountMan" || qid === "years") ? Number(el.value) : el.value;
+        if (hasEvaluated) runEvaluation(false);
+      });
+    }
+  }
+
+  function syncBulkInputs() {
+    var sels = els.bulkFields.querySelectorAll("select");
+    for (var s = 0; s < sels.length; s += 1) {
+      var qid = sels[s].getAttribute("data-qid");
+      if (state[qid] !== undefined) sels[s].value = String(state[qid]);
+    }
+  }
+
+  function setInputMode(mode) {
+    inputMode = mode === "bulk" ? "bulk" : "wizard";
+    var isBulk = inputMode === "bulk";
+    els.tabWizard.classList.toggle("active", !isBulk);
+    els.tabBulk.classList.toggle("active", isBulk);
+    els.wizardPanel.classList.toggle("hidden", isBulk);
+    els.bulkPanel.classList.toggle("hidden", !isBulk);
+    if (isBulk) syncBulkInputs(); else renderWizard();
+  }
+
+  function renderBreakdownSvg(res) {
+    var maxV = Math.max(res.input.amountMan, res.deductionMan, 300);
+    var items = [
+      { label: "退職金 支給額", val: res.input.amountMan, color: "#64748b" },
+      { label: "退職所得控除枠", val: res.deductionMan, color: "#0ea5e9" },
+      { label: "一時金 概算手取り", val: res.lumpSum.netMan, color: "#4338ca" }
+    ];
+    var barMax = 195, rows = "";
+    for (var i = 0; i < items.length; i += 1) {
+      var it = items[i], y = 24 + i * 54;
+      var w = Math.max(16, Math.round((it.val / maxV) * barMax));
+      rows +=
+        '<text x="6" y="' + (y + 18) + '" font-size="12" font-weight="700" fill="#0f172a">' + esc(it.label) + "</text>" +
+        '<rect x="132" y="' + y + '" width="' + barMax + '" height="26" rx="7" fill="#e2e8f0" />' +
+        '<rect x="132" y="' + y + '" width="' + w + '" height="26" rx="7" fill="' + it.color + '" />' +
+        '<text x="' + (132 + barMax + 8) + '" y="' + (y + 18) + '" font-size="12" font-weight="800" fill="#0f172a">' + it.val + "万円</text>";
+    }
+    return '<svg viewBox="0 0 420 194" role="img" aria-label="退職金支給額・控除枠・手取り額比較グラフ">' + rows + "</svg>";
+  }
+
+  function renderPayoutSvg(cmp, gross) {
+    var maxV = Math.max(gross, 300);
+    var items = [
+      { label: "一時金100%", val: cmp.lumpNetMan, color: "#4338ca" },
+      { label: "一時金＋年金併用", val: cmp.hybridNetMan, color: "#047857" },
+      { label: "年金中心受取", val: cmp.annuityNetMan, color: "#94a3b8" }
+    ];
+    var barMax = 195, rows = "";
+    for (var i = 0; i < items.length; i += 1) {
+      var it = items[i], y = 24 + i * 54;
+      var w = Math.max(16, Math.round((it.val / maxV) * barMax));
+      rows +=
+        '<text x="6" y="' + (y + 18) + '" font-size="12" font-weight="700" fill="#0f172a">' + esc(it.label) + "</text>" +
+        '<rect x="132" y="' + y + '" width="' + barMax + '" height="26" rx="7" fill="#e2e8f0" />' +
+        '<rect x="132" y="' + y + '" width="' + w + '" height="26" rx="7" fill="' + it.color + '" />' +
+        '<text x="' + (132 + barMax + 8) + '" y="' + (y + 18) + '" font-size="12" font-weight="800" fill="#0f172a">' + it.val + "万円</text>";
+    }
+    return '<svg viewBox="0 0 420 194" role="img" aria-label="一時金・併用・年金受取の手取り比較グラフ">' + rows + "</svg>";
+  }
+
+  function renderRadarSvg(radar) {
+    var cx = 195, cy = 114, rMax = 74, grid = "", axes = "", pts = [], labels = "";
+    var rings = [0.33, 0.66, 1.0];
+    for (var ri = 0; ri < rings.length; ri += 1) {
+      var r = rMax * rings[ri], rp = [];
+      for (var k = 0; k < 5; k += 1) {
+        var ang = -Math.PI / 2 + (k * 2 * Math.PI) / 5;
+        rp.push((cx + r * Math.cos(ang)).toFixed(1) + "," + (cy + r * Math.sin(ang)).toFixed(1));
+      }
+      grid += '<polygon points="' + rp.join(" ") + '" fill="none" stroke="#cbd5e1" stroke-width="1" />';
+    }
+    for (var i = 0; i < radar.length; i += 1) {
+      var angle = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+      axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + rMax * Math.cos(angle)).toFixed(1) + '" y2="' + (cy + rMax * Math.sin(angle)).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1" />';
+      var vr = (radar[i].score / 100) * rMax;
+      pts.push((cx + vr * Math.cos(angle)).toFixed(1) + "," + (cy + vr * Math.sin(angle)).toFixed(1));
+      var lx = cx + (rMax + 22) * Math.cos(angle), ly = cy + (rMax + 20) * Math.sin(angle);
+      var anchor = Math.abs(Math.cos(angle)) < 0.2 ? "middle" : (Math.cos(angle) > 0 ? "start" : "end");
+      labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#1e293b">' + esc(radar[i].label) + " (" + radar[i].score + ")</text>";
+    }
+    return '<svg viewBox="0 0 390 228" role="img" aria-label="5軸退職金最適化レーダーチャート">' + grid + axes + '<polygon points="' + pts.join(" ") + '" fill="rgba(67,56,202,0.22)" stroke="#4338ca" stroke-width="2.5" />' + labels + "</svg>";
+  }
+
+  function renderLiveCta(res) {
+    if (IS_DEMO || !els.liveCtaSlot) return;
+    var guide = appConfig && appConfig.guides && appConfig.guides.byPlan && appConfig.guides.byPlan[res.meta.id];
+    if (!guide || !guide.url) { els.liveCtaSlot.innerHTML = ""; return; }
+    els.liveCtaSlot.innerHTML =
+      '<div class="cta-box live-only" data-live-only="true">' +
+      '<span class="cta-pr-tag">' + esc(guide.badge || "PR・比較ガイド") + "</span>" +
+      "<h3>" + esc(guide.title) + "</h3>" +
+      "<p>" + esc(guide.desc) + "</p>" +
+      '<a class="cta-link-btn" data-testid="primary-note-cta" href="' + esc(guide.url) + '" target="_blank" rel="noopener noreferrer">' + esc(guide.ctaLabel) + "</a></div>";
+    if (window.SimTelemetry && typeof window.SimTelemetry.decorateLinks === "function") {
+      window.SimTelemetry.decorateLinks(els.liveCtaSlot);
+    }
+  }
+
+  function renderDemoConfigPreview() {
+    if (!IS_DEMO || !els.demoConfigSlot) return;
+    var sanitized = {
+      schemaVersion: appConfig.schemaVersion,
+      meta: appConfig.meta,
+      mode: "demo_clean_isolated",
+      inputState: state,
+      supportedPlans: ["career_change", "independent", "asset_build"]
+    };
+    els.demoConfigSlot.classList.remove("hidden");
+    els.demoConfigSlot.innerHTML =
+      '<div class="demo-config-box" data-testid="demo-config-preview"><strong>config.json 分離設定プレビュー（金融・FP・人材B2B導入検証用／外部URL除外済）</strong><pre>' + esc(JSON.stringify(sanitized, null, 2)) + "</pre></div>";
+  }
+
+  function buildMemoText(res) {
+    return [
+      "【退職金手取り＆一時金/年金受取 30秒試算メモ】",
+      "・支給見込額: " + res.input.amountMan + "万円（勤続 " + res.input.years + "年）",
+      "・退職所得控除額: " + res.deductionMan + "万円 / 課税退職所得: " + res.taxableMan + "万円",
+      "・一時金 概算手取り: " + res.lumpSum.netMan + "万円（手取り率 " + res.lumpSum.takeHomeRatioPct + "% / 税計 " + res.lumpSum.totalTaxMan + "万円）",
+      "・3方式手取り比較: 一時金 " + res.compare.lumpNetMan + "万 / 併用 " + res.compare.hybridNetMan + "万 / 年金中心 " + res.compare.annuityNetMan + "万円",
+      "・判定: " + res.compare.bestPayoutLabel,
+      "※2026年一般公開税制に基づく参考概算です（個別税務相談には該当しません）。"
+    ].join("\n");
+  }
+
+  function downloadPng(res) {
+    var c = document.createElement("canvas");
+    c.width = 1200; c.height = 630;
+    var ctx = c.getContext("2d");
+    if (!ctx) return;
+    var g = ctx.createLinearGradient(0, 0, 1200, 630);
+    g.addColorStop(0, "#0f172a"); g.addColorStop(0.6, "#312e81"); g.addColorStop(1, "#4338ca");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1200, 630);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 28px sans-serif";
+    ctx.fillText("退職金手取り＆一時金/年金受取 30秒試算カード", 56, 78);
+    ctx.fillStyle = "#c7d2fe"; ctx.font = "bold 38px sans-serif";
+    ctx.fillText(res.compare.bestPayoutLabel, 56, 154);
+    ctx.fillStyle = "rgba(255,255,255,0.14)"; ctx.fillRect(56, 206, 1088, 178);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 22px sans-serif";
+    ctx.fillText("一時金 概算手取り", 86, 256);
+    ctx.fillText("退職所得控除額", 468, 256);
+    ctx.fillText("所得税＋住民税 合計", 840, 256);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 46px sans-serif";
+    ctx.fillText(res.lumpSum.netMan + "万円", 86, 326);
+    ctx.fillStyle = "#93c5fd"; ctx.fillText(res.deductionMan + "万円", 468, 326);
+    ctx.fillStyle = "#fde047"; ctx.fillText(res.lumpSum.totalTaxMan + "万円", 840, 326);
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "22px sans-serif";
+    ctx.fillText("支給額 " + res.input.amountMan + "万円（勤続" + res.input.years + "年）／ 手取り率 " + res.lumpSum.takeHomeRatioPct + "%", 56, 456);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "18px sans-serif";
+    ctx.fillText("※2026年一般公開税制に基づく概算参考値（個別税務相談には該当しません）", 56, 564);
+    var a = document.createElement("a");
+    a.download = "taishokukin-net-result-1200x630.png";
+    a.href = c.toDataURL("image/png");
+    a.click();
+  }
+
+  function runEvaluation(shouldScroll) {
+    var res = Calc.evaluate(state);
+    lastResult = res;
+    hasEvaluated = true;
+
+    els.resultSection.classList.remove("hidden");
+    els.resultBadge.textContent = res.meta.badge + "（手取り率 " + res.lumpSum.takeHomeRatioPct + "%）";
+    els.resultTypeTitle.textContent = res.compare.bestPayoutLabel;
+    els.resultHeadline.textContent = res.meta.headline;
+    els.resultSummary.textContent = res.meta.summary;
+    els.ruleNote.textContent = res.shortServiceNote;
+
+    els.kpiGrid.innerHTML =
+      '<div class="kpi-box"><div class="kpi-label">一時金 概算手取り額</div><div class="kpi-value num">' + res.lumpSum.netMan + '万円</div><div class="kpi-sub">手取り率 ' + res.lumpSum.takeHomeRatioPct + "%（支給 " + res.input.amountMan + "万円）</div></div>" +
+      '<div class="kpi-box"><div class="kpi-label">退職所得控除額（非課税枠）</div><div class="kpi-value num">' + res.deductionMan + '万円</div><div class="kpi-sub">課税退職所得 ' + res.taxableMan + "万円（勤続" + res.input.years + "年）</div></div>" +
+      '<div class="kpi-box"><div class="kpi-label">概算税額（所得税＋住民税）</div><div class="kpi-value num">' + res.lumpSum.totalTaxMan + '万円</div><div class="kpi-sub">所得税 ' + res.lumpSum.incomeTaxMan + "万 / 住民税 " + res.lumpSum.residentTaxMan + "万</div></div>";
+
+    els.chartBreakdownSvg.innerHTML = renderBreakdownSvg(res);
+    els.chartPayoutSvg.innerHTML = renderPayoutSvg(res.compare, res.input.amountMan);
+    els.chartRadarSvg.innerHTML = renderRadarSvg(res.radar);
+    els.actionsList.innerHTML = res.meta.actions.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+
+    renderLiveCta(res);
+    renderDemoConfigPreview();
+
+    if (!IS_DEMO && window.SimTelemetry && typeof window.SimTelemetry.track === "function") {
+      window.SimTelemetry.track("sim_result_view", { tool_id: "tool16-taishokukin-net", next_plan: res.meta.id, years: state.years });
+    }
+    if (shouldScroll && typeof els.resultSection.scrollIntoView === "function") {
+      els.resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function wireEvents() {
+    els.tabWizard.addEventListener("click", function () { setInputMode("wizard"); });
+    els.tabBulk.addEventListener("click", function () { setInputMode("bulk"); });
+    els.btnPrev.addEventListener("click", function () { if (currentStep > 0) { currentStep -= 1; renderWizard(); } });
+    els.btnNext.addEventListener("click", function () { if (currentStep < QUESTIONS.length - 1) { currentStep += 1; renderWizard(); } else { runEvaluation(true); } });
+    els.btnRunBulk.addEventListener("click", function () { runEvaluation(true); });
+    els.btnCopyMemo.addEventListener("click", function () {
+      if (!lastResult) return;
+      var t = buildMemoText(lastResult);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { els.copyToast.textContent = "試算メモをクリップボードにコピーしました。"; }).catch(function () { els.copyToast.textContent = "試算メモを作成しました。"; });
+      } else { els.copyToast.textContent = "試算メモを作成しました。"; }
+    });
+    els.btnDownloadPng.addEventListener("click", function () { if (lastResult) { downloadPng(lastResult); els.copyToast.textContent = "1200×630 結果カードPNGを生成しました。"; } });
+    els.btnReset.addEventListener("click", function () {
+      state = Object.assign({}, IS_DEMO ? appConfig.demoPreset : appConfig.defaults);
+      currentStep = 0; hasEvaluated = false;
+      els.resultSection.classList.add("hidden"); els.copyToast.textContent = "";
+      setInputMode("wizard");
+    });
+  }
+
+  function init() {
+    applyDemoIsolation();
+    wireEvents();
+    function startUi() {
+      state = Object.assign({}, IS_DEMO && appConfig.demoPreset ? appConfig.demoPreset : appConfig.defaults);
+      renderBulkForm(); renderWizard();
+      if (IS_DEMO) runEvaluation(false);
+    }
+    if (IS_DEMO || window.location.protocol === "file:") { startUi(); return; }
+    fetch("./config.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.meta) appConfig = j; startUi(); })
+      .catch(function () { startUi(); });
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>

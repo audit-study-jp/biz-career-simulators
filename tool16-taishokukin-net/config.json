@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "toolId": "tool16-taishokukin-net",
+    "version": "1.0.0",
+    "title": "退職金手取り＆一時金/年金受取 最適比較30秒シミュレーター",
+    "shortTitle": "退職金手取り＆受取方式30秒試算",
+    "tagline": "退職金見込額・勤続年数・退職理由・受取方式・今後の進路の5問30秒で、2026年基準の退職所得控除・所得税/住民税・概算手取り額と一時金vs年金併用の手残り差をブラウザ完結で試算します。",
+    "updatedAt": "2026-12-17"
+  },
+  "defaults": {
+    "amountMan": 1000,
+    "years": 15,
+    "reason": "voluntary",
+    "payoutPref": "lump_sum",
+    "nextPlan": "career_change"
+  },
+  "demoPreset": {
+    "amountMan": 1500,
+    "years": 25,
+    "reason": "retirement",
+    "payoutPref": "hybrid",
+    "nextPlan": "asset_build"
+  },
+  "guides": {
+    "byPlan": {
+      "career_change": {
+        "badge": "PR・退職×転職キャリア比較ガイド",
+        "title": "退職後の転職・キャリアアップ特化型4窓口を徹底比較",
+        "desc": "退職金で生活防衛資金を確保しながら、年収アップ・専門キャリアを狙うための特化型窓口と失敗しない比較軸を確認できます。",
+        "ctaLabel": "私の進路に合う転職窓口比較ガイドを見る（無料note） →",
+        "url": "https://note.com/eng_tenshoku/n/nc3161a1459d0"
+      },
+      "independent": {
+        "badge": "PR・退職後の独立＆キャリア比較ガイド",
+        "title": "退職後の独立・リスキリング・キャリア選択肢を徹底比較",
+        "desc": "独立準備や専門スキル強化・転職との比較軸を整理し、退職金の手残りを活かした次の一手を検討できます。",
+        "ctaLabel": "私の進路に合うキャリア比較ガイドを見る（無料note） →",
+        "url": "https://note.com/eng_tenshoku/n/nc3161a1459d0"
+      },
+      "asset_build": {
+        "badge": "PR・退職金×家計＆キャリア比較ガイド",
+        "title": "退職金受取後のキャリア・資産形成・専門窓口ガイド",
+        "desc": "退職金の手残りを活かしたセカンドキャリア・リスキリング・資産管理の比較ポイントをまとめて確認できます。",
+        "ctaLabel": "私の進路に合う比較ガイドを見る（無料note） →",
+        "url": "https://note.com/eng_tenshoku/n/nc3161a1459d0"
+      }
+    }
+  }
+}
