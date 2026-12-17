@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>【技術デモ】税理士試験 合格可能性＆AI添削適性30秒診断（単体HTML版）</title>
+  <style>*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --primary: #1e3a8a;
+  --primary-2: #2563eb;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --warn-bg: #fffbeb;
+  --warn-line: #fde68a;
+  --radius: 14px;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.topbar a { color: var(--primary-2); text-decoration: none; font-weight: 600; }
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: var(--primary);
+}
+.badge-accent { background: #ccfbf1; color: #115e59; }
+.badge-demo { background: #fef3c7; color: #92400e; }
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px 20px 18px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+.hero p {
+  margin: 0;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+.disclaimer-fold {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #78350f;
+  margin-bottom: 14px;
+}
+.disclaimer-fold summary { cursor: pointer; font-weight: 700; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.progress-wrap { margin-bottom: 12px; }
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-2), var(--accent));
+  transition: width 0.2s ease;
+}
+.q-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.q-help {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.options-grid {
+  display: grid;
+  gap: 10px;
+}
+.option-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 16px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.option-btn:hover, .option-btn:focus-visible {
+  border-color: var(--primary-2);
+  background: #eff6ff;
+  outline: none;
+}
+.option-btn.selected {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+.option-label { display: block; font-weight: 700; font-size: 16px; }
+.option-desc { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.step-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--ink);
+  border-color: #cbd5e1;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #1d4ed8, #0f766e);
+  color: #fff;
+  width: 100%;
+  text-align: center;
+  padding: 14px 16px;
+  font-size: 16px;
+}
+.btn-outline {
+  background: #fff;
+  color: var(--primary);
+  border: 2px solid var(--primary-2);
+  width: 100%;
+  text-align: center;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.kpi-box {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+.kpi-value { font-size: 26px; font-weight: 800; color: var(--primary); line-height: 1.2; margin: 4px 0; }
+.kpi-sub { font-size: 12px; color: var(--accent); font-weight: 700; }
+.mini-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--accent-soft);
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.mini-cta-bar a {
+  color: #0f766e;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.svg-box {
+  margin: 12px 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.svg-box svg { width: 100%; height: auto; display: block; }
+.action-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.action-list li { margin-bottom: 8px; font-size: 15px; }
+.share-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.cta-card {
+  background: linear-gradient(180deg, #eff6ff 0%, #f0fdfa 100%);
+  border: 2px solid #93c5fd;
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-top: 14px;
+}
+.pr-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  background: #dbeafe;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.sub-card {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+.demo-box {
+  background: #fffbeb;
+  border: 2px dashed #f59e0b;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 14px;
+}
+.config-pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  overflow-x: auto;
+  max-height: 220px;
+}
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-item summary { font-weight: 700; cursor: pointer; font-size: 15px; }
+.faq-item p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.cross-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.cross-links a {
+  display: block;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.footer-disclaimer {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 16px;
+}
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+  .container { padding: 10px 12px 36px; }
+  .hero { padding: 14px 14px 12px; margin-bottom: 10px; }
+  .hero h1 { font-size: 18px; margin-bottom: 4px; }
+  .hero p { font-size: 12px; line-height: 1.45; }
+  .disclaimer-fold { padding: 6px 10px; margin-bottom: 10px; font-size: 12px; }
+  .card { padding: 14px; }
+  .q-title { font-size: 16px; }
+  .kpi-grid, .share-row, .cross-links { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge badge-demo">単体HTML技術デモ（オフライン完結・外部通信ゼロ）</span>
+        <span class="badge">全6問・30秒</span>
+      </div>
+      <h1>税理士試験 合格可能性＆AI添削適性30秒診断</h1>
+      <p>資格スクール・EdTech・出版社様向けに、設問・配点・誘導先を自社仕様へ差し替え可能な単体HTML納品サンプルです。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>免責事項（学習計画の参考ツール・合否非保証）</summary>
+      <p style="margin:6px 0 0;">本診断は学習計画の整理を目的とした参考ツールであり、税理士試験の合否や本試験の得点を保証するものではありません。</p>
+    </details>
+
+    <section class="card" id="quiz-card">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progress-label">質問 1 / 6</span><span id="progress-pct">17%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:17%;"></div></div>
+      </div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-help" id="q-help"></p>
+      <div class="options-grid" id="step-options"></div>
+      <div class="step-nav">
+        <button type="button" class="btn btn-secondary hidden" id="btn-prev">← 前の質問へ</button>
+        <span style="font-size:12px;color:#64748b;">選択すると自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-panel">
+      <span class="badge badge-accent" id="res-type-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:21px;" id="res-type-name"></h2>
+      <p style="margin:0;font-size:14px;color:#334155;" id="res-type-summary"></p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">現状進捗指数（目安）</div><div class="kpi-value" id="kpi-readiness">-</div><div class="kpi-sub" id="kpi-readiness-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">AI理論添削 適性度</div><div class="kpi-value" id="kpi-aifit">-</div><div class="kpi-sub" id="kpi-aifit-sub"></div></div>
+      </div>
+      <div class="svg-box" id="svg-scores"></div>
+      <div class="svg-box" id="svg-ratio"></div>
+      <h3 style="margin:14px 0 4px;font-size:17px;">今週から変える優先3アクション</h3>
+      <ol class="action-list" id="res-actions"></ol>
+      <div class="share-row">
+        <button type="button" class="btn btn-secondary" id="btn-copy-memo">診断メモをコピー</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-share">シェア文をコピー</button>
+      </div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+      <div id="cta-area"></div>
+      <div style="margin-top:14px;text-align:center;">
+        <button type="button" class="btn btn-secondary" id="btn-retry">条件を変えてもう一度試す</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      <p style="margin:0;">本診断は学習計画の整理を目的とした参考ツールであり、税理士試験の合否や本試験の得点を保証するものではありません。</p>
+    </footer>
+  </main>
+  <script>
+    window.__FORCE_STANDALONE_DEMO__ = true;
+    window.__INLINE_TOOL18_CONFIG__ = {"appId": "tool18-tax-ai-check", "toolId": "tax_exam_ai_fit_30s", "version": "1.0.0", "updatedAt": "2026-12-17", "title": "税理士試験 合格可能性＆AI添削適性30秒診断シミュレーター", "shortTitle": "税理士試験 合格到達度＆AI添削適性30秒診断", "subtitle": "全6問・約30秒・登録不要。最優先の理論あり科目・受験ステージ・週間学習時間・重要理論の白紙再現度・つまずき要因・添削環境から、現状進捗指数（0〜100）・AI添削適性度・計算×理論の推奨時間配分・今週の優先3アクションを即時可視化します。", "estimatedTime": "全6問・約30秒", "defaultRef": "tool18-direct", "modeConfig": {"demoQueryParam": "mode", "demoQueryValue": "demo", "hideExternalCtaInDemoMode": true, "demoFallbackNotice": {"badge": "デモモード表示中（資格スクール・EdTech・出版社向け導入サンプル）", "headline": "診断タイプ別のAI添削体験・講座案内エリア（サンプル枠）", "body": "※デモモード：本番導入時は、受験生の診断タイプ（理論あてはめ強化型・条文暗記先行型・時間配分圧縮型・直前アウトプット量産型）と選択科目に応じて、貴社の無料添削体験・講座資料請求・個別相談フォーム等へ自動で誘導を出し分けられます。", "ctaLabel": "貴社の無料体験・資料請求・個別相談フォームへ（デモボタン）", "ctaDisabled": true}}, "cta": {"prBadge": "【PR・自社企画サービス】", "prNotice": "本セクションには、自社で企画・準備中の税理士試験向けAI理論答案添削サービス（先行ベータ案内）および姉妹教材への案内リンクを掲載しています。", "waitlistUrl": "", "fallbackUrl": "https://note.com/mirai_study", "primaryLabel": "【無料】Mirai Tax AI 先行ベータ（理論答案3回無料採点）の優先案内を受け取る →", "primarySub": "※事前登録フォーム公開までは公式noteトップで先行案内を受付中（現時点で料金は一切発生しません）。", "cpaTaxSample": {"enabledSubjects": ["hojinzei", "shohizei"], "badge": "姉妹教材・¥0無料見本", "title": "法人税・消費税の基礎論証構成の参考に", "label": "姉妹教材『公認会計士・租税法 無料見本106頁（¥0）』をBOOTHで見る →", "url": "https://miraistudy.booth.pm/items/9296399"}}, "disclaimer": {"mandatory": "本診断は学習計画の整理を目的とした参考ツールであり、税理士試験の合否や本試験の得点を保証するものではありません。", "betaNotice": "先行ベータ版は開発検討中のため、一定の事前登録が集まり次第ご案内いたします（現時点で料金は一切発生しません）。"}, "questions": [{"id": "subject", "step": 1, "title": "次回8月本試験で最優先に合格したい理論あり科目は？", "help": "科目ごとの計算×理論の標準時間配分と優先アクションを切り替えます。", "options": [{"value": "zaimuhyo", "label": "財務諸表論", "desc": "会計基準の趣旨理解と記述の正確性が鍵（計算50:理論50目安）"}, {"value": "shohizei", "label": "消費税法", "desc": "課税区分判定と事例理論のあてはめ精度が鍵（計算55:理論45目安）"}, {"value": "hojinzei", "label": "法人税法", "desc": "膨大な個別理論の取捨選択と計算スピードが鍵（計算60:理論40目安）"}, {"value": "sozoku", "label": "相続税法", "desc": "財産評価の精度と特例要件の的確な記述が鍵（計算55:理論45目安）"}, {"value": "other_tax", "label": "その他税法（国税徴収法・酒税法等）", "desc": "条文構造の正確な再現と事例適用の整理が鍵（計算40:理論60目安）"}]}, {"id": "studyStage", "step": 2, "title": "現在の受験ステージは？", "help": "学習の立ち上げ期かリベンジ期かに応じて到達度目安を算出します。", "options": [{"value": "first", "label": "初受験・学習1年目", "desc": "基礎インプットと重要理論の骨格づくりを並行するフェーズ"}, {"value": "second", "label": "再受験・昨年あと一歩", "desc": "知識は一巡済み。事例あてはめと本試験型の答案精度で差がつくフェーズ"}, {"value": "multi", "label": "複数科目同時受験", "desc": "限られた時間を計算・理論へ効率配分し共倒れを防ぐフェーズ"}]}, {"id": "weeklyHours", "step": 3, "title": "1週間に確保できる学習時間は？", "help": "平日・休日を合わせた現実的な週間学習時間を選んでください。", "options": [{"value": "lt10", "label": "10時間未満", "desc": "スキマ時間の理論暗記とAランク論点の厳選が最優先"}, {"value": "h10_18", "label": "10〜18時間", "desc": "社会人受験生の標準帯。計算と理論の比率設計が合否を分ける"}, {"value": "h18_25", "label": "18〜25時間", "desc": "答練の解き直しと事例理論の書き出し演習まで回せる水準"}, {"value": "gt25", "label": "25時間以上", "desc": "高密度アウトプットと本試験形式の時間配分最適化が可能"}]}, {"id": "theoryRecall", "step": 4, "title": "重要理論（暗記ランクA）の白紙再現レベルは？", "help": "見ずにキーワード・要件・結論を書き出せる割合の目安を選んでください。", "options": [{"value": "under30", "label": "3割未満", "desc": "まだ条文・基準の柱立てや重要キーワードが曖昧な状態"}, {"value": "p30_60", "label": "3〜6割", "desc": "大枠は浮かぶが要件の抜け漏れや言い回しのブレが残る状態"}, {"value": "p60_85", "label": "6〜8割", "desc": "個別理論はかなり書けるが、応用・事例への切り替えに課題あり"}, {"value": "over85", "label": "8割以上・あてはめ重視", "desc": "暗記精度は十分。設問意図の読み取りと加点要素の網羅が勝負"}]}, {"id": "weakness", "step": 5, "title": "理論記述で一番つまずいている点は？", "help": "最も改善インパクトが大きいボトルネックを1つ選んでください。", "options": [{"value": "memorize", "label": "そもそも条文・趣旨が覚えきれない", "desc": "回転数が足りず、白紙を前にすると最初の一文が出てこない"}, {"value": "apply", "label": "暗記したのに事例問題へのあてはめが書けない", "desc": "どの規定を使うかの見極めや事実関係の引用で失点しやすい"}, {"value": "time", "label": "時間が足りず結論や要件が抜ける", "desc": "計算や前半設問に時間を奪われ、後半が途中答案になりやすい"}, {"value": "selfcheck", "label": "自分の答案が合格水準か客観的に分からない", "desc": "模範解答と表現が違うとき、部分点が入るのか判断できない"}]}, {"id": "feedbackEnv", "step": 6, "title": "現在の答案添削環境は？", "help": "フィードバックの即時性からAI添削の活用余地を判定します。", "options": [{"value": "none", "label": "独学・自己採点のみ", "desc": "自分の記述のクセや要件漏れに気づきにくい環境"}, {"value": "cram_slow", "label": "予備校答練はあるが返却に1〜2週間かかる", "desc": "書いた直後の記憶が鮮明なうちに修正サイクルを回しにくい環境"}, {"value": "cram_fast", "label": "個別指導・即時添削あり", "desc": "添削環境は充実。直前期の回転数アップや補助確認が主用途"}]}], "faqs": [{"q": "この診断のスコアは税理士試験の合否を保証するものですか？", "a": "いいえ。本診断は現在の学習時間・暗記到達度・添削環境から整理する学習進捗の参考目安であり、本試験の合否や得点を保証するものではありません。"}, {"q": "登録やメールアドレス入力なしで使えますか？", "a": "はい。6問の選択と結果表示まですべてブラウザ内で完結し、個人情報の入力や会員登録は一切不要です。"}, {"q": "計算と理論の推奨時間配分はどう決まっていますか？", "a": "選択した科目（財務諸表論・消費税法・法人税法・相続税法・その他税法）の一般的な出題バランスをベースに、理論暗記の現在地に応じて微調整した目安比率を表示しています。"}, {"q": "Mirai Tax AI 先行ベータの事前登録に料金はかかりますか？", "a": "現時点で料金は一切発生しません。先行ベータ版は開発検討中のため、一定の事前登録が集まり次第ご案内する予定です。"}, {"q": "法人・資格スクール向けに自社仕様へカスタマイズ導入できますか？", "a": "はい。URL末尾に ?mode=demo を付けると外部導線を除いた法人検証用デモ表示に切り替わり、設問や誘導先を貴社仕様に差し替え可能です。"}]};
+  </script>
+  <script>(function (global, factory) {
+  if (typeof module === 'object' && typeof module.exports === 'object') {
+    module.exports = factory();
+  } else {
+    global.TaxAiCheckCalc = factory();
+  }
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  var SUBJECT_META = {
+    zaimuhyo: {
+      name: '財務諸表論',
+      calcRatio: 50,
+      theoryRatio: 50,
+      focusTip: '会計基準の「なぜその処理をするのか（趣旨）」を1行で言語化してから結論を書く訓練を徹底しましょう。'
+    },
+    shohizei: {
+      name: '消費税法',
+      calcRatio: 55,
+      theoryRatio: 45,
+      focusTip: '取引ごとの課税区分（課税・非課税・免税・不課税）と適用要件を3ステップで結論先出しする型を固めましょう。'
+    },
+    hojinzei: {
+      name: '法人税法',
+      calcRatio: 60,
+      theoryRatio: 40,
+      focusTip: '別表四・五の計算スピードを保ちつつ、Aランク個別理論の柱挙げを5分以内で設計する習慣をつけましょう。'
+    },
+    sozoku: {
+      name: '相続税法',
+      calcRatio: 55,
+      theoryRatio: 45,
+      focusTip: '特例（小規模宅地等・配偶者控除等）の適用要件と計算上の端数・評価手順をセットで整理しましょう。'
+    },
+    other_tax: {
+      name: 'その他税法',
+      calcRatio: 40,
+      theoryRatio: 60,
+      focusTip: '条文の要件・効果・例外を階層構造で覚え、事例設問で使う条文番号とキーワードを即座に引ける状態にしましょう。'
+    }
+  };
+
+  var STAGE_BASE = { first: 15, second: 30, multi: 20 };
+  var HOURS_BASE = { lt10: 10, h10_18: 22, h18_25: 32, gt25: 38 };
+  var RECALL_BASE = { under30: 5, p30_60: 15, p60_85: 25, over85: 32 };
+  var RECALL_AIFIT = { under30: 20, p30_60: 35, p60_85: 45, over85: 50 };
+  var WEAKNESS_AIFIT = { memorize: 20, apply: 45, time: 35, selfcheck: 50 };
+  var ENV_AIFIT = { none: 25, cram_slow: 20, cram_fast: 5 };
+
+  var TYPE_META = {
+    A: {
+      code: 'Type A',
+      name: '理論あてはめ強化型',
+      summary: '知識のインプットは進んでいる一方、事例設問へのあてはめ精度や「合格水準との差分確認」が最大の伸びしろです。書いた直後の即時フィードバックで得点効率が一気に跳ね上がります。',
+      actions: [
+        '週2回は「結論→適用要件→設問事実のあてはめ」の3段構成で300〜400字のミニ答案を書き切る',
+        '模範解答の丸暗記ではなく「採点基準の必須キーワードが何個入ったか」を毎答案チェックする',
+        '自己採点で迷う表現を放置せず、第三者視点またはAI添削で即時修正サイクルを回す'
+      ]
+    },
+    B: {
+      code: 'Type B',
+      name: '条文暗記先行型',
+      summary: 'まずは重要理論（Aランク）の白紙再現率を6割超へ引き上げる段階です。闇雲な全文暗記ではなく、見出し・要件キーワードの骨格から固めることで最短で答案が書けるようになります。',
+      actions: [
+        'Aランク重要理論を15〜20題に絞り、毎日15分の「見出し＋キーワード白紙再現テスト」を固定化する',
+        '条文丸暗記の前に「制度の趣旨を自分の言葉で1文にする」ステップを挟み記憶の定着率を上げる',
+        '週1回は1題だけ時間を計って清書し、記憶の抜けと記述スピードの現在地を可視化する'
+      ]
+    },
+    C: {
+      code: 'Type C',
+      name: '時間配分・構成圧縮型',
+      summary: '知識量はあるのに本試験時間内に書き切れず、結論や重要要件を落としてしまうタイプです。書き始める前の「3分骨子メモ」と字数圧縮の型を作るだけで失点が激減します。',
+      actions: [
+        '理論問題を見たら即書き始めず、最初の3分で「柱・キーワード・配分時間」を余白に固定する',
+        '1問あたりのタイムリミットを超えたら未完でも結論1行を書いて次問へ移る損切りルールを徹底する',
+        '冗長な前置きを削り、採点キーワードを前半2行に集約する圧縮リライトを週3題行う'
+      ]
+    },
+    D: {
+      code: 'Type D',
+      name: '直前アウトプット量産型',
+      summary: '基礎力・再現精度ともに高水準です。ここからは本試験と同じ120分通し演習と、マイナー論点・ひねり事例への対応力を高めるアウトプット量産フェーズに入ります。',
+      actions: [
+        '週1回は計算＋理論の120分通し演習を実施し、時間配分のブレを±3分以内に安定させる',
+        '過去問・答練の「初見の事例切り口」だけを抽出した弱点ノートを作り直前回転用にする',
+        '書いた答案を即日で客観評価にかけ、取りこぼしやすい例外要件の抜けをゼロに近づける'
+      ]
+    }
+  };
+
+  function evaluate(input) {
+    var subject = SUBJECT_META[input.subject] ? input.subject : 'zaimuhyo';
+    var studyStage = STAGE_BASE[input.studyStage] !== undefined ? input.studyStage : 'first';
+    var weeklyHours = HOURS_BASE[input.weeklyHours] !== undefined ? input.weeklyHours : 'h10_18';
+    var theoryRecall = RECALL_BASE[input.theoryRecall] !== undefined ? input.theoryRecall : 'p30_60';
+    var weakness = WEAKNESS_AIFIT[input.weakness] !== undefined ? input.weakness : 'apply';
+    var feedbackEnv = ENV_AIFIT[input.feedbackEnv] !== undefined ? input.feedbackEnv : 'none';
+
+    var baseStage = STAGE_BASE[studyStage];
+    var baseHours = HOURS_BASE[weeklyHours];
+    var baseRecall = RECALL_BASE[theoryRecall];
+    var readinessScore = Math.min(100, baseStage + baseHours + baseRecall);
+
+    var aiFitRecall = RECALL_AIFIT[theoryRecall];
+    var aiFitWeakness = WEAKNESS_AIFIT[weakness];
+    var aiFitEnv = ENV_AIFIT[feedbackEnv];
+    var aiFitScore = Math.min(100, aiFitRecall + aiFitWeakness + aiFitEnv);
+
+    var typeKey = 'D';
+    if (readinessScore >= 65 && theoryRecall === 'over85' && weakness !== 'time' && weakness !== 'memorize') {
+      typeKey = 'D';
+    } else if (weakness === 'apply' || weakness === 'selfcheck') {
+      typeKey = 'A';
+    } else if (theoryRecall === 'under30' || weakness === 'memorize') {
+      typeKey = 'B';
+    } else if (weakness === 'time') {
+      typeKey = 'C';
+    } else {
+      typeKey = 'D';
+    }
+
+    var subj = SUBJECT_META[subject];
+    var theoryRatio = subj.theoryRatio;
+    if (theoryRecall === 'under30') {
+      theoryRatio = Math.min(70, theoryRatio + 5);
+    } else if (theoryRecall === 'over85') {
+      theoryRatio = Math.max(30, theoryRatio - 5);
+    }
+    var calcRatio = 100 - theoryRatio;
+
+    var typeInfo = TYPE_META[typeKey];
+    var readinessLabel = readinessScore >= 75 ? '合格圏に肉薄（精度仕上げ期）'
+      : readinessScore >= 55 ? '中盤戦・伸びしろ大（型定着期）'
+      : '土台構築期（Aランク厳選期）';
+
+    var aiFitLabel = aiFitScore >= 80 ? '非常に高い（即時添削の効き目が最大）'
+      : aiFitScore >= 60 ? '高い（週2〜3回の答案確認で効率化）'
+      : '標準（暗記定着後のアウトプット補助に有効）';
+
+    return {
+      subject: subject,
+      subjectName: subj.name,
+      readinessScore: readinessScore,
+      readinessLabel: readinessLabel,
+      aiFitScore: aiFitScore,
+      aiFitLabel: aiFitLabel,
+      typeKey: typeKey,
+      typeCode: typeInfo.code,
+      typeName: typeInfo.name,
+      typeSummary: typeInfo.summary,
+      calcRatio: calcRatio,
+      theoryRatio: theoryRatio,
+      subjectTip: subj.focusTip,
+      actions: [
+        subj.focusTip,
+        typeInfo.actions[0],
+        typeInfo.actions[1]
+      ],
+      extraAction: typeInfo.actions[2],
+      showCpaTaxSample: subject === 'hojinzei' || subject === 'shohizei'
+    };
+  }
+
+  return {
+    evaluate: evaluate,
+    SUBJECT_META: SUBJECT_META,
+    TYPE_META: TYPE_META
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  var params = new URLSearchParams(window.location.search);
+  var isDemo = params.get('mode') === 'demo' || window.__FORCE_STANDALONE_DEMO__ === true;
+  var refParam = (params.get('ref') || '').trim();
+
+  var state = {
+    step: 0,
+    answers: {
+      subject: 'shohizei',
+      studyStage: 'second',
+      weeklyHours: 'h10_18',
+      theoryRecall: 'p60_85',
+      weakness: 'apply',
+      feedbackEnv: 'cram_slow'
+    }
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function appendRef(baseUrl, refVal) {
+    if (!baseUrl) return '';
+    try {
+      var u = new URL(baseUrl);
+      u.searchParams.set('ref', refVal);
+      return u.toString();
+    } catch (e) {
+      return baseUrl;
+    }
+  }
+
+  function buildScoresSvg(res) {
+    var rW = Math.round(res.readinessScore * 3.6);
+    var aW = Math.round(res.aiFitScore * 3.6);
+    return (
+      '<svg viewBox="0 0 560 132" role="img" aria-label="現状進捗指数とAI添削適性度">' +
+      '<rect x="0" y="0" width="560" height="132" rx="10" fill="#f8fafc"/>' +
+      '<text x="16" y="28" font-size="14" font-weight="700" fill="#0f172a">現状進捗指数（目安）</text>' +
+      '<rect x="170" y="14" width="360" height="20" rx="10" fill="#e2e8f0"/>' +
+      '<rect x="170" y="14" width="' + rW + '" height="20" rx="10" fill="#2563eb"/>' +
+      '<text x="536" y="29" font-size="14" font-weight="800" fill="#1e3a8a" text-anchor="end">' + res.readinessScore + '/100</text>' +
+      '<text x="16" y="78" font-size="14" font-weight="700" fill="#0f172a">AI理論添削 適性度</text>' +
+      '<rect x="170" y="64" width="360" height="20" rx="10" fill="#e2e8f0"/>' +
+      '<rect x="170" y="64" width="' + aW + '" height="20" rx="10" fill="#0f766e"/>' +
+      '<text x="536" y="79" font-size="14" font-weight="800" fill="#0f766e" text-anchor="end">' + res.aiFitScore + '/100</text>' +
+      '<text x="16" y="114" font-size="12" fill="#475569">※本試験の合否保証ではなく、現状の学習配分と添削ニーズを整理する目安指数です。</text>' +
+      '</svg>'
+    );
+  }
+
+  function buildRatioSvg(res) {
+    var cW = Math.round(res.calcRatio * 5.2);
+    var tW = 520 - cW;
+    return (
+      '<svg viewBox="0 0 560 92" role="img" aria-label="計算と理論の推奨時間配分">' +
+      '<rect x="0" y="0" width="560" height="92" rx="10" fill="#f8fafc"/>' +
+      '<text x="20" y="24" font-size="14" font-weight="700" fill="#0f172a">' + res.subjectName + ' 推奨時間配分（計算 ' + res.calcRatio + '% ： 理論 ' + res.theoryRatio + '%）</text>' +
+      '<rect x="20" y="36" width="' + cW + '" height="26" rx="6" fill="#1d4ed8"/>' +
+      '<rect x="' + (20 + cW) + '" y="36" width="' + tW + '" height="26" rx="6" fill="#0f766e"/>' +
+      '<text x="' + (20 + cW / 2) + '" y="54" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">計算 ' + res.calcRatio + '%</text>' +
+      '<text x="' + (20 + cW + tW / 2) + '" y="54" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">理論 ' + res.theoryRatio + '%</text>' +
+      '<text x="20" y="80" font-size="12" fill="#475569">重要理論の白紙再現度に応じて、直近1週間の推奨バランスを自動調整しています。</text>' +
+      '</svg>'
+    );
+  }
+
+  function renderStep(cfg) {
+    var q = cfg.questions[state.step];
+    var total = cfg.questions.length;
+    el('progress-label').textContent = '質問 ' + (state.step + 1) + ' / ' + total;
+    el('progress-pct').textContent = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('progress-fill').style.width = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('q-title').textContent = 'Q' + q.step + '. ' + q.title;
+    el('q-help').textContent = q.help;
+
+    var wrap = el('step-options');
+    wrap.innerHTML = '';
+    q.options.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn' + (state.answers[q.id] === opt.value ? ' selected' : '');
+      btn.innerHTML = '<span class="option-label">' + opt.label + '</span><span class="option-desc">' + opt.desc + '</span>';
+      btn.addEventListener('click', function () {
+        state.answers[q.id] = opt.value;
+        if (state.step < total - 1) {
+          state.step += 1;
+          renderStep(cfg);
+        } else {
+          renderResult(cfg, false);
+        }
+      });
+      wrap.appendChild(btn);
+    });
+
+    el('btn-prev').classList.toggle('hidden', state.step === 0);
+  }
+
+  function renderResult(cfg, isAutoDemo) {
+    var res = window.TaxAiCheckCalc.evaluate(state.answers);
+    el('result-panel').classList.remove('hidden');
+    el('res-type-badge').textContent = res.typeCode + '｜' + res.subjectName;
+    el('res-type-name').textContent = res.typeName;
+    el('res-type-summary').textContent = res.typeSummary;
+    el('kpi-readiness').textContent = res.readinessScore + ' / 100';
+    el('kpi-readiness-sub').textContent = res.readinessLabel;
+    el('kpi-aifit').textContent = res.aiFitScore + ' / 100';
+    el('kpi-aifit-sub').textContent = res.aiFitLabel;
+    el('svg-scores').innerHTML = buildScoresSvg(res);
+    el('svg-ratio').innerHTML = buildRatioSvg(res);
+
+    var actUl = el('res-actions');
+    actUl.innerHTML = '';
+    res.actions.forEach(function (a) {
+      var li = document.createElement('li');
+      li.textContent = a;
+      actUl.appendChild(li);
+    });
+
+    var effRef = refParam || cfg.defaultRef || 'tool18-direct';
+    var ctaContainer = el('cta-area');
+    ctaContainer.innerHTML = '';
+
+    if (isDemo) {
+      var demoDiv = document.createElement('div');
+      demoDiv.className = 'demo-box';
+      var sanitizedCfg = {
+        appId: cfg.appId,
+        version: cfg.version,
+        questionsCount: cfg.questions.length,
+        mode: 'demo (external links isolated)',
+        selectedPreview: state.answers
+      };
+      demoDiv.innerHTML =
+        '<span class="badge badge-demo">' + cfg.modeConfig.demoFallbackNotice.badge + '</span>' +
+        '<h3 style="margin:8px 0 6px;font-size:17px;">' + cfg.modeConfig.demoFallbackNotice.headline + '</h3>' +
+        '<p style="margin:0 0 10px;font-size:14px;">' + cfg.modeConfig.demoFallbackNotice.body + '</p>' +
+        '<button type="button" class="btn btn-secondary" disabled style="width:100%;opacity:0.85;">' + cfg.modeConfig.demoFallbackNotice.ctaLabel + '</button>' +
+        '<details style="margin-top:10px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">config.json プレビュー（法人カスタマイズ用・サニタイズ済）</summary>' +
+        '<pre class="config-pre">' + JSON.stringify(sanitizedCfg, null, 2) + '</pre></details>';
+      ctaContainer.appendChild(demoDiv);
+    } else {
+      var targetBase = (cfg.cta.waitlistUrl && cfg.cta.waitlistUrl.indexOf('http') === 0) ? cfg.cta.waitlistUrl : cfg.cta.fallbackUrl;
+      var targetUrl = appendRef(targetBase, effRef);
+      var html =
+        '<div class="cta-card" id="cta-target">' +
+        '<span class="pr-tag">' + cfg.cta.prBadge + '</span>' +
+        '<h3 style="margin:4px 0 6px;font-size:18px;">' + res.subjectName + 'の理論答案を「書いた直後に」合格水準チェック</h3>' +
+        '<p style="margin:0 0 12px;font-size:14px;color:#334155;">' + cfg.cta.prNotice + '</p>' +
+        '<a class="btn btn-primary" id="main-cta-link" href="' + targetUrl + '" target="_blank" rel="noopener noreferrer">' + cfg.cta.primaryLabel + '</a>' +
+        '<p style="margin:8px 0 0;font-size:12px;color:#475569;">' + cfg.cta.primarySub + '</p>';
+
+      if (res.showCpaTaxSample && cfg.cta.cpaTaxSample) {
+        var sampleUrl = appendRef(cfg.cta.cpaTaxSample.url, effRef);
+        html +=
+          '<div class="sub-card">' +
+          '<span class="badge badge-accent">' + cfg.cta.cpaTaxSample.badge + '</span>' +
+          '<p style="margin:6px 0;font-size:13px;font-weight:700;">' + cfg.cta.cpaTaxSample.title + '</p>' +
+          '<a class="btn btn-outline" href="' + sampleUrl + '" target="_blank" rel="noopener noreferrer">' + cfg.cta.cpaTaxSample.label + '</a>' +
+          '</div>';
+      }
+      html += '</div>';
+      ctaContainer.innerHTML = html;
+
+      var mainCta = el('main-cta-link');
+      if (mainCta) {
+        mainCta.addEventListener('click', function () {
+          if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+            window.SimTelemetry.track('sim_cta_click', { tool: cfg.appId, type: res.typeKey, subject: res.subject, ref: effRef });
+          }
+        });
+      }
+    }
+
+    var memoText = '【税理士試験 30秒診断メモ】\n対象科目: ' + res.subjectName + '\n判定タイプ: ' + res.typeCode + '（' + res.typeName + '）\n現状進捗指数: ' + res.readinessScore + '/100 / AI添削適性: ' + res.aiFitScore + '/100\n推奨比率: 計算' + res.calcRatio + '%：理論' + res.theoryRatio + '%\n今週の優先アクション:\n1. ' + res.actions[0] + '\n2. ' + res.actions[1] + '\n3. ' + res.actions[2];
+    var shareText = '税理士試験(' + res.subjectName + ')の30秒診断をやってみたら【' + res.typeName + '】進捗指数' + res.readinessScore + '/100・推奨比率は計算' + res.calcRatio + ':理論' + res.theoryRatio + 'だった！ #税理士試験';
+
+    el('btn-copy-memo').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(memoText);
+      el('copy-status').textContent = '診断メモをコピーしました！';
+    };
+    el('btn-copy-share').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(shareText);
+      el('copy-status').textContent = 'Xシェア用サマリー文をコピーしました！';
+    };
+
+    if (!isAutoDemo && window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+      window.SimTelemetry.track('sim_result_view', { tool: cfg.appId, type: res.typeKey, subject: res.subject, readiness: res.readinessScore, aiFit: res.aiFitScore });
+    }
+    if (!isAutoDemo) {
+      el('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function boot(cfg) {
+    if (isDemo) {
+      document.querySelectorAll('.live-only').forEach(function (node) { node.remove(); });
+      var topBadge = el('demo-top-badge');
+      if (topBadge) topBadge.classList.remove('hidden');
+    }
+
+    var faqWrap = el('faq-list');
+    if (faqWrap && cfg.faqs) {
+      faqWrap.innerHTML = cfg.faqs.map(function (f) {
+        return '<details class="faq-item"><summary>' + f.q + '</summary><p>' + f.a + '</p></details>';
+      }).join('');
+    }
+
+    el('btn-prev').addEventListener('click', function () {
+      if (state.step > 0) {
+        state.step -= 1;
+        renderStep(cfg);
+      }
+    });
+
+    el('btn-retry').addEventListener('click', function () {
+      state.step = 0;
+      renderStep(cfg);
+      el('quiz-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    renderStep(cfg);
+    if (isDemo) {
+      renderResult(cfg, true);
+    }
+  }
+
+  if (window.__INLINE_TOOL18_CONFIG__) {
+    boot(window.__INLINE_TOOL18_CONFIG__);
+  } else {
+    fetch('./config.json')
+      .then(function (r) { return r.json(); })
+      .then(boot)
+      .catch(function (err) { console.error('config load failed', err); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+{
+  "appId": "tool20-llmo-geo-check",
+  "toolId": "llmo_geo_readiness_30s",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-17",
+  "title": "30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断シミュレーター",
+  "shortTitle": "30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断",
+  "subtitle": "全6問・約30秒・登録不要。llms.txt・構造化データ（JSON-LD）・AIクローラ到達設定・FAQ構造・主要AIでの自社引用状況から、100点満点のLLMO/GEO対応度スコアと引用リスク・優先改善3アクションを即時可視化します。",
+  "estimatedTime": "全6問・約30秒",
+  "defaultRef": "tool20-direct",
+  "modeConfig": {
+    "demoQueryParam": "mode",
+    "demoQueryValue": "demo",
+    "hideExternalCtaInDemoMode": true,
+    "demoFallbackNotice": {
+      "badge": "デモモード表示中（Web制作会社・SEO支援会社・B2B法人向けOEMサンプル）",
+      "headline": "診断スコアに応じた詳細監査・技術実装のご案内エリア（サンプル枠）",
+      "body": "※デモモード：本番導入時は、見込み客のLLMO/GEOスコア（0〜100点）に応じて、貴社の無料相談・AI検索健康診断・技術基盤実装パック・月次観測プラン等へ自動で誘導を出し分けられます。",
+      "ctaLabel": "貴社のLLMO/GEO詳細監査・お問い合わせフォームへ（デモボタン）",
+      "ctaDisabled": true
+    }
+  },
+  "cta": {
+    "prBadge": "【PR・法人向けLLMO/GEO支援】",
+    "prNotice": "本セクションには、非対面テキスト完結のLLMO/GEO技術実装（llms.txt・JSON-LD・月次AI引用観測）に関するご案内リンクを掲載しています。",
+    "primaryUrl": "https://audit-study-jp.github.io/biz-career-simulators/tool17-web-cro-loss/",
+    "fallbackUrl": "https://note.com/mirai_study",
+    "primaryLabel": "【法人向け】LLMO/GEO 技術監査・実装パックの詳細と相談窓口を見る →",
+    "primarySub": "※技術実装の品質・納期を保証するものであり、特定AIでの表示順位・売上成果を保証するものではありません。"
+  },
+  "disclaimer": {
+    "mandatory": "本診断は自社サイトのAI検索（LLMO/GEO）向け技術整備度を整理するための参考ツールであり、ChatGPT・Gemini・Perplexity・Google AI Overviews等における特定の表示順位・引用結果・売上成果を保証するものではありません。",
+    "scopeNotice": "ご入力内容はブラウザ内のみで計算され、外部サーバーへ送信・保存されることはありません。"
+  },
+  "questions": [
+    {
+      "id": "llmsTxt",
+      "step": 1,
+      "title": "自社ドメイン直下に /llms.txt（AI向けサイト案内ファイル）は設置済みですか？",
+      "help": "AIクローラやLLMが公式情報・料金・サービス範囲を正確に把握するための最重要ファイルです。",
+      "options": [
+        {
+          "value": "both",
+          "label": "llms.txt と llms-full.txt の両方を設置・更新中",
+          "desc": "要約版と網羅版の両方で最新サービス・FAQを構造化済み"
+        },
+        {
+          "value": "basic",
+          "label": "llms.txt のみ簡易設置している",
+          "desc": "基本ファイルはあるが、詳細仕様や更新運用はこれから"
+        },
+        {
+          "value": "none",
+          "label": "未設置（404エラー）",
+          "desc": "まだ作成・設置しておらず、AIがHTML全体から推測している状態"
+        },
+        {
+          "value": "unknown",
+          "label": "分からない・確認したことがない",
+          "desc": "自社ドメイン末尾に /llms.txt を付けて確認した経験がない"
+        }
+      ]
+    },
+    {
+      "id": "jsonLd",
+      "step": 2,
+      "title": "主要ページに構造化データ（JSON-LD：Organization / Service / FAQPage等）は実装済みですか？",
+      "help": "会社情報・提供サービス・料金・FAQを機械可読で伝えることで誤引用リスクを下げます。",
+      "options": [
+        {
+          "value": "full",
+          "label": "主要ページに複数スキーマを検証済みで実装",
+          "desc": "Organization・Service・FAQPage等を構文エラー0件で運用中"
+        },
+        {
+          "value": "partial",
+          "label": "CMS標準の最小限（WebSite/Article等）のみ",
+          "desc": "プラグイン任せで、Service・FAQ・価格の明示は未対応"
+        },
+        {
+          "value": "none",
+          "label": "ほぼ未実装",
+          "desc": "HTMLの見た目中心で、JSON-LDによる構造化は行っていない"
+        },
+        {
+          "value": "unknown",
+          "label": "実装状況が分からない",
+          "desc": "制作会社任せでスキーマ有無やエラー状態を確認していない"
+        }
+      ]
+    },
+    {
+      "id": "robotsAi",
+      "step": 3,
+      "title": "robots.txt 等で主要AIクローラ（GPTBot / PerplexityBot / ClaudeBot 等）の到達設定を確認していますか？",
+      "help": "意図せずAIクローラをブロックしていると、最新情報や料金改定がAI回答へ反映されません。",
+      "options": [
+        {
+          "value": "open",
+          "label": "主要AIクローラの許可方針を明示・到達確認済み",
+          "desc": "公開情報ページはAI検索クローラへ適切に開放している"
+        },
+        {
+          "value": "default",
+          "label": "標準設定のまま（特に制限も最適化もしていない）",
+          "desc": "WAFやCDN側で一部ボットが弾かれている可能性は未確認"
+        },
+        {
+          "value": "blocked",
+          "label": "セキュリティ設定等でAIクローラをブロック気味",
+          "desc": "過剰なボット遮断により公式サイト情報が拾われにくい状態"
+        },
+        {
+          "value": "unknown",
+          "label": "robots.txt / WAF設定を確認していない",
+          "desc": "どのクローラが巡回できているか把握していない"
+        }
+      ]
+    },
+    {
+      "id": "faqCompare",
+      "step": 4,
+      "title": "AIがそのまま引用しやすい「明確な結論・料金・比較表・FAQ」が主要ページにありますか？",
+      "help": "画像内テキスト中心や抽象コピー中心のサイトは、AI回答の根拠として引用されにくくなります。",
+      "options": [
+        {
+          "value": "rich",
+          "label": "テキスト明記の料金表・比較表・具体的FAQが充実",
+          "desc": "対象顧客・料金・納期・導入事例がテキストで整理されている"
+        },
+        {
+          "value": "some",
+          "label": "一部あるが、画像中心・PDF中心のページが多い",
+          "desc": "重要な数値や強みが画像バナーや資料DL内に埋もれている"
+        },
+        {
+          "value": "sparse",
+          "label": "ほとんどない（問い合わせ前提の抽象LPのみ）",
+          "desc": "具体的なサービス条件やFAQが少なく、AIが要約しづらい"
+        }
+      ]
+    },
+    {
+      "id": "citationRisk",
+      "step": 5,
+      "title": "ChatGPT・Gemini・Perplexityで自社名や主力カテゴリを質問したときの結果は？",
+      "help": "無表示（機会損失）または旧料金・誤サービス名の回答（ハルシネーション）が起きていないか確認します。",
+      "options": [
+        {
+          "value": "accurate",
+          "label": "自社名と最新サービス内容が概ね正確に引用される",
+          "desc": "今後は競合比較での露出維持と月次定点観測が中心"
+        },
+        {
+          "value": "partial",
+          "label": "自社名検索では出るが、カテゴリ比較質問では競合だけ出る",
+          "desc": "非指名（おすすめ比較）領域でのAI推薦に大きな伸びしろあり"
+        },
+        {
+          "value": "wrong_or_missing",
+          "label": "出てこない、または旧料金・誤った事業内容で回答される",
+          "desc": "即時の公式情報構造化と誤回答リスク低減が最優先課題"
+        },
+        {
+          "value": "unchecked",
+          "label": "まだ主要AIで自社名・カテゴリを検証したことがない",
+          "desc": "まずは4大AI×20クエリで現状の不可視・誤認を棚卸しすべき段階"
+        }
+      ]
+    },
+    {
+      "id": "segmentLtv",
+      "step": 6,
+      "title": "貴社の業種・1契約あたりの平均LTV（粗利目安）に最も近いものは？",
+      "help": "投資回収の目安と最適な導入フェーズ（健康診断／基盤一式実装／月次観測伴走）を判定します。",
+      "options": [
+        {
+          "value": "saas_b2b",
+          "label": "B2B SaaS・IT受託・コンサル・法人研修（LTV 50〜300万円）",
+          "desc": "AI比較検索での指名・比較検討が多く、1社成約で即投資回収しやすい領域"
+        },
+        {
+          "value": "pro_clinic",
+          "label": "士業法人・自費診療クリニック・高単価住宅（LTV 20〜200万円）",
+          "desc": "「地域名＋おすすめ」のAI検索で専門性と正確な料金提示が差になる領域"
+        },
+        {
+          "value": "agency_oem",
+          "label": "Web制作会社・SEO支援・広告代理店（クライアント再販/OEM検討）",
+          "desc": "既存クライアントへの高単価アップセル商材としてLLMO実装を活用可能"
+        },
+        {
+          "value": "other_b2b",
+          "label": "その他法人・自社メディア運営（LTV 10〜50万円）",
+          "desc": "まずは自社サイトの技術基盤整備と定期観測からスモールスタート向き"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "この診断で高スコアを取ればChatGPTやGeminiで必ず1位表示されますか？",
+      "a": "いいえ。本診断はAI検索クローラが公式情報を正しく読み取るための技術基盤（llms.txt・JSON-LD・FAQ構造等）を評価する参考ツールであり、特定AIの回答順位や推薦・売上成果を保証するものではありません。"
+    },
+    {
+      "q": "入力した回答内容や企業情報は外部へ送信されますか？",
+      "a": "いいえ。計算はすべてお使いのブラウザ内で完結しており、回答内容の保存や外部サーバーへの送信は一切行いません。"
+    },
+    {
+      "q": "WordPress・STUDIO・Webflow・Next.jsなどでもllms.txtやJSON-LDは導入できますか？",
+      "a": "はい。独自ドメインとルート直下またはHTML/ヘッダー編集権限があれば、主要なCMS・静的サイト・モダンフロントエンド環境のいずれでも技術実装可能です。"
+    },
+    {
+      "q": "まずは現状把握（健康診断）だけ試してから本実装を決めることはできますか？",
+      "a": "はい。現状把握の「梅（健康診断＆改善設計書）」で4大AIの現状引用観測と改善設計を確認し、30日以内に本実装（竹・松）へ進む場合は初期費用へ全額充当する設計を想定しています。"
+    },
+    {
+      "q": "Web制作会社や代理店が自社デモ・OEM用途で使うことはできますか？",
+      "a": "はい。URL末尾に ?mode=demo を付けると外部導線を完全に非表示にした法人商談デモモードへ切り替わり、貴社向けの問い合わせ導線へ差し替えて導入可能です。"
+    }
+  ]
+}

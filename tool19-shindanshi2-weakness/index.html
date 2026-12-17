@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中小企業診断士2次 事例別弱点30秒診断＆100字因果チェッカー｜無料</title>
+  <meta name="description" content="全6問・30秒・登録不要。中小企業診断士2次筆記試験の4軸弱点（与件根拠・因果ロジック・多面性・80分時間配分）を無料診断。100字答案リアルタイム文字数＆因果チェッカー搭載。" />
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool19-shindanshi2-weakness/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="中小企業診断士2次 事例別弱点30秒診断＆100字因果チェッカー" />
+  <meta property="og:description" content="全6問・30秒・登録不要。4軸スコア可視化＋100字答案のリアルタイム文字数・因果接続語セルフチェッカー搭載。" />
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool19-shindanshi2-weakness/" />
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool19.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "中小企業診断士2次 事例別弱点30秒診断（＆100字因果チェッカー）", "url": "https://audit-study-jp.github.io/biz-career-simulators/tool19-shindanshi2-weakness/", "applicationCategory": "EducationalApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100字答案チェッカーに入力した文章は外部サーバーへ送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。文字数・因果接続語・多面性シグナルの判定はすべてブラウザ内のJavaScriptだけで完結しており、入力テキストが外部へ送信されることは一切ありません。"}}, {"@type": "Question", "name": "チェッカーで高評価なら本試験でも合格点が取れますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。本チェッカーは文字数や接続語などの形式面を点検する学習補助ツールであり、与件文との整合性や合否・得点を保証するものではありません。"}}, {"@type": "Question", "name": "4軸スコア（与件根拠・因果・多面性・時間配分）はどう算出していますか？", "acceptedAnswer": {"@type": "Answer", "text": "選択いただいた苦手事例・直近の感触・80分の時間配分・失点パターンをもとに、現在どの観点の優先修復効果が高いかを0〜100の目安値で可視化しています。"}}, {"@type": "Question", "name": "Mirai 診断士2次 AI 先行ベータの案内登録に費用はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "現時点で料金は一切発生しません。開発検討中の先行ベータ版について、一定の事前登録が集まり次第ご案内する予定です。"}}, {"@type": "Question", "name": "法人・資格スクール向けにカスタマイズして導入できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。?mode=demo を付けたデモ表示では外部導線を完全に非表示にし、貴社向けの講座案内・無料添削フォームへ差し替え可能です。"}}]}]}</script>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar live-only">
+      <a href="../">← 無料診断ツール一覧へ戻る</a>
+      <span>登録不要・約30秒</span>
+    </div>
+
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">無料・登録不要</span>
+        <span class="badge badge-accent">100字因果チェッカー付</span>
+        <span class="badge badge-demo hidden" id="demo-top-badge">法人デモモード</span>
+      </div>
+      <h1>中小企業診断士2次 事例別弱点30秒診断</h1>
+      <p>4軸スコア可視化＋80分プロセス診断＋100字答案リアルタイム因果チェッカーをブラウザ内で即時体験できます。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>ご利用前の免責事項（学習補助ツール・合否非保証）</summary>
+      <p style="margin:6px 0 0;">本診断および文字数チェッカーは学習補助を目的とした参考ツールであり、中小企業診断士試験の合否や得点を保証するものではありません。先行ベータ版は開発検討中のため、現時点で料金は発生しません。</p>
+    </details>
+
+    <section class="card" id="quiz-card" aria-label="30秒弱点診断フォーム">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progress-label">質問 1 / 6</span><span id="progress-pct">17%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:17%;"></div></div>
+      </div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-help" id="q-help"></p>
+      <div class="options-grid" id="step-options"></div>
+      <div class="step-nav">
+        <button type="button" class="btn btn-secondary hidden" id="btn-prev">← 前の質問へ</button>
+        <span style="font-size:12px;color:#64748b;">選択すると自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-panel" aria-live="polite">
+      <span class="badge badge-accent" id="res-type-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:21px;" id="res-type-name"></h2>
+      <p style="margin:0;font-size:14px;color:#334155;" id="res-type-summary"></p>
+
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">4軸総合バランス目安</div><div class="kpi-value" id="kpi-overall">-</div><div class="kpi-sub" id="kpi-overall-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">重点テコ入れ事例</div><div class="kpi-value" id="kpi-weakcase">-</div><div class="kpi-sub" id="kpi-weakcase-sub"></div></div>
+      </div>
+
+      <div class="mini-cta-bar live-only">
+        <span>100字答案チェッカー＆AI添削先行案内へ進む</span>
+        <a href="#checker-section">今すぐ試す ↓</a>
+      </div>
+
+      <div class="svg-box" id="svg-axes"></div>
+      <div class="svg-box" id="svg-time"></div>
+
+      <h3 style="margin:14px 0 4px;font-size:17px;">今週から変える優先3アクション</h3>
+      <ol class="action-list" id="res-actions"></ol>
+
+      <div class="share-row">
+        <button type="button" class="btn btn-secondary" id="btn-copy-memo">診断メモをコピー</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-share">Xシェア用文をコピー</button>
+      </div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+
+      <div id="cta-area"></div>
+
+      <div style="margin-top:14px;text-align:center;">
+        <button type="button" class="btn btn-secondary" id="btn-retry">条件を変えてもう一度診断する</button>
+      </div>
+    </section>
+
+
+    <section class="card" id="checker-section" aria-label="100字答案リアルタイム文字数＆因果チェッカー">
+      <span class="badge badge-accent">完全ブラウザ完結・API不要</span>
+      <h2 style="margin:6px 0 6px;font-size:19px;">100字答案 リアルタイム文字数＆因果チェッカー</h2>
+      <p style="margin:0 0 8px;font-size:14px;color:#475569;">自分の100字答案を貼ると、文字数適正レンジ（80〜100字）・因果接続語・多面性シグナルをその場で自動点検します。</p>
+      <div class="sample-btns">
+        <button type="button" class="btn btn-secondary" id="btn-sample-before">改善前サンプルを入力</button>
+        <button type="button" class="btn btn-secondary" id="btn-sample-after">改善後（100字型）サンプルを入力</button>
+        <button type="button" class="btn btn-secondary" id="btn-sample-clear">クリア</button>
+      </div>
+      <div class="checker-box">
+        <label for="answer-input" style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px;">
+          <span>答案テキスト（外部送信なし）</span>
+          <span id="char-count-label" style="color:#1d4ed8;">0 文字</span>
+        </label>
+        <textarea id="answer-input" class="checker-textarea" placeholder="ここに100字前後の答案を貼り付けてください（例：①〜により〜を図り、②〜で〜向上に繋げる。）"></textarea>
+        <div class="gauge-bar"><div class="gauge-fill gauge-empty" id="char-gauge-fill"></div></div>
+        <p id="char-range-label" style="margin:0;font-size:13px;font-weight:700;color:#334155;"></p>
+        <div class="check-chips">
+          <div class="check-chip" id="chip-causal"></div>
+          <div class="check-chip" id="chip-multi"></div>
+        </div>
+        <p class="live-only" style="margin:12px 0 0;font-size:13px;color:#0f172a;background:#eff6ff;padding:10px;border-radius:8px;">
+          ※キーワード有無だけでなく、<strong>与件文との整合性・論理の飛躍までAIが4観点で採点＆100字リライト</strong>する先行ベータ版を準備中です。上の診断結果から優先案内へ進めます。
+        </p>
+      </div>
+    </section>
+
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <section class="card live-only">
+      <h2 style="margin:0 0 6px;font-size:17px;">関連する資格・キャリア無料診断</h2>
+      <div class="cross-links">
+        <a href="../tool18-tax-ai-check/">税理士試験 合格可能性＆AI添削適性診断 →</a>
+        <a href="../tool7-cpa-roadmap/">公認会計士 論文式 6科目配分診断 →</a>
+        <a href="../tool15-reskill-roi/">給付金・リスキリング投資ROI診断 →</a>
+        <a href="../tool13-career-consultant/">キャリアコンサルタント資格ROI診断 →</a>
+      </div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      <p style="margin:0;">本診断および文字数チェッカーは学習補助を目的とした参考ツールであり、中小企業診断士試験の合否や得点を保証するものではありません。先行ベータ版は開発検討中のため、現時点で料金は発生しません。</p>
+    </footer>
+  </main>
+
+  <script src="../assets/js/sim-ref-tracker.js" defer></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

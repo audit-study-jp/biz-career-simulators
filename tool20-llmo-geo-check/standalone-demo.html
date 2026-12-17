@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>【技術デモ】30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断（単体HTML版）</title>
+  <style>*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --primary: #0f172a;
+  --primary-2: #0284c7;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --warn-bg: #fffbeb;
+  --warn-line: #fde68a;
+  --radius: 14px;
+}
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.65; overflow-x: hidden; font-size: 16px;
+}
+.container { max-width: 820px; margin: 0 auto; padding: 16px 16px 48px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.topbar a { color: var(--primary-2); text-decoration: none; font-weight: 600; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
+.badge-accent { background: #ccfbf1; color: #115e59; }
+.badge-demo { background: #fef3c7; color: #92400e; }
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 58%, #0f766e 100%);
+  color: #fff; border-radius: var(--radius); padding: 20px 20px 18px; margin-bottom: 14px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #e2e8f0; }
+.disclaimer-fold { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 8px 12px; font-size: 13px; color: #78350f; margin-bottom: 14px; }
+.disclaimer-fold summary { cursor: pointer; font-weight: 700; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+.progress-wrap { margin-bottom: 12px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #0369a1; margin-bottom: 6px; }
+.progress-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary-2), var(--accent)); transition: width 0.2s ease; }
+.q-title { margin: 0 0 4px; font-size: 18px; line-height: 1.4; }
+.q-help { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.options-grid { display: grid; gap: 10px; }
+.option-btn {
+  display: block; width: 100%; text-align: left; min-height: 52px; padding: 12px 14px;
+  border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+  cursor: pointer; font-size: 16px; transition: border-color 0.15s, background 0.15s;
+}
+.option-btn:hover, .option-btn:focus-visible { border-color: var(--primary-2); background: #f0f9ff; outline: none; }
+.option-btn.selected { border-color: #0369a1; background: #f0f9ff; }
+.option-label { display: block; font-weight: 700; font-size: 16px; }
+.option-desc { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.step-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+.btn-secondary { background: #f1f5f9; color: var(--ink); border-color: #cbd5e1; }
+.btn-primary { background: linear-gradient(135deg, #0369a1, #0f766e); color: #fff; width: 100%; text-align: center; padding: 14px 16px; font-size: 16px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.kpi-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+.kpi-value { font-size: 24px; font-weight: 800; color: #0369a1; line-height: 1.25; margin: 4px 0; }
+.kpi-sub { font-size: 12px; color: var(--accent); font-weight: 700; }
+.mini-cta-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--accent-soft); border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: 14px; }
+.mini-cta-bar a { color: #0f766e; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.svg-box { margin: 12px 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.svg-box svg { width: 100%; height: auto; display: block; }
+.tier-panel { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 14px; margin: 12px 0; }
+.action-list { margin: 8px 0 0; padding-left: 20px; }
+.action-list li { margin-bottom: 8px; font-size: 15px; }
+.share-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.cta-card { background: linear-gradient(180deg, #f0f9ff 0%, #f0fdfa 100%); border: 2px solid #7dd3fc; border-radius: var(--radius); padding: 18px; margin-top: 14px; }
+.pr-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+.demo-box { background: #fffbeb; border: 2px dashed #f59e0b; border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+.config-pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px; font-size: 12px; overflow-x: auto; max-height: 220px; }
+.faq-item { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item summary { font-weight: 700; cursor: pointer; font-size: 15px; }
+.faq-item p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.cross-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.cross-links a { display: block; padding: 10px 12px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; color: #0369a1; text-decoration: none; font-size: 13px; font-weight: 700; }
+.footer-disclaimer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 16px; }
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+  .container { padding: 10px 12px 36px; }
+  .hero { padding: 14px 14px 12px; margin-bottom: 10px; }
+  .hero h1 { font-size: 18px; margin-bottom: 4px; }
+  .hero p { font-size: 12px; line-height: 1.45; }
+  .disclaimer-fold { padding: 6px 10px; margin-bottom: 10px; font-size: 12px; }
+  .card { padding: 14px; }
+  .q-title { font-size: 16px; }
+  .kpi-grid, .share-row, .cross-links { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge badge-demo">単体HTML技術デモ（オフライン完結・外部通信ゼロ）</span>
+        <span class="badge badge-accent">LLMO / GEO 100点診断</span>
+      </div>
+      <h1>30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断</h1>
+      <p>Web制作会社・SEO支援会社・法人営業チーム向けに、設問・配点・誘導先を自社仕様へ差し替え可能な単体HTML納品サンプルです。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>免責事項（技術整備度の参考評価・AI表示順位非保証）</summary>
+      <p style="margin:6px 0 0;">本診断は自社サイトのAI検索（LLMO/GEO）向け技術整備度を整理するための参考ツールであり、ChatGPT・Gemini・Perplexity・Google AI Overviews等における特定の表示順位・引用結果・売上成果を保証するものではありません。</p>
+    </details>
+
+    <section class="card" id="quiz-card">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progress-label">質問 1 / 6</span><span id="progress-pct">17%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:17%;"></div></div>
+      </div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-help" id="q-help"></p>
+      <div class="options-grid" id="step-options"></div>
+      <div class="step-nav">
+        <button type="button" class="btn btn-secondary hidden" id="btn-prev">← 前の質問へ</button>
+        <span style="font-size:12px;color:#64748b;">選択すると自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-panel">
+      <span class="badge badge-accent" id="res-tier-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:20px;" id="res-tier-name"></h2>
+      <p style="margin:0;font-size:14px;color:#334155;" id="res-tier-summary"></p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">LLMO / GEO 総合スコア</div><div class="kpi-value" id="kpi-score">-</div><div class="kpi-sub" id="kpi-score-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">AI引用リスク判定</div><div class="kpi-value" id="kpi-risk">-</div><div class="kpi-sub" id="kpi-risk-sub"></div></div>
+      </div>
+      <div class="svg-box" id="svg-gauge"></div>
+      <div class="svg-box" id="svg-axes"></div>
+      <div class="tier-panel">
+        <div style="font-size:13px;font-weight:700;color:#0369a1;">推奨導入ステップの参考価格帯</div>
+        <div style="font-size:15px;font-weight:800;margin:4px 0;" id="res-price-guide"></div>
+        <div style="font-size:13px;color:#334155;" id="res-ltv-hint"></div>
+      </div>
+      <h3 style="margin:14px 0 4px;font-size:17px;">優先改善3アクション</h3>
+      <ol class="action-list" id="res-actions"></ol>
+      <div class="share-row">
+        <button type="button" class="btn btn-secondary" id="btn-copy-memo">診断メモをコピー</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-share">シェア文をコピー</button>
+      </div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+      <div id="cta-area"></div>
+      <div style="margin-top:14px;text-align:center;">
+        <button type="button" class="btn btn-secondary" id="btn-retry">条件を変えてもう一度試す</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      <p style="margin:0;">本診断は自社サイトのAI検索（LLMO/GEO）向け技術整備度を整理するための参考ツールであり、ChatGPT・Gemini・Perplexity・Google AI Overviews等における特定の表示順位・引用結果・売上成果を保証するものではありません。</p>
+    </footer>
+  </main>
+  <script>
+    window.__FORCE_STANDALONE_DEMO__ = true;
+    window.__INLINE_TOOL20_CONFIG__ = {"appId": "tool20-llmo-geo-check", "toolId": "llmo_geo_readiness_30s", "version": "1.0.0", "updatedAt": "2026-12-17", "title": "30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断シミュレーター", "shortTitle": "30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断", "subtitle": "全6問・約30秒・登録不要。llms.txt・構造化データ（JSON-LD）・AIクローラ到達設定・FAQ構造・主要AIでの自社引用状況から、100点満点のLLMO/GEO対応度スコアと引用リスク・優先改善3アクションを即時可視化します。", "estimatedTime": "全6問・約30秒", "defaultRef": "tool20-direct", "modeConfig": {"demoQueryParam": "mode", "demoQueryValue": "demo", "hideExternalCtaInDemoMode": true, "demoFallbackNotice": {"badge": "デモモード表示中（Web制作会社・SEO支援会社・B2B法人向けOEMサンプル）", "headline": "診断スコアに応じた詳細監査・技術実装のご案内エリア（サンプル枠）", "body": "※デモモード：本番導入時は、見込み客のLLMO/GEOスコア（0〜100点）に応じて、貴社の無料相談・AI検索健康診断・技術基盤実装パック・月次観測プラン等へ自動で誘導を出し分けられます。", "ctaLabel": "貴社のLLMO/GEO詳細監査・お問い合わせフォームへ（デモボタン）", "ctaDisabled": true}}, "cta": {"prBadge": "【PR・法人向けLLMO/GEO支援】", "prNotice": "本セクションには、非対面テキスト完結のLLMO/GEO技術実装（llms.txt・JSON-LD・月次AI引用観測）に関するご案内リンクを掲載しています。", "primaryUrl": "https://audit-study-jp.github.io/biz-career-simulators/tool17-web-cro-loss/", "fallbackUrl": "https://note.com/mirai_study", "primaryLabel": "【法人向け】LLMO/GEO 技術監査・実装パックの詳細と相談窓口を見る →", "primarySub": "※技術実装の品質・納期を保証するものであり、特定AIでの表示順位・売上成果を保証するものではありません。"}, "disclaimer": {"mandatory": "本診断は自社サイトのAI検索（LLMO/GEO）向け技術整備度を整理するための参考ツールであり、ChatGPT・Gemini・Perplexity・Google AI Overviews等における特定の表示順位・引用結果・売上成果を保証するものではありません。", "scopeNotice": "ご入力内容はブラウザ内のみで計算され、外部サーバーへ送信・保存されることはありません。"}, "questions": [{"id": "llmsTxt", "step": 1, "title": "自社ドメイン直下に /llms.txt（AI向けサイト案内ファイル）は設置済みですか？", "help": "AIクローラやLLMが公式情報・料金・サービス範囲を正確に把握するための最重要ファイルです。", "options": [{"value": "both", "label": "llms.txt と llms-full.txt の両方を設置・更新中", "desc": "要約版と網羅版の両方で最新サービス・FAQを構造化済み"}, {"value": "basic", "label": "llms.txt のみ簡易設置している", "desc": "基本ファイルはあるが、詳細仕様や更新運用はこれから"}, {"value": "none", "label": "未設置（404エラー）", "desc": "まだ作成・設置しておらず、AIがHTML全体から推測している状態"}, {"value": "unknown", "label": "分からない・確認したことがない", "desc": "自社ドメイン末尾に /llms.txt を付けて確認した経験がない"}]}, {"id": "jsonLd", "step": 2, "title": "主要ページに構造化データ（JSON-LD：Organization / Service / FAQPage等）は実装済みですか？", "help": "会社情報・提供サービス・料金・FAQを機械可読で伝えることで誤引用リスクを下げます。", "options": [{"value": "full", "label": "主要ページに複数スキーマを検証済みで実装", "desc": "Organization・Service・FAQPage等を構文エラー0件で運用中"}, {"value": "partial", "label": "CMS標準の最小限（WebSite/Article等）のみ", "desc": "プラグイン任せで、Service・FAQ・価格の明示は未対応"}, {"value": "none", "label": "ほぼ未実装", "desc": "HTMLの見た目中心で、JSON-LDによる構造化は行っていない"}, {"value": "unknown", "label": "実装状況が分からない", "desc": "制作会社任せでスキーマ有無やエラー状態を確認していない"}]}, {"id": "robotsAi", "step": 3, "title": "robots.txt 等で主要AIクローラ（GPTBot / PerplexityBot / ClaudeBot 等）の到達設定を確認していますか？", "help": "意図せずAIクローラをブロックしていると、最新情報や料金改定がAI回答へ反映されません。", "options": [{"value": "open", "label": "主要AIクローラの許可方針を明示・到達確認済み", "desc": "公開情報ページはAI検索クローラへ適切に開放している"}, {"value": "default", "label": "標準設定のまま（特に制限も最適化もしていない）", "desc": "WAFやCDN側で一部ボットが弾かれている可能性は未確認"}, {"value": "blocked", "label": "セキュリティ設定等でAIクローラをブロック気味", "desc": "過剰なボット遮断により公式サイト情報が拾われにくい状態"}, {"value": "unknown", "label": "robots.txt / WAF設定を確認していない", "desc": "どのクローラが巡回できているか把握していない"}]}, {"id": "faqCompare", "step": 4, "title": "AIがそのまま引用しやすい「明確な結論・料金・比較表・FAQ」が主要ページにありますか？", "help": "画像内テキスト中心や抽象コピー中心のサイトは、AI回答の根拠として引用されにくくなります。", "options": [{"value": "rich", "label": "テキスト明記の料金表・比較表・具体的FAQが充実", "desc": "対象顧客・料金・納期・導入事例がテキストで整理されている"}, {"value": "some", "label": "一部あるが、画像中心・PDF中心のページが多い", "desc": "重要な数値や強みが画像バナーや資料DL内に埋もれている"}, {"value": "sparse", "label": "ほとんどない（問い合わせ前提の抽象LPのみ）", "desc": "具体的なサービス条件やFAQが少なく、AIが要約しづらい"}]}, {"id": "citationRisk", "step": 5, "title": "ChatGPT・Gemini・Perplexityで自社名や主力カテゴリを質問したときの結果は？", "help": "無表示（機会損失）または旧料金・誤サービス名の回答（ハルシネーション）が起きていないか確認します。", "options": [{"value": "accurate", "label": "自社名と最新サービス内容が概ね正確に引用される", "desc": "今後は競合比較での露出維持と月次定点観測が中心"}, {"value": "partial", "label": "自社名検索では出るが、カテゴリ比較質問では競合だけ出る", "desc": "非指名（おすすめ比較）領域でのAI推薦に大きな伸びしろあり"}, {"value": "wrong_or_missing", "label": "出てこない、または旧料金・誤った事業内容で回答される", "desc": "即時の公式情報構造化と誤回答リスク低減が最優先課題"}, {"value": "unchecked", "label": "まだ主要AIで自社名・カテゴリを検証したことがない", "desc": "まずは4大AI×20クエリで現状の不可視・誤認を棚卸しすべき段階"}]}, {"id": "segmentLtv", "step": 6, "title": "貴社の業種・1契約あたりの平均LTV（粗利目安）に最も近いものは？", "help": "投資回収の目安と最適な導入フェーズ（健康診断／基盤一式実装／月次観測伴走）を判定します。", "options": [{"value": "saas_b2b", "label": "B2B SaaS・IT受託・コンサル・法人研修（LTV 50〜300万円）", "desc": "AI比較検索での指名・比較検討が多く、1社成約で即投資回収しやすい領域"}, {"value": "pro_clinic", "label": "士業法人・自費診療クリニック・高単価住宅（LTV 20〜200万円）", "desc": "「地域名＋おすすめ」のAI検索で専門性と正確な料金提示が差になる領域"}, {"value": "agency_oem", "label": "Web制作会社・SEO支援・広告代理店（クライアント再販/OEM検討）", "desc": "既存クライアントへの高単価アップセル商材としてLLMO実装を活用可能"}, {"value": "other_b2b", "label": "その他法人・自社メディア運営（LTV 10〜50万円）", "desc": "まずは自社サイトの技術基盤整備と定期観測からスモールスタート向き"}]}], "faqs": [{"q": "この診断で高スコアを取ればChatGPTやGeminiで必ず1位表示されますか？", "a": "いいえ。本診断はAI検索クローラが公式情報を正しく読み取るための技術基盤（llms.txt・JSON-LD・FAQ構造等）を評価する参考ツールであり、特定AIの回答順位や推薦・売上成果を保証するものではありません。"}, {"q": "入力した回答内容や企業情報は外部へ送信されますか？", "a": "いいえ。計算はすべてお使いのブラウザ内で完結しており、回答内容の保存や外部サーバーへの送信は一切行いません。"}, {"q": "WordPress・STUDIO・Webflow・Next.jsなどでもllms.txtやJSON-LDは導入できますか？", "a": "はい。独自ドメインとルート直下またはHTML/ヘッダー編集権限があれば、主要なCMS・静的サイト・モダンフロントエンド環境のいずれでも技術実装可能です。"}, {"q": "まずは現状把握（健康診断）だけ試してから本実装を決めることはできますか？", "a": "はい。現状把握の「梅（健康診断＆改善設計書）」で4大AIの現状引用観測と改善設計を確認し、30日以内に本実装（竹・松）へ進む場合は初期費用へ全額充当する設計を想定しています。"}, {"q": "Web制作会社や代理店が自社デモ・OEM用途で使うことはできますか？", "a": "はい。URL末尾に ?mode=demo を付けると外部導線を完全に非表示にした法人商談デモモードへ切り替わり、貴社向けの問い合わせ導線へ差し替えて導入可能です。"}]};
+  </script>
+  <script>(function (global, factory) {
+  if (typeof module === 'object' && typeof module.exports === 'object') {
+    module.exports = factory();
+  } else {
+    global.LlmoGeoCalc = factory();
+  }
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  var SCORE_LLMS = { both: 18, basic: 10, none: 0, unknown: 4 };
+  var SCORE_JSONLD = { full: 18, partial: 10, none: 0, unknown: 4 };
+  var SCORE_ROBOTS = { open: 16, default: 10, blocked: 2, unknown: 6 };
+  var SCORE_FAQ = { rich: 18, some: 10, sparse: 2 };
+  var SCORE_CITE = { accurate: 16, partial: 9, wrong_or_missing: 0, unchecked: 5 };
+  var SCORE_LTV_BASE = { saas_b2b: 14, pro_clinic: 14, agency_oem: 14, other_b2b: 14 };
+
+  var SEGMENT_META = {
+    saas_b2b: {
+      name: 'B2B SaaS・IT受託・コンサル・法人研修',
+      ltvHint: '1契約LTV 50〜300万円レンジ（AI経由の有効商談1〜2件で基盤投資を回収しやすい領域）'
+    },
+    pro_clinic: {
+      name: '士業法人・自費診療クリニック・高単価住宅',
+      ltvHint: '顧客LTV 20〜200万円レンジ（「地域×専門性」の正確引用が選ばれる決め手）'
+    },
+    agency_oem: {
+      name: 'Web制作会社・SEO支援・広告代理店（OEM検討）',
+      ltvHint: 'クライアントHP制作・保守の2段目アップセル商材（ホワイトラベル再販）に最適'
+    },
+    other_b2b: {
+      name: 'その他法人・自社メディア運営',
+      ltvHint: 'まず最小コストで公式情報の機械可読基盤を固めるフェーズに最適'
+    }
+  };
+
+  function evaluate(input) {
+    var llmsTxt = SCORE_LLMS[input.llmsTxt] !== undefined ? input.llmsTxt : 'none';
+    var jsonLd = SCORE_JSONLD[input.jsonLd] !== undefined ? input.jsonLd : 'partial';
+    var robotsAi = SCORE_ROBOTS[input.robotsAi] !== undefined ? input.robotsAi : 'default';
+    var faqCompare = SCORE_FAQ[input.faqCompare] !== undefined ? input.faqCompare : 'some';
+    var citationRisk = SCORE_CITE[input.citationRisk] !== undefined ? input.citationRisk : 'unchecked';
+    var segmentLtv = SEGMENT_META[input.segmentLtv] ? input.segmentLtv : 'saas_b2b';
+
+    var sLlms = SCORE_LLMS[llmsTxt];
+    var sJson = SCORE_JSONLD[jsonLd];
+    var sRobots = SCORE_ROBOTS[robotsAi];
+    var sFaq = SCORE_FAQ[faqCompare];
+    var sCite = SCORE_CITE[citationRisk];
+    var sBase = SCORE_LTV_BASE[segmentLtv];
+
+    var totalScore = Math.max(0, Math.min(100, sLlms + sJson + sRobots + sFaq + sCite + sBase));
+
+    // 4軸正規化スコア (0〜100)
+    var axisLlms = Math.round((sLlms / 18) * 100);
+    var axisSchema = Math.round((sJson / 18) * 100);
+    var axisCrawlFaq = Math.round(((sRobots + sFaq) / 34) * 100);
+    var axisCiteSafety = Math.round((sCite / 16) * 100);
+
+    // 設計書1-1の6カテゴリ100点スコア別推奨ロジックに完全準拠
+    var tierKey = 'take';
+    var tierBadge = '';
+    var tierName = '';
+    var tierSummary = '';
+    var priceGuide = '';
+    if (totalScore <= 40) {
+      tierKey = 'matsu';
+      tierBadge = '緊急改善・引用リスク大（0〜40点）';
+      tierName = '【松・推奨】LLMO/GEO 技術基盤一式実装＋月次AI引用観測伴走';
+      tierSummary = '主要AIから自社情報が不可視、または旧情報・誤回答が起きやすい状態です。llms.txt・JSON-LD主要6種・FAQ構造化の一式実装に加え、月次の4大AI定点観測で誤回答を継続監視する体制が最適です。';
+      priceGuide = '標準定価：初期 ¥180,000＋月額 ¥60,000/月（パイロット先着枠：初期 ¥140,000＋月額 ¥50,000/月）';
+    } else if (totalScore <= 60) {
+      tierKey = 'take';
+      tierBadge = '基盤未整備・伸びしろ大（41〜60点）';
+      tierName = '【竹・本命推奨】LLMO/GEO 技術基盤一式実装パック';
+      tierSummary = 'サイト資産はある一方、AI向けの正規案内（llms.txt）や構造化データ（JSON-LD）が不足し、比較検討質問で競合に引用負けしやすい段階です。一式実装＋30日後再観測で最速で基盤を固めるのが高効率です。';
+      priceGuide = '標準定価：初期 ¥180,000 買い切り（パイロット先着枠：¥140,000・30日後再観測1回込）';
+    } else if (totalScore <= 75) {
+      tierKey = 'ume';
+      tierBadge = '基礎あり・ボトルネック特定期（61〜75点）';
+      tierName = '【梅・入口推奨】AI検索（LLMO/GEO）健康診断＆改善設計書';
+      tierSummary = '一定の基礎整備は進んでいるため、まずは4大AI×20クエリの現状引用観測と技術監査でピンポイントの欠落箇所を特定するのが合理的です（30日以内に竹・松へ移行時は梅費用を初期へ100%充当）。';
+      priceGuide = '標準定価：¥50,000 買い切り（パイロット先着枠：¥35,000・30日以内本実装移行で全額充当）';
+    } else {
+      tierKey = 'light';
+      tierBadge = '高水準・維持＆定点観測期（76〜100点）';
+      tierName = '【ライト保守推奨】月次AI引用観測＆llms.txt差分保守';
+      tierSummary = '技術基盤は高水準です。モデル更新や料金改定に伴うハルシネーション（誤回答）を防ぐため、月次定点観測レポートとllms.txt/JSON-LDの軽微保守で優位性を維持しましょう。';
+      priceGuide = '標準定価：月額 ¥30,000/月（4大AI×20クエリ月次観測＋誤回答アラート＋月1回ファイル更新）';
+    }
+
+    var riskLevel = totalScore <= 40 ? '高（AI不可視・誤回答リスク大）'
+      : totalScore <= 60 ? '中〜高（非指名比較で機会損失）'
+      : totalScore <= 75 ? '中（一部スキーマ・FAQ不足）'
+      : '低（定期観測で鮮度維持）';
+
+    var actions = [];
+    if (llmsTxt === 'none' || llmsTxt === 'unknown') {
+      actions.push('独自ドメイン直下に /llms.txt と /llms-full.txt を新設し、主力サービス・最新料金・FAQ・対象外範囲をAI可読Markdownで明示する');
+    } else if (llmsTxt === 'basic') {
+      actions.push('既存の /llms.txt に加え、事例・料金条件・禁止事項まで網羅した /llms-full.txt を整備し更新日を明記する');
+    } else {
+      actions.push('設置済みの /llms.txt・/llms-full.txt を料金改定・新機能追加のたびに月次同期し、古い情報の残存を防ぐ');
+    }
+
+    if (jsonLd !== 'full') {
+      actions.push('主要10ページへ JSON-LD 主要6種（Organization / Service / Product / FAQPage / Article 等）を構文エラー0件で実装する');
+    } else {
+      actions.push('既存JSON-LDの価格・サービス説明と本文テキストの一致を定期検証し、構造化データの鮮度を維持する');
+    }
+
+    if (robotsAi === 'blocked' || robotsAi === 'unknown') {
+      actions.push('robots.txt とWAF設定を点検し、公開ページへの主要AIクローラ（GPTBot / PerplexityBot / ClaudeBot 等）到達を確認する');
+    } else if (faqCompare !== 'rich') {
+      actions.push('画像・PDF内に埋もれた料金表・比較表・FAQをテキストHTML化し、AIが1段落で正確に引用できる構成へ改修する');
+    } else {
+      actions.push('4大AI（ChatGPT / Gemini / Perplexity / Google AIO）× 定点20〜30クエリで月次引用観測を回し、競合露出と誤回答を即時検知する');
+    }
+
+    return {
+      totalScore: totalScore,
+      riskLevel: riskLevel,
+      axisLlms: axisLlms,
+      axisSchema: axisSchema,
+      axisCrawlFaq: axisCrawlFaq,
+      axisCiteSafety: axisCiteSafety,
+      tierKey: tierKey,
+      tierBadge: tierBadge,
+      tierName: tierName,
+      tierSummary: tierSummary,
+      priceGuide: priceGuide,
+      segmentName: SEGMENT_META[segmentLtv].name,
+      ltvHint: SEGMENT_META[segmentLtv].ltvHint,
+      actions: actions
+    };
+  }
+
+  return {
+    evaluate: evaluate,
+    SEGMENT_META: SEGMENT_META
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  var params = new URLSearchParams(window.location.search);
+  var isDemo = params.get('mode') === 'demo' || window.__FORCE_STANDALONE_DEMO__ === true;
+  var refParam = (params.get('ref') || '').trim();
+
+  var state = {
+    step: 0,
+    answers: {
+      llmsTxt: 'none',
+      jsonLd: 'partial',
+      robotsAi: 'default',
+      faqCompare: 'some',
+      citationRisk: 'partial',
+      segmentLtv: 'saas_b2b'
+    }
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function appendRef(baseUrl, refVal) {
+    if (!baseUrl) return '';
+    try {
+      var u = new URL(baseUrl);
+      u.searchParams.set('ref', refVal);
+      return u.toString();
+    } catch (e) {
+      return baseUrl;
+    }
+  }
+
+  function buildGaugeSvg(res) {
+    var w = Math.round(res.totalScore * 5.2);
+    var color = res.totalScore <= 40 ? '#dc2626' : res.totalScore <= 60 ? '#d97706' : res.totalScore <= 75 ? '#0284c7' : '#0f766e';
+    return (
+      '<svg viewBox="0 0 560 96" role="img" aria-label="LLMO/GEO総合対応度スコア">' +
+      '<rect x="0" y="0" width="560" height="96" rx="10" fill="#f8fafc"/>' +
+      '<text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">AI検索（LLMO/GEO）技術対応度スコア：' + res.totalScore + ' / 100点</text>' +
+      '<rect x="20" y="38" width="520" height="24" rx="12" fill="#e2e8f0"/>' +
+      '<rect x="20" y="38" width="' + w + '" height="24" rx="12" fill="' + color + '"/>' +
+      '<text x="20" y="80" font-size="12" fill="#475569">0〜40点:松（緊急一式＋月次観測） / 41〜60点:竹（基盤一式実装） / 61〜75点:梅（健康診断） / 76点〜:ライト保守</text>' +
+      '</svg>'
+    );
+  }
+
+  function buildAxesSvg(res) {
+    var rows = [
+      { label: 'llms.txt 整備', val: res.axisLlms, color: '#0284c7' },
+      { label: 'JSON-LD 構造化', val: res.axisSchema, color: '#0f766e' },
+      { label: 'クローラ＆FAQ構造', val: res.axisCrawlFaq, color: '#7c3aed' },
+      { label: '引用正確性・耐性', val: res.axisCiteSafety, color: '#d97706' }
+    ];
+    var parts = ['<svg viewBox="0 0 560 184" role="img" aria-label="4軸LLMO対応バランス"><rect x="0" y="0" width="560" height="184" rx="10" fill="#f8fafc"/>'];
+    rows.forEach(function (r, idx) {
+      var y = 24 + idx * 38;
+      var w = Math.round(r.val * 3.2);
+      parts.push('<text x="16" y="' + (y + 14) + '" font-size="14" font-weight="700" fill="#0f172a">' + r.label + '</text>');
+      parts.push('<rect x="170" y="' + y + '" width="320" height="20" rx="10" fill="#e2e8f0"/>');
+      parts.push('<rect x="170" y="' + y + '" width="' + w + '" height="20" rx="10" fill="' + r.color + '"/>');
+      parts.push('<text x="544" y="' + (y + 15) + '" font-size="14" font-weight="800" fill="#0f172a" text-anchor="end">' + r.val + '%</text>');
+    });
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  function renderStep(cfg) {
+    var q = cfg.questions[state.step];
+    var total = cfg.questions.length;
+    el('progress-label').textContent = '質問 ' + (state.step + 1) + ' / ' + total;
+    el('progress-pct').textContent = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('progress-fill').style.width = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('q-title').textContent = 'Q' + q.step + '. ' + q.title;
+    el('q-help').textContent = q.help;
+
+    var wrap = el('step-options');
+    wrap.innerHTML = '';
+    q.options.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn' + (state.answers[q.id] === opt.value ? ' selected' : '');
+      btn.innerHTML = '<span class="option-label">' + opt.label + '</span><span class="option-desc">' + opt.desc + '</span>';
+      btn.addEventListener('click', function () {
+        state.answers[q.id] = opt.value;
+        if (state.step < total - 1) {
+          state.step += 1;
+          renderStep(cfg);
+        } else {
+          renderResult(cfg, false);
+        }
+      });
+      wrap.appendChild(btn);
+    });
+    el('btn-prev').classList.toggle('hidden', state.step === 0);
+  }
+
+  function renderResult(cfg, isAutoDemo) {
+    var res = window.LlmoGeoCalc.evaluate(state.answers);
+    el('result-panel').classList.remove('hidden');
+    el('res-tier-badge').textContent = res.tierBadge;
+    el('res-tier-name').textContent = res.tierName;
+    el('res-tier-summary').textContent = res.tierSummary;
+    el('res-price-guide').textContent = res.priceGuide;
+    el('res-ltv-hint').textContent = res.segmentName + '：' + res.ltvHint;
+
+    el('kpi-score').textContent = res.totalScore + ' / 100点';
+    el('kpi-score-sub').textContent = res.tierBadge;
+    el('kpi-risk').textContent = res.riskLevel.split('（')[0];
+    el('kpi-risk-sub').textContent = res.riskLevel;
+
+    el('svg-gauge').innerHTML = buildGaugeSvg(res);
+    el('svg-axes').innerHTML = buildAxesSvg(res);
+
+    var actUl = el('res-actions');
+    actUl.innerHTML = '';
+    res.actions.forEach(function (a) {
+      var li = document.createElement('li');
+      li.textContent = a;
+      actUl.appendChild(li);
+    });
+
+    var effRef = refParam || cfg.defaultRef || 'tool20-direct';
+    var ctaContainer = el('cta-area');
+    ctaContainer.innerHTML = '';
+
+    if (isDemo) {
+      var demoDiv = document.createElement('div');
+      demoDiv.className = 'demo-box';
+      var sanitizedCfg = {
+        appId: cfg.appId,
+        version: cfg.version,
+        questionsCount: cfg.questions.length,
+        mode: 'demo (external links isolated)',
+        selectedPreview: state.answers,
+        evaluatedTier: res.tierKey
+      };
+      demoDiv.innerHTML =
+        '<span class="badge badge-demo">' + cfg.modeConfig.demoFallbackNotice.badge + '</span>' +
+        '<h3 style="margin:8px 0 6px;font-size:17px;">' + cfg.modeConfig.demoFallbackNotice.headline + '</h3>' +
+        '<p style="margin:0 0 10px;font-size:14px;">' + cfg.modeConfig.demoFallbackNotice.body + '</p>' +
+        '<button type="button" class="btn btn-secondary" disabled style="width:100%;opacity:0.85;">' + cfg.modeConfig.demoFallbackNotice.ctaLabel + '</button>' +
+        '<details style="margin-top:10px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">config.json プレビュー（法人OEMカスタマイズ用・サニタイズ済）</summary>' +
+        '<pre class="config-pre">' + JSON.stringify(sanitizedCfg, null, 2) + '</pre></details>';
+      ctaContainer.appendChild(demoDiv);
+    } else {
+      var targetUrl = appendRef(cfg.cta.fallbackUrl, effRef);
+      ctaContainer.innerHTML =
+        '<div class="cta-card" id="cta-target">' +
+        '<span class="pr-tag">' + cfg.cta.prBadge + '</span>' +
+        '<h3 style="margin:4px 0 6px;font-size:18px;">大手SEO会社の約1/5コストで、llms.txt・JSON-LD・月次AI引用観測を実装</h3>' +
+        '<p style="margin:0 0 12px;font-size:14px;color:#334155;">' + cfg.cta.prNotice + '</p>' +
+        '<a class="btn btn-primary" id="main-cta-link" href="' + targetUrl + '" target="_blank" rel="noopener noreferrer">' + cfg.cta.primaryLabel + '</a>' +
+        '<p style="margin:8px 0 0;font-size:12px;color:#475569;">' + cfg.cta.primarySub + '</p>' +
+        '</div>';
+
+      var mainCta = el('main-cta-link');
+      if (mainCta) {
+        mainCta.addEventListener('click', function () {
+          if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+            window.SimTelemetry.track('sim_cta_click', { tool: cfg.appId, score: res.totalScore, tier: res.tierKey, ref: effRef });
+          }
+        });
+      }
+    }
+
+    var memoText = '【30秒 AI検索(LLMO/GEO)対応度診断メモ】\nスコア: ' + res.totalScore + '/100点（リスク: ' + res.riskLevel + '）\n推奨ステップ: ' + res.tierName + '\n4軸: llms.txt ' + res.axisLlms + '% / JSON-LD ' + res.axisSchema + '% / クローラ＆FAQ ' + res.axisCrawlFaq + '% / 引用耐性 ' + res.axisCiteSafety + '%\n優先アクション:\n1. ' + res.actions[0] + '\n2. ' + res.actions[1] + '\n3. ' + res.actions[2];
+    var shareText = '自社サイトの30秒AI検索(LLMO/GEO)対応度診断をやってみたら【' + res.totalScore + '/100点】だった！llms.txtとJSON-LDの整備状況を即チェックできるの便利。 #LLMO #GEO対策';
+
+    el('btn-copy-memo').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(memoText);
+      el('copy-status').textContent = '診断メモをコピーしました！';
+    };
+    el('btn-copy-share').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(shareText);
+      el('copy-status').textContent = 'Xシェア用サマリー文をコピーしました！';
+    };
+
+    if (!isAutoDemo && window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+      window.SimTelemetry.track('sim_result_view', { tool: cfg.appId, score: res.totalScore, tier: res.tierKey });
+    }
+    if (!isAutoDemo) {
+      el('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function boot(cfg) {
+    if (isDemo) {
+      document.querySelectorAll('.live-only').forEach(function (node) { node.remove(); });
+      var topBadge = el('demo-top-badge');
+      if (topBadge) topBadge.classList.remove('hidden');
+    }
+
+    var faqWrap = el('faq-list');
+    if (faqWrap && cfg.faqs) {
+      faqWrap.innerHTML = cfg.faqs.map(function (f) {
+        return '<details class="faq-item"><summary>' + f.q + '</summary><p>' + f.a + '</p></details>';
+      }).join('');
+    }
+
+    el('btn-prev').addEventListener('click', function () {
+      if (state.step > 0) { state.step -= 1; renderStep(cfg); }
+    });
+    el('btn-retry').addEventListener('click', function () {
+      state.step = 0; renderStep(cfg);
+      el('quiz-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    renderStep(cfg);
+    if (isDemo) {
+      renderResult(cfg, true);
+    }
+  }
+
+  if (window.__INLINE_TOOL20_CONFIG__) {
+    boot(window.__INLINE_TOOL20_CONFIG__);
+  } else {
+    fetch('./config.json')
+      .then(function (r) { return r.json(); })
+      .then(boot)
+      .catch(function (err) { console.error('config load failed', err); });
+  }
+})();
+</script>
+</body>
+</html>

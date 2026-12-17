@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断｜法人サイト無料チェック</title>
+  <meta name="description" content="全6問・30秒・登録不要。自社サイトのllms.txt・JSON-LD構造化データ・AIクローラ設定・引用リスクを100点満点で無料診断し、優先改善3アクションを即時提示します。" />
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool20-llmo-geo-check/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断｜法人サイト無料チェック" />
+  <meta property="og:description" content="ChatGPT・Gemini・Perplexity時代の自社サイトAI検索対応度を100点スコアと4軸グラフで即時可視化。" />
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool20-llmo-geo-check/" />
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool20.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断シミュレーター", "url": "https://audit-study-jp.github.io/biz-career-simulators/tool20-llmo-geo-check/", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "この診断で高スコアを取ればChatGPTやGeminiで必ず1位表示されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。本診断はAI検索クローラが公式情報を正しく読み取るための技術基盤（llms.txt・JSON-LD・FAQ構造等）を評価する参考ツールであり、特定AIの回答順位や推薦・売上成果を保証するものではありません。"}}, {"@type": "Question", "name": "入力した回答内容や企業情報は外部へ送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。計算はすべてお使いのブラウザ内で完結しており、回答内容の保存や外部サーバーへの送信は一切行いません。"}}, {"@type": "Question", "name": "WordPress・STUDIO・Webflow・Next.jsなどでもllms.txtやJSON-LDは導入できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。独自ドメインとルート直下またはHTML/ヘッダー編集権限があれば、主要なCMS・静的サイト・モダンフロントエンド環境のいずれでも技術実装可能です。"}}, {"@type": "Question", "name": "まずは現状把握（健康診断）だけ試してから本実装を決めることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。現状把握の「梅（健康診断＆改善設計書）」で4大AIの現状引用観測と改善設計を確認し、30日以内に本実装（竹・松）へ進む場合は初期費用へ全額充当する設計を想定しています。"}}, {"@type": "Question", "name": "Web制作会社や代理店が自社デモ・OEM用途で使うことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。URL末尾に ?mode=demo を付けると外部導線を完全に非表示にした法人商談デモモードへ切り替わり、貴社向けの問い合わせ導線へ差し替えて導入可能です。"}}]}]}</script>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar live-only">
+      <a href="../">← 無料診断ツール一覧へ戻る</a>
+      <span>登録不要・法人B2B向け</span>
+    </div>
+
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">無料・登録不要</span>
+        <span class="badge badge-accent">LLMO / GEO 100点診断</span>
+        <span class="badge badge-demo hidden" id="demo-top-badge">法人商談デモモード</span>
+      </div>
+      <h1>30秒 AI検索（LLMO/GEO）対応度＆引用リスク診断</h1>
+      <p>llms.txt・JSON-LD・AIクローラ到達・引用リスク耐性を100点満点と4軸グラフで即時可視化します。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>ご利用前の免責事項（技術整備度の参考評価・AI表示順位非保証）</summary>
+      <p style="margin:6px 0 0;">本診断は自社サイトのAI検索（LLMO/GEO）向け技術整備度を整理するための参考ツールであり、ChatGPT・Gemini・Perplexity・Google AI Overviews等における特定の表示順位・引用結果・売上成果を保証するものではありません。 ご入力内容はブラウザ内のみで計算され、外部サーバーへ送信・保存されることはありません。</p>
+    </details>
+
+    <section class="card" id="quiz-card" aria-label="30秒LLMO対応度診断フォーム">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progress-label">質問 1 / 6</span><span id="progress-pct">17%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:17%;"></div></div>
+      </div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-help" id="q-help"></p>
+      <div class="options-grid" id="step-options"></div>
+      <div class="step-nav">
+        <button type="button" class="btn btn-secondary hidden" id="btn-prev">← 前の質問へ</button>
+        <span style="font-size:12px;color:#64748b;">選択すると自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-panel" aria-live="polite">
+      <span class="badge badge-accent" id="res-tier-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:20px;" id="res-tier-name"></h2>
+      <p style="margin:0;font-size:14px;color:#334155;" id="res-tier-summary"></p>
+
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">LLMO / GEO 総合スコア</div><div class="kpi-value" id="kpi-score">-</div><div class="kpi-sub" id="kpi-score-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">AI引用リスク判定</div><div class="kpi-value" id="kpi-risk">-</div><div class="kpi-sub" id="kpi-risk-sub"></div></div>
+      </div>
+
+      <div class="mini-cta-bar live-only">
+        <span>自社サイトの優先改善パック・詳細監査の目安を見る</span>
+        <a href="#cta-area">詳細を見る ↓</a>
+      </div>
+
+      <div class="svg-box" id="svg-gauge"></div>
+      <div class="svg-box" id="svg-axes"></div>
+
+      <div class="tier-panel">
+        <div style="font-size:13px;font-weight:700;color:#0369a1;">推奨導入ステップの参考価格帯</div>
+        <div style="font-size:15px;font-weight:800;margin:4px 0;" id="res-price-guide"></div>
+        <div style="font-size:13px;color:#334155;" id="res-ltv-hint"></div>
+      </div>
+
+      <h3 style="margin:14px 0 4px;font-size:17px;">優先改善3アクション</h3>
+      <ol class="action-list" id="res-actions"></ol>
+
+      <div class="share-row">
+        <button type="button" class="btn btn-secondary" id="btn-copy-memo">診断メモをコピー</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-share">Xシェア用文をコピー</button>
+      </div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+
+      <div id="cta-area"></div>
+
+      <div style="margin-top:14px;text-align:center;">
+        <button type="button" class="btn btn-secondary" id="btn-retry">条件を変えてもう一度診断する</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <section class="card live-only">
+      <h2 style="margin:0 0 6px;font-size:17px;">関連する法人Web・DX無料診断ツール</h2>
+      <div class="cross-links">
+        <a href="../tool8-b2b-ai-roi/">法人AI業務自動化 ROI 30秒試算 →</a>
+        <a href="../tool17-web-cro-loss/">中小企業のWeb集客・LP離脱ROI診断 →</a>
+      </div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      <p style="margin:0 0 6px;">本診断は自社サイトのAI検索（LLMO/GEO）向け技術整備度を整理するための参考ツールであり、ChatGPT・Gemini・Perplexity・Google AI Overviews等における特定の表示順位・引用結果・売上成果を保証するものではありません。</p>
+      <p style="margin:0;">ご入力内容はブラウザ内のみで計算され、外部サーバーへ送信・保存されることはありません。</p>
+    </footer>
+  </main>
+  <script src="../assets/js/sim-ref-tracker.js" defer></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

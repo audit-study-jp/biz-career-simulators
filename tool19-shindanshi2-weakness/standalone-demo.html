@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>【技術デモ】中小企業診断士2次 事例別弱点30秒診断＆100字因果チェッカー（単体HTML版）</title>
+  <style>*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --primary: #1e3a8a;
+  --primary-2: #2563eb;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --warn-bg: #fffbeb;
+  --warn-line: #fde68a;
+  --radius: 14px;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.topbar a { color: var(--primary-2); text-decoration: none; font-weight: 600; }
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: var(--primary);
+}
+.badge-accent { background: #ccfbf1; color: #115e59; }
+.badge-demo { background: #fef3c7; color: #92400e; }
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px 20px 18px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+.hero p {
+  margin: 0;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+.disclaimer-fold {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #78350f;
+  margin-bottom: 14px;
+}
+.disclaimer-fold summary { cursor: pointer; font-weight: 700; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.progress-wrap { margin-bottom: 12px; }
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-2), var(--accent));
+  transition: width 0.2s ease;
+}
+.q-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.q-help {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.options-grid {
+  display: grid;
+  gap: 10px;
+}
+.option-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 16px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.option-btn:hover, .option-btn:focus-visible {
+  border-color: var(--primary-2);
+  background: #eff6ff;
+  outline: none;
+}
+.option-btn.selected {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+.option-label { display: block; font-weight: 700; font-size: 16px; }
+.option-desc { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.step-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--ink);
+  border-color: #cbd5e1;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #1d4ed8, #0f766e);
+  color: #fff;
+  width: 100%;
+  text-align: center;
+  padding: 14px 16px;
+  font-size: 16px;
+}
+.btn-outline {
+  background: #fff;
+  color: var(--primary);
+  border: 2px solid var(--primary-2);
+  width: 100%;
+  text-align: center;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.kpi-box {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+.kpi-value { font-size: 26px; font-weight: 800; color: var(--primary); line-height: 1.2; margin: 4px 0; }
+.kpi-sub { font-size: 12px; color: var(--accent); font-weight: 700; }
+.mini-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--accent-soft);
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.mini-cta-bar a {
+  color: #0f766e;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.svg-box {
+  margin: 12px 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.svg-box svg { width: 100%; height: auto; display: block; }
+.action-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.action-list li { margin-bottom: 8px; font-size: 15px; }
+.share-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.cta-card {
+  background: linear-gradient(180deg, #eff6ff 0%, #f0fdfa 100%);
+  border: 2px solid #93c5fd;
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-top: 14px;
+}
+.pr-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  background: #dbeafe;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.sub-card {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+.demo-box {
+  background: #fffbeb;
+  border: 2px dashed #f59e0b;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 14px;
+}
+.config-pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  overflow-x: auto;
+  max-height: 220px;
+}
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-item summary { font-weight: 700; cursor: pointer; font-size: 15px; }
+.faq-item p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.cross-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.cross-links a {
+  display: block;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.footer-disclaimer {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 16px;
+}
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+  .container { padding: 10px 12px 36px; }
+  .hero { padding: 14px 14px 12px; margin-bottom: 10px; }
+  .hero h1 { font-size: 18px; margin-bottom: 4px; }
+  .hero p { font-size: 12px; line-height: 1.45; }
+  .disclaimer-fold { padding: 6px 10px; margin-bottom: 10px; font-size: 12px; }
+  .card { padding: 14px; }
+  .q-title { font-size: 16px; }
+  .kpi-grid, .share-row, .cross-links { grid-template-columns: 1fr; }
+}
+
+.checker-box {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 14px;
+}
+.checker-textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 12px;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: inherit;
+  resize: vertical;
+  background: #fff;
+  color: var(--ink);
+}
+.checker-textarea:focus { outline: none; border-color: var(--primary-2); }
+.gauge-bar {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+.gauge-fill { height: 100%; width: 0%; transition: width 0.15s ease, background 0.15s ease; }
+.gauge-empty { background: #94a3b8; }
+.gauge-short { background: #3b82f6; }
+.gauge-optimal { background: #10b981; }
+.gauge-warn { background: #f59e0b; }
+.gauge-over { background: #ef4444; }
+.check-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.check-chip {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 13px;
+}
+.chip-ok { border-color: #10b981; background: #ecfdf5; }
+.chip-ng { border-color: #f59e0b; background: #fffbeb; }
+.sample-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+.sample-btns button {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .check-chips { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge badge-demo">単体HTML技術デモ（オフライン完結・外部通信ゼロ）</span>
+        <span class="badge badge-accent">100字因果チェッカー付</span>
+      </div>
+      <h1>中小企業診断士2次 事例別弱点30秒診断</h1>
+      <p>資格スクール・EdTech企業様向けに、診断ロジック＋100字リアルタイムチェッカーを単体HTMLで納品可能なサンプルです。</p>
+    </header>
+
+    <details class="disclaimer-fold">
+      <summary>免責事項（学習補助ツール・合否非保証）</summary>
+      <p style="margin:6px 0 0;">本診断および文字数チェッカーは学習補助を目的とした参考ツールであり、中小企業診断士試験の合否や得点を保証するものではありません。先行ベータ版は開発検討中のため、現時点で料金は発生しません。</p>
+    </details>
+
+    <section class="card" id="quiz-card">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progress-label">質問 1 / 6</span><span id="progress-pct">17%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:17%;"></div></div>
+      </div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-help" id="q-help"></p>
+      <div class="options-grid" id="step-options"></div>
+      <div class="step-nav">
+        <button type="button" class="btn btn-secondary hidden" id="btn-prev">← 前の質問へ</button>
+        <span style="font-size:12px;color:#64748b;">選択すると自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-panel">
+      <span class="badge badge-accent" id="res-type-badge"></span>
+      <h2 style="margin:6px 0 6px;font-size:21px;" id="res-type-name"></h2>
+      <p style="margin:0;font-size:14px;color:#334155;" id="res-type-summary"></p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">4軸総合バランス目安</div><div class="kpi-value" id="kpi-overall">-</div><div class="kpi-sub" id="kpi-overall-sub"></div></div>
+        <div class="kpi-box"><div class="kpi-label">重点テコ入れ事例</div><div class="kpi-value" id="kpi-weakcase">-</div><div class="kpi-sub" id="kpi-weakcase-sub"></div></div>
+      </div>
+      <div class="svg-box" id="svg-axes"></div>
+      <div class="svg-box" id="svg-time"></div>
+      <h3 style="margin:14px 0 4px;font-size:17px;">今週から変える優先3アクション</h3>
+      <ol class="action-list" id="res-actions"></ol>
+      <div class="share-row">
+        <button type="button" class="btn btn-secondary" id="btn-copy-memo">診断メモをコピー</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-share">シェア文をコピー</button>
+      </div>
+      <p id="copy-status" style="margin:6px 0 0;font-size:13px;color:#0f766e;font-weight:700;"></p>
+      <div id="cta-area"></div>
+      <div style="margin-top:14px;text-align:center;">
+        <button type="button" class="btn btn-secondary" id="btn-retry">条件を変えてもう一度試す</button>
+      </div>
+    </section>
+
+
+    <section class="card" id="checker-section" aria-label="100字答案リアルタイム文字数＆因果チェッカー">
+      <span class="badge badge-accent">完全ブラウザ完結・API不要</span>
+      <h2 style="margin:6px 0 6px;font-size:19px;">100字答案 リアルタイム文字数＆因果チェッカー</h2>
+      <p style="margin:0 0 8px;font-size:14px;color:#475569;">自分の100字答案を貼ると、文字数適正レンジ（80〜100字）・因果接続語・多面性シグナルをその場で自動点検します。</p>
+      <div class="sample-btns">
+        <button type="button" class="btn btn-secondary" id="btn-sample-before">改善前サンプルを入力</button>
+        <button type="button" class="btn btn-secondary" id="btn-sample-after">改善後（100字型）サンプルを入力</button>
+        <button type="button" class="btn btn-secondary" id="btn-sample-clear">クリア</button>
+      </div>
+      <div class="checker-box">
+        <label for="answer-input" style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px;">
+          <span>答案テキスト（外部送信なし）</span>
+          <span id="char-count-label" style="color:#1d4ed8;">0 文字</span>
+        </label>
+        <textarea id="answer-input" class="checker-textarea" placeholder="ここに100字前後の答案を貼り付けてください（例：①〜により〜を図り、②〜で〜向上に繋げる。）"></textarea>
+        <div class="gauge-bar"><div class="gauge-fill gauge-empty" id="char-gauge-fill"></div></div>
+        <p id="char-range-label" style="margin:0;font-size:13px;font-weight:700;color:#334155;"></p>
+        <div class="check-chips">
+          <div class="check-chip" id="chip-causal"></div>
+          <div class="check-chip" id="chip-multi"></div>
+        </div>
+        <p class="live-only" style="margin:12px 0 0;font-size:13px;color:#0f172a;background:#eff6ff;padding:10px;border-radius:8px;">
+          ※キーワード有無だけでなく、<strong>与件文との整合性・論理の飛躍までAIが4観点で採点＆100字リライト</strong>する先行ベータ版を準備中です。上の診断結果から優先案内へ進めます。
+        </p>
+      </div>
+    </section>
+
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">よくある質問（FAQ）</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      <p style="margin:0;">本診断および文字数チェッカーは学習補助を目的とした参考ツールであり、中小企業診断士試験の合否や得点を保証するものではありません。先行ベータ版は開発検討中のため、現時点で料金は発生しません。</p>
+    </footer>
+  </main>
+  <script>
+    window.__FORCE_STANDALONE_DEMO__ = true;
+    window.__INLINE_TOOL19_CONFIG__ = {"appId": "tool19-shindanshi2-weakness", "toolId": "shindanshi2_weakness_100char_check", "version": "1.0.0", "updatedAt": "2026-12-17", "title": "中小企業診断士2次 事例別弱点30秒診断（＆100字因果チェッカー）", "shortTitle": "中小企業診断士2次 事例別弱点＆100字因果チェッカー", "subtitle": "全6問・約30秒・登録不要。苦手事例・80分時間配分・失点パターンから4軸スコア（与件根拠・因果ロジック・多面性・時間配分）を可視化し、さらに「100字答案 リアルタイム文字数＆因果チェッカー」でその場で答案セルフ点検まで完結します。", "estimatedTime": "全6問・約30秒", "defaultRef": "tool19-direct", "modeConfig": {"demoQueryParam": "mode", "demoQueryValue": "demo", "hideExternalCtaInDemoMode": true, "demoFallbackNotice": {"badge": "デモモード表示中（資格スクール・受験指導・EdTech企業向けサンプル）", "headline": "診断タイプ×苦手事例に応じた添削講座・体験案内エリア（サンプル枠）", "body": "※デモモード：本番導入時は、受験生の弱点タイプ（与件根拠・因果ロジック・多面性・80分時間配分）と苦手事例（事例Ⅰ〜Ⅳ）に合わせて、貴社の2次添削講座・体験会・資料請求フォームへ自動で誘導を出し分けられます。", "ctaLabel": "貴社の無料添削体験・講座案内フォームへ（デモボタン）", "ctaDisabled": true}}, "cta": {"prBadge": "【PR・自社企画サービス】", "prNotice": "キーワード有無だけでなく、与件文との整合性・論理の飛躍までAIが4観点で採点＆100字リライトする先行ベータ版を準備中です。", "waitlistUrl": "", "fallbackUrl": "https://note.com/mirai_study", "primaryLabel": "【無料】Mirai 診断士2次 AI 先行ベータ（100字答案3回無料採点）の優先案内を受け取る →", "primarySub": "※事前登録フォーム公開までは公式noteトップで先行案内を受付中（現時点で料金は一切発生しません）。"}, "disclaimer": {"mandatory": "本診断および文字数チェッカーは学習補助を目的とした参考ツールであり、中小企業診断士試験の合否や得点を保証するものではありません。先行ベータ版は開発検討中のため、現時点で料金は発生しません。"}, "questions": [{"id": "stage", "step": 1, "title": "現在の受験ステージは？", "help": "再挑戦組か初2次かに合わせて優先すべき修正ステップを調整します。", "options": [{"value": "retake", "label": "2次再挑戦組", "desc": "過去問経験あり。あと数点〜十数点を安定させる答案精度の修正が鍵"}, {"value": "passed1", "label": "1次合格済・初2次", "desc": "1次知識を2次の与件根拠・因果表現へ切り替えるフェーズ"}, {"value": "straight", "label": "1次・2次ストレート狙い", "desc": "限られた時間で80分プロセスと100字の型を最短習得するフェーズ"}]}, {"id": "weakCase", "step": 2, "title": "4事例のうち最も苦手・点数が安定しないのは？", "help": "苦手事例に特化したチェック観点と優先アクションを提示します。", "options": [{"value": "case1", "label": "事例Ⅰ（組織・人事）", "desc": "組織構造・権限委譲・評価報酬・モラール向上の切り口整理が鍵"}, {"value": "case2", "label": "事例Ⅱ（マーケ・流通）", "desc": "だ・な・ど・こ（誰に・何を・どのように・効果）の因果接続が鍵"}, {"value": "case3", "label": "事例Ⅲ（生産・技術）", "desc": "QCD課題と原因→具体策→納期/コスト改善効果の一貫性が鍵"}, {"value": "case4", "label": "事例Ⅳ（財務・会計）", "desc": "経営分析・CVP・NPVの計算精度と記述設問の根拠明示が鍵"}]}, {"id": "scoreBand", "step": 3, "title": "直近の本試験・模試の総合評価（または感触）は？", "help": "現在の得点帯から伸びしろの大きい4軸バランスを推定します。", "options": [{"value": "rankB", "label": "あと一歩（220〜239点相当）", "desc": "大崩れはないが、因果の詰めや多面性であと1〜2要素伸ばしたい水準"}, {"value": "rankC", "label": "波がある（180〜219点相当）", "desc": "得意事例と苦手事例の差が大きく、与件根拠の拾い漏れをなくしたい水準"}, {"value": "rankD", "label": "これから本格対策（180点未満/未受験）", "desc": "まずは80分の解き方手順と100字答案の基本フレームを固める水準"}]}, {"id": "timeSplit", "step": 4, "title": "80分間のうち「与件読解＋設問解釈＋骨子作成」にかけている時間は？", "help": "前半プロセスと後半記述の時間バランスを診断します。", "options": [{"value": "lt25", "label": "25分未満（見切り発車気味）", "desc": "早く書き始める分、設問制約や与件の伏線を見落としやすい傾向"}, {"value": "m25_40", "label": "25〜40分（標準レンジ）", "desc": "骨子と記述のバランスは良好。あとは各要素の精度アップが鍵"}, {"value": "gt40", "label": "40分超（記述時間不足）", "desc": "後半で時間が足りず、最終設問の因果・多面性が薄くなりやすい傾向"}]}, {"id": "lossPattern", "step": 5, "title": "自分の答案を振り返って一番多い失点パターンは？", "help": "最優先で直すべき失点タイプを判定します。", "options": [{"value": "noEvidence", "label": "与件文の制約・強みを拾い忘れる", "desc": "一般論になってしまい、対象企業固有の事実根拠が薄い"}, {"value": "weakCausal", "label": "施策と効果の因果関係が飛ぶ", "desc": "「〜を行う」で止まり、なぜそれが売上・収益改善に繋がるかが弱い"}, {"value": "narrowView", "label": "切り口が1つだけで多面性が足りない", "desc": "1つの施策を長く書いてしまい、複数観点の加点を取りこぼす"}, {"value": "charLimit", "label": "100字前後に収まらず冗長になる", "desc": "推敲や書き直しに時間を奪われ、要点がぼやけてしまう"}]}, {"id": "feedbackMethod", "step": 6, "title": "普段の過去問演習の採点方法は？", "help": "客観フィードバックの補完ポイントを整理します。", "options": [{"value": "fuzoroi", "label": "ふぞろい等で自己採点のみ", "desc": "キーワード有無は分かるが、論理の飛躍や読みやすさの客観判定が難しい"}, {"value": "studyGroup", "label": "勉強会・SNSで相互添削", "desc": "多角的な視点は得られるが、毎回100字単位の即時添削は負担が大きい"}, {"value": "cram", "label": "予備校の添削講座を利用中", "desc": "定期添削に加え、日々の過去問演習での即時セルフリライトが効果的"}]}], "faqs": [{"q": "100字答案チェッカーに入力した文章は外部サーバーへ送信されますか？", "a": "いいえ。文字数・因果接続語・多面性シグナルの判定はすべてブラウザ内のJavaScriptだけで完結しており、入力テキストが外部へ送信されることは一切ありません。"}, {"q": "チェッカーで高評価なら本試験でも合格点が取れますか？", "a": "いいえ。本チェッカーは文字数や接続語などの形式面を点検する学習補助ツールであり、与件文との整合性や合否・得点を保証するものではありません。"}, {"q": "4軸スコア（与件根拠・因果・多面性・時間配分）はどう算出していますか？", "a": "選択いただいた苦手事例・直近の感触・80分の時間配分・失点パターンをもとに、現在どの観点の優先修復効果が高いかを0〜100の目安値で可視化しています。"}, {"q": "Mirai 診断士2次 AI 先行ベータの案内登録に費用はかかりますか？", "a": "現時点で料金は一切発生しません。開発検討中の先行ベータ版について、一定の事前登録が集まり次第ご案内する予定です。"}, {"q": "法人・資格スクール向けにカスタマイズして導入できますか？", "a": "はい。?mode=demo を付けたデモ表示では外部導線を完全に非表示にし、貴社向けの講座案内・無料添削フォームへ差し替え可能です。"}]};
+  </script>
+  <script>(function (global, factory) {
+  if (typeof module === 'object' && typeof module.exports === 'object') {
+    module.exports = factory();
+  } else {
+    global.Shindanshi2Calc = factory();
+  }
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  var CASE_META = {
+    case1: {
+      name: '事例Ⅰ（組織・人事）',
+      tip: '与件の時系列（創業期→現在→将来）と「さちのか（採用・配置・能力開発・評価報酬）」の切り口を必ず対応させましょう。'
+    },
+    case2: {
+      name: '事例Ⅱ（マーケ・流通）',
+      tip: '「誰に・何を・どのように・効果（売上/客単価/リピート向上）」の4要素を与件の地域資源・強みと接続して書き切りましょう。'
+    },
+    case3: {
+      name: '事例Ⅲ（生産・技術）',
+      tip: '「現場のボトルネック原因→DR/標準化/IT化などの具体策→QCD改善効果」を1文の中で途切れさせず繋げましょう。'
+    },
+    case4: {
+      name: '事例Ⅳ（財務・会計）',
+      tip: '第1問の経営分析と記述設問は、安全性・効率性・収益性の指標数値を与件の事業背景と必ず結びつけて記述しましょう。'
+    }
+  };
+
+  var TYPE_META = {
+    1: {
+      code: 'Type 1',
+      name: '与件根拠の抜け漏れ修正型',
+      summary: '知識や一般論は書ける一方、対象企業固有の強み・制約条件の引用が抜けて得点を取りこぼしやすいタイプです。設問対応付けのマーク手順を固定すると点数が一気に安定します。',
+      actions: [
+        '与件読解時に「強み・機会・制約・社長の想い」を4色（または4記号）でマーキングし、設問番号を余白へ紐づける',
+        '骨子作成時に「この答案はどの段落の事実を使ったか」を各設問最低2箇所チェックする',
+        '書き終えた答案から「どの企業にも当てはまる一般語」を削り、与件の固有名詞へ置換する'
+      ]
+    },
+    2: {
+      code: 'Type 2',
+      name: '因果ロジック接続強化型',
+      summary: '施策自体は妥当でも「なぜその施策で課題解決・売上向上に繋がるのか」の因果の橋渡しが飛んでしまいやすいタイプです。「〜により〜を図り、〜へ繋げる」の接続型を徹底しましょう。',
+      actions: [
+        'すべての助言設問を「①具体策（与件活用）→②中間効果→③最終目的（売上・収益・競争力）」の3段因果で書く',
+        '1答案につき最低1つ以上、因果接続語（「により」「ことで」「図り」「繋げ」）を意図的に入れる',
+        '下の100字チェッカーで自分の過去問答案を点検し、施策止まりになっている文末を効果明示へ書き換える'
+      ]
+    },
+    3: {
+      code: 'Type 3',
+      name: '多面性（切り口2本柱）拡張型',
+      summary: '1つのアイデアを丁寧に書きすぎてしまい、採点基準に複数用意された別切り口（例：新規×既存、ハード×ソフト、短期×長期）の加点を取り逃がしやすいタイプです。',
+      actions: [
+        '100字答案では「①〜、②〜」のように必ず2つ以上の切り口を50字×2で並べる型を基本にする',
+        '設問解釈の段階で「組織面と人事面」「顧客面と社内体制面」など対になる2軸をメモしてから与件を読む',
+        '1要素あたりの形容詞を削り、切り口の数を1つ増やす圧縮訓練を1日2設問行う'
+      ]
+    },
+    4: {
+      code: 'Type 4',
+      name: '80分骨子＆100字圧縮型',
+      summary: '前半の分析に時間を使いすぎる、または100字に収める推敲でタイムロスが起きているタイプです。35分切替ルールと体言止め・圧縮テンプレートで全設問を安定完走できます。',
+      actions: [
+        '開始35分で必ず骨子作成を打ち切り、残り45分で全設問を均等配分して書き切るタイムテーブルを固定する',
+        '「〜することが重要である」「〜と考えられる」等の冗長表現を全面禁止し、1文あたり15〜20字圧縮する',
+        '下の100字チェッカーで80〜100字に一発で収めるリライト練習を週5問行う'
+      ]
+    }
+  };
+
+  var CAUSAL_WORDS = ['ため', 'により', 'ことで', '図り', '繋げ', 'つなげ', '向上', '強化', '実現', '防止', '改善', '拡大', '狙い', '高め', '促進'];
+  var MULTI_SIGNALS = ['①', '②', '③', '・', 'および', '及び', 'また', 'さらに', '更に', '加え', '一方', '両面', 'と、'];
+
+  function clamp(v) {
+    return Math.max(20, Math.min(95, Math.round(v)));
+  }
+
+  function evaluate(input) {
+    var stage = input.stage || 'retake';
+    var weakCase = CASE_META[input.weakCase] ? input.weakCase : 'case2';
+    var scoreBand = input.scoreBand || 'rankC';
+    var timeSplit = input.timeSplit || 'm25_40';
+    var lossPattern = input.lossPattern || 'weakCausal';
+    var feedbackMethod = input.feedbackMethod || 'fuzoroi';
+
+    var bandBase = scoreBand === 'rankB' ? 74 : scoreBand === 'rankC' ? 58 : 42;
+    var stageAdj = stage === 'retake' ? 4 : stage === 'passed1' ? 0 : -4;
+
+    var evidenceScore = bandBase + stageAdj;
+    var causalScore = bandBase + stageAdj;
+    var multiScore = bandBase + stageAdj;
+    var timeScore = bandBase + stageAdj;
+
+    if (weakCase === 'case1') { multiScore -= 6; evidenceScore -= 4; }
+    if (weakCase === 'case2') { causalScore -= 6; evidenceScore -= 4; }
+    if (weakCase === 'case3') { causalScore -= 6; timeScore -= 4; }
+    if (weakCase === 'case4') { timeScore -= 8; evidenceScore -= 2; }
+
+    if (timeSplit === 'lt25') { evidenceScore -= 12; timeScore += 4; }
+    if (timeSplit === 'm25_40') { timeScore += 10; }
+    if (timeSplit === 'gt40') { timeScore -= 18; multiScore -= 4; }
+
+    if (lossPattern === 'noEvidence') { evidenceScore -= 18; }
+    if (lossPattern === 'weakCausal') { causalScore -= 18; }
+    if (lossPattern === 'narrowView') { multiScore -= 18; }
+    if (lossPattern === 'charLimit') { timeScore -= 14; causalScore -= 6; }
+
+    if (feedbackMethod === 'cram') { causalScore += 4; }
+    if (feedbackMethod === 'studyGroup') { multiScore += 4; }
+
+    evidenceScore = clamp(evidenceScore);
+    causalScore = clamp(causalScore);
+    multiScore = clamp(multiScore);
+    timeScore = clamp(timeScore);
+
+    var overallScore = Math.round((evidenceScore + causalScore + multiScore + timeScore) / 4);
+
+    // 4タイプ判定（要件書2-3厳密準拠）
+    var typeNum = 2;
+    if (lossPattern === 'noEvidence') {
+      typeNum = 1;
+    } else if (lossPattern === 'weakCausal') {
+      typeNum = 2;
+    } else if (lossPattern === 'narrowView') {
+      typeNum = 3;
+    } else if (timeSplit === 'gt40' || lossPattern === 'charLimit') {
+      typeNum = 4;
+    } else {
+      typeNum = 4;
+    }
+
+    var typeInfo = TYPE_META[typeNum];
+    var caseInfo = CASE_META[weakCase];
+    var planMin = timeSplit === 'lt25' ? 32 : timeSplit === 'gt40' ? 35 : 35;
+    var writeMin = 80 - planMin;
+
+    return {
+      weakCase: weakCase,
+      weakCaseName: caseInfo.name,
+      caseTip: caseInfo.tip,
+      evidenceScore: evidenceScore,
+      causalScore: causalScore,
+      multiScore: multiScore,
+      timeScore: timeScore,
+      overallScore: overallScore,
+      typeNum: typeNum,
+      typeCode: typeInfo.code,
+      typeName: typeInfo.name,
+      typeSummary: typeInfo.summary,
+      planMin: planMin,
+      writeMin: writeMin,
+      actions: [
+        caseInfo.tip,
+        typeInfo.actions[0],
+        typeInfo.actions[1]
+      ],
+      extraAction: typeInfo.actions[2]
+    };
+  }
+
+  function analyzeAnswerText(rawText) {
+    var text = String(rawText || '').replace(/\r?\n/g, '').trim();
+    var length = text.length;
+    var rangeStatus = 'empty';
+    var rangeLabel = '答案を入力するとリアルタイム判定します（目安：80〜100字）';
+    if (length > 0 && length < 80) {
+      rangeStatus = 'short';
+      rangeLabel = 'やや短め（' + length + '字）：根拠や効果の切り口をもう1要素足せます';
+    } else if (length >= 80 && length <= 100) {
+      rangeStatus = 'optimal';
+      rangeLabel = '適正ベスト範囲（' + length + '字 / 80〜100字）：本番100字設問に最適';
+    } else if (length >= 101 && length <= 120) {
+      rangeStatus = 'warn';
+      rangeLabel = '許容やや長め（' + length + '字 / 101〜120字）：100字制限なら10〜20字圧縮を推奨';
+    } else if (length > 120) {
+      rangeStatus = 'over';
+      rangeLabel = '文字数超過（' + length + '字）：100〜120字枠から溢れる恐れあり。冗長語を削りましょう';
+    }
+
+    var matchedCausal = CAUSAL_WORDS.filter(function (w) { return text.indexOf(w) !== -1; });
+    var matchedMulti = MULTI_SIGNALS.filter(function (w) { return text.indexOf(w) !== -1; });
+
+    return {
+      length: length,
+      rangeStatus: rangeStatus,
+      rangeLabel: rangeLabel,
+      causalHits: matchedCausal,
+      causalOk: matchedCausal.length >= 1,
+      multiHits: matchedMulti,
+      multiOk: matchedMulti.length >= 1
+    };
+  }
+
+  return {
+    evaluate: evaluate,
+    analyzeAnswerText: analyzeAnswerText,
+    CASE_META: CASE_META,
+    TYPE_META: TYPE_META
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  var params = new URLSearchParams(window.location.search);
+  var isDemo = params.get('mode') === 'demo' || window.__FORCE_STANDALONE_DEMO__ === true;
+  var refParam = (params.get('ref') || '').trim();
+
+  var state = {
+    step: 0,
+    answers: {
+      stage: 'retake',
+      weakCase: 'case2',
+      scoreBand: 'rankB',
+      timeSplit: 'm25_40',
+      lossPattern: 'weakCausal',
+      feedbackMethod: 'fuzoroi'
+    }
+  };
+
+  var SAMPLES = {
+    before: 'SNSを活用して情報発信を強化し、新商品を開発して販売促進を行う。また接客品質も改善する。',
+    after: '①地域産品を用いた高付加価値商品の開発とSNS情報発信により新規顧客の獲得を推進し、②顧客データ活用と体験型イベントで固定客化を図り、客単価と売上向上に繋げる。'
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function appendRef(baseUrl, refVal) {
+    if (!baseUrl) return '';
+    try {
+      var u = new URL(baseUrl);
+      u.searchParams.set('ref', refVal);
+      return u.toString();
+    } catch (e) {
+      return baseUrl;
+    }
+  }
+
+  function buildAxesSvg(res) {
+    var rows = [
+      { label: '与件根拠抽出', val: res.evidenceScore, color: '#2563eb' },
+      { label: '因果ロジック', val: res.causalScore, color: '#0f766e' },
+      { label: '多面性・切り口', val: res.multiScore, color: '#7c3aed' },
+      { label: '80分時間配分', val: res.timeScore, color: '#d97706' }
+    ];
+    var parts = ['<svg viewBox="0 0 560 184" role="img" aria-label="4軸弱点バランススコア"><rect x="0" y="0" width="560" height="184" rx="10" fill="#f8fafc"/>'];
+    rows.forEach(function (r, idx) {
+      var y = 24 + idx * 38;
+      var w = Math.round(r.val * 3.4);
+      parts.push('<text x="16" y="' + (y + 14) + '" font-size="14" font-weight="700" fill="#0f172a">' + r.label + '</text>');
+      parts.push('<rect x="150" y="' + y + '" width="340" height="20" rx="10" fill="#e2e8f0"/>');
+      parts.push('<rect x="150" y="' + y + '" width="' + w + '" height="20" rx="10" fill="' + r.color + '"/>');
+      parts.push('<text x="544" y="' + (y + 15) + '" font-size="14" font-weight="800" fill="#0f172a" text-anchor="end">' + r.val + '</text>');
+    });
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  function buildTimeSvg(res) {
+    var pW = Math.round((res.planMin / 80) * 520);
+    var wW = 520 - pW;
+    return (
+      '<svg viewBox="0 0 560 90" role="img" aria-label="80分間の推奨タイムライン">' +
+      '<rect x="0" y="0" width="560" height="90" rx="10" fill="#f8fafc"/>' +
+      '<text x="20" y="24" font-size="14" font-weight="700" fill="#0f172a">推奨80分プロセス（読解・骨子 ' + res.planMin + '分 ＋ 記述・見直し ' + res.writeMin + '分）</text>' +
+      '<rect x="20" y="36" width="' + pW + '" height="26" rx="6" fill="#1e3a8a"/>' +
+      '<rect x="' + (20 + pW) + '" y="36" width="' + wW + '" height="26" rx="6" fill="#0f766e"/>' +
+      '<text x="' + (20 + pW / 2) + '" y="54" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">読解・骨子 ' + res.planMin + '分</text>' +
+      '<text x="' + (20 + pW + wW / 2) + '" y="54" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">記述・点検 ' + res.writeMin + '分</text>' +
+      '<text x="20" y="78" font-size="12" fill="#475569">残り45分で全設問を書き切る切替ラインを守ることで、後半失点を防ぎます。</text>' +
+      '</svg>'
+    );
+  }
+
+  function updateChecker() {
+    var ta = el('answer-input');
+    if (!ta) return;
+    var r = window.Shindanshi2Calc.analyzeAnswerText(ta.value);
+    el('char-count-label').textContent = r.length + ' 文字';
+    el('char-range-label').textContent = r.rangeLabel;
+    var pct = Math.min(100, Math.round((r.length / 120) * 100));
+    var fill = el('char-gauge-fill');
+    fill.style.width = pct + '%';
+    fill.className = 'gauge-fill gauge-' + r.rangeStatus;
+
+    var cChip = el('chip-causal');
+    cChip.className = 'check-chip ' + (r.causalOk ? 'chip-ok' : 'chip-ng');
+    cChip.innerHTML = '<strong>因果・目的接続語: ' + (r.causalOk ? '検出OK（' + r.causalHits.length + '語）' : '未検出（要補強）') + '</strong><br>' +
+      (r.causalHits.length ? '検出語: ' + r.causalHits.join(' / ') : '例：「〜により」「〜ことで」「〜を図り」「〜へ繋げる」');
+
+    var mChip = el('chip-multi');
+    mChip.className = 'check-chip ' + (r.multiOk ? 'chip-ok' : 'chip-ng');
+    mChip.innerHTML = '<strong>多面性シグナル: ' + (r.multiOk ? '複数切り口OK（' + r.multiHits.length + '件）' : '単一切り口の可能性') + '</strong><br>' +
+      (r.multiHits.length ? '検出記号/語: ' + r.multiHits.join(' / ') : '例：「①〜、②〜」「〜および〜」「また〜」');
+  }
+
+  function renderStep(cfg) {
+    var q = cfg.questions[state.step];
+    var total = cfg.questions.length;
+    el('progress-label').textContent = '質問 ' + (state.step + 1) + ' / ' + total;
+    el('progress-pct').textContent = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('progress-fill').style.width = Math.round(((state.step + 1) / total) * 100) + '%';
+    el('q-title').textContent = 'Q' + q.step + '. ' + q.title;
+    el('q-help').textContent = q.help;
+
+    var wrap = el('step-options');
+    wrap.innerHTML = '';
+    q.options.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn' + (state.answers[q.id] === opt.value ? ' selected' : '');
+      btn.innerHTML = '<span class="option-label">' + opt.label + '</span><span class="option-desc">' + opt.desc + '</span>';
+      btn.addEventListener('click', function () {
+        state.answers[q.id] = opt.value;
+        if (state.step < total - 1) {
+          state.step += 1;
+          renderStep(cfg);
+        } else {
+          renderResult(cfg, false);
+        }
+      });
+      wrap.appendChild(btn);
+    });
+
+    el('btn-prev').classList.toggle('hidden', state.step === 0);
+  }
+
+  function renderResult(cfg, isAutoDemo) {
+    var res = window.Shindanshi2Calc.evaluate(state.answers);
+    el('result-panel').classList.remove('hidden');
+    el('res-type-badge').textContent = res.typeCode + '｜重点事例：' + res.weakCaseName;
+    el('res-type-name').textContent = res.typeName;
+    el('res-type-summary').textContent = res.typeSummary;
+    el('kpi-overall').textContent = res.overallScore + ' / 100';
+    el('kpi-overall-sub').textContent = '4軸バランス目安';
+    el('kpi-weakcase').textContent = res.weakCaseName.split('（')[0];
+    el('kpi-weakcase-sub').textContent = '最優先テコ入れ対象';
+    el('svg-axes').innerHTML = buildAxesSvg(res);
+    el('svg-time').innerHTML = buildTimeSvg(res);
+
+    var actUl = el('res-actions');
+    actUl.innerHTML = '';
+    res.actions.forEach(function (a) {
+      var li = document.createElement('li');
+      li.textContent = a;
+      actUl.appendChild(li);
+    });
+
+    var effRef = refParam || cfg.defaultRef || 'tool19-direct';
+    var ctaContainer = el('cta-area');
+    ctaContainer.innerHTML = '';
+
+    if (isDemo) {
+      var demoDiv = document.createElement('div');
+      demoDiv.className = 'demo-box';
+      var sanitizedCfg = {
+        appId: cfg.appId,
+        version: cfg.version,
+        questionsCount: cfg.questions.length,
+        has100CharChecker: true,
+        mode: 'demo (external links isolated)',
+        selectedPreview: state.answers
+      };
+      demoDiv.innerHTML =
+        '<span class="badge badge-demo">' + cfg.modeConfig.demoFallbackNotice.badge + '</span>' +
+        '<h3 style="margin:8px 0 6px;font-size:17px;">' + cfg.modeConfig.demoFallbackNotice.headline + '</h3>' +
+        '<p style="margin:0 0 10px;font-size:14px;">' + cfg.modeConfig.demoFallbackNotice.body + '</p>' +
+        '<button type="button" class="btn btn-secondary" disabled style="width:100%;opacity:0.85;">' + cfg.modeConfig.demoFallbackNotice.ctaLabel + '</button>' +
+        '<details style="margin-top:10px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">config.json プレビュー（法人カスタマイズ用・サニタイズ済）</summary>' +
+        '<pre class="config-pre">' + JSON.stringify(sanitizedCfg, null, 2) + '</pre></details>';
+      ctaContainer.appendChild(demoDiv);
+    } else {
+      var targetBase = (cfg.cta.waitlistUrl && cfg.cta.waitlistUrl.indexOf('http') === 0) ? cfg.cta.waitlistUrl : cfg.cta.fallbackUrl;
+      var targetUrl = appendRef(targetBase, effRef);
+      ctaContainer.innerHTML =
+        '<div class="cta-card" id="cta-target">' +
+        '<span class="pr-tag">' + cfg.cta.prBadge + '</span>' +
+        '<h3 style="margin:4px 0 6px;font-size:18px;">与件文との整合性・論理の飛躍までAIが4観点採点＆100字リライト</h3>' +
+        '<p style="margin:0 0 12px;font-size:14px;color:#334155;">' + cfg.cta.prNotice + '</p>' +
+        '<a class="btn btn-primary" id="main-cta-link" href="' + targetUrl + '" target="_blank" rel="noopener noreferrer">' + cfg.cta.primaryLabel + '</a>' +
+        '<p style="margin:8px 0 0;font-size:12px;color:#475569;">' + cfg.cta.primarySub + '</p>' +
+        '</div>';
+
+      var mainCta = el('main-cta-link');
+      if (mainCta) {
+        mainCta.addEventListener('click', function () {
+          if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+            window.SimTelemetry.track('sim_cta_click', { tool: cfg.appId, type: res.typeNum, weakCase: res.weakCase, ref: effRef });
+          }
+        });
+      }
+    }
+
+    var memoText = '【中小企業診断士2次 弱点診断メモ】\n判定タイプ: ' + res.typeCode + '（' + res.typeName + '）\n重点事例: ' + res.weakCaseName + '\n4軸スコア: 与件' + res.evidenceScore + ' / 因果' + res.causalScore + ' / 多面性' + res.multiScore + ' / 時間' + res.timeScore + '\n優先アクション:\n1. ' + res.actions[0] + '\n2. ' + res.actions[1] + '\n3. ' + res.actions[2];
+    var shareText = '中小企業診断士2次の30秒弱点診断をやってみたら【' + res.typeName + '】だった！重点は' + res.weakCaseName + '。100字因果チェッカーも便利！ #中小企業診断士2次';
+
+    el('btn-copy-memo').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(memoText);
+      el('copy-status').textContent = '診断メモをコピーしました！';
+    };
+    el('btn-copy-share').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(shareText);
+      el('copy-status').textContent = 'Xシェア用サマリー文をコピーしました！';
+    };
+
+    if (!isAutoDemo && window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+      window.SimTelemetry.track('sim_result_view', { tool: cfg.appId, type: res.typeNum, weakCase: res.weakCase, overall: res.overallScore });
+    }
+    if (!isAutoDemo) {
+      el('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function boot(cfg) {
+    if (isDemo) {
+      document.querySelectorAll('.live-only').forEach(function (node) { node.remove(); });
+      var topBadge = el('demo-top-badge');
+      if (topBadge) topBadge.classList.remove('hidden');
+    }
+
+    var faqWrap = el('faq-list');
+    if (faqWrap && cfg.faqs) {
+      faqWrap.innerHTML = cfg.faqs.map(function (f) {
+        return '<details class="faq-item"><summary>' + f.q + '</summary><p>' + f.a + '</p></details>';
+      }).join('');
+    }
+
+    el('btn-prev').addEventListener('click', function () {
+      if (state.step > 0) {
+        state.step -= 1;
+        renderStep(cfg);
+      }
+    });
+
+    el('btn-retry').addEventListener('click', function () {
+      state.step = 0;
+      renderStep(cfg);
+      el('quiz-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    var ta = el('answer-input');
+    if (ta) {
+      ta.addEventListener('input', updateChecker);
+      el('btn-sample-before').addEventListener('click', function () { ta.value = SAMPLES.before; updateChecker(); });
+      el('btn-sample-after').addEventListener('click', function () { ta.value = SAMPLES.after; updateChecker(); });
+      el('btn-sample-clear').addEventListener('click', function () { ta.value = ''; updateChecker(); });
+      if (isDemo) {
+        ta.value = SAMPLES.after;
+      }
+      updateChecker();
+    }
+
+    renderStep(cfg);
+    if (isDemo) {
+      renderResult(cfg, true);
+    }
+  }
+
+  if (window.__INLINE_TOOL19_CONFIG__) {
+    boot(window.__INLINE_TOOL19_CONFIG__);
+  } else {
+    fetch('./config.json')
+      .then(function (r) { return r.json(); })
+      .then(boot)
+      .catch(function (err) { console.error('config load failed', err); });
+  }
+})();
+</script>
+</body>
+</html>
