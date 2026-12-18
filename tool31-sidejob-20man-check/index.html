@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>副業20万円の壁＆確定申告が必要か30秒判定＋住民税バレ防止チェッカー【無料・登録不要】</title>
+  <meta name="description" content="副業の年間売上・必要経費・収入形態・ふるさと納税等の6項目から、確定申告が必要か・住民税申告の要否・普通徴収（自分で納付）の注意点を30秒・登録不要・ブラウザ完結で即時判定できる無料ツールです。">
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool31-sidejob-20man-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="副業20万円の壁＆確定申告が必要か30秒判定＋住民税バレ防止チェッカー">
+  <meta property="og:description" content="副業所得20万円の壁・住民税申告・普通徴収の注意点を登録不要・30秒・ブラウザ完結で即時判定。">
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool31-sidejob-20man-check/">
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp-portal-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "副業20万円の壁＆確定申告が必要か30秒判定＋住民税バレ防止チェッカー",
+    "url": "https://audit-study-jp.github.io/biz-career-simulators/tool31-sidejob-20man-check/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "description": "副業の年間売上・経費・収入形態・医療費控除やふるさと納税の有無から、確定申告および住民税申告の要否目安と普通徴収の注意点を30秒で判定できる無料シミュレーター。"
+  }
+  </script>
+  <style>
+    :root {
+      --bg-base: #eef2f6;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.08);
+      --primary: #0f766e;
+      --primary-bright: #14b8a6;
+      --primary-dark: #115e59;
+      --accent: #1d4ed8;
+      --rose: #e11d48;
+      --amber: #d97706;
+      --shadow-card: 0 18px 42px -18px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-tactile: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      background:
+        radial-gradient(1200px 540px at 12% -8%, rgba(20, 184, 166, 0.16), transparent 55%),
+        radial-gradient(900px 480px at 92% 4%, rgba(59, 130, 246, 0.14), transparent 52%),
+        linear-gradient(180deg, #e9eff6 0%, #f5f7fb 45%, #eef2f7 100%);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 14px 16px 36px; }
+    .breadcrumb { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .breadcrumb a { color: var(--primary-dark); text-decoration: none; font-weight: 700; }
+
+    /* 奥行きのあるプレミアム・ヒーロー */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(460px 220px at 88% 12%, rgba(45, 212, 191, 0.28), transparent 65%),
+        radial-gradient(380px 240px at 10% 100%, rgba(56, 189, 248, 0.22), transparent 65%),
+        linear-gradient(140deg, #0b1324 0%, #0f293a 52%, #115e59 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 24px 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 22px 48px -20px rgba(11, 19, 36, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255,255,255,0.08) 0%, transparent 38%, transparent 65%, rgba(255,255,255,0.04) 100%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(8px);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 10px #2dd4bf;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(20px, 4.4vw, 25px); line-height: 1.32; letter-spacing: -0.015em; }
+    .hero p { margin: 0; font-size: 13.5px; color: #dbeafe; }
+
+    /* スティッキー・ライブ判定メーター（入力しながら変化を体感） */
+    .live-hud {
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.48);
+      transition: transform 0.2s ease, border-color 0.25s ease;
+    }
+    .live-hud.tone-rose { border-color: rgba(244, 63, 94, 0.55); }
+    .live-hud.tone-amber { border-color: rgba(245, 158, 11, 0.55); }
+    .live-hud.tone-emerald { border-color: rgba(16, 185, 129, 0.55); }
+    .hud-left { min-width: 0; }
+    .hud-kicker { font-size: 10.5px; color: #94a3b8; font-weight: 700; letter-spacing: 0.04em; }
+    .hud-status { font-size: 13px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-right { text-align: right; flex-shrink: 0; }
+    .hud-amount {
+      font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em; color: #5eead4;
+      transition: color 0.25s ease;
+    }
+    .live-hud.tone-rose .hud-amount { color: #fda4af; }
+    .live-hud.tone-amber .hud-amount { color: #fcd34d; }
+    .hud-sub { font-size: 10.5px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+
+    .demo-banner {
+      background: linear-gradient(135deg, #eff6ff, #eef2ff);
+      border: 1.5px solid #3b82f6;
+      color: #1e3a8a;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hidden { display: none !important; }
+
+    /* 多層サーフェスカード */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0; font-size: 17px; letter-spacing: -0.01em; color: var(--ink); }
+    .step-pill {
+      font-size: 11px; font-weight: 800; color: var(--primary-dark);
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      padding: 3px 9px; border-radius: 999px;
+    }
+
+    /* 手触りのあるタクタイル・セグメント選択ボタン */
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-label {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13.5px; font-weight: 800; margin-bottom: 8px; color: #1e293b;
+    }
+    .field-value-badge {
+      font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums;
+      color: var(--primary-dark);
+      background: #f0fdfa; border: 1px solid rgba(15,118,110,0.25);
+      padding: 2px 10px; border-radius: 999px;
+    }
+    .seg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 520px) { .seg-grid { grid-template-columns: 1fr; } .seg-grid.cols-2 { grid-template-columns: 1fr; } }
+
+    .seg-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid #cbd5e1;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-tactile);
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    }
+    .seg-btn:active { transform: scale(0.98); }
+    .seg-btn small { font-size: 11px; font-weight: 500; color: #64748b; }
+    .seg-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(145deg, #f0fdfa 0%, #e6fffa 100%);
+      color: #0f172a;
+      box-shadow: 0 8px 18px -8px rgba(15, 118, 110, 0.45), inset 0 1px 0 #ffffff;
+    }
+    .seg-btn.active small { color: #0f766e; font-weight: 700; }
+
+    /* 手触りのあるカスタム・レンジスライダー */
+    .range-row { display: grid; grid-template-columns: 1fr 112px; gap: 12px; align-items: center; }
+    .slider-wrap { position: relative; padding: 6px 0; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary) var(--pct, 7%), #cbd5e1 var(--pct, 7%));
+      outline: none;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.2);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f5f9 55%, #cbd5e1 100%);
+      border: 2.5px solid var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35), 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 6px rgba(20, 184, 166, 0.22), 0 6px 14px rgba(15, 118, 110, 0.4);
+    }
+    .preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-chip {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-chip:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .preset-chip:active { transform: scale(0.96); }
+
+    .unit-wrap { position: relative; }
+    .unit-wrap input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 40px 8px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.05);
+    }
+    .unit-wrap span {
+      position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+      font-size: 12.5px; font-weight: 700; color: var(--muted); pointer-events: none;
+    }
+
+    /* リッチ判定結果カード */
+    .result-shell {
+      position: relative;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid rgba(15, 23, 42, 0.08);
+      box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px -16px rgba(15, 23, 42, 0.25);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .result-shell.tone-rose {
+      border-color: rgba(225, 29, 72, 0.35);
+      background: linear-gradient(160deg, #fff1f2 0%, #ffffff 55%);
+    }
+    .result-shell.tone-amber {
+      border-color: rgba(217, 119, 6, 0.35);
+      background: linear-gradient(160deg, #fffbeb 0%, #ffffff 55%);
+    }
+    .result-shell.tone-emerald {
+      border-color: rgba(5, 150, 105, 0.35);
+      background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 55%);
+    }
+    .result-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .tone-rose .result-badge, .result-badge.tone-rose { background: #ffe4e6; color: #be123c; }
+    .tone-amber .result-badge, .result-badge.tone-amber { background: #fef3c7; color: #b45309; }
+    .tone-emerald .result-badge, .result-badge.tone-emerald { background: #d1fae5; color: #047857; }
+    .result-headline { margin: 0 0 8px; font-size: 18px; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink); }
+    .result-summary { margin: 0; font-size: 13.5px; color: #334155; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 13px 12px;
+      box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.16), inset 0 1px 0 #ffffff;
+    }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val {
+      font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em; color: var(--ink);
+      transition: color 0.25s ease;
+    }
+
+    /* 滑らかに動くゲージ＆SVGコンテナ */
+    .gauge-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .gauge-head {
+      display: flex; justify-content: space-between; font-size: 12px; font-weight: 800;
+      color: #334155; margin-bottom: 8px;
+    }
+    .gauge-track {
+      position: relative; height: 14px; border-radius: 999px;
+      background: #e2e8f0; overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.14);
+    }
+    .gauge-fill {
+      height: 100%; border-radius: 999px;
+      width: 0%;
+      background: linear-gradient(90deg, #14b8a6, #0f766e);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+    .gauge-fill.over { background: linear-gradient(90deg, #fb7185, #e11d48); }
+
+    .privacy-box {
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin: 12px 0;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      transition: all 0.25s ease;
+    }
+    .privacy-box.level-high { border-color: rgba(244, 63, 94, 0.55); background: linear-gradient(145deg, #fff1f2, #ffffff); }
+    .privacy-box.level-low { border-color: rgba(15, 118, 110, 0.45); background: linear-gradient(145deg, #f0fdfa, #ffffff); }
+    .privacy-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .privacy-detail { font-size: 13px; color: #334155; }
+
+    .checklist { margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; color: #1e293b; }
+    .checklist li { margin-bottom: 6px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 10px 16px; border-radius: 12px;
+      font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: none;
+      border: 1.5px solid transparent;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px -10px rgba(15, 118, 110, 0.65), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #115e59 0%, #0f766e 100%); }
+    .btn-secondary {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-tactile);
+    }
+    .btn-secondary:hover { border-color: #94a3b8; }
+
+    .ace-cta-card {
+      margin: 18px 0 0;
+      padding: 18px 16px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(15, 118, 110, 0.35);
+      background:
+        radial-gradient(360px 180px at 95% 0%, rgba(20, 184, 166, 0.14), transparent 65%),
+        linear-gradient(145deg, #f0fdfa 0%, #eff6ff 100%);
+      box-shadow: 0 14px 30px -18px rgba(15, 118, 110, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: #475569;
+      background: rgba(241, 245, 249, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      line-height: 1.55;
+    }
+    .cross-links { display: grid; gap: 8px; margin-top: 8px; }
+    .cross-links a {
+      display: block; padding: 11px 13px; border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #dbe3ee;
+      color: var(--accent); font-weight: 800; font-size: 13.5px; text-decoration: none;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .cross-links a:hover { transform: translateY(-1px); border-color: #93c5fd; }
+    body.mode-demo .live-only, body.mode-embed .live-only { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="breadcrumb live-only" data-live-only="true" aria-label="パンくずリスト">
+      <a href="../">← 無料診断ツール集（全31ツール）へ戻る</a>
+    </nav>
+
+    <header class="hero">
+      <span class="hero-tag"><span class="hero-dot" aria-hidden="true"></span> 無料・登録不要・30秒完結・ブラウザ内計算</span>
+      <h1>副業20万円の壁＆確定申告が必要か30秒判定＋住民税バレ防止チェッカー</h1>
+      <p>スライダーとタップだけで、確定申告・住民税申告の要否目安・20万円ラインまでの余裕額・普通徴収の注意点がリアルタイムに動いて見えます。</p>
+    </header>
+
+    <!-- スティッキー・ライブ判定メーター -->
+    <div id="liveHud" class="live-hud tone-rose" aria-live="polite">
+      <div class="hud-left">
+        <div class="hud-kicker">LIVE リアルタイム判定</div>
+        <div id="hudStatus" class="hud-status">確定申告が必要目安（20万円超）</div>
+      </div>
+      <div class="hud-right">
+        <div id="hudAmount" class="hud-amount">¥270,000</div>
+        <div id="hudSub" class="hud-sub">副業所得目安</div>
+      </div>
+    </div>
+
+    <div id="demoBanner" class="demo-banner hidden" data-testid="demo-banner" role="status">
+      技術デモモード（?mode=demo）：外部記事リンク・PR表記を自動非表示にし、計算ロジックとUIのみを体験できます。
+    </div>
+
+    <aside class="disclaimer" role="note" aria-label="ご利用前の免責事項" style="margin-top:0;margin-bottom:14px;">
+      <strong>【参考試算のご案内】</strong>本ツールは一般公開されている所得税・住民税制度の標準ルールに基づく目安判定であり、税理士法第2条に定める個別の税務相談・税務代理ではありません。最終的な申告要否・手続きは税理士・税務署・市区町村窓口へご確認ください。
+    </aside>
+
+    <section class="card" aria-labelledby="inputHeading">
+      <div class="card-head">
+        <h2 id="inputHeading">1. あなたの条件をタップ＆スライド</h2>
+        <span class="step-pill">全6項目・即時反映</span>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Q1. 本業の働き方</span></div>
+        <div class="seg-grid" data-seg-target="mainJob" role="radiogroup" aria-label="本業の働き方">
+          <button type="button" class="seg-btn active" data-val="salaried_one" aria-pressed="true">会社員・公務員<small>1社で年末調整済み</small></button>
+          <button type="button" class="seg-btn" data-val="salaried_multi" aria-pressed="false">給与が2か所以上<small>または年収2,000万円超</small></button>
+          <button type="button" class="seg-btn" data-val="freelance" aria-pressed="false">個人事業主<small>フリーランス本業</small></button>
+        </div>
+        <input type="hidden" id="mainJob" value="salaried_one">
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Q2. 副業の収入形態</span></div>
+        <div class="seg-grid" data-seg-target="sideType" role="radiogroup" aria-label="副業の収入形態">
+          <button type="button" class="seg-btn active" data-val="misc_biz" aria-pressed="true">業務委託・ネット副業<small>雑所得・事業所得</small></button>
+          <button type="button" class="seg-btn" data-val="part_time" aria-pressed="false">アルバイト・パート<small>給与所得（経費控除なし）</small></button>
+          <button type="button" class="seg-btn" data-val="mixed" aria-pressed="false">業務委託＋バイト併用<small>複数形態あり</small></button>
+        </div>
+        <input type="hidden" id="sideType" value="misc_biz">
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          <label for="revenueNum">Q3. 副業の年間売上・収入（目安）</label>
+          <span id="revBadge" class="field-value-badge">35万円</span>
+        </div>
+        <div class="range-row">
+          <div class="slider-wrap">
+            <input type="range" id="revenueRange" min="0" max="500" step="1" value="35" aria-label="副業の年間売上スライダー">
+          </div>
+          <div class="unit-wrap">
+            <input type="number" id="revenueNum" min="0" max="500" value="35">
+            <span>万円</span>
+          </div>
+        </div>
+        <div class="preset-chips" data-preset-target="revenue">
+          <button type="button" class="preset-chip" data-val="15">15万円</button>
+          <button type="button" class="preset-chip" data-val="25">25万円</button>
+          <button type="button" class="preset-chip" data-val="50">50万円</button>
+          <button type="button" class="preset-chip" data-val="100">100万円</button>
+          <button type="button" class="preset-chip" data-val="200">200万円</button>
+        </div>
+      </div>
+
+      <div class="field" id="expenseRow">
+        <div class="field-label">
+          <label for="expenseNum">Q4. 副業の年間必要経費（PC・通信・仕入・教材費など）</label>
+          <span id="expBadge" class="field-value-badge">8万円</span>
+        </div>
+        <div class="range-row">
+          <div class="slider-wrap">
+            <input type="range" id="expenseRange" min="0" max="300" step="1" value="8" aria-label="必要経費スライダー">
+          </div>
+          <div class="unit-wrap">
+            <input type="number" id="expenseNum" min="0" max="300" value="8">
+            <span>万円</span>
+          </div>
+        </div>
+        <div class="preset-chips" data-preset-target="expense">
+          <button type="button" class="preset-chip" data-val="0">0万円</button>
+          <button type="button" class="preset-chip" data-val="5">5万円</button>
+          <button type="button" class="preset-chip" data-val="15">15万円</button>
+          <button type="button" class="preset-chip" data-val="30">30万円</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Q5. 医療費控除・ふるさと納税（6自治体以上等）・住宅ローン控除初年度の申告予定</span></div>
+        <div class="seg-grid cols-2" data-seg-target="otherFiling" role="radiogroup" aria-label="その他の確定申告予定">
+          <button type="button" class="seg-btn active" data-val="no" aria-pressed="true">なし<small>ワンストップ特例5自治体以内のみ含む</small></button>
+          <button type="button" class="seg-btn" data-val="yes" aria-pressed="false">あり<small>別途、確定申告を行う予定</small></button>
+        </div>
+        <input type="hidden" id="otherFiling" value="no">
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Q6. 副業分の住民税の納付希望（勤務先への配慮）</span></div>
+        <div class="seg-grid cols-2" data-seg-target="residentTaxPref" role="radiogroup" aria-label="住民税の納付希望">
+          <button type="button" class="seg-btn active" data-val="self" aria-pressed="true">普通徴収（自分で納付）を希望<small>勤務先へ副業を知られたくない</small></button>
+          <button type="button" class="seg-btn" data-val="any" aria-pressed="false">特に気にしない<small>特別徴収（給与天引き）でもOK</small></button>
+        </div>
+        <input type="hidden" id="residentTaxPref" value="self">
+      </div>
+    </section>
+
+    <section class="card" id="resultSection" aria-live="polite" aria-labelledby="resultHeading">
+      <div class="card-head">
+        <h2 id="resultHeading">2. 30秒判定結果（リアルタイム算出）</h2>
+        <span class="step-pill">自動更新中</span>
+      </div>
+
+      <div id="resultShell" class="result-shell tone-rose">
+        <span id="resBadge" class="result-badge tone-rose">確定申告が必要目安（20万円超）</span>
+        <h3 id="resHeadline" class="result-headline"></h3>
+        <p id="resSummary" class="result-summary"></p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">副業所得（売上−経費）</div>
+          <div id="kpiIncome" class="kpi-val">-</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">20万円の壁との差額</div>
+          <div id="kpiWallDiff" class="kpi-val">-</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">概算税額目安（所得＋住民）</div>
+          <div id="kpiEstTax" class="kpi-val">-</div>
+        </div>
+      </div>
+
+      <div class="gauge-card">
+        <div class="gauge-head">
+          <span>20万円の壁 ゲージ</span>
+          <span id="gaugePctLabel">135%</span>
+        </div>
+        <div class="gauge-track">
+          <div id="gaugeFill" class="gauge-fill"></div>
+        </div>
+      </div>
+
+      <div id="svgBar" style="margin:12px 0;"></div>
+
+      <div id="privacyBox" class="privacy-box">
+        <div id="privacyTitle" class="privacy-title"></div>
+        <div id="privacyDetail" class="privacy-detail"></div>
+      </div>
+
+      <h3 style="margin:14px 0 6px;font-size:15.5px;">今すぐ確認すべきチェックリスト</h3>
+      <ul id="checklist" class="checklist"></ul>
+
+      <div class="actions">
+        <button type="button" id="btnCopyMemo" class="btn btn-primary">判定メモをコピー</button>
+        <button type="button" id="btnReset" class="btn btn-secondary">初期条件へリセット</button>
+      </div>
+      <div id="copyStatus" style="font-size:12.5px;color:#0f766e;font-weight:700;margin-top:6px;min-height:18px;" role="status" aria-live="polite"></div>
+
+      <aside class="live-only ace-cta-card" data-live-only="true" data-testid="ace-note-bridge-cta" aria-label="次のアクション：確定申告・税理士比較・経理自動化ガイド">
+        <div style="font-size:12px;font-weight:800;color:#0f766e;letter-spacing:0.04em;margin-bottom:4px;">NEXT STEP ｜ 年末〜1月に終わらせる確定申告＆経理実践ガイド</div>
+        <h3 style="margin:0 0 8px;font-size:16.5px;line-height:1.45;color:#0f172a;">判定結果に合わせて「チェックリスト・税理士比較・CSV突合」を確認</h3>
+        <p style="margin:0 0 12px;font-size:13.5px;line-height:1.6;color:#334155;">領収書・通帳明細の事前チェックリスト、年商・副業所得ごとの税理士依頼ライン比較、freee／MF仕訳CSV自動化ガイドを無料noteで公開しています。</p>
+        <div style="display:grid;gap:8px;">
+          <a href="https://note.com/kakei_tenken_lab/n/na34e5ce45d0b?ref=tool31-ace-bridge" target="_blank" rel="noopener noreferrer" data-testid="ace-note-primary-link" class="btn btn-primary" style="width:100%;text-align:center;">▶ 年末〜1月に終わらせる確定申告前チェックリスト（note）→</a>
+          <a href="https://note.com/kakei_tenken_lab/n/n7d675521bc8b?ref=tool31-ace-bridge" target="_blank" rel="noopener noreferrer" data-testid="ace-note-secondary-link" class="btn btn-secondary" style="width:100%;text-align:center;">▶ 確定申告は税理士に頼むべき？3つの損益分岐ラインと比較（note）→</a>
+          <a href="https://note.com/mirai_study/n/n89851b2a52c9?ref=tool31-ace-bridge" target="_blank" rel="noopener noreferrer" data-testid="ace-note-tertiary-link" class="btn btn-secondary" style="width:100%;text-align:center;">▶ freee・MF仕訳CSV×領収書突合の自動化チェックリスト＆無料デモ（note）→</a>
+        </div>
+      </aside>
+
+      <aside class="disclaimer" role="note" aria-label="結果画面の免責事項">
+        <strong>【免責事項】</strong>上記の判定・概算税額（住民税10%・所得税は標準目安10.21%での参考試算）は一般公開されている制度基準に基づく簡易シミュレーションです。本業の課税所得帯や各種所得控除・自治体運用により実際の税額や申告要否は異なります。個別の税務判断は必ず税理士または所轄税務署・市区町村窓口へご確認ください。
+      </aside>
+    </section>
+
+    <section class="card live-only" data-live-only="true" aria-label="関連無料ツール">
+      <div class="card-head">
+        <h2>関連する確定申告・副業の無料シミュレーター</h2>
+      </div>
+      <div class="cross-links">
+        <a href="../tool28-sidejob-blue-tax-saver/">㉘ 副業・フリーランス 青色申告65万円控除 節税シミュレーター →</a>
+        <a href="../tool30-invoice-vs-exempt-saver/">㉚ インボイス登録 vs 免税事業者 手取り差額＆2割特例シミュレーター →</a>
+        <a href="../tool2-sole-vs-microcorp/">② 個人事業主 vs マイクロ法人 社会保険・手取り概算比較 →</a>
+      </div>
+    </section>
+
+    <footer class="disclaimer" role="contentinfo">
+      本ツールはブラウザ内のみで計算を完結し、入力された売上・経費等のデータを外部サーバーへ送信・保存することはありません。一般的な目安判定ツールであり、個別の税務相談・税務代理には該当しません。
+    </footer>
+  </main>
+
+  <script src="../assets/js/sim-ref-tracker.js" defer></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

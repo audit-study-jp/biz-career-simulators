@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>無料Web診断・計算シミュレーター集（全30ツール）｜特化型キャリア窓口・教育訓練給付金キャリコン・新NISA家計・フリーランス独立単価・営業メーカー技術・IT転職・マイクロ法人・青色申告・医師転職・宿診断・CPA論文・法人AI ROI・20代適職</title>
-  <meta name="description" content="登録不要・約30秒・ブラウザ完結で使える無料Web診断・計算シミュレーター全30ツール集（30ツール体制）。SaaS営業・AIエンジニア・キャリア特化窓口適性診断・教育訓練給付金＆国家資格キャリアコンサルタント実質負担試算・新NISA教育費老後バランス・IT/コンサル/PMフリーランス独立単価アップ・営業＆メーカー技術・IT転職・マイクロ法人・青色申告・家計固定費・医師転職・プライベート宿・CPA論文式・法人AI ROI・20代適職診断まで即時可視化できます。">
+  <title>無料Web診断・計算シミュレーター集（全31ツール）｜副業20万円の壁・確定申告・インボイス・IT転職・マイクロ法人・青色申告・新NISA家計・法人AI ROI</title>
+  <meta name="description" content="登録不要・約30秒・ブラウザ完結で使える無料Web診断・計算シミュレーター全31ツール集（31ツール体制）。副業20万円の壁＆確定申告30秒判定・インボイス2割特例・青色申告65万円控除・マイクロ法人比較・IT転職・営業転職・新NISA家計・法人AI ROIまで即時可視化できます。">
   <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="無料Web診断・計算シミュレーター集">
@@ -425,6 +425,19 @@
             "priceCurrency": "JPY"
           },
           "isAccessibleForFree": true
+        },
+        {
+          "@type": "WebApplication",
+          "name": "副業20万円の壁＆確定申告が必要か30秒判定＋住民税バレ防止チェッカー",
+          "url": "https://audit-study-jp.github.io/biz-career-simulators/tool31-sidejob-20man-check/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "JPY"
+          },
+          "isAccessibleForFree": true
         }
       ]
     },
@@ -613,6 +626,12 @@
           "position": 30,
           "name": "インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター",
           "url": "https://audit-study-jp.github.io/biz-career-simulators/tool30-invoice-vs-exempt-saver/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "name": "副業20万円の壁＆確定申告が必要か30秒判定＋住民税バレ防止チェッカー",
+          "url": "https://audit-study-jp.github.io/biz-career-simulators/tool31-sidejob-20man-check/"
         }
       ]
     },
@@ -710,12 +729,32 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(1200px 560px at 10% -6%, rgba(20, 184, 166, 0.14), transparent 55%),
+        radial-gradient(960px 500px at 92% 4%, rgba(37, 99, 235, 0.13), transparent 52%),
+        linear-gradient(180deg, #e9eff7 0%, #f4f7fb 46%, #edf2f8 100%);
       color: var(--ink);
       font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
+    /* リアル感・没入感サーフェス強化（DESIGN-0710） */
+    .tool-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.94) 100%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: 0 16px 38px -22px rgba(15, 23, 42, 0.22), 0 4px 10px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease !important;
+    }
+    .tool-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(15, 118, 110, 0.28) !important;
+      box-shadow: 0 24px 48px -22px rgba(15, 23, 42, 0.28), 0 8px 16px -6px rgba(15, 118, 110, 0.12), inset 0 1px 0 #ffffff !important;
+    }
+    .btn:active { transform: scale(0.98); }
+    .peak-chip {
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .peak-chip:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.35); }
     a { color: inherit; }
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
     .topbar {
@@ -1085,6 +1124,7 @@
             <a class="peak-chip" href="./tool27-ai-dev-training-roi/?ref=portal-peak-top"><span>㉗ AI駆動開発・研修ROI 30秒試算</span><span>→</span></a>
             <a class="peak-chip" href="./tool28-sidejob-blue-tax-saver/?ref=portal-peak-top"><span>㉘ 副業・青色65万控除 節税試算</span><span>→</span></a>
             <a class="peak-chip" href="./tool30-invoice-vs-exempt-saver/?ref=portal-peak-top"><span>㉚ インボイス vs 免税 手取り差額</span><span>→</span></a>
+            <a class="peak-chip" href="./tool31-sidejob-20man-check/?ref=portal-peak-top"><span>㉛ NEW 副業20万円の壁＆確定申告30秒判定</span><span>→</span></a>
           </div>
         </div>
       </div>
@@ -1680,6 +1720,22 @@
           <div class="card-actions">
             <a class="btn btn-primary" href="./tool30-invoice-vs-exempt-saver/">▶ 30秒で試算する</a>
             <a class="btn btn-ghost" href="./tool30-invoice-vs-exempt-saver/?mode=demo">デモ表示</a>
+          </div>
+        </article>
+        <article class="tool-card" data-category="finance">
+          <div class="card-top">
+            <span class="tool-num">TOOL 31 · NEW</span>
+            <span class="cat-badge">副業・確定申告</span>
+          </div>
+          <h3>副業20万円の壁＆確定申告が必要か30秒判定＋住民税バレ防止チェッカー</h3>
+          <p>副業の年間売上・必要経費・収入形態（業務委託/バイト）・ふるさと納税等の6項目から、確定申告と住民税申告の要否目安・普通徴収（自分で納付）の注意点を30秒で即時判定。</p>
+          <div class="card-meta">
+            <span>全6項目・ライブ判定HUD</span>
+            <span>20万円ゲージ＆SVG内訳</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="./tool31-sidejob-20man-check/">▶ 30秒で判定する</a>
+            <a class="btn btn-ghost" href="./tool31-sidejob-20man-check/?mode=demo">デモ表示</a>
           </div>
         </article>
     </section>
