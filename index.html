@@ -748,9 +748,97 @@
       transition: background 0.15s ease;
     }
     .peak-chip:hover { background: rgba(255, 255, 255, 0.22); }
+    .pillar-a-spotlight {
+      margin: 0 0 22px;
+      background: linear-gradient(135deg, #f8fbff 0%, #eff6ff 60%, #ecfdf5 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.25);
+    }
+    .pillar-a-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pillar-a-badge {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .pillar-a-badge-green {
+      background: #059669;
+    }
+    .pillar-a-body {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .pillar-a-title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+    .pillar-a-desc {
+      margin: 0 0 8px;
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .pillar-a-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .pillar-a-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pillar-a-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .pillar-a-btn:hover { opacity: 0.92; }
+    .pillar-a-btn-booth {
+      background: #059669;
+      color: #ffffff;
+      border: 1.5px solid #047857;
+      box-shadow: 0 6px 16px -8px rgba(5, 150, 105, 0.55);
+    }
+    .pillar-a-btn-demo {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 1.5px solid #2563eb;
+    }
+    .pillar-a-note {
+      margin: 8px 0 0;
+      font-size: 0.72rem;
+      color: #475569;
+      line-height: 1.5;
+    }
     @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
       .hooks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillar-a-body { grid-template-columns: 1fr; gap: 12px; }
     }
     @media (max-width: 560px) {
       .hero { padding: 12px 0 12px; }
@@ -806,6 +894,27 @@
       <div id="demoBanner" class="demo-banner" role="status">
         デモモード表示中（外部誘導なし）：各ツールのクリーン技術デモ版（<code>?mode=demo</code>）および単体HTMLポータブル版のみを表示しています。
       </div>
+    </section>
+
+    <section class="pillar-a-spotlight live-only" id="pillarASpotlight" aria-labelledby="pillarAHeading">
+      <div class="pillar-a-head">
+        <span class="pillar-a-badge">NEW｜法人・税理士事務所・個人事業主向け</span>
+        <span class="pillar-a-badge pillar-a-badge-green">外部AI送信ゼロ・完全ローカル完結</span>
+      </div>
+      <div class="pillar-a-body">
+        <div>
+          <h2 class="pillar-a-title" id="pillarAHeading">freee / MF会計CSV 証憑突合＆異常値チェック 30秒無料デモ ＆ GAS/Pythonスターターキット</h2>
+          <p class="pillar-a-desc">
+            領収書・請求書リスト × 会計仕訳CSVの自動突合（振込手数料差額・日付ズレ・重複仕訳・インボイス番号T+13桁欠損まで8種チェック）を、まずはブラウザ無料デモ（ツール㉕）で体感。気に入れば自社PC（Python標準ライブラリ完結）やGoogleスプレッドシート（GAS）でそのまま回せる買い切りスターターキットをBOOTHで即時ダウンロードできます。
+          </p>
+          <div class="pillar-a-meta">買い切り・月額¥0：ライト版（GAS）¥9,800 ／ スタンダード版（Python＋GAS・推奨）¥19,800 ／ 導入サポート付¥29,800</div>
+        </div>
+        <div class="pillar-a-actions">
+          <a class="pillar-a-btn pillar-a-btn-demo" id="portalTool25DemoLink" href="./tool25-tax-voucher-reconcile/?ref=portal-top-pillar-a">① 30秒無料デモを試す（ツール㉕・登録不要） →</a>
+          <a class="pillar-a-btn pillar-a-btn-booth" id="portalBoothPillarALink" href="https://miraistudy.booth.pm/items/9429783?ref=portal-top-booth" target="_blank" rel="noopener noreferrer">② BOOTHでスターターキットを見る（買い切り¥9,800〜） →</a>
+        </div>
+      </div>
+      <p class="pillar-a-note">※本デモおよびスターターキットは証憑・仕訳データの形式・数値照合を補助するツールであり、税理士業務の代行や個別税務相談には該当しません。最終の仕訳確定は担当者・専門家にてご確認ください。</p>
     </section>
 
     <section class="grid" aria-label="ツール一覧">
