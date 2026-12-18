@@ -1,0 +1,45 @@
+{
+  "appId": "tool27-ai-dev-training-roi",
+  "toolId": "ai_dev_claude_code_roi_30s",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18",
+  "title": "AI駆動開発・Claude Code導入ROI 30秒試算＆研修タイプ診断",
+  "shortTitle": "AI駆動開発・Claude Code導入ROI 30秒試算",
+  "subtitle": "全4問・30秒・登録不要。個人エンジニア・開発チーム責任者の立場と現在のツール・週あたり実装時間・課題から、月間削減時間・想定ROI・最適な学び方（個人実践 vs 法人研修・導入支援）を即時診断します。",
+  "defaultRef": "tool27-direct",
+  "modeConfig": {
+    "demoQueryParam": "mode",
+    "demoQueryValue": "demo",
+    "hideExternalCtaInDemoMode": true,
+    "demoFallbackNotice": {
+      "badge": "デモモード表示中（開発組織・研修導入提案用クリーン画面）",
+      "headline": "診断結果に基づくAI駆動開発・Claude Code導入ロードマップ（デモ枠）",
+      "body": "※デモモード：通常公開版では、個人エンジニア向けにはClaude Code実践・研修比較ガイド（note）を、開発チーム・法人向けにはAI駆動開発導入支援＆研修比較ガイドをご案内します。",
+      "ctaLabel": "AI駆動開発の導入・研修プランを確認する（デモボタン）",
+      "ctaDisabled": true
+    }
+  },
+  "links": {
+    "individualPrimary": {
+      "label": "【個人向け】AI駆動開発・Claude Code実践＆研修比較ガイド（note）を見る →",
+      "url": "https://note.com/eng_tenshoku"
+    },
+    "individualSecondary": {
+      "label": "エンジニアのAIスキル投資・年収アップ比較記事（note）を読む →",
+      "url": "https://note.com/eng_tenshoku/n/n5fc53f52c4de"
+    },
+    "orgPrimary": {
+      "label": "【法人・チーム向け】AI駆動開発＆業務自動化 導入支援の相談窓口を見る →",
+      "url": "https://coconala.com/users/4188561#services"
+    },
+    "orgSecondary": {
+      "label": "AI駆動開発研修・Claude Code研修の比較ガイド（note）を確認する →",
+      "url": "https://note.com/eng_tenshoku"
+    }
+  },
+  "disclaimer": {
+    "mandatory": "本診断の月間削減時間・人件費換算額・想定ROIは一般的なソフトウェア開発工程の生産性モデルに基づく概算試算であり、特定の削減効果や売上・年収増加を保証するものではありません。",
+    "privacy": "本診断の計算およびグラフ生成はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信やAI学習利用は一切発生しません。",
+    "pr": "本ページから案内する比較ガイド記事（note）および法人相談窓口には、広告・PR・自社サービス案内が含まれる場合があります。"
+  }
+}

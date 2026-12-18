@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AI駆動開発・Claude Code導入ROI 30秒試算＆研修タイプ診断｜無料Webツール</title>
+  <meta name="description" content="全4問・30秒・登録不要。個人エンジニア・開発チーム責任者の立場と現在のAIツール・週あたり実装時間・課題から、月間削減時間・想定ROI・最適な学び方（個人Claude Code実践 vs 法人AI駆動開発研修）を即時診断します。" />
+  <style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #dbe3ee;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --accent: #0d9488;
+  --accent-soft: #e6f7f5;
+  --indigo-soft: #eef2ff;
+  --radius: 14px;
+  --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+  color: #ffffff;
+  padding: 14px 16px 18px;
+}
+
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.back-link {
+  color: #dbeafe;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.pill-cyan {
+  background: #2dd4bf;
+  color: #042f2e;
+}
+
+h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(20px, 4.2vw, 28px);
+  line-height: 1.3;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.demo-banner {
+  display: none;
+  margin-top: 10px;
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.demo-banner.is-visible {
+  display: block;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 16px 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background: #0f766e;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--indigo-soft);
+}
+
+.btn-disabled {
+  background: #cbd5e1;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.result-hero {
+  background: linear-gradient(135deg, #eef2ff 0%, #e6f7f5 100%);
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.track-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.track-title {
+  margin: 2px 0 4px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--primary-dark);
+}
+
+.track-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.kpi-box.kpi-accent {
+  background: var(--accent-soft);
+  border-color: #99f6e4;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.kpi-val {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.chart-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.chart-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.chart-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rationale-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.rationale-list li {
+  margin-bottom: 6px;
+}
+
+.cta-box {
+  background: linear-gradient(135deg, #eff6ff 0%, #e6f7f5 100%);
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.cta-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  background: #dbeafe;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.faq-list details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--surface-alt);
+}
+
+.faq-list summary {
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.faq-list p {
+  margin: 8px 0 2px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.disclaimer-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.disclaimer-box ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.disclaimer-box li {
+  margin-bottom: 4px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 10px 14px 14px;
+  }
+  .container {
+    padding: 12px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+</style>
+  </head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="top-nav" id="topNav">
+        
+        <div class="badge-row">
+          <span class="pill pill-cyan">全4問・30秒</span>
+          <span class="pill">個人 / 法人二刀流</span>
+          <span class="pill">登録不要・無料</span>
+        </div>
+      </div>
+      <h1>AI駆動開発・Claude Code導入ROI 30秒試算＆研修タイプ診断</h1>
+      <p class="hero-sub">立場・現在ツール・週あたり実装時間・課題の4問から、月間削減時間・想定ROI・最適な学び方（個人実践 vs 法人研修）を即時診断。</p>
+      <div class="demo-banner" id="demoBanner" role="status">
+        デモモード表示中（外部リンク・PR導線を非表示化しています）
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: 4問入力 -->
+    <section class="card" aria-labelledby="sec1Title">
+      <h2 class="section-title" id="sec1Title">
+        <span class="step-num">1</span>
+        4つの条件を選んで30秒ROI試算
+      </h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="roleSelect">Q1. あなたの立場・対象規模</label>
+          <select id="roleSelect">
+            <option value="individual">個人エンジニア・フリーランス（1名）</option>
+            <option value="team_lead">開発チーム責任者・EM（5名想定）</option>
+            <option value="org_exec">開発部門・複数チーム導入（15名想定）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="toolSelect">Q2. 現在のAI開発ツール活用状況</label>
+          <select id="toolSelect">
+            <option value="none">未導入（またはチャット単発利用のみ）</option>
+            <option value="copilot" selected>GitHub Copilot等のコード補完を利用中</option>
+            <option value="claude_trial">Claude Code / Cursor等を個人試行中</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="hoursSelect">Q3. 1人あたり週の実装・レビュー時間</label>
+          <select id="hoursSelect">
+            <option value="h15">週15時間前後（設計・会議と兼務）</option>
+            <option value="h25" selected>週25時間前後（標準的な実装比率）</option>
+            <option value="h35">週35時間以上（フル実装・集中開発）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bottleneckSelect">Q4. いちばん解決したい開発課題</label>
+          <select id="bottleneckSelect">
+            <option value="design">要件整理・設計・既存コード理解</option>
+            <option value="testing" selected>テスト作成・バグ修正・リファクタリング</option>
+            <option value="review">PRレビュー・属人化解消・品質統一</option>
+            <option value="rollout">チーム展開・セキュリティ＆ルール整備</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="calcBtn" style="width:100%;">▶ この条件で導入ROI＆最適研修タイプを診断する</button>
+    </section>
+
+    <!-- Step 2: 試算結果＆SVG -->
+    <section class="card" id="resultSection" aria-labelledby="sec2Title">
+      <h2 class="section-title" id="sec2Title">
+        <span class="step-num">2</span>
+        AI駆動開発・Claude Code 導入ROI＆研修タイプ診断結果
+      </h2>
+
+      <div class="result-hero">
+        <span class="track-badge" id="resRoleBadge">個人エンジニア・フリーランス（1名）</span>
+        <div class="track-title" id="resTrackType">-</div>
+        <p class="track-sub" id="resTrackHeadline">-</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box kpi-accent">
+          <div class="kpi-label">月間削減見込時間</div>
+          <div class="kpi-val" id="kpiSavedHours">-</div>
+          <div class="kpi-sub" id="kpiGainPct">効率化目安 -%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">月間工数価値換算</div>
+          <div class="kpi-val" id="kpiMonthlyYen">-</div>
+          <div class="kpi-sub" id="kpiYearlyYen">年間目安 -</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">6か月想定ROI</div>
+          <div class="kpi-val" id="kpiRoiMult">-</div>
+          <div class="kpi-sub">参照投資モデル対比</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">投資回収目安</div>
+          <div class="kpi-val" id="kpiPayback">-</div>
+          <div class="kpi-sub">※概算試算モデル</div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <p class="chart-title">導入前後の月間開発工数比較（全体）</p>
+          <div id="hoursChartWrap"></div>
+        </div>
+        <div class="chart-card">
+          <p class="chart-title">AI駆動開発 4軸インパクトスコア（100点満点）</p>
+          <div id="axesChartWrap"></div>
+        </div>
+      </div>
+
+      <p id="resTrackSummary" style="margin:0 0 10px;font-size:14.5px;font-weight:700;color:#1e293b;"></p>
+      <ul class="rationale-list" id="rationaleList"></ul>
+    </section>
+
+    <!-- Step 3: 個人/法人二刀流CTA（生アフィURL 0件） -->
+    <section class="cta-box" id="ctaSection" aria-labelledby="ctaHeading">
+      <span class="cta-tag" id="ctaBadge">診断結果に合う次の一手（比較ガイド＆法人導入支援）</span>
+      <h2 class="section-title" id="ctaHeading">最適な学び方・導入ルートを詳しく確認する</h2>
+      <p id="ctaBody" style="margin:0;font-size:14px;color:#334155;">
+        立場と課題に合わせて、Claude Code実践・AI駆動開発研修の比較ガイドと法人向け導入支援窓口をご案内します。
+      </p>
+      <div class="cta-actions" id="ctaActions"></div>
+      <p id="ctaNote" style="margin:8px 0 0;font-size:12px;color:#475569;">
+        ※比較ガイド（note）および法人相談窓口には広告・PR・自社サービス案内が含まれる場合があります。
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card faq-list" aria-labelledby="faqTitle">
+      <h2 class="section-title" id="faqTitle">よくあるご質問</h2>
+      <details>
+        <summary>個人エンジニアでも開発チーム責任者でも試算できますか？</summary>
+        <p>はい。Q1で個人エンジニア（1名）・開発チーム責任者（5名想定）・開発部門（15名想定）を切り替えることで、1人あたり削減時間とチーム全体の月間・年間ROIの両方を即時試算できます。</p>
+      </details>
+      <details>
+        <summary>GitHub Copilotをすでに使っている場合でもClaude Code等の導入効果はありますか？</summary>
+        <p>行単位のコード補完と異なり、エージェント型のAI駆動開発では複数ファイルにまたがる設計分解・テスト自動生成・PRセルフレビューまで一貫して委譲できるため、既存補完ツール利用者でも追加の工数圧縮余地が見込めます。</p>
+      </details>
+      <details>
+        <summary>診断で算出される削減時間やROIは保証される数値ですか？</summary>
+        <p>いいえ。本診断の数値は一般的なソフトウェア開発工程の生産性モデルに基づく概算試算であり、実際の削減時間やROIはコードベース規模・セキュリティ要件・運用定着度によって変動します。</p>
+      </details>
+      <details>
+        <summary>入力した情報が外部サーバーへ送信されたりAI学習に使われたりしませんか？</summary>
+        <p>本ツールの計算およびグラフ描画はすべてお使いのブラウザ内だけで完結し、外部サーバーへのデータ送信や個人情報の保存は一切行いません。</p>
+      </details>
+      <details>
+        <summary>社内稟議や研修提案のために外部リンクのないデモ画面で表示できますか？</summary>
+        <p>はい。URL末尾に ?mode=demo を付けると外部記事や相談リンクを非表示にしたクリーンデモ画面へ切り替わります。オフライン環境で開ける単体HTML版（standalone-demo.html）も利用できます。</p>
+      </details>
+    </section>
+
+    <!-- 免責事項 -->
+    <section class="disclaimer-box" aria-label="ご利用上の注意・免責事項">
+      <strong>ご利用上の注意・免責事項</strong>
+      <ul>
+        <li>本診断の月間削減時間・人件費換算額・想定ROIは一般的なソフトウェア開発工程の生産性モデルに基づく概算試算であり、特定の削減効果や売上・年収増加を保証するものではありません。</li>
+        <li>本診断の計算およびグラフ生成はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信やAI学習利用は一切発生しません。</li>
+        <li>本ページから案内する比較ガイド記事（note）および法人相談窓口には、広告・PR・自社サービス案内が含まれる場合があります。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    
+    <div>AI駆動開発・Claude Code導入ROI 30秒試算＆研修タイプ診断</div>
+  </footer>
+
+  <script>
+window.__STANDALONE_DEMO__ = true;
+window.__EMBEDDED_CONFIG__ = {"appId": "tool27-ai-dev-training-roi", "toolId": "ai_dev_claude_code_roi_30s", "version": "1.0.0", "updatedAt": "2026-12-18", "title": "AI駆動開発・Claude Code導入ROI 30秒試算＆研修タイプ診断", "shortTitle": "AI駆動開発・Claude Code導入ROI 30秒試算", "subtitle": "全4問・30秒・登録不要。個人エンジニア・開発チーム責任者の立場と現在のツール・週あたり実装時間・課題から、月間削減時間・想定ROI・最適な学び方（個人実践 vs 法人研修・導入支援）を即時診断します。", "defaultRef": "tool27-direct", "modeConfig": {"demoQueryParam": "mode", "demoQueryValue": "demo", "hideExternalCtaInDemoMode": true, "demoFallbackNotice": {"badge": "デモモード表示中（開発組織・研修導入提案用クリーン画面）", "headline": "診断結果に基づくAI駆動開発・Claude Code導入ロードマップ（デモ枠）", "body": "※デモモード：通常公開版では、個人エンジニア向けにはClaude Code実践・研修比較ガイド（note）を、開発チーム・法人向けにはAI駆動開発導入支援＆研修比較ガイドをご案内します。", "ctaLabel": "AI駆動開発の導入・研修プランを確認する（デモボタン）", "ctaDisabled": true}}, "links": {"individualPrimary": {"label": "【個人向け】AI駆動開発・Claude Code実践＆研修比較ガイド（note）を見る →", "url": "https://note.com/eng_tenshoku"}, "individualSecondary": {"label": "エンジニアのAIスキル投資・年収アップ比較記事（note）を読む →", "url": "https://note.com/eng_tenshoku/n/n5fc53f52c4de"}, "orgPrimary": {"label": "【法人・チーム向け】AI駆動開発＆業務自動化 導入支援の相談窓口を見る →", "url": "https://coconala.com/users/4188561#services"}, "orgSecondary": {"label": "AI駆動開発研修・Claude Code研修の比較ガイド（note）を確認する →", "url": "https://note.com/eng_tenshoku"}}, "disclaimer": {"mandatory": "本診断の月間削減時間・人件費換算額・想定ROIは一般的なソフトウェア開発工程の生産性モデルに基づく概算試算であり、特定の削減効果や売上・年収増加を保証するものではありません。", "privacy": "本診断の計算およびグラフ生成はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信やAI学習利用は一切発生しません。", "pr": "本ページから案内する比較ガイド記事（note）および法人相談窓口には、広告・PR・自社サービス案内が含まれる場合があります。"}};
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.AiDevRoiCalc = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var ROLES = {
+    individual: { id: 'individual', label: '個人エンジニア・フリーランス（1名）', headcount: 1, hourlyRate: 4500, trainingCostRef: 98000, isOrg: false },
+    team_lead: { id: 'team_lead', label: '開発チーム責任者・EM（5名想定）', headcount: 5, hourlyRate: 5200, trainingCostRef: 300000, isOrg: true },
+    org_exec: { id: 'org_exec', label: '開発部門・複数チーム導入（15名想定）', headcount: 15, hourlyRate: 5500, trainingCostRef: 750000, isOrg: true }
+  };
+
+  var CURRENT_TOOLS = {
+    none: { id: 'none', label: '未導入（またはチャット単発利用のみ）', gainRate: 0.34, maturity: 32 },
+    copilot: { id: 'copilot', label: 'GitHub Copilot等のコード補完を利用中', gainRate: 0.24, maturity: 58 },
+    claude_trial: { id: 'claude_trial', label: 'Claude Code / Cursor等を個人試行中', gainRate: 0.20, maturity: 74 }
+  };
+
+  var WEEKLY_HOURS = {
+    h15: { id: 'h15', label: '週15時間前後（設計・会議と兼務）', hoursPerWeek: 15 },
+    h25: { id: 'h25', label: '週25時間前後（標準的な実装比率）', hoursPerWeek: 25 },
+    h35: { id: 'h35', label: '週35時間以上（フル実装・集中開発）', hoursPerWeek: 35 }
+  };
+
+  var BOTTLENECKS = {
+    design: {
+      id: 'design',
+      label: '要件整理・設計・既存コード理解',
+      bonusRate: 0.04,
+      scores: { speed: 84, quality: 82, review: 76, adoption: 80 },
+      actionTip: 'CLAUDE.md / 設計テンプレートをリポジトリ直下に置き、仕様分解→実装計画→差分の3段階でAIへ委譲すると手戻りが激減します。'
+    },
+    testing: {
+      id: 'testing',
+      label: 'テスト作成・バグ修正・リファクタリング',
+      bonusRate: 0.06,
+      scores: { speed: 92, quality: 95, review: 80, adoption: 84 },
+      actionTip: 'ユニットテストとE2E検証の自動生成ループをClaude Codeへ組み込むことで、修正→検証のサイクルを最短で回せます。'
+    },
+    review: {
+      id: 'review',
+      label: 'PRレビュー・属人化解消・品質統一',
+      bonusRate: 0.03,
+      scores: { speed: 80, quality: 90, review: 96, adoption: 82 },
+      actionTip: 'レビュー観点のチェックリストと禁止ルールをプロンプト資産化し、PR前のセルフAIレビューを標準工程に組み込むのが最速です。'
+    },
+    rollout: {
+      id: 'rollout',
+      label: 'チーム展開・セキュリティ＆ルール整備',
+      bonusRate: 0.05,
+      scores: { speed: 78, quality: 86, review: 88, adoption: 96 },
+      actionTip: '個人任せの試行から脱却し、セキュリティ境界（学習不使用設定・秘密情報ガード）と共通ワークフローを体系研修で一気に揃えるのがROI最大です。'
+    }
+  };
+
+  function clamp(n, min, max) {
+    return Math.max(min, Math.min(max, Math.round(n)));
+  }
+
+  function evaluate(input) {
+    var role = ROLES[input.role] || ROLES.individual;
+    var tool = CURRENT_TOOLS[input.currentTool] || CURRENT_TOOLS.none;
+    var wh = WEEKLY_HOURS[input.weeklyHours] || WEEKLY_HOURS.h25;
+    var bn = BOTTLENECKS[input.bottleneck] || BOTTLENECKS.testing;
+
+    var monthlyHoursPerDev = Math.round(wh.hoursPerWeek * 4.2);
+    var totalMonthlyHoursBefore = monthlyHoursPerDev * role.headcount;
+    var effectiveGain = Math.min(0.45, tool.gainRate + bn.bonusRate);
+
+    var savedHoursPerDevMonthly = Math.max(4, Math.round(monthlyHoursPerDev * effectiveGain * 10) / 10);
+    var savedHoursTotalMonthly = Math.round(savedHoursPerDevMonthly * role.headcount * 10) / 10;
+    var totalMonthlyHoursAfter = Math.max(1, Math.round((totalMonthlyHoursBefore - savedHoursTotalMonthly) * 10) / 10);
+
+    var monthlyValueYen = Math.round(savedHoursTotalMonthly * role.hourlyRate);
+    var yearlyValueYen = monthlyValueYen * 12;
+
+    var roiMultiple6m = Math.round(((monthlyValueYen * 6) / role.trainingCostRef) * 10) / 10;
+    var paybackMonths = monthlyValueYen > 0
+      ? Math.max(0.2, Math.round((role.trainingCostRef / monthlyValueYen) * 10) / 10)
+      : 0;
+
+    var trackType, trackHeadline, trackSummary;
+    if (!role.isOrg) {
+      if (tool.id === 'claude_trial') {
+        trackType = '個人 Claude Code 実戦ワークフロー高度化型';
+        trackHeadline = '自己流の壁を超え、設計→テスト→レビューを一気通貫で自動化するフェーズ';
+      } else {
+        trackType = '個人 Claude Code 実践集中コース型';
+        trackHeadline = '30日で「補完ツール止まり」からエージェント駆動開発へ一気に引き上げるフェーズ';
+      }
+      trackSummary = 'まずは個人単位でClaude Codeの実践型カリキュラムとテスト自動化パターンを習得し、月' + savedHoursPerDevMonthly + '時間相当の実装余力を確保する戦略が最も高効率です。';
+    } else if (role.id === 'team_lead') {
+      trackType = '開発チーム標準化・AI駆動開発研修導入型';
+      trackHeadline = '属人化したAI活用をチーム標準ルール＆体系研修で底上げするフェーズ';
+      trackSummary = role.headcount + '名チーム全体で月間約' + savedHoursTotalMonthly + '時間（月¥' + monthlyValueYen.toLocaleString('ja-JP') + '相当）の工数創出が見込めます。体系研修＋リポジトリ標準化で早期回収が狙えます。';
+    } else {
+      trackType = '全社パイロット＋法人AI駆動開発伴走導入型';
+      trackHeadline = 'セキュリティ統制と先行チーム検証を両立し、組織全体の生産性を押し上げるフェーズ';
+      trackSummary = role.headcount + '名規模では先行3〜5名でのパイロット研修＋CLAUDE.md/CI標準化を同時展開することで、安全に年間¥' + yearlyValueYen.toLocaleString('ja-JP') + '相当の生産性インパクトを狙えます。';
+    }
+
+    var axes = {
+      speed: clamp(bn.scores.speed + (tool.id === 'none' ? 5 : 0), 65, 99),
+      quality: clamp(bn.scores.quality + (bn.id === 'testing' ? 3 : 0), 65, 99),
+      review: clamp(bn.scores.review + (role.isOrg ? 3 : 0), 65, 99),
+      adoption: clamp(bn.scores.adoption + (role.isOrg ? 4 : -2), 65, 99)
+    };
+
+    var rationale = [
+      '対象規模（' + role.label + '・月' + totalMonthlyHoursBefore + '時間）× 想定効率化率 ' + Math.round(effectiveGain * 100) + '% から、月間削減目安 ' + savedHoursTotalMonthly + ' 時間（人件費換算 ¥' + monthlyValueYen.toLocaleString('ja-JP') + '/月）を算出。',
+      bn.actionTip,
+      '投資回収の目安は参照研修・導入コスト（¥' + role.trainingCostRef.toLocaleString('ja-JP') + 'モデル）対比で約 ' + paybackMonths + ' か月（6か月想定ROI ' + roiMultiple6m + '倍）です。'
+    ];
+
+    return {
+      input: { role: role.id, currentTool: tool.id, weeklyHours: wh.id, bottleneck: bn.id },
+      isOrg: role.isOrg,
+      roleLabel: role.label,
+      headcount: role.headcount,
+      effectiveGainPct: Math.round(effectiveGain * 100),
+      totalMonthlyHoursBefore: totalMonthlyHoursBefore,
+      totalMonthlyHoursAfter: totalMonthlyHoursAfter,
+      savedHoursPerDevMonthly: savedHoursPerDevMonthly,
+      savedHoursTotalMonthly: savedHoursTotalMonthly,
+      monthlyValueYen: monthlyValueYen,
+      yearlyValueYen: yearlyValueYen,
+      roiMultiple6m: roiMultiple6m,
+      paybackMonths: paybackMonths,
+      trackType: trackType,
+      trackHeadline: trackHeadline,
+      trackSummary: trackSummary,
+      axes: axes,
+      rationale: rationale
+    };
+  }
+
+  return {
+    ROLES: ROLES,
+    CURRENT_TOOLS: CURRENT_TOOLS,
+    WEEKLY_HOURS: WEEKLY_HOURS,
+    BOTTLENECKS: BOTTLENECKS,
+    evaluate: evaluate
+  };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var Calc = window.AiDevRoiCalc;
+  if (!Calc) return;
+
+  var DEFAULT_CONFIG = {
+    appId: 'tool27-ai-dev-training-roi',
+    modeConfig: {
+      demoFallbackNotice: {
+        badge: 'デモモード表示中（開発組織・研修導入提案用クリーン画面）',
+        headline: '診断結果に基づくAI駆動開発・Claude Code導入ロードマップ（デモ枠）',
+        body: '※デモモード：通常公開版では、個人エンジニア向けにはClaude Code実践・研修比較ガイド（note）を、開発チーム・法人向けにはAI駆動開発導入支援＆研修比較ガイドをご案内します。',
+        ctaLabel: 'AI駆動開発の導入・研修プランを確認する（デモボタン）'
+      }
+    },
+    links: {
+      individualPrimary: {
+        label: '【個人向け】AI駆動開発・Claude Code実践＆研修比較ガイド（note）を見る →',
+        url: 'https://note.com/eng_tenshoku'
+      },
+      individualSecondary: {
+        label: 'エンジニアのAIスキル投資・年収アップ比較記事（note）を読む →',
+        url: 'https://note.com/eng_tenshoku/n/n5fc53f52c4de'
+      },
+      orgPrimary: {
+        label: '【法人・チーム向け】AI駆動開発＆業務自動化 導入支援の相談窓口を見る →',
+        url: 'https://coconala.com/users/4188561#services'
+      },
+      orgSecondary: {
+        label: 'AI駆動開発研修・Claude Code研修の比較ガイド（note）を確認する →',
+        url: 'https://note.com/eng_tenshoku'
+      }
+    }
+  };
+
+  var state = {
+    config: window.__EMBEDDED_CONFIG__ || DEFAULT_CONFIG,
+    isDemo: false,
+    isStandalone: Boolean(window.__STANDALONE_DEMO__),
+    trackedResult: false
+  };
+
+  function track(ev, payload) {
+    try {
+      if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+        window.SimTelemetry.track(ev, Object.assign({ tool: state.config.appId }, payload || {}));
+      }
+    } catch (e) {}
+  }
+
+  function detectDemoMode() {
+    if (state.isStandalone) return true;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var m = params.get('mode');
+      return m === 'demo' || m === 'embed';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function applyDemoIsolation() {
+    if (!state.isDemo) return;
+    var banner = document.getElementById('demoBanner');
+    if (banner) banner.classList.add('is-visible');
+    var back = document.getElementById('portalBackLink');
+    if (back && back.parentNode) back.parentNode.removeChild(back);
+    var fl = document.getElementById('footerLinks');
+    if (fl && fl.parentNode) fl.parentNode.removeChild(fl);
+
+    var n = (state.config.modeConfig && state.config.modeConfig.demoFallbackNotice) || DEFAULT_CONFIG.modeConfig.demoFallbackNotice;
+    document.getElementById('ctaBadge').textContent = n.badge;
+    document.getElementById('ctaHeading').textContent = n.headline;
+    document.getElementById('ctaBody').textContent = n.body;
+    var actions = document.getElementById('ctaActions');
+    actions.innerHTML = '';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-disabled';
+    btn.disabled = true;
+    btn.textContent = n.ctaLabel;
+    actions.appendChild(btn);
+    document.getElementById('ctaNote').textContent = '※デモモードのため外部リンク・PR導線を非表示にしています。';
+  }
+
+  function renderHoursSvg(res) {
+    var maxH = Math.max(res.totalMonthlyHoursBefore, 10);
+    var beforeW = 190;
+    var afterW = Math.max(20, Math.round((res.totalMonthlyHoursAfter / maxH) * 190));
+    document.getElementById('hoursChartWrap').innerHTML = ''
+      + '<svg viewBox="0 0 360 120" role="img" aria-label="導入前後の月間開発工数比較グラフ">'
+      + '  <rect x="0" y="0" width="360" height="120" fill="#ffffff" rx="8" />'
+      + '  <text x="12" y="30" font-size="12" font-weight="700" fill="#334155">現状工数</text>'
+      + '  <rect x="86" y="16" width="' + beforeW + '" height="22" rx="4" fill="#94a3b8" />'
+      + '  <text x="' + (92 + beforeW) + '" y="32" font-size="12" font-weight="800" fill="#0f172a">' + res.totalMonthlyHoursBefore + 'h</text>'
+      + '  <text x="12" y="70" font-size="12" font-weight="700" fill="#1d4ed8">導入後目安</text>'
+      + '  <rect x="86" y="56" width="' + afterW + '" height="22" rx="4" fill="#0d9488" />'
+      + '  <text x="' + (92 + afterW) + '" y="72" font-size="12" font-weight="800" fill="#0f766e">' + res.totalMonthlyHoursAfter + 'h</text>'
+      + '  <text x="12" y="106" font-size="12" font-weight="800" fill="#1e3a8a">月間創出余力：約 ' + res.savedHoursTotalMonthly + ' 時間（-' + res.effectiveGainPct + '%）</text>'
+      + '</svg>';
+  }
+
+  function renderAxesSvg(axes) {
+    var items = [
+      { label: '実装スピード', val: axes.speed, color: '#1d4ed8' },
+      { label: 'テスト品質', val: axes.quality, color: '#0d9488' },
+      { label: 'レビュー効率', val: axes.review, color: '#4f46e5' },
+      { label: 'チーム定着度', val: axes.adoption, color: '#0284c7' }
+    ];
+    var bars = '';
+    for (var i = 0; i < items.length; i++) {
+      var y = 14 + i * 28;
+      var w = Math.round((items[i].val / 100) * 185);
+      bars += ''
+        + '<text x="10" y="' + (y + 14) + '" font-size="12" font-weight="700" fill="#334155">' + items[i].label + '</text>'
+        + '<rect x="104" y="' + y + '" width="185" height="18" rx="4" fill="#e2e8f0" />'
+        + '<rect x="104" y="' + y + '" width="' + w + '" height="18" rx="4" fill="' + items[i].color + '" />'
+        + '<text x="296" y="' + (y + 14) + '" font-size="12" font-weight="800" fill="#0f172a">' + items[i].val + '点</text>';
+    }
+    document.getElementById('axesChartWrap').innerHTML = ''
+      + '<svg viewBox="0 0 360 130" role="img" aria-label="AI駆動開発4軸インパクトスコア">'
+      + '  <rect x="0" y="0" width="360" height="130" fill="#ffffff" rx="8" />'
+      + bars
+      + '</svg>';
+  }
+
+  function updateResult() {
+    var input = {
+      role: document.getElementById('roleSelect').value,
+      currentTool: document.getElementById('toolSelect').value,
+      weeklyHours: document.getElementById('hoursSelect').value,
+      bottleneck: document.getElementById('bottleneckSelect').value
+    };
+    var res = Calc.evaluate(input);
+
+    document.getElementById('resRoleBadge').textContent = res.roleLabel;
+    document.getElementById('resTrackType').textContent = res.trackType;
+    document.getElementById('resTrackHeadline').textContent = res.trackHeadline;
+    document.getElementById('resTrackSummary').textContent = res.trackSummary;
+
+    document.getElementById('kpiSavedHours').textContent = res.savedHoursTotalMonthly + '時間/月';
+    document.getElementById('kpiGainPct').textContent = '1人月' + res.savedHoursPerDevMonthly + 'h（約' + res.effectiveGainPct + '%改善）';
+    document.getElementById('kpiMonthlyYen').textContent = '¥' + res.monthlyValueYen.toLocaleString('ja-JP');
+    document.getElementById('kpiYearlyYen').textContent = '年間目安 ¥' + res.yearlyValueYen.toLocaleString('ja-JP');
+    document.getElementById('kpiRoiMult').textContent = res.roiMultiple6m + '倍';
+    document.getElementById('kpiPayback').textContent = '約 ' + res.paybackMonths + ' か月';
+
+    renderHoursSvg(res);
+    renderAxesSvg(res.axes);
+
+    var rList = document.getElementById('rationaleList');
+    rList.innerHTML = '';
+    for (var i = 0; i < res.rationale.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = res.rationale[i];
+      rList.appendChild(li);
+    }
+
+    if (!state.isDemo) {
+      var links = state.config.links || DEFAULT_CONFIG.links;
+      var pEl = document.getElementById('primaryCtaLink');
+      var sEl = document.getElementById('secondaryCtaLink');
+      if (res.isOrg) {
+        pEl.href = links.orgPrimary.url;
+        pEl.textContent = links.orgPrimary.label;
+        sEl.href = links.orgSecondary.url;
+        sEl.textContent = links.orgSecondary.label;
+      } else {
+        pEl.href = links.individualPrimary.url;
+        pEl.textContent = links.individualPrimary.label;
+        sEl.href = links.individualSecondary.url;
+        sEl.textContent = links.individualSecondary.label;
+      }
+    }
+
+    if (!state.trackedResult) {
+      state.trackedResult = true;
+      track('sim_result_view', { role: input.role, currentTool: input.currentTool, bottleneck: input.bottleneck });
+    }
+  }
+
+  function init() {
+    state.isDemo = detectDemoMode();
+    applyDemoIsolation();
+
+    ['roleSelect', 'toolSelect', 'hoursSelect', 'bottleneckSelect'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('change', updateResult);
+    });
+    var btn = document.getElementById('calcBtn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        updateResult();
+        var sec = document.getElementById('resultSection');
+        if (sec && typeof sec.scrollIntoView === 'function') {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        track('sim_diagnose_click', {});
+      });
+    }
+    ['primaryCtaLink', 'secondaryCtaLink'].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (a) {
+        a.addEventListener('click', function () {
+          track('sim_cta_click', { target: id, href: a.href });
+        });
+      }
+    });
+
+    updateResult();
+    track('sim_tool_open', { isDemo: state.isDemo });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
