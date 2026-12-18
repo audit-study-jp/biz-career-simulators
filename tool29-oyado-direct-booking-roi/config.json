@@ -1,0 +1,37 @@
+{
+  "appId": "tool29-oyado-direct-booking-roi",
+  "toolId": "oyado_ota_fee_direct_shift_roi_30s",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18",
+  "title": "宿泊施設・サウナ宿向け OTA手数料削減＆直予約シフト年間増益30秒シミュレーター",
+  "shortTitle": "宿泊施設・サウナ宿 OTA手数料削減＆直予約増益30秒試算",
+  "subtitle": "登録不要・30秒・ブラウザ完結。客室数（1〜30室）・平均客単価・稼働率・現在のOTA比率＆手数料率（10〜15%）・直予約シフト目標から、年間手数料削減額（純利益増分）・3年累積増益額・改善優先アクション3選を即時試算します。",
+  "defaultRef": "tool29-direct",
+  "modeConfig": {
+    "demoQueryParam": "mode",
+    "demoQueryValue": "demo",
+    "hideExternalCtaInDemoMode": true,
+    "demoFallbackNotice": {
+      "badge": "商談デモモード表示中（宿泊施設オーナー様・支配人様向けクリーン画面）",
+      "headline": "貴施設の公式サイト直予約シフト＆OTA手数料削減プラン（デモ枠）",
+      "body": "※デモモード：通常公開版では、客室サウナ専門メディア『サウなお宿』への施設掲載・直予約送客連携、および公式サイトの直予約導線改善・DX支援窓口をご案内します。",
+      "ctaLabel": "直予約シフト・公式サイト改善の相談をする（デモボタン）",
+      "ctaDisabled": true
+    }
+  },
+  "links": {
+    "saunaMedia": {
+      "label": "客室サウナ専門メディア『サウなお宿』公式サイトを見る →",
+      "url": "https://saunaoyado.com/"
+    },
+    "b2bConsult": {
+      "label": "【宿泊施設様向け】直予約導線改善・Web制作/DX支援の相談窓口（ココナラ） →",
+      "url": "https://coconala.com/users/4188561#services"
+    }
+  },
+  "disclaimer": {
+    "mandatory": "本シミュレーターの年間売上・OTA手数料削減額・3年累積増益額は入力条件に基づく単純概算モデルであり、実際の売上・稼働率・増益額を保証するものではありません。",
+    "costs": "直予約シフトに伴う自社予約エンジン手数料・決済手数料・広告宣伝費・公式サイト改修費等は施設ごとに異なるため、最終的な投資判断時は個別の実費を差し引いてご検討ください。",
+    "privacy": "本ツールの計算およびグラフ描画はすべてお使いのブラウザ内だけで完結し、入力された施設数値が外部サーバーへ送信・保存されることは一切ありません。"
+  }
+}
