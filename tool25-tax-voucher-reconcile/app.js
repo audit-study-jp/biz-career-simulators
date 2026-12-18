@@ -443,6 +443,12 @@
         track('sim_cta_click', { position: 'secondary', target: 'coconala_profile' });
       });
     }
+    var skBooth = document.getElementById('starterKitBoothLink');
+    if (skBooth) {
+      skBooth.addEventListener('click', function () {
+        track('sim_cta_click', { position: 'starter_kit_booth', target: 'booth_9429783' });
+      });
+    }
     var skPrimary = document.getElementById('starterKitPrimaryLink');
     if (skPrimary) {
       skPrimary.addEventListener('click', function () {
