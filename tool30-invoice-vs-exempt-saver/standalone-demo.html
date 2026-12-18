@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター｜無料Webツール</title>
+  <meta name="description" content="全4問・30秒・登録不要。年間課税売上高・経費率・業種区分・値引き交渉リスクから、2割特例・簡易課税・原則課税の消費税納付目安と免税維持との手取り差額をブラウザ完結で試算します（一般公開税率ベースの概算試算）。" />
+  <style>
+:root {
+  --bg: #f3f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #d7e1ec;
+  --primary: #0f3d5e;
+  --primary-dark: #0a2940;
+  --accent: #0d9488;
+  --accent-soft: #e6f7f5;
+  --amber-soft: #fef3c7;
+  --amber-ink: #92400e;
+  --radius: 14px;
+  --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+.site-header {
+  background: linear-gradient(135deg, #0a2940 0%, #0f3d5e 56%, #0f766e 100%);
+  color: #ffffff;
+  padding: 12px 16px 16px;
+}
+
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.back-link {
+  color: #e0f2fe;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.pill-gold {
+  background: #fde047;
+  color: #1c1917;
+}
+
+h1 {
+  margin: 4px 0 4px;
+  font-size: clamp(19px, 4.1vw, 27px);
+  line-height: 1.3;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.demo-banner {
+  display: none;
+  margin-top: 8px;
+  background: var(--amber-soft);
+  color: #78350f;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.demo-banner.is-visible {
+  display: block;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 16px 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 17.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background: #0f766e;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: #f0f9ff;
+}
+
+.btn-disabled {
+  background: #cbd5e1;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.result-hero {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e6f7f5 100%);
+  border: 1.5px solid #bae6fd;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.diag-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.diag-title {
+  margin: 2px 0 4px;
+  font-size: 18.5px;
+  font-weight: 900;
+  color: var(--primary-dark);
+}
+
+.diag-summary {
+  margin: 0;
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.kpi-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.kpi-box.kpi-accent {
+  background: var(--accent-soft);
+  border-color: #99f6e4;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.kpi-val {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.mini-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+
+.mini-cta-link {
+  color: var(--primary);
+  font-weight: 800;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #7dd3fc;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.compare-table th, .compare-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: right;
+}
+
+.compare-table th:first-child, .compare-table td:first-child {
+  text-align: left;
+  font-weight: 700;
+}
+
+.compare-table thead th {
+  background: #f1f5f9;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.compare-table tr.is-best {
+  background: #ecfdf5;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.chart-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.chart-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.chart-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.steps-list, .rationale-list {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.steps-list li, .rationale-list li {
+  margin-bottom: 6px;
+}
+
+.cta-box {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.cta-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  background: #bae6fd;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.faq-list details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--surface-alt);
+}
+
+.faq-list summary {
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.faq-list p {
+  margin: 8px 0 2px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.disclaimer-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.disclaimer-box ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.disclaimer-box li {
+  margin-bottom: 4px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 8px 12px 12px;
+  }
+  .hero-sub {
+    display: none;
+  }
+  .container {
+    padding: 10px 12px 20px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="top-nav" id="topNav">
+        
+        <div class="badge-row">
+          <span class="pill pill-gold">全4問・30秒</span>
+          <span class="pill">登録不要・無料</span>
+          <span class="pill">一般税率概算試算</span>
+        </div>
+      </div>
+      <h1>インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター</h1>
+      <p class="hero-sub">年間課税売上高・経費率・業種区分・値引き交渉リスクから、2割特例・簡易課税・原則課税の消費税納付目安と免税維持との手取り差額を即時比較。</p>
+      <div class="demo-banner is-visible" id="demoBanner" role="status">
+        オフライン単体デモ版（外部リンク・PR・通信なしでブラウザ完結動作します）
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: 4問入力 -->
+    <section class="card" aria-labelledby="sec1Title">
+      <h2 class="section-title" id="sec1Title">
+        <span class="step-num">1</span>
+        4つの条件を選んで30秒概算試算
+      </h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="salesSelect">Q1. 年間課税売上高（税込・目安）</label>
+          <select id="salesSelect">
+            <option value="100">100万円</option>
+            <option value="200">200万円</option>
+            <option value="300">300万円</option>
+            <option value="400">400万円</option>
+            <option value="500" selected>500万円</option>
+            <option value="600">600万円</option>
+            <option value="700">700万円</option>
+            <option value="800">800万円</option>
+            <option value="900">900万円</option>
+            <option value="1000">1,000万円</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expenseSelect">Q2. 経費率（売上に対する経費の割合）</label>
+          <select id="expenseSelect">
+            <option value="10">10%（低経費・知識労働型）</option>
+            <option value="20">20%</option>
+            <option value="30" selected>30%（標準的なフリーランス）</option>
+            <option value="40">40%</option>
+            <option value="50">50%</option>
+            <option value="60">60%（外注・仕入が多め）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="industrySelect">Q3. 業種区分（簡易課税みなし仕入率）</label>
+          <select id="industrySelect">
+            <option value="type1">第1種：卸売業（みなし仕入率 90%）</option>
+            <option value="type2">第2種：小売業（みなし仕入率 80%）</option>
+            <option value="type3">第3種：製造・建設業等（みなし仕入率 70%）</option>
+            <option value="type4">第4種：飲食・その他（みなし仕入率 60%）</option>
+            <option value="type5" selected>第5種：IT・コンサル・Web・サービス等（50%）</option>
+            <option value="type6">第6種：不動産業（みなし仕入率 40%）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="discountSelect">Q4. 免税維持時の値引き交渉リスク</label>
+          <select id="discountSelect">
+            <option value="0">0%（取引先からの値引きなし）</option>
+            <option value="2">2%（軽微な単価調整）</option>
+            <option value="5" selected>5%（消費税相当の折半想定）</option>
+            <option value="10">10%（消費税分を満額減額想定）</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="calcBtn" style="width:100%;">▶ インボイス登録 vs 免税維持の手取り差額＆2割特例を試算する</button>
+    </section>
+
+    <!-- Step 2: 試算結果＆SVG2種 -->
+    <section class="card" id="resultSection" aria-labelledby="sec2Title">
+      <h2 class="section-title" id="sec2Title">
+        <span class="step-num">2</span>
+        インボイス登録 vs 免税維持 概算比較＆有利判定
+      </h2>
+
+      <div class="result-hero">
+        <span class="diag-badge" id="resBadge">-</span>
+        <div class="diag-title" id="resTitle">-</div>
+        <p class="diag-summary" id="resSummary">-</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box kpi-accent">
+          <div class="kpi-label">登録時 最適方式の年間納税目安</div>
+          <div class="kpi-val" id="kpiBestTax">-</div>
+          <div class="kpi-sub" id="kpiBestMethod">最適方式：-</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">免税維持との年間手取り差額</div>
+          <div class="kpi-val" id="kpiRegVsExempt">-</div>
+          <div class="kpi-sub" id="kpiDiscountLoss">値引き影響 -</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">2割特例 vs 簡易課税 判定</div>
+          <div class="kpi-val" id="kpiTwoVsKanni">-</div>
+          <div class="kpi-sub" id="kpiPostSpecial">特例終了後目安：-</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">損益分岐の値引き率目安</div>
+          <div class="kpi-val" id="kpiBreakeven">-</div>
+          <div class="kpi-sub">これ超の値引きなら登録有利</div>
+        </div>
+      </div>
+
+      
+
+      <div class="compare-table-wrap">
+        <table class="compare-table" aria-label="4パターン比較表">
+          <thead>
+            <tr>
+              <th>比較パターン</th>
+              <th>消費税納付目安</th>
+              <th>値引き影響額</th>
+              <th>手元残高目安（所得税等控除前）</th>
+            </tr>
+          </thead>
+          <tbody id="compareTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <p class="chart-title">4パターン 年間手元残高の比較（消費税・値引き反映後）</p>
+          <div id="netChartWrap"></div>
+        </div>
+        <div class="chart-card">
+          <p class="chart-title">消費税納付額 vs 免税値引き影響の年間負担比較</p>
+          <div id="burdenChartWrap"></div>
+        </div>
+      </div>
+
+      <h3 class="chart-title">今から進めるインボイス・確定申告対策 3ステップ</h3>
+      <ol class="steps-list" id="nextStepsList"></ol>
+
+      <h3 class="chart-title">算出根拠（一般公開税率・標準税率10%モデル）</h3>
+      <ul class="rationale-list" id="rationaleList"></ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card faq-list" aria-labelledby="faqTitle">
+      <h2 class="section-title" id="faqTitle">よくあるご質問</h2>
+      <details>
+        <summary>2割特例と簡易課税はどちらが有利になりますか？</summary>
+        <p>2割特例は売上消費税額の20%（みなし仕入率80%相当）を納付する制度のため、第3種〜第6種（みなし仕入率70%〜40%）の業種では2割特例が有利になりやすい一方、第1種卸売業（みなし仕入率90%）では簡易課税の方が納付額を抑えられる傾向があります。適用要件や対象期間は税務署または税理士へご確認ください。</p>
+      </details>
+      <details>
+        <summary>免税事業者のまま値引き交渉を受けた場合、何%の値引きからインボイス登録が有利ですか？</summary>
+        <p>標準税率10%の税込売上ベースで2割特例を適用できる場合、消費税納付額は税込売上の約1.82%相当となるため、取引先からの値引きが約2%以上になる見込みならインボイス登録の方が手元残高が多くなりやすい計算です。</p>
+      </details>
+      <details>
+        <summary>本シミュレーターの試算結果はそのまま消費税の申告額として使えますか？</summary>
+        <p>いいえ。本ツールは一般公開されている標準税率10%・2割特例・簡易課税みなし仕入率に基づく簡易概算試算であり、個別の税務相談や申告書作成代行（税理士独占業務）ではありません。軽減税率8%や非課税売上、2割特例の適用対象期間等の個別要件は必ず税務署または税理士へご確認ください。</p>
+      </details>
+      <details>
+        <summary>入力した売上や経費率のデータが外部へ送信されることはありませんか？</summary>
+        <p>はい。すべての計算およびSVGグラフ描画はお使いのブラウザ内のみで完結しており、入力データが外部サーバーへ送信・保存されることは一切ありません。</p>
+      </details>
+      <details>
+        <summary>外部記事リンクを除いたデモ画面や埋め込み・オフライン単体HTMLで表示できますか？</summary>
+        <p>はい。URL末尾に ?mode=demo または ?mode=embed を付けると外部リンク・PR導線を非表示にしたクリーン表示に切り替わり、オフライン単体HTML版（standalone-demo.html）も利用可能です。</p>
+      </details>
+    </section>
+
+    <!-- 免責事項（税理士法ガード必須3箇所） -->
+    <section class="disclaimer-box" aria-label="ご利用上の注意・免責事項">
+      <strong>ご利用上の注意・免責事項（重要）</strong>
+      <ul>
+        <li>本シミュレーターは一般公開されている消費税率（標準税率10%）・2割特例・簡易課税みなし仕入率に基づく簡易概算試算であり、個別の税務相談・税務代理・申告書作成代行（税理士独占業務）には該当しません。</li>
+        <li>2割特例の適用要件・対象期間、簡易課税制度選択届出書の提出期限、軽減税率（8%）や非課税取引、免税事業者からの仕入に係る経過措置等の個別事情により実際の税額や有利不利は変動します。最終判断は必ず所轄の税務署または税理士へご確認ください。</li>
+        <li>本ツールの計算およびグラフ描画はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信や個人情報の保存は一切ありません。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    
+    <div>インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター</div>
+  </footer>
+
+    <script>
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.Tool30InvoiceCalc = factory();
+  }
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var SALES_MAN_OPTIONS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+  var EXPENSE_RATE_OPTIONS = [10, 20, 30, 40, 50, 60];
+  var DISCOUNT_RISK_OPTIONS = [0, 2, 5, 10];
+
+  var INDUSTRY_MAP = {
+    type1: { code: "type1", label: "第1種（卸売業）", deemedRate: 0.90, deemedPct: 90 },
+    type2: { code: "type2", label: "第2種（小売業）", deemedRate: 0.80, deemedPct: 80 },
+    type3: { code: "type3", label: "第3種（製造・建設・農業等）", deemedRate: 0.70, deemedPct: 70 },
+    type4: { code: "type4", label: "第4種（飲食・その他）", deemedRate: 0.60, deemedPct: 60 },
+    type5: { code: "type5", label: "第5種（IT・コンサル・Web・サービス・ライター）", deemedRate: 0.50, deemedPct: 50 },
+    type6: { code: "type6", label: "第6種（不動産業）", deemedRate: 0.40, deemedPct: 40 }
+  };
+
+  // 原則課税モデルで経費のうち課税仕入に該当する標準目安（80%）
+  var TAXABLE_EXPENSE_RATIO = 0.80;
+
+  function toYen(man) {
+    return Math.round(man * 10000);
+  }
+
+  function formatYen(yen) {
+    var sign = yen < 0 ? "-" : "";
+    var abs = Math.abs(Math.round(yen));
+    return sign + "¥" + abs.toLocaleString("ja-JP");
+  }
+
+  function formatMan(yen) {
+    var sign = yen < 0 ? "-" : "";
+    var man = Math.abs(yen) / 10000;
+    return sign + man.toFixed(1) + "万円";
+  }
+
+  function formatSignedMan(yen) {
+    if (Math.abs(yen) < 500) return "±0.0万円";
+    var sign = yen > 0 ? "+" : "-";
+    var man = Math.abs(yen) / 10000;
+    return sign + man.toFixed(1) + "万円";
+  }
+
+  function calculate(input) {
+    var salesMan = Number(input && input.salesMan);
+    if (SALES_MAN_OPTIONS.indexOf(salesMan) === -1) salesMan = 500;
+
+    var expenseRatePct = Number(input && input.expenseRatePct);
+    if (EXPENSE_RATE_OPTIONS.indexOf(expenseRatePct) === -1) expenseRatePct = 30;
+
+    var industryKey = (input && input.industryType) || "type5";
+    var industry = INDUSTRY_MAP[industryKey] || INDUSTRY_MAP.type5;
+
+    var discountRiskPct = Number(input && input.discountRiskPct);
+    if (DISCOUNT_RISK_OPTIONS.indexOf(discountRiskPct) === -1) discountRiskPct = 5;
+
+    var salesYen = toYen(salesMan);
+    var expenseYen = Math.round(salesYen * (expenseRatePct / 100));
+
+    // 税込売上に対する売上消費税相当額（標準税率10%：10/110）
+    var outputTaxYen = Math.floor((salesYen * 10) / 110);
+
+    // 1) 2割特例（売上税額の20%を納付・整数演算で誤差防止）
+    var taxTwoWari = Math.floor((outputTaxYen * 20) / 100);
+    var netTwoWari = salesYen - expenseYen - taxTwoWari;
+
+    // 2) 簡易課税（業種別みなし仕入率・整数演算で誤差防止）
+    var taxKanni = Math.floor((outputTaxYen * (100 - industry.deemedPct)) / 100);
+    var netKanni = salesYen - expenseYen - taxKanni;
+
+    // 3) 原則課税（経費の80%を課税仕入と仮定した概算）
+    var taxableExpenseYen = Math.round(expenseYen * TAXABLE_EXPENSE_RATIO);
+    var inputTaxYen = Math.floor((taxableExpenseYen * 10) / 110);
+    var taxGensoku = Math.max(0, outputTaxYen - inputTaxYen);
+    var netGensoku = salesYen - expenseYen - taxGensoku;
+
+    // 4) 免税事業者（現状維持・値引き交渉リスク反映）
+    var discountLossYen = Math.round(salesYen * (discountRiskPct / 100));
+    var netExempt = salesYen - discountLossYen - expenseYen;
+
+    // インボイス登録時の最安税額方式を判定（同額なら届出不要の2割特例を優先）
+    var methods = [
+      { key: "twoWari", name: "2割特例", tax: taxTwoWari, net: netTwoWari },
+      { key: "kanni", name: "簡易課税（" + industry.deemedPct + "%）", tax: taxKanni, net: netKanni },
+      { key: "gensoku", name: "原則課税（概算）", tax: taxGensoku, net: netGensoku }
+    ];
+    var bestRegistered = methods[0];
+    for (var i = 1; i < methods.length; i++) {
+      if (methods[i].tax < bestRegistered.tax) {
+        bestRegistered = methods[i];
+      }
+    }
+
+    // 2割特例 vs 簡易課税の有利判定
+    var twoWariVsKanniDiff = taxKanni - taxTwoWari; // 正なら2割特例が安い
+    var twoWariVsKanniLabel = "";
+    var twoWariVsKanniWinner = "";
+    if (twoWariVsKanniDiff > 0) {
+      twoWariVsKanniWinner = "twoWari";
+      twoWariVsKanniLabel = "2割特例が約" + formatMan(twoWariVsKanniDiff) + "有利";
+    } else if (twoWariVsKanniDiff < 0) {
+      twoWariVsKanniWinner = "kanni";
+      twoWariVsKanniLabel = "簡易課税が約" + formatMan(Math.abs(twoWariVsKanniDiff)) + "有利";
+    } else {
+      twoWariVsKanniWinner = "tie";
+      twoWariVsKanniLabel = "同額（届出不要の2割特例が手軽）";
+    }
+
+    // 登録（最適方式）vs 免税維持（値引き反映後）の手取り差額
+    var regVsExemptDiff = bestRegistered.net - netExempt; // 正ならインボイス登録が有利
+    var breakevenDiscountPct = Number(((bestRegistered.tax / salesYen) * 100).toFixed(2));
+
+    // 2割特例終了後の有利方式（簡易課税 vs 原則課税）
+    var postSpecialBest = taxKanni <= taxGensoku ? methods[1] : methods[2];
+
+    var verdictBadge = "";
+    var verdictTitle = "";
+    var verdictSummary = "";
+    if (regVsExemptDiff > 0) {
+      verdictBadge = "インボイス登録＋" + bestRegistered.name + " が有利目安";
+      verdictTitle = "免税維持（値引き" + discountRiskPct + "%想定）より 年間 " + formatSignedMan(regVsExemptDiff) + " 手取りが残る試算";
+      verdictSummary = "値引き率が " + breakevenDiscountPct.toFixed(1) + "% を超える場合、免税維持よりインボイス登録（" + bestRegistered.name + "）の方が手元残高が多くなる計算です。";
+    } else if (regVsExemptDiff < 0) {
+      verdictBadge = "免税維持（値引き" + discountRiskPct + "%以内）が有利目安";
+      verdictTitle = "インボイス登録（" + bestRegistered.name + "）より 年間 " + formatMan(Math.abs(regVsExemptDiff)) + " 手取りが多い試算";
+      verdictSummary = "取引先からの値引き交渉が " + breakevenDiscountPct.toFixed(1) + "% 未満に収まる前提では、免税維持の方が手元残高が多く残ります。";
+    } else {
+      verdictBadge = "登録と免税維持がほぼ同水準";
+      verdictTitle = "手取り差額はほぼ同水準（損益分岐値引き率 約" + breakevenDiscountPct.toFixed(1) + "%）";
+      verdictSummary = "今後の法人取引の拡大見込みや事務コストを踏まえて検討するのが目安です。";
+    }
+
+    var steps = [];
+    if (regVsExemptDiff > 0) {
+      steps.push("取引先へインボイス登録予定・請求書形式を事前共有し、値引き交渉を回避する。");
+      if (bestRegistered.key === "twoWari") {
+        steps.push("2割特例（事前届出不要・申告時に適用選択）で記帳負担と納付額を抑えつつ、特例終了後の「" + postSpecialBest.name + "」移行も把握する。");
+      } else if (bestRegistered.key === "kanni") {
+        steps.push("簡易課税（みなし仕入率" + industry.deemedPct + "%）が最安目安のため、適用したい課税期間の開始前日までに「消費税簡易課税制度選択届出書」の提出期限を確認する。");
+      } else {
+        steps.push("原則課税が最安目安のため、仕入先からの適格請求書（インボイス）保存をクラウド会計ソフトで自動化する。");
+      }
+      steps.push("消費税の納税資金（年約" + formatMan(bestRegistered.tax) + "）を専用口座へ毎月積立し、確定申告・青色65万円控除とセットで手取りを守る。");
+    } else {
+      steps.push("主要取引先が免税事業者との取引継続・価格維持に応じるか（値引き率" + breakevenDiscountPct.toFixed(1) + "%未満に収まるか）を事前に確認する。");
+      steps.push("もし将来的に法人案件の受注条件で登録が必要になった場合は、" + bestRegistered.name + "（納付目安 " + formatMan(bestRegistered.tax) + "）の活用を想定して単価設計を見直す。");
+      steps.push("インボイス以外の節税余地として、青色申告65万円控除やクラウド会計での経費漏れ防止を先に整える。");
+    }
+
+    var rationale = [
+      "税込売上 " + salesMan + "万円（標準税率10%想定）の売上消費税相当額は " + formatYen(outputTaxYen) + "（税込×10/110・円未満切捨て）。",
+      "2割特例：売上税額×20% ＝ 納付目安 " + formatYen(taxTwoWari) + "／手元残高（所得税等控除前）" + formatYen(netTwoWari) + "。",
+      "簡易課税（" + industry.label + "・みなし仕入率" + industry.deemedPct + "%）：納付目安 " + formatYen(taxKanni) + "／手元残高 " + formatYen(netKanni) + "。",
+      "原則課税（経費" + expenseRatePct + "%のうち課税仕入80%仮定）：控除仕入税額目安 " + formatYen(inputTaxYen) + " → 納付目安 " + formatYen(taxGensoku) + "／手元残高 " + formatYen(netGensoku) + "。",
+      "免税維持（値引きリスク" + discountRiskPct + "%＝" + formatYen(discountLossYen) + "減額想定）：消費税納付 ¥0／手元残高 " + formatYen(netExempt) + "。"
+    ];
+
+    var recommendCta = salesMan >= 700 ? "taxProGuide" : (regVsExemptDiff > 0 ? "accountingGuide" : "fpGuide");
+
+    return {
+      input: {
+        salesMan: salesMan,
+        expenseRatePct: expenseRatePct,
+        industryType: industry.code,
+        industryLabel: industry.label,
+        deemedPct: industry.deemedPct,
+        discountRiskPct: discountRiskPct
+      },
+      salesYen: salesYen,
+      expenseYen: expenseYen,
+      outputTaxYen: outputTaxYen,
+      discountLossYen: discountLossYen,
+      taxTwoWari: taxTwoWari,
+      taxKanni: taxKanni,
+      taxGensoku: taxGensoku,
+      netTwoWari: netTwoWari,
+      netKanni: netKanni,
+      netGensoku: netGensoku,
+      netExempt: netExempt,
+      bestRegistered: bestRegistered,
+      postSpecialBest: postSpecialBest,
+      twoWariVsKanniWinner: twoWariVsKanniWinner,
+      twoWariVsKanniDiff: twoWariVsKanniDiff,
+      twoWariVsKanniLabel: twoWariVsKanniLabel,
+      regVsExemptDiff: regVsExemptDiff,
+      breakevenDiscountPct: breakevenDiscountPct,
+      verdictBadge: verdictBadge,
+      verdictTitle: verdictTitle,
+      verdictSummary: verdictSummary,
+      steps: steps,
+      rationale: rationale,
+      recommendCta: recommendCta
+    };
+  }
+
+  return {
+    SALES_MAN_OPTIONS: SALES_MAN_OPTIONS,
+    EXPENSE_RATE_OPTIONS: EXPENSE_RATE_OPTIONS,
+    DISCOUNT_RISK_OPTIONS: DISCOUNT_RISK_OPTIONS,
+    INDUSTRY_MAP: INDUSTRY_MAP,
+    calculate: calculate,
+    formatYen: formatYen,
+    formatMan: formatMan,
+    formatSignedMan: formatSignedMan
+  };
+});
+
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  var Calc = window.Tool30InvoiceCalc;
+  if (!Calc) return;
+
+  var params = new URLSearchParams(window.location.search || "");
+  var mode = (params.get("mode") || "").toLowerCase();
+  var isDemo = mode === "demo";
+  var isEmbed = mode === "embed";
+  var isCleanMode = isDemo || isEmbed;
+
+  var el = {
+    topNav: document.getElementById("topNav"),
+    portalBackLink: document.getElementById("portalBackLink"),
+    demoBanner: document.getElementById("demoBanner"),
+    salesSelect: document.getElementById("salesSelect"),
+    expenseSelect: document.getElementById("expenseSelect"),
+    industrySelect: document.getElementById("industrySelect"),
+    discountSelect: document.getElementById("discountSelect"),
+    calcBtn: document.getElementById("calcBtn"),
+    resBadge: document.getElementById("resBadge"),
+    resTitle: document.getElementById("resTitle"),
+    resSummary: document.getElementById("resSummary"),
+    kpiBestTax: document.getElementById("kpiBestTax"),
+    kpiBestMethod: document.getElementById("kpiBestMethod"),
+    kpiRegVsExempt: document.getElementById("kpiRegVsExempt"),
+    kpiDiscountLoss: document.getElementById("kpiDiscountLoss"),
+    kpiTwoVsKanni: document.getElementById("kpiTwoVsKanni"),
+    kpiPostSpecial: document.getElementById("kpiPostSpecial"),
+    kpiBreakeven: document.getElementById("kpiBreakeven"),
+    miniCtaBar: document.getElementById("miniCtaBar"),
+    compareTableBody: document.getElementById("compareTableBody"),
+    netChartWrap: document.getElementById("netChartWrap"),
+    burdenChartWrap: document.getElementById("burdenChartWrap"),
+    nextStepsList: document.getElementById("nextStepsList"),
+    rationaleList: document.getElementById("rationaleList"),
+    ctaSection: document.getElementById("ctaSection"),
+    ctaBadge: document.getElementById("ctaBadge"),
+    ctaHeading: document.getElementById("ctaHeading"),
+    ctaBody: document.getElementById("ctaBody"),
+    ctaActions: document.getElementById("ctaActions"),
+    ctaNote: document.getElementById("ctaNote"),
+    footerLinks: document.getElementById("footerLinks"),
+    siteFooter: document.getElementById("siteFooter")
+  };
+
+  function applyCleanMode() {
+    if (!isCleanMode) return;
+
+    if (el.demoBanner) {
+      el.demoBanner.classList.add("is-visible");
+      if (isEmbed) {
+        el.demoBanner.textContent = "埋め込み表示モード（外部リンク・PR導線を非表示化しています）";
+      }
+    }
+    if (el.portalBackLink) el.portalBackLink.remove();
+    if (el.miniCtaBar) el.miniCtaBar.remove();
+    if (el.footerLinks) el.footerLinks.remove();
+    if (isEmbed && el.siteFooter) el.siteFooter.classList.add("is-hidden");
+
+    if (el.ctaSection) {
+      if (isEmbed) {
+        el.ctaSection.remove();
+      } else {
+        if (el.ctaBadge) el.ctaBadge.textContent = "デモモード表示中（社内共有・提案用クリーン画面）";
+        if (el.ctaHeading) el.ctaHeading.textContent = "インボイス対応・会計ソフト＆税務整理ガイド（デモ枠）";
+        if (el.ctaBody) {
+          el.ctaBody.textContent = "※デモモード：通常公開版では、試算結果に合わせてクラウド会計ソフトのインボイス対応比較・FP家計見直しガイド・税理士比較ガイドをご案内します。";
+        }
+        if (el.ctaActions) {
+          el.ctaActions.innerHTML = "";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-disabled";
+          btn.disabled = true;
+          btn.textContent = "インボイス対応・会計ソフトガイドを見る（デモボタン）";
+          el.ctaActions.appendChild(btn);
+        }
+        if (el.ctaNote) el.ctaNote.remove();
+      }
+    }
+
+    // 念のため残存する外部リンクDOMを完全隔離
+    var extLinks = document.querySelectorAll("a[target=_blank]"); for (var i = 0; i < extLinks.length; i++) { extLinks[i].remove(); }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderBarSvg(items, maxVal, unitSuffix, valueFormatter) {
+    var width = 420;
+    var height = 210;
+    var padLeft = 112;
+    var padRight = 76;
+    var padTop = 18;
+    var rowGap = 44;
+    var barH = 26;
+    var maxBarW = width - padLeft - padRight;
+    var safeMax = Math.max(maxVal, 1);
+
+    var svg = [
+      '<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="比較グラフ">'
+    ];
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      var y = padTop + i * rowGap;
+      var ratio = Math.max(0, Math.min(1, item.value / safeMax));
+      var barW = Math.max(4, Math.round(maxBarW * ratio));
+      svg.push(
+        '<text x="' + (padLeft - 8) + '" y="' + (y + 17) + '" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">' +
+          escapeHtml(item.label) +
+        "</text>"
+      );
+      svg.push(
+        '<rect x="' + padLeft + '" y="' + y + '" width="' + maxBarW + '" height="' + barH + '" rx="6" fill="#e2e8f0" />'
+      );
+      svg.push(
+        '<rect x="' + padLeft + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="6" fill="' + item.color + '" />'
+      );
+      svg.push(
+        '<text x="' + (padLeft + barW + 6) + '" y="' + (y + 17) + '" font-size="12" font-weight="800" fill="#0f172a">' +
+          escapeHtml(valueFormatter(item.value) + unitSuffix) +
+        "</text>"
+      );
+    }
+    svg.push("</svg>");
+    return svg.join("");
+  }
+
+  function renderResult(res) {
+    el.resBadge.textContent = res.verdictBadge;
+    el.resTitle.textContent = res.verdictTitle;
+    el.resSummary.textContent = res.verdictSummary;
+
+    el.kpiBestTax.textContent = Calc.formatMan(res.bestRegistered.tax);
+    el.kpiBestMethod.textContent = "最適方式：" + res.bestRegistered.name;
+
+    el.kpiRegVsExempt.textContent = Calc.formatSignedMan(res.regVsExemptDiff);
+    el.kpiDiscountLoss.textContent =
+      "値引き影響 " + Calc.formatMan(res.discountLossYen) + "（" + res.input.discountRiskPct + "%）";
+
+    if (res.twoWariVsKanniWinner === "twoWari") {
+      el.kpiTwoVsKanni.textContent = "2割特例 有利";
+    } else if (res.twoWariVsKanniWinner === "kanni") {
+      el.kpiTwoVsKanni.textContent = "簡易課税 有利";
+    } else {
+      el.kpiTwoVsKanni.textContent = "同額（2割手軽）";
+    }
+    el.kpiPostSpecial.textContent =
+      "終了後目安：" + res.postSpecialBest.name + " " + Calc.formatMan(res.postSpecialBest.tax);
+
+    el.kpiBreakeven.textContent = res.breakevenDiscountPct.toFixed(1) + "%";
+
+    // 4パターン比較表
+    var rows = [
+      {
+        label: "免税維持（値引き" + res.input.discountRiskPct + "%想定）",
+        tax: 0,
+        disc: res.discountLossYen,
+        net: res.netExempt,
+        best: res.regVsExemptDiff < 0
+      },
+      {
+        label: "インボイス登録：2割特例",
+        tax: res.taxTwoWari,
+        disc: 0,
+        net: res.netTwoWari,
+        best: res.regVsExemptDiff >= 0 && res.bestRegistered.key === "twoWari"
+      },
+      {
+        label: "インボイス登録：簡易課税（" + res.input.deemedPct + "%）",
+        tax: res.taxKanni,
+        disc: 0,
+        net: res.netKanni,
+        best: res.regVsExemptDiff >= 0 && res.bestRegistered.key === "kanni"
+      },
+      {
+        label: "インボイス登録：原則課税（概算）",
+        tax: res.taxGensoku,
+        disc: 0,
+        net: res.netGensoku,
+        best: res.regVsExemptDiff >= 0 && res.bestRegistered.key === "gensoku"
+      }
+    ];
+
+    el.compareTableBody.innerHTML = rows
+      .map(function (r) {
+        return (
+          '<tr class="' + (r.best ? "is-best" : "") + '">' +
+          "<td>" + escapeHtml(r.label) + (r.best ? " ★" : "") + "</td>" +
+          "<td>" + escapeHtml(Calc.formatYen(r.tax)) + "</td>" +
+          "<td>" + escapeHtml(Calc.formatYen(r.disc)) + "</td>" +
+          "<td><strong>" + escapeHtml(Calc.formatYen(r.net)) + "</strong></td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    // SVG1: 4パターン年間手元残高
+    var netMax = Math.max(res.netExempt, res.netTwoWari, res.netKanni, res.netGensoku, 10000);
+    el.netChartWrap.innerHTML = renderBarSvg(
+      [
+        { label: "免税維持", value: Math.max(0, res.netExempt), color: "#64748b" },
+        { label: "2割特例", value: Math.max(0, res.netTwoWari), color: "#0d9488" },
+        { label: "簡易課税", value: Math.max(0, res.netKanni), color: "#0f3d5e" },
+        { label: "原則課税", value: Math.max(0, res.netGensoku), color: "#3b82f6" }
+      ],
+      netMax,
+      "",
+      function (v) {
+        return Calc.formatMan(v);
+      }
+    );
+
+    // SVG2: 年間負担比較（消費税納付額 vs 免税値引き影響）
+    var burdenMax = Math.max(res.taxTwoWari, res.taxKanni, res.taxGensoku, res.discountLossYen, 10000);
+    el.burdenChartWrap.innerHTML = renderBarSvg(
+      [
+        { label: "2割特例 納税", value: res.taxTwoWari, color: "#0d9488" },
+        { label: "簡易課税 納税", value: res.taxKanni, color: "#0f3d5e" },
+        { label: "原則課税 納税", value: res.taxGensoku, color: "#f59e0b" },
+        { label: "免税 値引き減", value: res.discountLossYen, color: "#ef4444" }
+      ],
+      burdenMax,
+      "",
+      function (v) {
+        return Calc.formatMan(v);
+      }
+    );
+
+    // 準備3ステップ
+    el.nextStepsList.innerHTML = res.steps
+      .map(function (s) {
+        return "<li>" + escapeHtml(s) + "</li>";
+      })
+      .join("");
+
+    // 算出根拠
+    el.rationaleList.innerHTML = res.rationale
+      .map(function (r) {
+        return "<li>" + escapeHtml(r) + "</li>";
+      })
+      .join("");
+
+    // テレメトリ計測（CRO統一：SimTelemetry.track("sim_result_view")）
+    if (!isCleanMode && window.SimTelemetry && typeof window.SimTelemetry.track === "function") {
+      try {
+        window.SimTelemetry.track("sim_result_view", {
+          toolId: "invoice_vs_exempt_saver_30s",
+          salesMan: res.input.salesMan,
+          expenseRatePct: res.input.expenseRatePct,
+          industryType: res.input.industryType,
+          discountRiskPct: res.input.discountRiskPct,
+          bestMethod: res.bestRegistered.key,
+          recommendCta: res.recommendCta
+        });
+      } catch (e) {
+        // 計測失敗時もUI表示は継続
+      }
+    }
+  }
+
+  function runCalc() {
+    var result = Calc.calculate({
+      salesMan: Number(el.salesSelect.value),
+      expenseRatePct: Number(el.expenseSelect.value),
+      industryType: el.industrySelect.value,
+      discountRiskPct: Number(el.discountSelect.value)
+    });
+    renderResult(result);
+  }
+
+  applyCleanMode();
+  el.calcBtn.addEventListener("click", runCalc);
+  el.salesSelect.addEventListener("change", runCalc);
+  el.expenseSelect.addEventListener("change", runCalc);
+  el.industrySelect.addEventListener("change", runCalc);
+  el.discountSelect.addEventListener("change", runCalc);
+
+  runCalc();
+})();
+
+  </script>
+</body>
+</html>

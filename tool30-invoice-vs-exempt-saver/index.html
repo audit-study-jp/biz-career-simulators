@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター｜無料Webツール</title>
+  <meta name="description" content="全4問・30秒・登録不要。年間課税売上高・経費率・業種区分・値引き交渉リスクから、2割特例・簡易課税・原則課税の消費税納付目安と免税維持との手取り差額をブラウザ完結で試算します（一般公開税率ベースの概算試算）。" />
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool30-invoice-vs-exempt-saver/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター" />
+  <meta property="og:description" content="4問・30秒で2割特例・簡易課税・原則課税の消費税納付額と免税維持（値引きリスク反映）の手取り差額を無料比較。" />
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool30-invoice-vs-exempt-saver/" />
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool30.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター",
+        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool30-invoice-vs-exempt-saver/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2割特例と簡易課税はどちらが有利になりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2割特例は売上消費税額の20%（みなし仕入率80%相当）を納付する制度のため、第3種〜第6種（みなし仕入率70%〜40%）の業種では2割特例が有利になりやすい一方、第1種卸売業（みなし仕入率90%）では簡易課税の方が納付額を抑えられる傾向があります。適用要件や対象期間は税務署または税理士へご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "免税事業者のまま値引き交渉を受けた場合、何%の値引きからインボイス登録が有利ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "標準税率10%の税込売上ベースで2割特例を適用できる場合、消費税納付額は税込売上の約1.82%相当となるため、取引先からの値引きが約2%以上になる見込みならインボイス登録の方が手元残高が多くなりやすい計算です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "本シミュレーターの試算結果はそのまま消費税の申告額として使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。本ツールは一般公開されている標準税率10%・2割特例・簡易課税みなし仕入率に基づく簡易概算試算であり、個別の税務相談や申告書作成代行（税理士独占業務）ではありません。軽減税率8%や非課税売上、2割特例の適用対象期間等の個別要件は必ず税務署または税理士へご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "入力した売上や経費率のデータが外部へ送信されることはありませんか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。すべての計算およびSVGグラフ描画はお使いのブラウザ内のみで完結しており、入力データが外部サーバーへ送信・保存されることは一切ありません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "外部記事リンクを除いたデモ画面や埋め込み・オフライン単体HTMLで表示できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。URL末尾に ?mode=demo または ?mode=embed を付けると外部リンク・PR導線を非表示にしたクリーン表示に切り替わり、オフライン単体HTML版（standalone-demo.html）も利用可能です。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="top-nav" id="topNav">
+        <a class="back-link" id="portalBackLink" href="../">← 無料ツール一覧へ</a>
+        <div class="badge-row">
+          <span class="pill pill-gold">全4問・30秒</span>
+          <span class="pill">登録不要・無料</span>
+          <span class="pill">一般税率概算試算</span>
+        </div>
+      </div>
+      <h1>インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター</h1>
+      <p class="hero-sub">年間課税売上高・経費率・業種区分・値引き交渉リスクから、2割特例・簡易課税・原則課税の消費税納付目安と免税維持との手取り差額を即時比較。</p>
+      <div class="demo-banner" id="demoBanner" role="status">
+        デモモード表示中（外部リンク・PR導線を非表示化しています）
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: 4問入力 -->
+    <section class="card" aria-labelledby="sec1Title">
+      <h2 class="section-title" id="sec1Title">
+        <span class="step-num">1</span>
+        4つの条件を選んで30秒概算試算
+      </h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="salesSelect">Q1. 年間課税売上高（税込・目安）</label>
+          <select id="salesSelect">
+            <option value="100">100万円</option>
+            <option value="200">200万円</option>
+            <option value="300">300万円</option>
+            <option value="400">400万円</option>
+            <option value="500" selected>500万円</option>
+            <option value="600">600万円</option>
+            <option value="700">700万円</option>
+            <option value="800">800万円</option>
+            <option value="900">900万円</option>
+            <option value="1000">1,000万円</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expenseSelect">Q2. 経費率（売上に対する経費の割合）</label>
+          <select id="expenseSelect">
+            <option value="10">10%（低経費・知識労働型）</option>
+            <option value="20">20%</option>
+            <option value="30" selected>30%（標準的なフリーランス）</option>
+            <option value="40">40%</option>
+            <option value="50">50%</option>
+            <option value="60">60%（外注・仕入が多め）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="industrySelect">Q3. 業種区分（簡易課税みなし仕入率）</label>
+          <select id="industrySelect">
+            <option value="type1">第1種：卸売業（みなし仕入率 90%）</option>
+            <option value="type2">第2種：小売業（みなし仕入率 80%）</option>
+            <option value="type3">第3種：製造・建設業等（みなし仕入率 70%）</option>
+            <option value="type4">第4種：飲食・その他（みなし仕入率 60%）</option>
+            <option value="type5" selected>第5種：IT・コンサル・Web・サービス等（50%）</option>
+            <option value="type6">第6種：不動産業（みなし仕入率 40%）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="discountSelect">Q4. 免税維持時の値引き交渉リスク</label>
+          <select id="discountSelect">
+            <option value="0">0%（取引先からの値引きなし）</option>
+            <option value="2">2%（軽微な単価調整）</option>
+            <option value="5" selected>5%（消費税相当の折半想定）</option>
+            <option value="10">10%（消費税分を満額減額想定）</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="calcBtn" style="width:100%;">▶ インボイス登録 vs 免税維持の手取り差額＆2割特例を試算する</button>
+    </section>
+
+    <!-- Step 2: 試算結果＆SVG2種 -->
+    <section class="card" id="resultSection" aria-labelledby="sec2Title">
+      <h2 class="section-title" id="sec2Title">
+        <span class="step-num">2</span>
+        インボイス登録 vs 免税維持 概算比較＆有利判定
+      </h2>
+
+      <div class="result-hero">
+        <span class="diag-badge" id="resBadge">-</span>
+        <div class="diag-title" id="resTitle">-</div>
+        <p class="diag-summary" id="resSummary">-</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box kpi-accent">
+          <div class="kpi-label">登録時 最適方式の年間納税目安</div>
+          <div class="kpi-val" id="kpiBestTax">-</div>
+          <div class="kpi-sub" id="kpiBestMethod">最適方式：-</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">免税維持との年間手取り差額</div>
+          <div class="kpi-val" id="kpiRegVsExempt">-</div>
+          <div class="kpi-sub" id="kpiDiscountLoss">値引き影響 -</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">2割特例 vs 簡易課税 判定</div>
+          <div class="kpi-val" id="kpiTwoVsKanni">-</div>
+          <div class="kpi-sub" id="kpiPostSpecial">特例終了後目安：-</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">損益分岐の値引き率目安</div>
+          <div class="kpi-val" id="kpiBreakeven">-</div>
+          <div class="kpi-sub">これ超の値引きなら登録有利</div>
+        </div>
+      </div>
+
+      <div class="mini-cta-bar" id="miniCtaBar">
+        <span>試算結果に合う会計ソフト選び・手取り防衛ガイドをすぐ確認できます</span>
+        <a class="mini-cta-link" id="miniCtaLink" href="#ctaSection">自分の条件に合う対策ガイドを見る ↓</a>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table" aria-label="4パターン比較表">
+          <thead>
+            <tr>
+              <th>比較パターン</th>
+              <th>消費税納付目安</th>
+              <th>値引き影響額</th>
+              <th>手元残高目安（所得税等控除前）</th>
+            </tr>
+          </thead>
+          <tbody id="compareTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <p class="chart-title">4パターン 年間手元残高の比較（消費税・値引き反映後）</p>
+          <div id="netChartWrap"></div>
+        </div>
+        <div class="chart-card">
+          <p class="chart-title">消費税納付額 vs 免税値引き影響の年間負担比較</p>
+          <div id="burdenChartWrap"></div>
+        </div>
+      </div>
+
+      <h3 class="chart-title">今から進めるインボイス・確定申告対策 3ステップ</h3>
+      <ol class="steps-list" id="nextStepsList"></ol>
+
+      <h3 class="chart-title">算出根拠（一般公開税率・標準税率10%モデル）</h3>
+      <ul class="rationale-list" id="rationaleList"></ul>
+    </section>
+
+    <!-- Step 3: 家計note自然送客CTA（実在公開note 3本・生アフィURL 0件） -->
+    <section class="cta-box" id="ctaSection" aria-labelledby="ctaHeading">
+      <span class="cta-tag" id="ctaBadge">お金の棚卸しノート（公開解説ガイド）</span>
+      <h2 class="section-title" id="ctaHeading">インボイス対応・会計ソフト＆手取り防衛をガイドで確認する</h2>
+      <p id="ctaBody" style="margin:0;font-size:14px;color:#334155;">
+        2割特例・簡易課税に対応したクラウド会計ソフト（マネーフォワード確定申告等）の選び方から、FP無料相談『おかねの道しるべ』の活用準備、税理士比較まで公開noteで整理しています。
+      </p>
+      <div class="cta-actions" id="ctaActions">
+        <a class="btn btn-primary" id="accountingGuideLink" href="https://note.com/kakei_tenken_lab/n/nf25c5c07fa90" target="_blank" rel="noopener noreferrer">【おすすめ】インボイス対応クラウド会計ソフト＆青色申告ガイド（note） →</a>
+        <a class="btn btn-accent" id="fpGuideLink" href="https://note.com/kakei_tenken_lab/n/nba964610fe97" target="_blank" rel="noopener noreferrer">手取り防衛＆家計・FP無料相談『おかねの道しるべ』準備ガイド（note） →</a>
+        <a class="btn btn-outline" id="taxProGuideLink" href="https://note.com/kakei_tenken_lab/n/n7d675521bc8b" target="_blank" rel="noopener noreferrer">売上規模が大きい方向け：税理士比較・相談ガイド（note） →</a>
+      </div>
+      <p id="ctaNote" style="margin:8px 0 0;font-size:12px;color:#475569;">
+        ※各解説記事（お金の棚卸しノート）にはプロモーション・PRリンクが含まれる場合があります。
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card faq-list" aria-labelledby="faqTitle">
+      <h2 class="section-title" id="faqTitle">よくあるご質問</h2>
+      <details>
+        <summary>2割特例と簡易課税はどちらが有利になりますか？</summary>
+        <p>2割特例は売上消費税額の20%（みなし仕入率80%相当）を納付する制度のため、第3種〜第6種（みなし仕入率70%〜40%）の業種では2割特例が有利になりやすい一方、第1種卸売業（みなし仕入率90%）では簡易課税の方が納付額を抑えられる傾向があります。適用要件や対象期間は税務署または税理士へご確認ください。</p>
+      </details>
+      <details>
+        <summary>免税事業者のまま値引き交渉を受けた場合、何%の値引きからインボイス登録が有利ですか？</summary>
+        <p>標準税率10%の税込売上ベースで2割特例を適用できる場合、消費税納付額は税込売上の約1.82%相当となるため、取引先からの値引きが約2%以上になる見込みならインボイス登録の方が手元残高が多くなりやすい計算です。</p>
+      </details>
+      <details>
+        <summary>本シミュレーターの試算結果はそのまま消費税の申告額として使えますか？</summary>
+        <p>いいえ。本ツールは一般公開されている標準税率10%・2割特例・簡易課税みなし仕入率に基づく簡易概算試算であり、個別の税務相談や申告書作成代行（税理士独占業務）ではありません。軽減税率8%や非課税売上、2割特例の適用対象期間等の個別要件は必ず税務署または税理士へご確認ください。</p>
+      </details>
+      <details>
+        <summary>入力した売上や経費率のデータが外部へ送信されることはありませんか？</summary>
+        <p>はい。すべての計算およびSVGグラフ描画はお使いのブラウザ内のみで完結しており、入力データが外部サーバーへ送信・保存されることは一切ありません。</p>
+      </details>
+      <details>
+        <summary>外部記事リンクを除いたデモ画面や埋め込み・オフライン単体HTMLで表示できますか？</summary>
+        <p>はい。URL末尾に ?mode=demo または ?mode=embed を付けると外部リンク・PR導線を非表示にしたクリーン表示に切り替わり、オフライン単体HTML版（standalone-demo.html）も利用可能です。</p>
+      </details>
+    </section>
+
+    <!-- 免責事項（税理士法ガード必須3箇所） -->
+    <section class="disclaimer-box" aria-label="ご利用上の注意・免責事項">
+      <strong>ご利用上の注意・免責事項（重要）</strong>
+      <ul>
+        <li>本シミュレーターは一般公開されている消費税率（標準税率10%）・2割特例・簡易課税みなし仕入率に基づく簡易概算試算であり、個別の税務相談・税務代理・申告書作成代行（税理士独占業務）には該当しません。</li>
+        <li>2割特例の適用要件・対象期間、簡易課税制度選択届出書の提出期限、軽減税率（8%）や非課税取引、免税事業者からの仕入に係る経過措置等の個別事情により実際の税額や有利不利は変動します。最終判断は必ず所轄の税務署または税理士へご確認ください。</li>
+        <li>本ツールの計算およびグラフ描画はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信や個人情報の保存は一切ありません。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-links" id="footerLinks">
+      <a href="../">無料ツール一覧へ戻る</a>
+      <a href="../tool28-sidejob-blue-tax-saver/">副業・青色65万控除 30秒試算</a>
+      <a href="../tool2-sole-vs-microcorp/">個人vsマイクロ法人試算</a>
+      <a href="../tool3-blue-return-check/">青色申告・会計ソフト診断</a>
+    </div>
+    <div>インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター</div>
+  </footer>
+
+  <script src="../assets/js/sim-ref-tracker.js" defer></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "appId": "tool30-invoice-vs-exempt-saver",
+  "toolId": "invoice_vs_exempt_saver_30s",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18",
+  "title": "インボイス登録 vs 免税事業者 手取り差額＆2割特例 30秒シミュレーター",
+  "shortTitle": "インボイス vs 免税 手取り差額＆2割特例 30秒試算",
+  "subtitle": "全4問・30秒・登録不要。年間課税売上高・経費率・業種区分・値引き交渉リスクから、2割特例・簡易課税・原則課税の消費税納付目安と免税維持との手取り差額をブラウザ完結で試算します。",
+  "defaultRef": "tool30-direct",
+  "modeConfig": {
+    "demoQueryParam": "mode",
+    "demoQueryValue": "demo",
+    "embedQueryValue": "embed",
+    "hideExternalCtaInDemoMode": true,
+    "demoFallbackNotice": {
+      "badge": "デモモード表示中（社内共有・提案用クリーン画面）",
+      "headline": "インボイス対応・会計ソフト＆税務整理ガイド（デモ枠）",
+      "body": "※デモモード：通常公開版では、試算結果に合わせてクラウド会計ソフトのインボイス対応比較・FP家計見直しガイド・税理士比較ガイド（note）をご案内します。",
+      "ctaLabel": "インボイス対応・会計ソフトガイドを見る（デモボタン）",
+      "ctaDisabled": true
+    }
+  },
+  "links": {
+    "accountingGuide": {
+      "label": "【おすすめ】インボイス対応クラウド会計ソフト＆青色申告ガイド（note） →",
+      "url": "https://note.com/kakei_tenken_lab/n/nf25c5c07fa90"
+    },
+    "fpGuide": {
+      "label": "手取り防衛＆家計・FP無料相談『おかねの道しるべ』準備ガイド（note） →",
+      "url": "https://note.com/kakei_tenken_lab/n/nba964610fe97"
+    },
+    "taxProGuide": {
+      "label": "売上規模が大きい方向け：税理士比較・相談ガイド（note） →",
+      "url": "https://note.com/kakei_tenken_lab/n/n7d675521bc8b"
+    }
+  },
+  "disclaimer": {
+    "taxLaw": "本シミュレーターは一般公開されている消費税率（標準税率10%）・2割特例・簡易課税みなし仕入率に基づく簡易概算試算であり、個別の税務相談・税務代理・申告書作成代行（税理士独占業務）には該当しません。",
+    "requirements": "2割特例の適用要件・対象期間、簡易課税制度選択届出書の提出期限、軽減税率（8%）や非課税取引、免税事業者からの仕入に係る経過措置等の個別事情により実際の税額や有利不利は変動します。最終判断は必ず所轄の税務署または税理士へご確認ください。",
+    "privacy": "本ツールの計算およびグラフ描画はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信や個人情報の保存は一切ありません。"
+  }
+}
