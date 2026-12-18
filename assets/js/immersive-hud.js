@@ -50,6 +50,53 @@
         subPrefix: "要確認検知: ",
       };
     }
+    if (document.getElementById("kpiBestTax")) {
+      return {
+        kicker: "LIVE インボイス試算",
+        label: "最適方式の年間消費税目安",
+        valId: "kpiBestTax",
+        subId: "kpiRegVsExempt",
+        subPrefix: "免税比差額: ",
+      };
+    }
+    if (document.getElementById("kpiMonthlyYen")) {
+      return {
+        kicker: "LIVE AI開発ROI試算",
+        label: "月間工数価値換算",
+        valId: "kpiMonthlyYen",
+        subId: "kpiSavedHours",
+        subPrefix: "月間削減目安: ",
+      };
+    }
+    if (document.getElementById("kpiScore")) {
+      return {
+        kicker: "LIVE 冬旅＆サウナ診断",
+        label: "冬旅コスパ総合スコア",
+        valId: "kpiScore",
+        subId: "kpiStayPerPerson",
+        subPrefix: "1人宿泊目安: ",
+      };
+    }
+    if (document.getElementById("resRange")) {
+      return {
+        kicker: "LIVE IT市場価値診断",
+        label: "想定市場価値レンジ",
+        valId: "resRange",
+        subId: "kpiGap",
+        subPrefix: "中央値ギャップ: ",
+        emptyFallback: "30秒で即時算出",
+      };
+    }
+    if (document.getElementById("kpiNetDiff")) {
+      return {
+        kicker: "LIVE マイクロ法人比較",
+        label: "維持費込み年間手取り差額",
+        valId: "kpiNetDiff",
+        subId: "kpiSocialSaving",
+        subPrefix: "社保概算差: ",
+        emptyFallback: "30秒で即時比較",
+      };
+    }
     return null;
   }
 
@@ -83,15 +130,17 @@
 
     function syncHud() {
       if (!valEl || !hudVal) return;
-      var nextVal = (valEl.textContent || "-").trim();
-      var nextSub = subEl ? (cfg.subPrefix + (subEl.textContent || "-").trim()) : "";
+      var rawVal = (valEl.textContent || "").trim();
+      var nextVal = rawVal || cfg.emptyFallback || "-";
+      var rawSub = subEl ? (subEl.textContent || "").trim() : "";
+      var nextSub = rawSub ? (cfg.subPrefix + rawSub) : "条件入力でリアルタイム更新";
       if (hudVal.textContent !== nextVal) {
         hudVal.textContent = nextVal;
         hud.classList.add("im-pulse");
         clearTimeout(pulseTimer);
         pulseTimer = setTimeout(function () { hud.classList.remove("im-pulse"); }, 420);
       }
-      if (hudSub && nextSub) hudSub.textContent = nextSub;
+      if (hudSub) hudSub.textContent = nextSub;
     }
 
     syncHud();
@@ -104,6 +153,11 @@
   }
 
   function init() {
+    try {
+      var mode = (new URLSearchParams(window.location.search).get("mode") || "").toLowerCase();
+      if (mode === "embed") document.body.classList.add("mode-embed");
+      else if (mode === "demo") document.body.classList.add("mode-demo");
+    } catch (e) {}
     bindAllRanges();
     mountHud();
   }
