@@ -425,6 +425,24 @@ select {
   margin-top: 12px;
 }
 
+.btn-cta-hero {
+  min-height: 52px;
+  font-size: 15.5px;
+  box-shadow: 0 4px 12px rgba(15, 61, 94, 0.22);
+}
+
+.cta-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .cta-sub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .faq-list details {
   border: 1px solid var(--border);
   border-radius: 8px;

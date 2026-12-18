@@ -21,12 +21,16 @@
     }
   },
   "links": {
+    "invoiceGuide": {
+      "label": "【インボイス専用】2割特例・簡易課税・免税の選び方＆会計ソフト比較ガイド（note）を読む →",
+      "url": "https://note.com/kakei_tenken_lab/n/n8ae2000204d6"
+    },
     "accountingGuide": {
-      "label": "【おすすめ】インボイス対応クラウド会計ソフト＆青色申告ガイド（note） →",
+      "label": "クラウド会計ソフト＆青色65万円控除ガイド（note） →",
       "url": "https://note.com/kakei_tenken_lab/n/nf25c5c07fa90"
     },
     "fpGuide": {
-      "label": "手取り防衛＆家計・FP無料相談『おかねの道しるべ』準備ガイド（note） →",
+      "label": "手取り防衛＆FP無料相談『おかねの道しるべ』準備ガイド（note） →",
       "url": "https://note.com/kakei_tenken_lab/n/nba964610fe97"
     },
     "taxProGuide": {
