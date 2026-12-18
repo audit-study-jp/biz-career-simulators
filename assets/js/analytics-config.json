@@ -1,6 +1,7 @@
 {
-  "schemaVersion": "2026-12-17",
+  "schemaVersion": "2026-12-18",
+  "cloudflareBeaconToken": "",
   "ga4MeasurementId": "",
   "beaconEndpoint": "",
-  "notes": "Set ga4MeasurementId (e.g. G-XXXXXXXXXX) or https beaconEndpoint to enable live delivery across all 13 pages with zero HTML edits. Leave blank for zero-outbound safe mode."
+  "notes": "Set cloudflareBeaconToken (cookie-free, zero-cost Cloudflare Web Analytics), ga4MeasurementId (e.g. G-XXXXXXXXXX), or https beaconEndpoint to enable live delivery across all 30 tools + portal with zero HTML edits. Leave blank for zero-outbound safe mode."
 }

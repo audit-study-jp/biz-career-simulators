@@ -68,6 +68,8 @@
     if (back && back.parentNode) back.parentNode.removeChild(back);
     var fl = document.getElementById('footerLinks');
     if (fl && fl.parentNode) fl.parentNode.removeChild(fl);
+    var mini = document.getElementById('miniCtaBar');
+    if (mini && mini.parentNode) mini.parentNode.removeChild(mini);
 
     var n = (state.config.modeConfig && state.config.modeConfig.demoFallbackNotice) || DEFAULT_CONFIG.modeConfig.demoFallbackNotice;
     document.getElementById('ctaBadge').textContent = n.badge;

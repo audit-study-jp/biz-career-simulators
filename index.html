@@ -714,13 +714,53 @@
     .faq-item p { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.68; }
     .disclaimer { border-top: 1px solid var(--border); padding: 24px 0 44px; font-size: 0.82rem; color: var(--muted); }
     .disclaimer p { margin: 0 0 6px; }
+    .peak-quick-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .peak-quick-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .peak-quick-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .peak-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 800;
+      min-height: 44px;
+      transition: background 0.15s ease;
+    }
+    .peak-chip:hover { background: rgba(255, 255, 255, 0.22); }
     @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
       .hooks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 560px) {
-      .hero { padding: 20px 0 16px; }
-      .hero-card { padding: 24px 18px; border-radius: 16px; }
+      .hero { padding: 12px 0 12px; }
+      .hero-card { padding: 16px 14px; border-radius: 14px; }
+      .hero-eyebrow { margin-bottom: 8px; font-size: 0.74rem; padding: 4px 10px; }
+      .hero h1 { font-size: 1.28rem; margin-bottom: 6px; }
+      .hero p { display: none; }
+      .feature-pills { gap: 6px; }
+      .pill { font-size: 0.72rem; padding: 3px 8px; }
+      .peak-quick-links { grid-template-columns: 1fr; gap: 6px; }
       .tool-card, .hooks-section, .compare-section, .portal-faq-section { padding: 20px 18px; }
       .hooks-grid { grid-template-columns: 1fr; }
     }
@@ -752,6 +792,15 @@
           <span class="pill">Canvas PNG画像保存</span>
           <span class="pill">config.json 設定分離</span>
           <span class="pill">単体HTMLオフライン版同梱</span>
+        </div>
+        <div class="peak-quick-bar" id="peakQuickBar" aria-label="年明けピーク注目ツール4選">
+          <div class="peak-quick-label">▶ いま注目：年明け転職・リスキリング・確定申告 30秒試算</div>
+          <div class="peak-quick-links">
+            <a class="peak-chip" href="./tool1-it-salary/?ref=portal-peak-top"><span>① IT転職・年収アップ30秒診断</span><span>→</span></a>
+            <a class="peak-chip" href="./tool27-ai-dev-training-roi/?ref=portal-peak-top"><span>㉗ AI駆動開発・研修ROI 30秒試算</span><span>→</span></a>
+            <a class="peak-chip" href="./tool28-sidejob-blue-tax-saver/?ref=portal-peak-top"><span>㉘ 副業・青色65万控除 節税試算</span><span>→</span></a>
+            <a class="peak-chip" href="./tool30-invoice-vs-exempt-saver/?ref=portal-peak-top"><span>㉚ インボイス vs 免税 手取り差額</span><span>→</span></a>
+          </div>
         </div>
       </div>
       <div id="demoBanner" class="demo-banner" role="status">

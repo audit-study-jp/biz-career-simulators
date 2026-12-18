@@ -16,8 +16,8 @@
     },
     links: {
       individualPrimary: {
-        label: '【個人向け】AI駆動開発・Claude Code実践＆研修比較ガイド（note）を見る →',
-        url: 'https://note.com/eng_tenshoku'
+        label: '【個人向け】AI駆動開発・Claude Code実践＆スクール比較ガイド（note）を見る →',
+        url: 'https://note.com/eng_tenshoku/n/n1810ae06d8a2'
       },
       individualSecondary: {
         label: 'エンジニアのAIスキル投資・年収アップ比較記事（note）を読む →',
@@ -28,8 +28,8 @@
         url: 'https://coconala.com/users/4188561#services'
       },
       orgSecondary: {
-        label: 'AI駆動開発研修・Claude Code研修の比較ガイド（note）を確認する →',
-        url: 'https://note.com/eng_tenshoku'
+        label: 'AI駆動開発研修・Claude Code実践比較ガイド（note）を確認する →',
+        url: 'https://note.com/eng_tenshoku/n/n1810ae06d8a2'
       }
     }
   };
@@ -68,6 +68,8 @@
     if (back && back.parentNode) back.parentNode.removeChild(back);
     var fl = document.getElementById('footerLinks');
     if (fl && fl.parentNode) fl.parentNode.removeChild(fl);
+    var mini = document.getElementById('miniCtaBar');
+    if (mini && mini.parentNode) mini.parentNode.removeChild(mini);
 
     var n = (state.config.modeConfig && state.config.modeConfig.demoFallbackNotice) || DEFAULT_CONFIG.modeConfig.demoFallbackNotice;
     document.getElementById('ctaBadge').textContent = n.badge;

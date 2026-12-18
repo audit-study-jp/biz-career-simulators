@@ -1,13 +1,14 @@
-/* Common ref propagation & PII-free CTA/conversion telemetry helper across all 12 tools + portal */
+/* Common ref propagation & PII-free CTA/conversion telemetry helper across all 30 tools + portal */
 (function (w, d) {
   "use strict";
 
   var params = new URLSearchParams(w.location.search || "");
-  var isDemo = w.APP_FORCE_DEMO === true || params.get("mode") === "demo";
+  var modeParam = (params.get("mode") || "").toLowerCase();
+  var isDemo = w.APP_FORCE_DEMO === true || modeParam === "demo" || modeParam === "embed";
   if (isDemo) {
     w.SimTelemetry = {
       isDemo: true,
-      getToolId: function () { return "demo"; },
+      getToolId: function () { return modeParam === "embed" ? "embed" : "demo"; },
       getRef: function () { return ""; },
       getQueue: function () { return []; },
       track: function () {},
@@ -19,6 +20,7 @@
 
   var SAFE_TOKEN_RE = /^[a-zA-Z0-9_.-]{1,64}$/;
   var GA4_ID_RE = /^G-[A-Z0-9]{6,16}$/;
+  var CF_TOKEN_RE = /^[a-f0-9]{32}$/i;
 
   function sanitizeToken(val) {
     if (typeof val !== "string") return "";
@@ -75,7 +77,8 @@
     if (anchor.hasAttribute("download")) return false;
     try {
       var resolved = new URL(raw, w.location.href);
-      if (resolved.searchParams.get("mode") === "demo") return false;
+      var m = (resolved.searchParams.get("mode") || "").toLowerCase();
+      if (m === "demo" || m === "embed") return false;
       if (resolved.pathname.indexOf("standalone-demo.html") !== -1) return false;
       if (resolved.origin === w.location.origin) {
         return true;
@@ -87,11 +90,17 @@
   }
 
   function decorateUrl(href) {
-    var ref = getRef();
-    if (!ref || !href) return href;
+    if (!href) return href;
     try {
       var u = new URL(href, w.location.href);
-      if (u.searchParams.get("mode") === "demo") return href;
+      var m = (u.searchParams.get("mode") || "").toLowerCase();
+      if (m === "demo" || m === "embed") return href;
+      var ref = getRef();
+      // 直接流入でも外部送客先（note等）にはツール由来の識別refを自動付与し経路を可視化
+      if (!ref && u.origin !== w.location.origin && ALLOWED_EXTERNAL_HOSTS[u.hostname]) {
+        ref = TOOL_ID + "-direct";
+      }
+      if (!ref) return href;
       if (!u.searchParams.has("ref")) {
         u.searchParams.set("ref", ref);
       }
@@ -102,19 +111,22 @@
   }
 
   function decorateLinks(root) {
-    var ref = getRef();
-    if (!ref) return;
     var scope = root && root.querySelectorAll ? root : d;
     var anchors = scope.querySelectorAll("a[href]");
     for (var i = 0; i < anchors.length; i += 1) {
       var a = anchors[i];
       if (!isTargetLink(a)) continue;
-      var updated = decorateUrl(a.getAttribute("href"));
+      var rawHref = a.getAttribute("href");
+      var updated = decorateUrl(rawHref);
       if (updated && updated !== a.href) {
         a.setAttribute("href", updated);
-        a.setAttribute("data-ref-propagated", ref);
+        try {
+          var uRef = new URL(updated, w.location.href).searchParams.get("ref") || "";
+          if (uRef) a.setAttribute("data-ref-propagated", uRef);
+        } catch (_) {}
       } else if (a.href && a.href.indexOf("ref=") !== -1) {
-        a.setAttribute("data-ref-propagated", ref);
+        var existingRef = getRef() || (TOOL_ID + "-direct");
+        a.setAttribute("data-ref-propagated", existingRef);
       }
     }
   }
@@ -229,8 +241,22 @@
       .catch(function () {});
   }
 
+  var cfBeaconLoaded = false;
+  function bootstrapCloudflareBeacon(token) {
+    if (cfBeaconLoaded || !CF_TOKEN_RE.test(token)) return;
+    cfBeaconLoaded = true;
+    var script = d.createElement("script");
+    script.defer = true;
+    script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    script.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
+    (d.head || d.documentElement).appendChild(script);
+  }
+
   function applyConfig(cfg) {
     if (!cfg || typeof cfg !== "object") return;
+    if (typeof cfg.cloudflareBeaconToken === "string" && CF_TOKEN_RE.test(cfg.cloudflareBeaconToken.trim())) {
+      bootstrapCloudflareBeacon(cfg.cloudflareBeaconToken.trim());
+    }
     if (typeof cfg.beaconEndpoint === "string" && cfg.beaconEndpoint.indexOf("https://") === 0) {
       beaconEndpoint = cfg.beaconEndpoint.trim();
     }
@@ -271,7 +297,11 @@
         for (var i = 0; i < mutations.length; i += 1) {
           var m = mutations[i];
           if (m.type === "attributes") {
-            shouldCheckResult = true;
+            if (m.attributeName === "href" && m.target && m.target.tagName === "A") {
+              decorateLinks(m.target.parentElement || d);
+            } else {
+              shouldCheckResult = true;
+            }
             continue;
           }
           var added = m.addedNodes;
@@ -289,7 +319,7 @@
         }
         if (shouldCheckResult) checkResultVisible();
       });
-      mo.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
+      mo.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style", "href"] });
     }
 
     d.addEventListener("click", function (ev) {
