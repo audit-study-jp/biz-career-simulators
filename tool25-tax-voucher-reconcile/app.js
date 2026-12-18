@@ -117,6 +117,20 @@
       }
       var skActions = document.getElementById('starterKitActions');
       var skNote = document.getElementById('starterKitNote');
+      var rbb = document.getElementById('resultBoothBridge');
+      if (rbb && rbb.parentNode) {
+        rbb.parentNode.removeChild(rbb);
+      }
+      var tierLinks = document.querySelectorAll('.sk-tier-cta');
+      for (var tIdx = 0; tIdx < tierLinks.length; tIdx += 1) {
+        var tEl = tierLinks[tIdx];
+        var tBtn = document.createElement('button');
+        tBtn.type = 'button';
+        tBtn.className = 'btn btn-disabled sk-tier-cta';
+        tBtn.disabled = true;
+        tBtn.textContent = '製品版プラン詳細（デモ表示）';
+        if (tEl.parentNode) tEl.parentNode.replaceChild(tBtn, tEl);
+      }
       if (skActions) {
         skActions.innerHTML = '';
         var skBtn = document.createElement('button');
@@ -448,6 +462,20 @@
       skBooth.addEventListener('click', function () {
         track('sim_cta_click', { position: 'starter_kit_booth', target: 'booth_9429783' });
       });
+    }
+    var rbbLink = document.getElementById('resultBridgeBoothLink');
+    if (rbbLink) {
+      rbbLink.addEventListener('click', function () {
+        track('sim_cta_click', { position: 'result_bridge_booth', target: 'booth_9429783' });
+      });
+    }
+    var tierCtas = document.querySelectorAll('a.sk-tier-cta');
+    for (var ti = 0; ti < tierCtas.length; ti += 1) {
+      (function (el) {
+        el.addEventListener('click', function () {
+          track('sim_cta_click', { position: 'starter_kit_tier_' + (el.getAttribute('data-booth-tier') || 'unknown'), target: 'booth_9429783' });
+        });
+      })(tierCtas[ti]);
     }
     var skPrimary = document.getElementById('starterKitPrimaryLink');
     if (skPrimary) {

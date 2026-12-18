@@ -179,6 +179,19 @@
 
       <h3 class="chart-title" id="csvPreviewTitle">生成された取込用CSVプレビュー（UTF-8 BOM付・Excel文字化けゼロ）</h3>
       <pre class="csv-preview" id="csvPreview"></pre>
+
+      <!-- Result-direct BOOTH bridge (demo/embed時はDOM完全除去) -->
+      <div class="result-booth-bridge" id="resultBoothBridge" role="region" aria-label="実務CSV対応スターターキットのご案内">
+        <div class="rbb-text">
+          <span class="rbb-badge">外部AI送信ゼロ・完全ローカル完結</span>
+          <strong>この自動突合をそのまま自社・顧問先の実務CSV（freee / MF）で回せます</strong>
+          <p>Python標準ライブラリ完結版＆GoogleスプレッドシートGAS版を買い切り（¥9,800〜・月額¥0）で即時ダウンロード可能。</p>
+        </div>
+        <div class="rbb-actions">
+          <a class="btn btn-outline rbb-jump" href="#starterKitSection">無料デモとの違い・3プランを比較する ↓</a>
+          <a class="btn btn-booth" id="resultBridgeBoothLink" href="https://miraistudy.booth.pm/items/9429783?ref=tool25-result-bridge" target="_blank" rel="noopener noreferrer">BOOTHで製品版を見る（¥9,800〜） →</a>
+        </div>
+      </div>
     </section>
 
     <!-- Step 3: 月間削減工数＆人件費ROIシミュレーター -->
@@ -278,21 +291,76 @@
         </div>
       </div>
 
-      <div class="starter-kit-tiers" aria-label="スターターキット買い切り3プラン">
+      <!-- 無料デモ vs 製品版BOOTH柱A ひと目比較ミニ表 -->
+      <div class="sk-compare-wrap" aria-label="無料ブラウザデモと製品版スターターキットの比較">
+        <table class="sk-compare-table">
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>無料ブラウザデモ（このページ）</th>
+              <th class="sk-col-pro">製品版 BOOTHスターターキット（買い切り）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>対象データ</th>
+              <td>固定の合成サンプルデータのみ</td>
+              <td class="sk-col-pro"><strong>自社・顧問先の実務CSV（件数制限なし）</strong></td>
+            </tr>
+            <tr>
+              <th>実行環境・安全性</th>
+              <td>ブラウザ内試用（外部送信ゼロ）</td>
+              <td class="sk-col-pro"><strong>手元PC（Python標準ライブラリ）＆GAS完結・外部AI送信ゼロ</strong></td>
+            </tr>
+            <tr>
+              <th>自動チェック項目</th>
+              <td>5種アラートの体感プレビュー</td>
+              <td class="sk-col-pro"><strong>8種一括抽出</strong>（振込手数料110〜880円差額・日付ズレ・重複・摘要空欄・外れ値・T+13桁欠損）</td>
+            </tr>
+            <tr>
+              <th>出力・レポート</th>
+              <td>デモCSVプレビュー確認</td>
+              <td class="sk-col-pro"><strong>BOM付UTF-8 CSV ＋ 色分けHTMLチェックレポート</strong>（GAS版はシート緑/黄/赤色分け）</td>
+            </tr>
+            <tr>
+              <th>料金・導入時間</th>
+              <td>無料（試用）</td>
+              <td class="sk-col-pro"><strong>買い切り ¥9,800〜（月額¥0）</strong>・5分導入手順書＆自動テスト7件付</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="starter-kit-tiers" aria-label="スターターキット買い切り3プラン用途別比較">
         <div class="sk-tier">
           <span class="sk-tier-label">ライト版（GAS版）</span>
-          <strong class="sk-tier-price">¥9,800</strong>
-          <span class="sk-tier-desc">スプレッドシート貼付完結・5分手順書付</span>
+          <strong class="sk-tier-price">¥9,800 <small>税込・買い切り</small></strong>
+          <p class="sk-tier-fit"><strong>こんな方に：</strong>Python不要・普段のGoogleスプレッドシートで手軽に始めたい経理担当者様</p>
+          <ul class="sk-tier-list">
+            <li>スプレッドシート貼付完結GAS（緑/黄/赤色分け）</li>
+            <li>合成サンプルCSV 3種・5分導入手順書</li>
+          </ul>
+          <a class="btn btn-outline sk-tier-cta" data-booth-tier="lite" href="https://miraistudy.booth.pm/items/9429783?ref=tool25-tier-lite" target="_blank" rel="noopener noreferrer">ライト版をBOOTHで見る →</a>
         </div>
         <div class="sk-tier sk-tier-rec">
-          <span class="sk-tier-label">スタンダード版（本命・推奨）</span>
-          <strong class="sk-tier-price">¥19,800</strong>
-          <span class="sk-tier-desc">Pythonローカル完結＋GAS＋HTMLレポート</span>
+          <span class="sk-tier-label">スタンダード版（本命・おすすめ）</span>
+          <strong class="sk-tier-price">¥19,800 <small>税込・買い切り</small></strong>
+          <p class="sk-tier-fit"><strong>こんな方に：</strong>機密CSVをローカルPC完結で高速処理し、HTMLチェックレポートまで出力したい方</p>
+          <ul class="sk-tier-list">
+            <li>ライト版全同梱 ＋ Python 3標準ライブラリ完結エンジン</li>
+            <li>BOM付CSV＆HTMLレポート・自動テスト7件＆出力デモ付</li>
+          </ul>
+          <a class="btn btn-booth sk-tier-cta" data-booth-tier="standard" href="https://miraistudy.booth.pm/items/9429783?ref=tool25-tier-standard" target="_blank" rel="noopener noreferrer">おすすめ：スタンダード版をBOOTHで見る →</a>
         </div>
         <div class="sk-tier">
           <span class="sk-tier-label">導入サポート付事務所パック</span>
-          <strong class="sk-tier-price">¥29,800</strong>
-          <span class="sk-tier-desc">複数顧問先設計書＋30日テキスト支援1回</span>
+          <strong class="sk-tier-price">¥29,800 <small>税込・買い切り</small></strong>
+          <p class="sk-tier-fit"><strong>こんな方に：</strong>複数顧問先のフォルダ運用設計と初回の環境・列設定相談まで任せたい事務所様</p>
+          <ul class="sk-tier-list">
+            <li>スタンダード版全同梱 ＋ 複数顧問先運用設計ガイド</li>
+            <li>購入後30日以内・非対面テキスト導入サポート1回付</li>
+          </ul>
+          <a class="btn btn-outline sk-tier-cta" data-booth-tier="office" href="https://miraistudy.booth.pm/items/9429783?ref=tool25-tier-office" target="_blank" rel="noopener noreferrer">事務所パックをBOOTHで見る →</a>
         </div>
       </div>
 
