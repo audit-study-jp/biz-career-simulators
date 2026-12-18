@@ -115,6 +115,20 @@
       if (ctaSubNote) {
         ctaSubNote.textContent = '※デモモードのため外部リンク・PR導線を非表示にしています。';
       }
+      var skActions = document.getElementById('starterKitActions');
+      var skNote = document.getElementById('starterKitNote');
+      if (skActions) {
+        skActions.innerHTML = '';
+        var skBtn = document.createElement('button');
+        skBtn.type = 'button';
+        skBtn.className = 'btn btn-disabled';
+        skBtn.disabled = true;
+        skBtn.textContent = 'GAS/Pythonスターターキット導入相談（デモ表示）';
+        skActions.appendChild(skBtn);
+      }
+      if (skNote) {
+        skNote.textContent = '※デモモードのため外部相談窓口リンクを非表示にしています。通常版ではココナラ法人向け公式窓口より導入・カスタム相談が可能です。';
+      }
     } else {
       var cta = state.config.cta || DEFAULT_CONFIG.cta;
       if (ctaBadge) ctaBadge.textContent = cta.prBadge;
@@ -427,6 +441,18 @@
     if (sLink) {
       sLink.addEventListener('click', function () {
         track('sim_cta_click', { position: 'secondary', target: 'coconala_profile' });
+      });
+    }
+    var skPrimary = document.getElementById('starterKitPrimaryLink');
+    if (skPrimary) {
+      skPrimary.addEventListener('click', function () {
+        track('sim_cta_click', { position: 'starter_kit_primary', target: 'coconala_4593220' });
+      });
+    }
+    var skSecondary = document.getElementById('starterKitSecondaryLink');
+    if (skSecondary) {
+      skSecondary.addEventListener('click', function () {
+        track('sim_cta_click', { position: 'starter_kit_secondary', target: 'coconala_profile' });
       });
     }
   }
