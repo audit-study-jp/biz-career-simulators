@@ -1,0 +1,45 @@
+{
+  "appId": "tool28-sidejob-blue-tax-saver",
+  "toolId": "sidejob_blue_tax_65_saver_30s",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18",
+  "title": "副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター",
+  "shortTitle": "副業・確定申告＆青色65万控除 節税30秒試算",
+  "subtitle": "全4問・30秒・登録不要。本業年収帯・副業年間利益・現在の申告区分・会計ソフト状況から、青色65万円控除切替時の概算節税インパクトと確定申告準備ステップをブラウザ完結で試算します。",
+  "defaultRef": "tool28-direct",
+  "modeConfig": {
+    "demoQueryParam": "mode",
+    "demoQueryValue": "demo",
+    "hideExternalCtaInDemoMode": true,
+    "demoFallbackNotice": {
+      "badge": "デモモード表示中（社内共有・提案用クリーン画面）",
+      "headline": "確定申告・青色65万円控除の準備ガイド（デモ枠）",
+      "body": "※デモモード：通常公開版では、診断結果に合わせてクラウド会計ソフトの選び方・青色申告手順・家計＆FP無料相談の比較解説ガイド（note）をご案内します。",
+      "ctaLabel": "会計ソフト・青色申告ガイドを見る（デモボタン）",
+      "ctaDisabled": true
+    }
+  },
+  "links": {
+    "blueGuide": {
+      "label": "【おすすめ】会計ソフト比較＆青色65万円控除ガイド（note）を読む →",
+      "url": "https://note.com/kakei_tenken_lab/n/nf25c5c07fa90"
+    },
+    "fpGuide": {
+      "label": "浮いた税金・手取りを活かす家計＆FP無料相談準備ガイド（note） →",
+      "url": "https://note.com/kakei_tenken_lab/n/nba964610fe97"
+    },
+    "taxProGuide": {
+      "label": "利益が大きい方向け：税理士比較・相談ガイド（note）を見る →",
+      "url": "https://note.com/kakei_tenken_lab/n/n7d675521bc8b"
+    },
+    "kakeiTop": {
+      "label": "お金の棚卸しノート｜確定申告・家計管理記事一覧（note） →",
+      "url": "https://note.com/kakei_tenken_lab"
+    }
+  },
+  "disclaimer": {
+    "taxLaw": "本シミュレーターは一般公開されている所得税率・復興特別所得税（2.1%）・住民税率（10%）に基づく簡易概算試算であり、個別の税務相談・税務代理・申告書作成代行（税理士独占業務）には該当しません。",
+    "classification": "副業収入が「事業所得」として青色申告特別控除（最大65万円）の対象になるかは、帳簿の記帳・保存状況や継続性・営利性等の個別実態により判断されます。最終的な申告区分・税額は必ず所轄の税務署または税理士へご確認ください。",
+    "privacy": "本ツールの計算およびグラフ描画はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信や個人情報の保存は一切ありません。"
+  }
+}

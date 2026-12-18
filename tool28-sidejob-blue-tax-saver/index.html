@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター｜無料Webツール</title>
+  <meta name="description" content="全4問・30秒・登録不要。本業年収帯・副業年間利益・現在の申告区分・会計ソフト状況から、青色65万円控除切替時の概算節税インパクトと確定申告準備ステップをブラウザ完結で試算します（一般公開税率ベースの概算試算）。" />
+  <link rel="canonical" href="https://audit-study-jp.github.io/biz-career-simulators/tool28-sidejob-blue-tax-saver/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター" />
+  <meta property="og:description" content="4問・30秒で青色65万円控除切替時の概算節税額・5年累積インパクト・確定申告準備手順を無料試算。" />
+  <meta property="og:url" content="https://audit-study-jp.github.io/biz-career-simulators/tool28-sidejob-blue-tax-saver/" />
+  <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool28.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター",
+        "url": "https://audit-study-jp.github.io/biz-career-simulators/tool28-sidejob-blue-tax-saver/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "副業の利益がいくらくらいから青色申告65万円控除を検討する価値がありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一般公開税率モデルでは、本業年収と合算した税率帯によっては副業利益が年間30万〜80万円程度から数万円〜十数万円の概算節税余地が生じます。ただし事業所得に該当するかは帳簿保存や継続性など個別の実態により異なるため、最終確認は税務署または税理士へご相談ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "青色申告で最大65万円控除を受けるための主な要件は何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "期限内（原則3月15日または開業から2か月以内）に青色申告承認申請書を提出し、複式簿記で記帳した損益計算書・貸借対照表を添付して、e-Tax（電子申告）または優良な電子帳簿保存を行うことが一般的な要件です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "本シミュレーターの試算結果はそのまま確定申告の税額として使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。本ツールは一般公開されている所得税率・復興特別所得税・住民税率に基づく簡易概算試算であり、個別の税務相談や申告書作成代行（税理士業務）ではありません。各種所得控除や最新の税制改正により実際の税額は変動します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "入力した年収や副業利益のデータが外部へ送信されることはありませんか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。すべての計算およびSVGグラフ描画はお使いのブラウザ内のみで完結しており、入力データが外部サーバーへ送信・保存されることは一切ありません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "外部記事リンクを除いたデモ画面やオフライン単体HTMLで表示できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。URL末尾に ?mode=demo を付けると外部リンク・PR導線を非表示にしたクリーンデモ表示に切り替わり、オフラインで開ける単体HTML版（standalone-demo.html）も利用可能です。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="top-nav" id="topNav">
+        <a class="back-link" id="portalBackLink" href="../">← 無料ツール一覧へ</a>
+        <div class="badge-row">
+          <span class="pill pill-gold">全4問・30秒</span>
+          <span class="pill">登録不要・無料</span>
+          <span class="pill">一般税率概算試算</span>
+        </div>
+      </div>
+      <h1>副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター</h1>
+      <p class="hero-sub">本業年収・副業利益・現在の申告区分・会計ソフト状況から、青色65万円控除切替時の概算節税インパクトと準備ステップを即時試算。</p>
+      <div class="demo-banner" id="demoBanner" role="status">
+        デモモード表示中（外部リンク・PR導線を非表示化しています）
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: 4問入力 -->
+    <section class="card" aria-labelledby="sec1Title">
+      <h2 class="section-title" id="sec1Title">
+        <span class="step-num">1</span>
+        4つの条件を選んで30秒概算試算
+      </h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="mainIncomeSelect">Q1. 本業の給与年収帯</label>
+          <select id="mainIncomeSelect">
+            <option value="y0">フリーランス専業（給与収入なし）</option>
+            <option value="y400">本業年収 400万円前後</option>
+            <option value="y600" selected>本業年収 600万円前後</option>
+            <option value="y800">本業年収 800万円前後</option>
+            <option value="y1000">本業年収 1,000万円以上</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sideProfitSelect">Q2. 副業・フリーランスの年間利益見込</label>
+          <select id="sideProfitSelect">
+            <option value="p30">年間利益 30万円前後（売上−経費）</option>
+            <option value="p80" selected>年間利益 80万円前後（売上−経費）</option>
+            <option value="p150">年間利益 150万円前後（売上−経費）</option>
+            <option value="p300">年間利益 300万円以上（売上−経費）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filingSelect">Q3. 現在の申告区分</label>
+          <select id="filingSelect">
+            <option value="unopened">未開業・これから確定申告を準備</option>
+            <option value="white" selected>白色申告（特別控除なし）</option>
+            <option value="blue10">青色申告（10万円控除）</option>
+            <option value="blue65">青色申告（65万円控除を利用中）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="softwareSelect">Q4. 会計ソフトの利用状況</label>
+          <select id="softwareSelect">
+            <option value="none" selected>Excel・手計算・まだ未導入</option>
+            <option value="considering">マネーフォワード等の導入を検討中</option>
+            <option value="using">クラウド会計ソフトを利用中</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="calcBtn" style="width:100%;">▶ 青色65万円控除の概算節税額＆準備ステップを試算する</button>
+    </section>
+
+    <!-- Step 2: 試算結果＆SVG -->
+    <section class="card" id="resultSection" aria-labelledby="sec2Title">
+      <h2 class="section-title" id="sec2Title">
+        <span class="step-num">2</span>
+        青色65万円控除 概算節税インパクト＆確定申告準備ステップ
+      </h2>
+
+      <div class="result-hero">
+        <span class="diag-badge" id="resBadge">-</span>
+        <div class="diag-title" id="resTitle">-</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box kpi-accent">
+          <div class="kpi-label">年間 概算節税インパクト</div>
+          <div class="kpi-val" id="kpiAnnualSaving">-</div>
+          <div class="kpi-sub" id="kpiVsWhite">白色比 -</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">5年累積 概算節税目安</div>
+          <div class="kpi-val" id="kpiFiveYear">-</div>
+          <div class="kpi-sub">継続適用時の単純合算</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">適用目安税率（所得＋住民）</div>
+          <div class="kpi-val" id="kpiRate">-</div>
+          <div class="kpi-sub" id="kpiMarginal">所得税率目安 -%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">記帳自動化 削減目安</div>
+          <div class="kpi-val" id="kpiTimeSave">-</div>
+          <div class="kpi-sub">口座・カード連携モデル</div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <p class="chart-title">副業利益に対する概算税負担の比較（現在 vs 青色65万）</p>
+          <div id="taxChartWrap"></div>
+        </div>
+        <div class="chart-card">
+          <p class="chart-title">青色65万円控除 累積節税インパクト目安（1年〜5年）</p>
+          <div id="cumChartWrap"></div>
+        </div>
+      </div>
+
+      <h3 class="chart-title">今から進める確定申告準備 3ステップ</h3>
+      <ol class="steps-list" id="nextStepsList"></ol>
+
+      <h3 class="chart-title">算出根拠（一般公開税率ベース）</h3>
+      <ul class="rationale-list" id="rationaleList"></ul>
+    </section>
+
+    <!-- Step 3: 家計note自然送客CTA（生アフィURL 0件） -->
+    <section class="cta-box" id="ctaSection" aria-labelledby="ctaHeading">
+      <span class="cta-tag" id="ctaBadge">お金の棚卸しノート（公開解説ガイド）</span>
+      <h2 class="section-title" id="ctaHeading">確定申告の自動化＆手取り最大化をガイドで確認する</h2>
+      <p id="ctaBody" style="margin:0;font-size:14px;color:#334155;">
+        クラウド会計ソフトの選び方から青色65万円控除の進め方、浮いた手取りを活かす家計・FP無料相談の準備手順まで公開noteで整理しています。
+      </p>
+      <div class="cta-actions" id="ctaActions">
+        <a class="btn btn-primary" id="primaryGuideLink" href="https://note.com/kakei_tenken_lab/n/nf25c5c07fa90" target="_blank" rel="noopener noreferrer">【おすすめ】会計ソフト比較＆青色65万円控除ガイド（note）を読む →</a>
+        <a class="btn btn-accent" id="secondaryGuideLink" href="https://note.com/kakei_tenken_lab/n/nba964610fe97" target="_blank" rel="noopener noreferrer">浮いた税金・手取りを活かす家計＆FP無料相談準備ガイド（note） →</a>
+        <a class="btn btn-outline" id="tertiaryGuideLink" href="https://note.com/kakei_tenken_lab" target="_blank" rel="noopener noreferrer">お金の棚卸しノート｜確定申告・家計管理記事一覧（note） →</a>
+      </div>
+      <p id="ctaNote" style="margin:8px 0 0;font-size:12px;color:#475569;">
+        ※各解説記事（お金の棚卸しノート）にはプロモーション・PRリンクが含まれる場合があります。
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card faq-list" aria-labelledby="faqTitle">
+      <h2 class="section-title" id="faqTitle">よくあるご質問</h2>
+      <details>
+        <summary>副業の利益がいくらくらいから青色申告65万円控除を検討する価値がありますか？</summary>
+        <p>一般公開税率モデルでは、本業年収と合算した税率帯によっては副業利益が年間30万〜80万円程度から数万円〜十数万円の概算節税余地が生じます。ただし事業所得に該当するかは帳簿保存や継続性など個別の実態により異なるため、最終確認は税務署または税理士へご相談ください。</p>
+      </details>
+      <details>
+        <summary>青色申告で最大65万円控除を受けるための主な要件は何ですか？</summary>
+        <p>期限内（原則3月15日または開業から2か月以内）に青色申告承認申請書を提出し、複式簿記で記帳した損益計算書・貸借対照表を添付して、e-Tax（電子申告）または優良な電子帳簿保存を行うことが一般的な要件です。</p>
+      </details>
+      <details>
+        <summary>本シミュレーターの試算結果はそのまま確定申告の税額として使えますか？</summary>
+        <p>いいえ。本ツールは一般公開されている所得税率・復興特別所得税・住民税率に基づく簡易概算試算であり、個別の税務相談や申告書作成代行（税理士業務）ではありません。各種所得控除や最新の税制改正により実際の税額は変動します。</p>
+      </details>
+      <details>
+        <summary>入力した年収や副業利益のデータが外部へ送信されることはありませんか？</summary>
+        <p>はい。すべての計算およびSVGグラフ描画はお使いのブラウザ内のみで完結しており、入力データが外部サーバーへ送信・保存されることは一切ありません。</p>
+      </details>
+      <details>
+        <summary>外部記事リンクを除いたデモ画面やオフライン単体HTMLで表示できますか？</summary>
+        <p>はい。URL末尾に ?mode=demo を付けると外部リンク・PR導線を非表示にしたクリーンデモ表示に切り替わり、オフラインで開ける単体HTML版（standalone-demo.html）も利用可能です。</p>
+      </details>
+    </section>
+
+    <!-- 免責事項（税理士法ガード必須3箇所） -->
+    <section class="disclaimer-box" aria-label="ご利用上の注意・免責事項">
+      <strong>ご利用上の注意・免責事項（重要）</strong>
+      <ul>
+        <li>本シミュレーターは一般公開されている所得税率・復興特別所得税（2.1%）・住民税率（10%）に基づく簡易概算試算であり、個別の税務相談・税務代理・申告書作成代行（税理士独占業務）には該当しません。</li>
+        <li>副業収入が「事業所得」として青色申告特別控除（最大65万円）の対象になるかは、帳簿の記帳・保存状況や継続性・営利性等の個別実態により判断されます。最終的な申告区分・税額は必ず所轄の税務署または税理士へご確認ください。</li>
+        <li>本ツールの計算およびグラフ描画はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信や個人情報の保存は一切ありません。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links" id="footerLinks">
+      <a href="../">無料ツール一覧へ戻る</a>
+      <a href="../tool3-blue-return-check/">青色申告・会計ソフト診断</a>
+      <a href="../tool2-sole-vs-microcorp/">個人vsマイクロ法人試算</a>
+      <a href="../tool4-fp-household/">家計・固定費＆老後試算</a>
+    </div>
+    <div>副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター</div>
+  </footer>
+
+  <script src="../assets/js/sim-ref-tracker.js" defer></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

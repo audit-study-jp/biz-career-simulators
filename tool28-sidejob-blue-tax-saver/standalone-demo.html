@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター｜無料Webツール</title>
+  <meta name="description" content="全4問・30秒・登録不要。本業年収帯・副業年間利益・現在の申告区分・会計ソフト状況から、青色65万円控除切替時の概算節税インパクトと確定申告準備ステップをブラウザ完結で試算します（一般公開税率ベースの概算試算）。" />
+  <style>
+:root {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --surface-alt: #f8faf9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #d8e2df;
+  --primary: #0f5132;
+  --primary-dark: #0a3622;
+  --accent: #0d9488;
+  --accent-soft: #e6f7f5;
+  --amber-soft: #fef3c7;
+  --radius: 14px;
+  --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+.site-header {
+  background: linear-gradient(135deg, #0a3622 0%, #0f5132 58%, #0f766e 100%);
+  color: #ffffff;
+  padding: 14px 16px 18px;
+}
+
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.back-link {
+  color: #d1fae5;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.pill-gold {
+  background: #fde047;
+  color: #1c1917;
+}
+
+h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(20px, 4.2vw, 28px);
+  line-height: 1.3;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.demo-banner {
+  display: none;
+  margin-top: 10px;
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.demo-banner.is-visible {
+  display: block;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 16px 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background: #0f766e;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: #ecfdf5;
+}
+
+.btn-disabled {
+  background: #cbd5e1;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.result-hero {
+  background: linear-gradient(135deg, #ecfdf5 0%, #e6f7f5 100%);
+  border: 1.5px solid #a7f3d0;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.diag-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.diag-title {
+  margin: 2px 0 0;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--primary-dark);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.kpi-box.kpi-accent {
+  background: var(--accent-soft);
+  border-color: #99f6e4;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.kpi-val {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.chart-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.chart-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.chart-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.steps-list, .rationale-list {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.steps-list li, .rationale-list li {
+  margin-bottom: 6px;
+}
+
+.cta-box {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.cta-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  background: #d1fae5;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.faq-list details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--surface-alt);
+}
+
+.faq-list summary {
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.faq-list p {
+  margin: 8px 0 2px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.disclaimer-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.disclaimer-box ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.disclaimer-box li {
+  margin-bottom: 4px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 10px 14px 14px;
+  }
+  .container {
+    padding: 12px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+</style>
+  </head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="top-nav" id="topNav">
+        
+        <div class="badge-row">
+          <span class="pill pill-gold">全4問・30秒</span>
+          <span class="pill">登録不要・無料</span>
+          <span class="pill">一般税率概算試算</span>
+        </div>
+      </div>
+      <h1>副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター</h1>
+      <p class="hero-sub">本業年収・副業利益・現在の申告区分・会計ソフト状況から、青色65万円控除切替時の概算節税インパクトと準備ステップを即時試算。</p>
+      <div class="demo-banner" id="demoBanner" role="status">
+        デモモード表示中（外部リンク・PR導線を非表示化しています）
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: 4問入力 -->
+    <section class="card" aria-labelledby="sec1Title">
+      <h2 class="section-title" id="sec1Title">
+        <span class="step-num">1</span>
+        4つの条件を選んで30秒概算試算
+      </h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="mainIncomeSelect">Q1. 本業の給与年収帯</label>
+          <select id="mainIncomeSelect">
+            <option value="y0">フリーランス専業（給与収入なし）</option>
+            <option value="y400">本業年収 400万円前後</option>
+            <option value="y600" selected>本業年収 600万円前後</option>
+            <option value="y800">本業年収 800万円前後</option>
+            <option value="y1000">本業年収 1,000万円以上</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sideProfitSelect">Q2. 副業・フリーランスの年間利益見込</label>
+          <select id="sideProfitSelect">
+            <option value="p30">年間利益 30万円前後（売上−経費）</option>
+            <option value="p80" selected>年間利益 80万円前後（売上−経費）</option>
+            <option value="p150">年間利益 150万円前後（売上−経費）</option>
+            <option value="p300">年間利益 300万円以上（売上−経費）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filingSelect">Q3. 現在の申告区分</label>
+          <select id="filingSelect">
+            <option value="unopened">未開業・これから確定申告を準備</option>
+            <option value="white" selected>白色申告（特別控除なし）</option>
+            <option value="blue10">青色申告（10万円控除）</option>
+            <option value="blue65">青色申告（65万円控除を利用中）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="softwareSelect">Q4. 会計ソフトの利用状況</label>
+          <select id="softwareSelect">
+            <option value="none" selected>Excel・手計算・まだ未導入</option>
+            <option value="considering">マネーフォワード等の導入を検討中</option>
+            <option value="using">クラウド会計ソフトを利用中</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="calcBtn" style="width:100%;">▶ 青色65万円控除の概算節税額＆準備ステップを試算する</button>
+    </section>
+
+    <!-- Step 2: 試算結果＆SVG -->
+    <section class="card" id="resultSection" aria-labelledby="sec2Title">
+      <h2 class="section-title" id="sec2Title">
+        <span class="step-num">2</span>
+        青色65万円控除 概算節税インパクト＆確定申告準備ステップ
+      </h2>
+
+      <div class="result-hero">
+        <span class="diag-badge" id="resBadge">-</span>
+        <div class="diag-title" id="resTitle">-</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box kpi-accent">
+          <div class="kpi-label">年間 概算節税インパクト</div>
+          <div class="kpi-val" id="kpiAnnualSaving">-</div>
+          <div class="kpi-sub" id="kpiVsWhite">白色比 -</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">5年累積 概算節税目安</div>
+          <div class="kpi-val" id="kpiFiveYear">-</div>
+          <div class="kpi-sub">継続適用時の単純合算</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">適用目安税率（所得＋住民）</div>
+          <div class="kpi-val" id="kpiRate">-</div>
+          <div class="kpi-sub" id="kpiMarginal">所得税率目安 -%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">記帳自動化 削減目安</div>
+          <div class="kpi-val" id="kpiTimeSave">-</div>
+          <div class="kpi-sub">口座・カード連携モデル</div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <p class="chart-title">副業利益に対する概算税負担の比較（現在 vs 青色65万）</p>
+          <div id="taxChartWrap"></div>
+        </div>
+        <div class="chart-card">
+          <p class="chart-title">青色65万円控除 累積節税インパクト目安（1年〜5年）</p>
+          <div id="cumChartWrap"></div>
+        </div>
+      </div>
+
+      <h3 class="chart-title">今から進める確定申告準備 3ステップ</h3>
+      <ol class="steps-list" id="nextStepsList"></ol>
+
+      <h3 class="chart-title">算出根拠（一般公開税率ベース）</h3>
+      <ul class="rationale-list" id="rationaleList"></ul>
+    </section>
+
+    <!-- Step 3: 家計note自然送客CTA（生アフィURL 0件） -->
+    <section class="cta-box" id="ctaSection" aria-labelledby="ctaHeading">
+      <span class="cta-tag" id="ctaBadge">お金の棚卸しノート（公開解説ガイド）</span>
+      <h2 class="section-title" id="ctaHeading">確定申告の自動化＆手取り最大化をガイドで確認する</h2>
+      <p id="ctaBody" style="margin:0;font-size:14px;color:#334155;">
+        クラウド会計ソフトの選び方から青色65万円控除の進め方、浮いた手取りを活かす家計・FP無料相談の準備手順まで公開noteで整理しています。
+      </p>
+      <div class="cta-actions" id="ctaActions"></div>
+      <p id="ctaNote" style="margin:8px 0 0;font-size:12px;color:#475569;">
+        ※各解説記事（お金の棚卸しノート）にはプロモーション・PRリンクが含まれる場合があります。
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card faq-list" aria-labelledby="faqTitle">
+      <h2 class="section-title" id="faqTitle">よくあるご質問</h2>
+      <details>
+        <summary>副業の利益がいくらくらいから青色申告65万円控除を検討する価値がありますか？</summary>
+        <p>一般公開税率モデルでは、本業年収と合算した税率帯によっては副業利益が年間30万〜80万円程度から数万円〜十数万円の概算節税余地が生じます。ただし事業所得に該当するかは帳簿保存や継続性など個別の実態により異なるため、最終確認は税務署または税理士へご相談ください。</p>
+      </details>
+      <details>
+        <summary>青色申告で最大65万円控除を受けるための主な要件は何ですか？</summary>
+        <p>期限内（原則3月15日または開業から2か月以内）に青色申告承認申請書を提出し、複式簿記で記帳した損益計算書・貸借対照表を添付して、e-Tax（電子申告）または優良な電子帳簿保存を行うことが一般的な要件です。</p>
+      </details>
+      <details>
+        <summary>本シミュレーターの試算結果はそのまま確定申告の税額として使えますか？</summary>
+        <p>いいえ。本ツールは一般公開されている所得税率・復興特別所得税・住民税率に基づく簡易概算試算であり、個別の税務相談や申告書作成代行（税理士業務）ではありません。各種所得控除や最新の税制改正により実際の税額は変動します。</p>
+      </details>
+      <details>
+        <summary>入力した年収や副業利益のデータが外部へ送信されることはありませんか？</summary>
+        <p>はい。すべての計算およびSVGグラフ描画はお使いのブラウザ内のみで完結しており、入力データが外部サーバーへ送信・保存されることは一切ありません。</p>
+      </details>
+      <details>
+        <summary>外部記事リンクを除いたデモ画面やオフライン単体HTMLで表示できますか？</summary>
+        <p>はい。URL末尾に ?mode=demo を付けると外部リンク・PR導線を非表示にしたクリーンデモ表示に切り替わり、オフラインで開ける単体HTML版（standalone-demo.html）も利用可能です。</p>
+      </details>
+    </section>
+
+    <!-- 免責事項（税理士法ガード必須3箇所） -->
+    <section class="disclaimer-box" aria-label="ご利用上の注意・免責事項">
+      <strong>ご利用上の注意・免責事項（重要）</strong>
+      <ul>
+        <li>本シミュレーターは一般公開されている所得税率・復興特別所得税（2.1%）・住民税率（10%）に基づく簡易概算試算であり、個別の税務相談・税務代理・申告書作成代行（税理士独占業務）には該当しません。</li>
+        <li>副業収入が「事業所得」として青色申告特別控除（最大65万円）の対象になるかは、帳簿の記帳・保存状況や継続性・営利性等の個別実態により判断されます。最終的な申告区分・税額は必ず所轄の税務署または税理士へご確認ください。</li>
+        <li>本ツールの計算およびグラフ描画はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信や個人情報の保存は一切ありません。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    
+    <div>副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター</div>
+  </footer>
+
+  <script>
+window.__STANDALONE_DEMO__ = true;
+window.__EMBEDDED_CONFIG__ = {"appId": "tool28-sidejob-blue-tax-saver", "toolId": "sidejob_blue_tax_65_saver_30s", "version": "1.0.0", "updatedAt": "2026-12-18", "title": "副業・フリーランス 確定申告＆青色65万円控除 節税30秒シミュレーター", "shortTitle": "副業・確定申告＆青色65万控除 節税30秒試算", "subtitle": "全4問・30秒・登録不要。本業年収帯・副業年間利益・現在の申告区分・会計ソフト状況から、青色65万円控除切替時の概算節税インパクトと確定申告準備ステップをブラウザ完結で試算します。", "defaultRef": "tool28-direct", "modeConfig": {"demoQueryParam": "mode", "demoQueryValue": "demo", "hideExternalCtaInDemoMode": true, "demoFallbackNotice": {"badge": "デモモード表示中（社内共有・提案用クリーン画面）", "headline": "確定申告・青色65万円控除の準備ガイド（デモ枠）", "body": "※デモモード：通常公開版では、診断結果に合わせてクラウド会計ソフトの選び方・青色申告手順・家計＆FP無料相談の比較解説ガイド（note）をご案内します。", "ctaLabel": "会計ソフト・青色申告ガイドを見る（デモボタン）", "ctaDisabled": true}}, "links": {"blueGuide": {"label": "【おすすめ】会計ソフト比較＆青色65万円控除ガイド（note）を読む →", "url": "https://note.com/kakei_tenken_lab/n/nf25c5c07fa90"}, "fpGuide": {"label": "浮いた税金・手取りを活かす家計＆FP無料相談準備ガイド（note） →", "url": "https://note.com/kakei_tenken_lab/n/nba964610fe97"}, "taxProGuide": {"label": "利益が大きい方向け：税理士比較・相談ガイド（note）を見る →", "url": "https://note.com/kakei_tenken_lab/n/n7d675521bc8b"}, "kakeiTop": {"label": "お金の棚卸しノート｜確定申告・家計管理記事一覧（note） →", "url": "https://note.com/kakei_tenken_lab"}}, "disclaimer": {"taxLaw": "本シミュレーターは一般公開されている所得税率・復興特別所得税（2.1%）・住民税率（10%）に基づく簡易概算試算であり、個別の税務相談・税務代理・申告書作成代行（税理士独占業務）には該当しません。", "classification": "副業収入が「事業所得」として青色申告特別控除（最大65万円）の対象になるかは、帳簿の記帳・保存状況や継続性・営利性等の個別実態により判断されます。最終的な申告区分・税額は必ず所轄の税務署または税理士へご確認ください。", "privacy": "本ツールの計算およびグラフ描画はすべてお使いのブラウザ内だけで完結し、入力内容の外部送信や個人情報の保存は一切ありません。"}};
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.SidejobBlueTaxCalc = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var MAIN_INCOMES = {
+    y0: { id: 'y0', label: 'フリーランス専業（給与収入なし）', taxableBase: 0 },
+    y400: { id: 'y400', label: '本業年収 400万円前後', taxableBase: 1600000 },
+    y600: { id: 'y600', label: '本業年収 600万円前後', taxableBase: 2800000 },
+    y800: { id: 'y800', label: '本業年収 800万円前後', taxableBase: 4200000 },
+    y1000: { id: 'y1000', label: '本業年収 1,000万円以上', taxableBase: 6200000 }
+  };
+
+  var SIDE_PROFITS = {
+    p30: { id: 'p30', label: '年間利益 30万円前後（売上−経費）', profit: 300000 },
+    p80: { id: 'p80', label: '年間利益 80万円前後（売上−経費）', profit: 800000 },
+    p150: { id: 'p150', label: '年間利益 150万円前後（売上−経費）', profit: 1500000 },
+    p300: { id: 'p300', label: '年間利益 300万円以上（売上−経費）', profit: 3000000 }
+  };
+
+  var FILING_STATUSES = {
+    unopened: { id: 'unopened', label: '未開業・これから確定申告を準備', currentDeduction: 0 },
+    white: { id: 'white', label: '白色申告（特別控除なし）', currentDeduction: 0 },
+    blue10: { id: 'blue10', label: '青色申告（10万円控除）', currentDeduction: 100000 },
+    blue65: { id: 'blue65', label: '青色申告（65万円控除を利用中）', currentDeduction: 650000 }
+  };
+
+  var SOFTWARE_STATUSES = {
+    none: { id: 'none', label: 'Excel・手計算・まだ未導入', readiness: 45, timeSaveHours: 24 },
+    considering: { id: 'considering', label: 'マネーフォワード等の導入を検討中', readiness: 68, timeSaveHours: 20 },
+    using: { id: 'using', label: 'クラウド会計ソフトを利用中', readiness: 92, timeSaveHours: 8 }
+  };
+
+  function getMarginalIncomeTaxRate(taxableIncome) {
+    if (taxableIncome <= 1950000) return 0.05;
+    if (taxableIncome <= 3300000) return 0.10;
+    if (taxableIncome <= 6950000) return 0.20;
+    if (taxableIncome <= 9000000) return 0.23;
+    return 0.33;
+  }
+
+  function simulate(input) {
+    var main = MAIN_INCOMES[input.mainIncome] || MAIN_INCOMES.y600;
+    var side = SIDE_PROFITS[input.sideProfit] || SIDE_PROFITS.p80;
+    var filing = FILING_STATUSES[input.filingStatus] || FILING_STATUSES.white;
+    var sw = SOFTWARE_STATUSES[input.softwareStatus] || SOFTWARE_STATUSES.none;
+
+    var baseTaxable = main.taxableBase;
+    var currentAppliedDeduction = Math.min(side.profit, filing.currentDeduction);
+    var blue65AppliedDeduction = Math.min(side.profit, 650000);
+
+    var taxableCurrent = Math.max(0, side.profit - currentAppliedDeduction);
+    var taxableBlue65 = Math.max(0, side.profit - blue65AppliedDeduction);
+
+    var marginalIncomeRate = getMarginalIncomeTaxRate(baseTaxable + side.profit);
+    var effectiveCombinedRate = marginalIncomeRate * 1.021 + 0.10; // 所得税+復興特別所得税2.1%+住民税10%
+
+    var estimatedTaxCurrent = Math.round((taxableCurrent * effectiveCombinedRate) / 100) * 100;
+    var estimatedTaxBlue65 = Math.round((taxableBlue65 * effectiveCombinedRate) / 100) * 100;
+
+    var additionalDeduction = Math.max(0, blue65AppliedDeduction - currentAppliedDeduction);
+    var annualSaving = Math.max(0, estimatedTaxCurrent - estimatedTaxBlue65);
+    var fiveYearSaving = annualSaving * 5;
+
+    // すでに青色65万適用済みの場合は、白色対比での維持メリット（年間防衛額）も参考表示
+    var vsWhiteSaving = Math.round((blue65AppliedDeduction * effectiveCombinedRate) / 100) * 100;
+
+    var diagnosisTitle, diagnosisBadge, nextSteps;
+    if (filing.id === 'blue65') {
+      diagnosisBadge = '青色65万円控除 活用中タイプ';
+      diagnosisTitle = '白色申告比で年間 約¥' + vsWhiteSaving.toLocaleString('ja-JP') + ' の節税メリットを維持中';
+      nextSteps = [
+        'e-Tax（電子申告）または電子帳簿保存の要件を毎期満たして65万円控除を確実に維持する。',
+        '銀行口座・クレジットカードをクラウド会計へ自動連携し、確定申告作業時間を最小化する。',
+        '浮いた税金・手取りを新NISA・iDeCoや家計固定費見直しと組み合わせて資産形成へ回す。'
+      ];
+    } else if (annualSaving >= 80000) {
+      diagnosisBadge = '青色65万円控除 切替優先度：高';
+      diagnosisTitle = '青色65万円控除への切替で年間 約¥' + annualSaving.toLocaleString('ja-JP') + ' の概算節税余地';
+      nextSteps = [
+        '所轄税務署へ「開業届」および「所得税の青色申告承認申請書」を期限内（原則3月15日または開業から2か月以内）に提出する。',
+        '複式簿記とe-Taxに対応したクラウド会計ソフトを導入し、副業用の口座・カードを分離して自動仕訳化する。',
+        '事業所得としての要件（記帳・帳簿保存・継続性）を確認のうえ、浮いた手取りの運用計画をFP相談等で整理する。'
+      ];
+    } else {
+      diagnosisBadge = 'まずは記帳自動化＆青色準備タイプ';
+      diagnosisTitle = '青色65万円控除への切替で年間 約¥' + annualSaving.toLocaleString('ja-JP') + ' の概算節税余地';
+      nextSteps = [
+        '領収書・売上・経費の記帳ルールを今月から整え、副業利益が伸びた年にすぐ65万円控除を活かせる土台を作る。',
+        'クラウド会計ソフトの無料お試しで口座連携を設定し、確定申告前の手入力負担をゼロに近づける。',
+        '本業の年末調整・ふるさと納税・家計固定費と合わせて手取り全体の最適化を点検する。'
+      ];
+    }
+
+    var rationale = [
+      '一般公開税率モデル（所得税限界税率 ' + Math.round(marginalIncomeRate * 100) + '% × 復興特別所得税1.021 ＋ 住民税10% ＝ 実効目安 ' + (effectiveCombinedRate * 100).toFixed(1) + '%）を適用。',
+      '副業年間利益 ¥' + side.profit.toLocaleString('ja-JP') + ' に対し、現在控除 ¥' + currentAppliedDeduction.toLocaleString('ja-JP') + ' → 青色65万円控除適用時 ¥' + blue65AppliedDeduction.toLocaleString('ja-JP') + '（追加控除 ¥' + additionalDeduction.toLocaleString('ja-JP') + '）。',
+      'クラウド会計導入による確定申告作業の想定削減目安：年間約 ' + sw.timeSaveHours + ' 時間（口座・カード自動連携モデル）。'
+    ];
+
+    return {
+      input: {
+        mainIncome: main.id,
+        sideProfit: side.id,
+        filingStatus: filing.id,
+        softwareStatus: sw.id
+      },
+      mainLabel: main.label,
+      sideLabel: side.label,
+      filingLabel: filing.label,
+      marginalIncomePct: Math.round(marginalIncomeRate * 100),
+      effectiveRatePct: Math.round(effectiveCombinedRate * 1000) / 10,
+      estimatedTaxCurrent: estimatedTaxCurrent,
+      estimatedTaxBlue65: estimatedTaxBlue65,
+      annualSaving: annualSaving,
+      fiveYearSaving: fiveYearSaving,
+      vsWhiteSaving: vsWhiteSaving,
+      timeSaveHours: sw.timeSaveHours,
+      isHighProfit: side.profit >= 3000000,
+      diagnosisBadge: diagnosisBadge,
+      diagnosisTitle: diagnosisTitle,
+      nextSteps: nextSteps,
+      rationale: rationale
+    };
+  }
+
+  return {
+    MAIN_INCOMES: MAIN_INCOMES,
+    SIDE_PROFITS: SIDE_PROFITS,
+    FILING_STATUSES: FILING_STATUSES,
+    SOFTWARE_STATUSES: SOFTWARE_STATUSES,
+    getMarginalIncomeTaxRate: getMarginalIncomeTaxRate,
+    simulate: simulate
+  };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var Calc = window.SidejobBlueTaxCalc;
+  if (!Calc) return;
+
+  var DEFAULT_CONFIG = {
+    appId: 'tool28-sidejob-blue-tax-saver',
+    modeConfig: {
+      demoFallbackNotice: {
+        badge: 'デモモード表示中（社内共有・提案用クリーン画面）',
+        headline: '確定申告・青色65万円控除の準備ガイド（デモ枠）',
+        body: '※デモモード：通常公開版では、診断結果に合わせてクラウド会計ソフトの選び方・青色申告手順・家計＆FP無料相談の比較解説ガイド（note）をご案内します。',
+        ctaLabel: '会計ソフト・青色申告ガイドを見る（デモボタン）'
+      }
+    },
+    links: {
+      blueGuide: {
+        label: '【おすすめ】会計ソフト比較＆青色65万円控除ガイド（note）を読む →',
+        url: 'https://note.com/kakei_tenken_lab/n/nf25c5c07fa90'
+      },
+      fpGuide: {
+        label: '浮いた税金・手取りを活かす家計＆FP無料相談準備ガイド（note） →',
+        url: 'https://note.com/kakei_tenken_lab/n/nba964610fe97'
+      },
+      taxProGuide: {
+        label: '利益が大きい方向け：税理士比較・相談ガイド（note）を見る →',
+        url: 'https://note.com/kakei_tenken_lab/n/n7d675521bc8b'
+      },
+      kakeiTop: {
+        label: 'お金の棚卸しノート｜確定申告・家計管理記事一覧（note） →',
+        url: 'https://note.com/kakei_tenken_lab'
+      }
+    }
+  };
+
+  var state = {
+    config: window.__EMBEDDED_CONFIG__ || DEFAULT_CONFIG,
+    isDemo: false,
+    isStandalone: Boolean(window.__STANDALONE_DEMO__),
+    trackedResult: false
+  };
+
+  function track(ev, payload) {
+    try {
+      if (window.SimTelemetry && typeof window.SimTelemetry.track === 'function') {
+        window.SimTelemetry.track(ev, Object.assign({ tool: state.config.appId }, payload || {}));
+      }
+    } catch (e) {}
+  }
+
+  function detectDemoMode() {
+    if (state.isStandalone) return true;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var m = params.get('mode');
+      return m === 'demo' || m === 'embed';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function applyDemoIsolation() {
+    if (!state.isDemo) return;
+    var banner = document.getElementById('demoBanner');
+    if (banner) banner.classList.add('is-visible');
+    var back = document.getElementById('portalBackLink');
+    if (back && back.parentNode) back.parentNode.removeChild(back);
+    var fl = document.getElementById('footerLinks');
+    if (fl && fl.parentNode) fl.parentNode.removeChild(fl);
+
+    var n = (state.config.modeConfig && state.config.modeConfig.demoFallbackNotice) || DEFAULT_CONFIG.modeConfig.demoFallbackNotice;
+    document.getElementById('ctaBadge').textContent = n.badge;
+    document.getElementById('ctaHeading').textContent = n.headline;
+    document.getElementById('ctaBody').textContent = n.body;
+    var actions = document.getElementById('ctaActions');
+    actions.innerHTML = '';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-disabled';
+    btn.disabled = true;
+    btn.textContent = n.ctaLabel;
+    actions.appendChild(btn);
+    document.getElementById('ctaNote').textContent = '※デモモードのため外部リンク・PR導線を非表示にしています。';
+  }
+
+  function renderTaxSvg(res) {
+    var maxTax = Math.max(res.estimatedTaxCurrent, res.estimatedTaxBlue65, 10000);
+    var curW = Math.max(8, Math.round((res.estimatedTaxCurrent / maxTax) * 180));
+    var blueW = Math.max(8, Math.round((res.estimatedTaxBlue65 / maxTax) * 180));
+    document.getElementById('taxChartWrap').innerHTML = ''
+      + '<svg viewBox="0 0 360 120" role="img" aria-label="現在区分と青色65万円控除の概算税負担比較">'
+      + '  <rect x="0" y="0" width="360" height="120" fill="#ffffff" rx="8" />'
+      + '  <text x="12" y="30" font-size="12" font-weight="700" fill="#334155">現在区分</text>'
+      + '  <rect x="86" y="16" width="' + curW + '" height="22" rx="4" fill="#94a3b8" />'
+      + '  <text x="' + (92 + curW) + '" y="32" font-size="12" font-weight="800" fill="#0f172a">¥' + res.estimatedTaxCurrent.toLocaleString('ja-JP') + '</text>'
+      + '  <text x="12" y="70" font-size="12" font-weight="700" fill="#0f5132">青色65万</text>'
+      + '  <rect x="86" y="56" width="' + blueW + '" height="22" rx="4" fill="#0d9488" />'
+      + '  <text x="' + (92 + blueW) + '" y="72" font-size="12" font-weight="800" fill="#0f766e">¥' + res.estimatedTaxBlue65.toLocaleString('ja-JP') + '</text>'
+      + '  <text x="12" y="106" font-size="12" font-weight="800" fill="#0f5132">年間概算差額：¥' + res.annualSaving.toLocaleString('ja-JP') + '（白色比 ¥' + res.vsWhiteSaving.toLocaleString('ja-JP') + '）</text>'
+      + '</svg>';
+  }
+
+  function renderCumSvg(res) {
+    var baseAnnual = res.annualSaving > 0 ? res.annualSaving : res.vsWhiteSaving;
+    var maxVal = Math.max(baseAnnual * 5, 50000);
+    var years = [1, 2, 3, 4, 5];
+    var bars = '';
+    for (var i = 0; i < years.length; i++) {
+      var yr = years[i];
+      var val = baseAnnual * yr;
+      var x = 22 + i * 66;
+      var h = Math.max(12, Math.round((val / maxVal) * 70));
+      var y = 92 - h;
+      bars += ''
+        + '<rect x="' + x + '" y="' + y + '" width="42" height="' + h + '" rx="5" fill="' + (yr === 5 ? '#0f5132' : '#0d9488') + '" />'
+        + '<text x="' + (x + 21) + '" y="' + (y - 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">' + Math.round(val / 10000) + '万</text>'
+        + '<text x="' + (x + 21) + '" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">' + yr + '年目</text>';
+    }
+    document.getElementById('cumChartWrap').innerHTML = ''
+      + '<svg viewBox="0 0 360 120" role="img" aria-label="1年から5年の累積節税目安">'
+      + '  <rect x="0" y="0" width="360" height="120" fill="#ffffff" rx="8" />'
+      + bars
+      + '</svg>';
+  }
+
+  function updateResult() {
+    var input = {
+      mainIncome: document.getElementById('mainIncomeSelect').value,
+      sideProfit: document.getElementById('sideProfitSelect').value,
+      filingStatus: document.getElementById('filingSelect').value,
+      softwareStatus: document.getElementById('softwareSelect').value
+    };
+    var res = Calc.simulate(input);
+
+    document.getElementById('resBadge').textContent = res.diagnosisBadge;
+    document.getElementById('resTitle').textContent = res.diagnosisTitle;
+
+    document.getElementById('kpiAnnualSaving').textContent = '¥' + res.annualSaving.toLocaleString('ja-JP');
+    document.getElementById('kpiVsWhite').textContent = '白色比 ¥' + res.vsWhiteSaving.toLocaleString('ja-JP') + '/年';
+    document.getElementById('kpiFiveYear').textContent = '¥' + (res.annualSaving > 0 ? res.fiveYearSaving : res.vsWhiteSaving * 5).toLocaleString('ja-JP');
+    document.getElementById('kpiRate').textContent = res.effectiveRatePct + '%';
+    document.getElementById('kpiMarginal').textContent = '所得税率目安 ' + res.marginalIncomePct + '%';
+    document.getElementById('kpiTimeSave').textContent = '約' + res.timeSaveHours + '時間/年';
+
+    renderTaxSvg(res);
+    renderCumSvg(res);
+
+    var sList = document.getElementById('nextStepsList');
+    sList.innerHTML = '';
+    for (var i = 0; i < res.nextSteps.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = res.nextSteps[i];
+      sList.appendChild(li);
+    }
+
+    var rList = document.getElementById('rationaleList');
+    rList.innerHTML = '';
+    for (var j = 0; j < res.rationale.length; j++) {
+      var rli = document.createElement('li');
+      rli.textContent = res.rationale[j];
+      rList.appendChild(rli);
+    }
+
+    if (!state.isDemo) {
+      var links = state.config.links || DEFAULT_CONFIG.links;
+      var pEl = document.getElementById('primaryGuideLink');
+      var sEl = document.getElementById('secondaryGuideLink');
+      var tEl = document.getElementById('tertiaryGuideLink');
+      if (pEl) {
+        pEl.href = links.blueGuide.url;
+        pEl.textContent = links.blueGuide.label;
+      }
+      if (sEl) {
+        sEl.href = links.fpGuide.url;
+        sEl.textContent = links.fpGuide.label;
+      }
+      if (tEl) {
+        var third = res.isHighProfit ? links.taxProGuide : links.kakeiTop;
+        tEl.href = third.url;
+        tEl.textContent = third.label;
+      }
+    }
+
+    if (!state.trackedResult) {
+      state.trackedResult = true;
+      track('sim_result_view', input);
+    }
+  }
+
+  function init() {
+    state.isDemo = detectDemoMode();
+    applyDemoIsolation();
+
+    ['mainIncomeSelect', 'sideProfitSelect', 'filingSelect', 'softwareSelect'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('change', updateResult);
+    });
+    var btn = document.getElementById('calcBtn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        updateResult();
+        var sec = document.getElementById('resultSection');
+        if (sec && typeof sec.scrollIntoView === 'function') {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        track('sim_diagnose_click', {});
+      });
+    }
+    ['primaryGuideLink', 'secondaryGuideLink', 'tertiaryGuideLink'].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (a) {
+        a.addEventListener('click', function () {
+          track('sim_cta_click', { target: id, href: a.href });
+        });
+      }
+    });
+
+    updateResult();
+    track('sim_tool_open', { isDemo: state.isDemo });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
