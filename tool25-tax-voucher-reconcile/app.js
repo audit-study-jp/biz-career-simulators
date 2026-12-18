@@ -469,6 +469,18 @@
         track('sim_cta_click', { position: 'result_bridge_booth', target: 'booth_9429783' });
       });
     }
+    var rbbYt = document.getElementById('resultBridgeYoutubeLink');
+    if (rbbYt) {
+      rbbYt.addEventListener('click', function () {
+        track('sim_cta_click', { position: 'result_bridge_youtube', target: 'youtube_byLhZKUpmtU' });
+      });
+    }
+    var skYt = document.getElementById('starterKitYoutubeLink');
+    if (skYt) {
+      skYt.addEventListener('click', function () {
+        track('sim_cta_click', { position: 'starter_kit_youtube', target: 'youtube_byLhZKUpmtU' });
+      });
+    }
     var tierCtas = document.querySelectorAll('a.sk-tier-cta');
     for (var ti = 0; ti < tierCtas.length; ti += 1) {
       (function (el) {
