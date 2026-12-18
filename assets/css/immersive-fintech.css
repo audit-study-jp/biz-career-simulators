@@ -1,0 +1,251 @@
+/* assets/css/immersive-fintech.css
+ * DESIGN-0710 / IDLE-AUTO-0747: シャンパンゴールド × 深墨 プレミアム・フィンテック没入感UIレイヤー
+ * 既存ツールのDOM構造・計算ロジック・?mode=demo/?mode=embed動作を100%非破壊で維持しつつ質感を底上げする
+ */
+:root {
+  --im-ink-deep: #0b1220;
+  --im-ink-mid: #131f33;
+  --im-gold: #d4af37;
+  --im-gold-soft: #f5df9c;
+  --im-gold-glow: rgba(212, 175, 55, 0.28);
+  --im-emerald: #0f766e;
+  --im-emerald-bright: #14b8a6;
+  --im-shadow-card: 0 20px 44px -22px rgba(11, 18, 32, 0.24), 0 4px 14px -4px rgba(11, 18, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --im-shadow-tactile: 0 4px 12px rgba(11, 18, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html, body {
+  background:
+    radial-gradient(1100px 520px at 8% -6%, rgba(212, 175, 55, 0.14), transparent 55%),
+    radial-gradient(960px 480px at 94% 2%, rgba(20, 184, 166, 0.13), transparent 52%),
+    linear-gradient(180deg, #e8edf4 0%, #f4f6fa 44%, #ebeef5 100%) !important;
+  overflow-x: hidden;
+}
+
+/* プレミアム深墨×シャンパンゴールド・ヒーローヘッダー */
+.site-header {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(520px 240px at 88% 10%, rgba(212, 175, 55, 0.26), transparent 65%),
+    radial-gradient(420px 260px at 8% 100%, rgba(20, 184, 166, 0.22), transparent 65%),
+    linear-gradient(138deg, #090f1c 0%, #111b2e 54%, #16263c 100%) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.32) !important;
+  box-shadow: 0 18px 42px -18px rgba(9, 15, 28, 0.65);
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%, transparent 68%, rgba(212, 175, 55, 0.08) 100%);
+  pointer-events: none;
+}
+.site-header h1,
+.site-header .hero-title {
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+.site-header .hero-sub {
+  color: #e2e8f0 !important;
+}
+
+/* スティッキー・ダークグラス LIVE判定HUD */
+.im-live-hud {
+  position: sticky;
+  top: 8px;
+  z-index: 40;
+  max-width: 1040px;
+  margin: 12px auto 6px;
+  padding: 11px 16px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(11, 18, 32, 0.92) 0%, rgba(19, 31, 51, 0.90) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f8fafc;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow: 0 16px 34px -14px rgba(9, 15, 28, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.im-live-hud.im-pulse {
+  border-color: rgba(245, 223, 156, 0.85);
+  box-shadow: 0 18px 38px -12px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.im-hud-left { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.im-hud-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
+  color: var(--im-gold-soft);
+  text-transform: uppercase;
+}
+.im-hud-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 10px #2dd4bf;
+  flex-shrink: 0;
+}
+.im-hud-label {
+  font-size: 12.5px; font-weight: 700; color: #e2e8f0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.im-hud-right { text-align: right; flex-shrink: 0; }
+.im-hud-val {
+  font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #ffffff 0%, #f5df9c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.im-hud-sub {
+  font-size: 10.5px; color: #94a3b8; font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .im-live-hud {
+    margin: 10px 12px 4px;
+    padding: 10px 13px;
+  }
+  .im-hud-val { font-size: 16px; }
+}
+
+/* 奥行きのある多層サーフェスカード */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.95) 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--im-shadow-card) !important;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* 結果ヒーロー＆KPIボックス：シャンパンゴールドアクセント */
+.result-hero {
+  background:
+    radial-gradient(360px 160px at 92% 0%, rgba(212, 175, 55, 0.16), transparent 65%),
+    linear-gradient(145deg, #0d1628 0%, #16233a 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.38) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 38px -18px rgba(11, 18, 32, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+.result-hero h2,
+.result-hero h3,
+.result-hero p,
+.result-hero div,
+.result-hero span {
+  color: #f8fafc !important;
+}
+.result-hero .badge,
+.result-hero .priority-badge,
+.result-hero [class*="badge"] {
+  background: linear-gradient(135deg, #f5df9c 0%, #e5c158 100%) !important;
+  color: #0b1220 !important;
+  font-weight: 800 !important;
+}
+.result-hero .hero-profit,
+.result-hero .hero-saving,
+.result-hero #resHeroLine,
+.result-hero #resHeadline {
+  background: linear-gradient(90deg, #ffffff 0%, #f5df9c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-box {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 8px 20px -14px rgba(11, 18, 32, 0.25), inset 0 1px 0 #ffffff !important;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.kpi-box:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.45) !important;
+}
+.kpi-box.kpi-accent {
+  background:
+    radial-gradient(220px 110px at 100% 0%, rgba(212, 175, 55, 0.14), transparent 65%),
+    linear-gradient(160deg, #fffdf7 0%, #f0fdfa 100%) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.48) !important;
+}
+.kpi-val, .kpi-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* タクタイル選択・フォーム・カスタムスライダー */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f766e var(--pct, 40%), #cbd5e1 var(--pct, 40%));
+  box-shadow: inset 0 1px 3px rgba(11, 18, 32, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f8fafc 55%, #e2e8f0 100%);
+  border: 2.5px solid #d4af37;
+  box-shadow: 0 4px 12px rgba(11, 18, 32, 0.28), 0 0 0 2px rgba(212, 175, 55, 0.18);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.25), 0 6px 14px rgba(11, 18, 32, 0.35);
+}
+
+select, input[type="number"], input[type="text"] {
+  min-height: 44px;
+  border-radius: 12px !important;
+  box-shadow: inset 0 2px 4px rgba(11, 18, 32, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+select:focus, input[type="number"]:focus, input[type="text"]:focus {
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22) !important;
+  outline: none;
+}
+
+/* タクタイルボタン＆リッチCTA */
+.btn, button[type="button"], button[type="submit"] {
+  transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.18s ease !important;
+}
+.btn:active, button[type="button"]:active, button[type="submit"]:active {
+  transform: scale(0.98) !important;
+}
+.btn-primary, .btn-booth {
+  box-shadow: 0 10px 24px -10px rgba(11, 18, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+}
+.btn-primary:hover, .btn-booth:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+/* リッチ結果ブリッジ・プロモーションカード */
+.result-booth-bridge {
+  background:
+    radial-gradient(360px 180px at 96% 0%, rgba(212, 175, 55, 0.16), transparent 65%),
+    linear-gradient(145deg, #fffdf7 0%, #f0fdfa 100%) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.5) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 14px 32px -18px rgba(11, 18, 32, 0.22), inset 0 1px 0 #ffffff !important;
+}
+
+/* 既存の demo / embed 非表示ルールを最優先保護 */
+body.mode-demo .live-only,
+body.mode-embed .live-only,
+body.is-demo .live-only,
+body.is-embed .live-only {
+  display: none !important;
+}
