@@ -145,7 +145,82 @@
         emptyFallback: "全6問・30秒で即時算出",
       };
     }
+    if (document.getElementById("kpiCurrentNet")) {
+      return {
+        kicker: "LIVE 医師・ハイクラス手取り診断",
+        label: "現在 概算手取り年収",
+        valId: "kpiCurrentNet",
+        subId: "kpiBestHourly",
+        subPrefix: "最適実効時給目安: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全5問・30秒で即時試算",
+      };
+    }
+    if (document.getElementById("kpiMarketRange")) {
+      return {
+        kicker: "LIVE 営業・技術 市場価値診断",
+        label: "想定市場価値レンジ",
+        valId: "kpiMarketRange",
+        subId: "kpiTakeHomeDiff",
+        subPrefix: "想定手取り増目安: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全6問・30秒で即時算出",
+      };
+    }
+    if (document.getElementById("kpiBenefitRate")) {
+      return {
+        kicker: "LIVE 教育訓練給付金シミュレーター",
+        label: "想定給付率・給付額目安",
+        valId: "kpiBenefitRate",
+        subId: "kpiNetCost",
+        subPrefix: "実質自己負担目安: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全6問・30秒で即時試算",
+      };
+    }
+    if (document.getElementById("kpi-range")) {
+      return {
+        kicker: "LIVE 会計士・税理士 市場価値診断",
+        label: "推定市場価値レンジ",
+        valId: "kpi-range",
+        subId: "kpi-diff",
+        subPrefix: "現年収との差分目安: ",
+        hiddenCheckId: "result-panel",
+        progressId: "progress-label",
+        emptyFallback: "全6問・30秒で即時算出",
+      };
+    }
     if (document.getElementById("kpiGrid") && document.getElementById("resultTypeTitle")) {
+      var path = window.location.pathname || "";
+      if (path.indexOf("tool14-") !== -1) {
+        return {
+          kicker: "LIVE キャリア適性＆年収診断",
+          label: "想定年収レンジ（額面目安）",
+          observeId: "kpiGrid",
+          valSelector: "#kpiGrid .kpi-box:first-child .kpi-value",
+          subSelector: "#kpiGrid .kpi-box:first-child .kpi-sub",
+          subPrefix: "",
+          hiddenCheckId: "resultSection",
+          progressId: "progressMeta",
+          emptyFallback: "全5問・30秒で即時算出",
+        };
+      }
+      if (path.indexOf("tool16-") !== -1) {
+        return {
+          kicker: "LIVE 退職金手取りシミュレーター",
+          label: "一時金 概算手取り額",
+          observeId: "kpiGrid",
+          valSelector: "#kpiGrid .kpi-box:first-child .kpi-value",
+          subSelector: "#kpiGrid .kpi-box:nth-child(2) .kpi-value",
+          subPrefix: "退職所得控除（非課税枠）: ",
+          hiddenCheckId: "resultSection",
+          progressId: "progressMeta",
+          emptyFallback: "全5問・30秒で即時試算",
+        };
+      }
       return {
         kicker: "LIVE リスキリング補助金ROI",
         label: "最大補助後 実質自己負担",
