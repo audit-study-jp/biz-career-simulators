@@ -97,6 +97,67 @@
         emptyFallback: "30秒で即時比較",
       };
     }
+    if (document.getElementById("kpiDeduction")) {
+      return {
+        kicker: "LIVE 青色申告65万診断",
+        label: "青色申告 特別控除目安",
+        valId: "kpiDeduction",
+        subId: "kpiGap",
+        subPrefix: "到達見込み: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全5問・30秒で即時判定",
+      };
+    }
+    if (document.getElementById("kpiAnnualCut")) {
+      return {
+        kicker: "LIVE 家計・老後資金診断",
+        label: "年間 固定費見直し余地",
+        valId: "kpiAnnualCut",
+        subId: "kpiImprovedFinal",
+        subPrefix: "65歳時資産目安: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全5問・30秒で即時試算",
+      };
+    }
+    if (document.getElementById("kpiOpt65")) {
+      return {
+        kicker: "LIVE 新NISA・家計バランス診断",
+        label: "最適化後 65歳時資産目安",
+        valId: "kpiOpt65",
+        subId: "kpiDeltaCurrent",
+        subPrefix: "現在継続比: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全6問・30秒で即時試算",
+      };
+    }
+    if (document.getElementById("kpiRateRange")) {
+      return {
+        kicker: "LIVE フリーランス単価診断",
+        label: "想定月単価レンジ",
+        valId: "kpiRateRange",
+        subId: "kpiFreelanceNet",
+        subPrefix: "独立後手取り目安: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全6問・30秒で即時算出",
+      };
+    }
+    if (document.getElementById("kpiGrid") && document.getElementById("resultTypeTitle")) {
+      return {
+        kicker: "LIVE リスキリング補助金ROI",
+        label: "最大補助後 実質自己負担",
+        observeId: "kpiGrid",
+        valSelector: "#kpiGrid .kpi-box:first-child .kpi-value",
+        subSelector: "#kpiGrid .kpi-box:nth-child(3) .kpi-value",
+        subPrefix: "3年累積純リターン: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressMeta",
+        emptyFallback: "全5問・30秒で即時試算",
+      };
+    }
     return null;
   }
 
@@ -122,18 +183,32 @@
 
     header.insertAdjacentElement("afterend", hud);
 
-    var valEl = document.getElementById(cfg.valId);
-    var subEl = document.getElementById(cfg.subId);
+    var valEl = cfg.valId ? document.getElementById(cfg.valId) : null;
+    var subEl = cfg.subId ? document.getElementById(cfg.subId) : null;
+    var obsEl = cfg.observeId ? document.getElementById(cfg.observeId) : null;
+    var hiddenEl = cfg.hiddenCheckId ? document.getElementById(cfg.hiddenCheckId) : null;
+    var progEl = cfg.progressId ? document.getElementById(cfg.progressId) : null;
     var hudVal = document.getElementById("imHudVal");
     var hudSub = document.getElementById("imHudSub");
     var pulseTimer = null;
 
     function syncHud() {
-      if (!valEl || !hudVal) return;
-      var rawVal = (valEl.textContent || "").trim();
-      var nextVal = rawVal || cfg.emptyFallback || "-";
-      var rawSub = subEl ? (subEl.textContent || "").trim() : "";
-      var nextSub = rawSub ? (cfg.subPrefix + rawSub) : "条件入力でリアルタイム更新";
+      if (!hudVal) return;
+      var isHidden = hiddenEl && hiddenEl.classList.contains("hidden");
+      var nextVal = "";
+      var nextSub = "";
+      if (isHidden) {
+        nextVal = cfg.emptyFallback || "30秒で即時算出";
+        var progTxt = progEl ? (progEl.textContent || "").trim() : "";
+        nextSub = progTxt ? ("診断進行中: " + progTxt) : "回答に合わせてリアルタイム算出";
+      } else {
+        var curValEl = valEl || (cfg.valSelector ? document.querySelector(cfg.valSelector) : null);
+        var curSubEl = subEl || (cfg.subSelector ? document.querySelector(cfg.subSelector) : null);
+        var rawVal = curValEl ? (curValEl.textContent || "").trim() : "";
+        nextVal = rawVal || cfg.emptyFallback || "-";
+        var rawSub = curSubEl ? (curSubEl.textContent || "").trim() : "";
+        nextSub = rawSub ? (cfg.subPrefix + rawSub) : "条件入力でリアルタイム更新";
+      }
       if (hudVal.textContent !== nextVal) {
         hudVal.textContent = nextVal;
         hud.classList.add("im-pulse");
@@ -148,6 +223,9 @@
       var obs = new MutationObserver(syncHud);
       if (valEl) obs.observe(valEl, { childList: true, characterData: true, subtree: true });
       if (subEl) obs.observe(subEl, { childList: true, characterData: true, subtree: true });
+      if (obsEl) obs.observe(obsEl, { childList: true, characterData: true, subtree: true });
+      if (progEl) obs.observe(progEl, { childList: true, characterData: true, subtree: true });
+      if (hiddenEl) obs.observe(hiddenEl, { attributes: true, attributeFilter: ["class"] });
     }
     setInterval(syncHud, 800);
   }

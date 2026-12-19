@@ -48,6 +48,17 @@ html, body {
 .site-header .hero-sub {
   color: #e2e8f0 !important;
 }
+.site-header,
+.site-header .brand-title,
+.site-header .brand-title span:not(.brand-icon),
+.site-header #headerTitle {
+  color: #f8fafc !important;
+}
+.site-header .badge-free {
+  background: rgba(212, 175, 55, 0.18) !important;
+  color: #f5df9c !important;
+  border: 1px solid rgba(212, 175, 55, 0.48) !important;
+}
 
 /* スティッキー・ダークグラス LIVE判定HUD */
 .im-live-hud {
