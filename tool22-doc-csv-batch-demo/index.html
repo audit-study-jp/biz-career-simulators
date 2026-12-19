@@ -13,6 +13,7 @@
   <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool22.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="../assets/css/immersive-fintech.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "紙・PDF注文書/請求書/作業日報 → 基幹CSV自動整形＆異常値アラート ローカルAIバッチ 30秒体感デモ", "url": "https://audit-study-jp.github.io/biz-career-simulators/tool22-doc-csv-batch-demo/", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "社外秘の注文書や請求書をクラウドAIへアップロードせずに動かせますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。本パッケージは完全オフライン・ローカルPC／自社サーバー内完結の構成を標準サポートしており、機密書類を外部SaaSへ送信せずに基幹CSV整形と異常値チェックを実行できます。"}}, {"@type": "Question", "name": "ダウンロードできるCSVはExcelで開いても文字化けしませんか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。本デモおよび納品版ともにUTF-8（BOM付き）または貴社基幹システム指定の文字コード（Shift_JIS等）・列順へ合わせて出力するため、Excelでも文字化けせずそのまま取り込めます。"}}, {"@type": "Question", "name": "どのような異常値を自動アラートで検知できますか？", "acceptedAnswer": {"@type": "Answer", "text": "単価×数量と小計の計算不一致、同一伝票番号・同額の二重請求/重複発注、納期遅延・必須項目欠損、過去平均から大きく外れた数量・稼働時間などを赤字ハイライトで即時抽出します。"}}, {"@type": "Question", "name": "梅・竹・松の料金と納期の目安を教えてください。", "acceptedAnswer": {"@type": "Answer", "text": "梅（¥100,000買い切り）は1〜2帳票のローカルCSV変換＆異常値HTMLレポート、竹（初期¥200,000＋月額¥80,000）は複数取引先フォーマット対応＆月次追従、松（初期¥300,000＋月額¥150,000）はfreee/MF/基幹DB連携＆週次集計ダッシュボード一式です。"}}, {"@type": "Question", "name": "Web制作会社や税理士法人が顧問先への提案デモとして使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。URL末尾に ?mode=demo を付けると外部導線を除いたクリーン商談デモ表示に切り替わり、オフライン単体HTML版（standalone-demo.html）もそのまま提案資料へ添付可能です。"}}]}]}</script>
 </head>
 <body>
@@ -130,5 +131,6 @@
   <script src="../assets/js/sim-ref-tracker.js" defer></script>
   <script src="./calc.js"></script>
   <script src="./app.js"></script>
+  <script defer src="../assets/js/immersive-hud.js"></script>
 </body>
 </html>

@@ -13,6 +13,7 @@
   <meta property="og:image" content="https://audit-study-jp.github.io/biz-career-simulators/assets/ogp/ogp-tool23.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="../assets/css/immersive-fintech.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "お宿DX・直予約利益アップ＆インバウンド自動化 30秒シミュレーター", "url": "https://audit-study-jp.github.io/biz-career-simulators/tool23-oyado-direct-roi/", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "入力した客室数や単価・OTA比率のデータは外部へ送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。すべての計算とSVGグラフ描画はブラウザ内のJavaScriptだけで完結しており、施設データが外部サーバーへ送信・保存されることは一切ありません。"}}, {"@type": "Question", "name": "OTA手数料削減がそのまま「手取り利益増」になるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ宿泊売上がOTA経由から公式サイト直予約へ置き換わると、売上の8〜15%にあたるOTA送客手数料が丸ごと残るため、固定費を増やさず営業利益（手取り）へ直結する構造になります。"}}, {"@type": "Question", "name": "インバウンド・多言語AI接客の利益試算はどのように計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "多言語LPや24時間AI接客による稼働率・単価の底上げ（0% / +3% / +6%）に対し、清掃・アメニティ等の変動費を控除した一般的な限界利益率65%を乗じた参考目安として算出しています。"}}, {"@type": "Question", "name": "既存の予約エンジン（TL-リンカーン・手間いらず・予約番等）のまま導入できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。既存の予約エンジンを変更せず、公式サイトの導線改善・専門メディアからの直着地設計・多言語AIコンシェルジュの埋め込みだけで導入可能です。"}}, {"@type": "Question", "name": "社内稟議やオーナー説明用のデモとしてそのまま使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。URL末尾に ?mode=demo を付けると外部導線を非表示にしたクリーン表示に切り替わり、試算メモのワンクリックコピーやオフライン単体HTML版（standalone-demo.html）も活用できます。"}}]}]}</script>
 </head>
 <body>
@@ -139,5 +140,6 @@
   <script src="../assets/js/sim-ref-tracker.js" defer></script>
   <script src="./calc.js"></script>
   <script src="./app.js"></script>
+  <script defer src="../assets/js/immersive-hud.js"></script>
 </body>
 </html>

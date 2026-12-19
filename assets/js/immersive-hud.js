@@ -193,8 +193,141 @@
         emptyFallback: "全6問・30秒で即時算出",
       };
     }
+    if (document.getElementById("kpiPriceRange")) {
+      return {
+        kicker: "LIVE プライベート宿タイプ診断",
+        label: "おすすめ価格帯目安",
+        valId: "kpiPriceRange",
+        subId: "kpiBudgetFit",
+        subPrefix: "予算フィット度: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全5問・30秒で即時診断",
+      };
+    }
+    if (document.getElementById("kpiTopSubject")) {
+      return {
+        kicker: "LIVE 公認会計士 論文式診断",
+        label: "最優先配分科目",
+        valId: "kpiTopSubject",
+        subId: "kpiTotalHours",
+        subPrefix: "週間推奨学習時間: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全5問・30秒で即時配分",
+      };
+    }
+    if (document.getElementById("kpiSavedCost")) {
+      return {
+        kicker: "LIVE 法人AI業務自動化ROI",
+        label: "年間 削減コスト目安（標準）",
+        valId: "kpiSavedCost",
+        subId: "kpiSavedHours",
+        subPrefix: "年間削減工数: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全6問・30秒で即時試算",
+      };
+    }
+    if (document.getElementById("kpiFirstRange")) {
+      return {
+        kicker: "LIVE 20代キャリア適職＆年収診断",
+        label: "想定初年度 年収レンジ",
+        valId: "kpiFirstRange",
+        subId: "kpiThreeRange",
+        subPrefix: "3年後ポテンシャル: ",
+        hiddenCheckId: "resultSection",
+        progressId: "progressStepText",
+        emptyFallback: "全6問・30秒で即時診断",
+      };
+    }
+    if (document.getElementById("kpi-readiness")) {
+      return {
+        kicker: "LIVE 税理士試験 AI添削適性診断",
+        label: "合格準備度スコア",
+        valId: "kpi-readiness",
+        subId: "kpi-aifit",
+        subPrefix: "AI添削フィット度: ",
+        hiddenCheckId: "result-panel",
+        progressId: "progress-label",
+        emptyFallback: "全6問・30秒で即時診断",
+      };
+    }
+    if (document.getElementById("kpi-overall")) {
+      return {
+        kicker: "LIVE 診断士2次 弱点診断",
+        label: "4軸総合スコア",
+        valId: "kpi-overall",
+        subId: "kpi-weakcase",
+        subPrefix: "最優先修復事例: ",
+        hiddenCheckId: "result-panel",
+        progressId: "progress-label",
+        emptyFallback: "全6問・30秒で即時診断",
+      };
+    }
+    if (document.getElementById("kpi-score")) {
+      return {
+        kicker: "LIVE AI検索(LLMO/GEO)診断",
+        label: "AI検索対応度スコア",
+        valId: "kpi-score",
+        subId: "kpi-risk",
+        subPrefix: "引用リスク評価: ",
+        hiddenCheckId: "result-panel",
+        progressId: "progress-label",
+        emptyFallback: "全6問・30秒で即時診断",
+      };
+    }
+    if (document.getElementById("kpi-cost")) {
+      var p2 = window.location.pathname || "";
+      if (p2.indexOf("tool22-") !== -1) {
+        return {
+          kicker: "LIVE 帳票→CSVローカルAIデモ",
+          label: "年間 削減コスト目安",
+          valId: "kpi-cost",
+          subId: "kpi-hours",
+          subPrefix: "年間削減工数: ",
+          hiddenCheckId: "result-panel",
+          progressId: "progress-label",
+          emptyFallback: "全4問・30秒で即時試算",
+        };
+      }
+      return {
+        kicker: "LIVE AIコンシェルジュ 30秒デモ",
+        label: "年間 削減コスト目安",
+        valId: "kpi-cost",
+        subId: "kpi-hours",
+        subPrefix: "年間削減工数: ",
+        hiddenCheckId: "result-panel",
+        progressId: "progress-label",
+        emptyFallback: "全4問・30秒で即時試算",
+      };
+    }
+    if (document.getElementById("kpi-profit")) {
+      return {
+        kicker: "LIVE お宿DX・直予約ROI試算",
+        label: "年間 営業利益アップ目安",
+        valId: "kpi-profit",
+        subId: "kpi-ota-fee",
+        subPrefix: "OTA手数料削減: ",
+        hiddenCheckId: "result-panel",
+        emptyFallback: "プリセット選択で即時試算",
+      };
+    }
     if (document.getElementById("kpiGrid") && document.getElementById("resultTypeTitle")) {
       var path = window.location.pathname || "";
+      if (path.indexOf("tool17-") !== -1) {
+        return {
+          kicker: "LIVE Web集客・CRO機会損失診断",
+          label: "放置している年間機会損失",
+          observeId: "kpiGrid",
+          valSelector: "#kpiGrid .kpi-box:first-child .kpi-value",
+          subSelector: "#kpiGrid .kpi-box:nth-child(3) .kpi-value",
+          subPrefix: "初年度ROI目安: ",
+          hiddenCheckId: "resultSection",
+          progressId: "progressMeta",
+          emptyFallback: "全5問・30秒で即時試算",
+        };
+      }
       if (path.indexOf("tool14-") !== -1) {
         return {
           kicker: "LIVE キャリア適性＆年収診断",
