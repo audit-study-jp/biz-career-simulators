@@ -83,7 +83,7 @@
     var incColor = res.sideIncomeYen > res.wallYen ? "#e11d48" : "#0f766e";
 
     var svg = ''
-      + '<svg viewBox="0 0 ' + w + ' 138" width="100%" height="auto" role="img" aria-label="副業売上・経費・副業所得と20万円ラインの比較グラフ">'
+      + '<svg viewBox="0 0 ' + w + ' 138" width="100%" style="height:auto;" role="img" aria-label="副業売上・経費・副業所得と20万円ラインの比較グラフ">'
       + '<rect x="0" y="0" width="' + w + '" height="138" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>'
       + '<line x1="' + wallX + '" y1="12" x2="' + wallX + '" y2="122" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>'
       + '<text x="' + Math.min(w - 86, wallX + 5) + '" y="22" font-size="11" font-weight="800" fill="#be123c">20万円の壁</text>'
