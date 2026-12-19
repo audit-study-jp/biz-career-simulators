@@ -1106,6 +1106,9 @@
       applyDemoIsolation();
       bindGlobalEvents();
       renderQuestion();
+      if (isDemoMode) {
+        renderResult();
+      }
     });
   }
 

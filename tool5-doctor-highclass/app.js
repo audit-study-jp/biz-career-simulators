@@ -1212,6 +1212,9 @@
       renderFaqs();
       renderQuestion();
       bindEvents();
+      if (state.demo) {
+        renderResult();
+      }
     });
   }
 

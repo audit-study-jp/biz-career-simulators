@@ -785,6 +785,9 @@
     // 初期描画（ステップ1表示＋デモ・テスト用API公開）
     renderStep();
     renderBulkForm();
+    if (isDemo) {
+      runDiagnosis(false);
+    }
 
     window.__CAREER_APP_API__ = {
       isDemo: isDemo,

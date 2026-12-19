@@ -1107,6 +1107,9 @@
 
     renderStep();
     renderBulkForm();
+    if (isDemo) {
+      runDiagnosis(false);
+    }
 
     window.__TOOL13_APP_API__ = {
       isDemo: isDemo,

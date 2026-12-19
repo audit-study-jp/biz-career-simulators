@@ -1037,6 +1037,9 @@
       }
       bindEvents();
       renderQuestion();
+      if (state.isDemo) {
+        renderResult();
+      }
     }
 
     if (window.INLINE_CONFIG && typeof window.INLINE_CONFIG === "object") {
